@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-attachment",
+  "type": "registry:ui",
+  "title": "Chat Attachment",
+  "description": "A chip for an uploaded file or a connected app, with a remove button.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/chat-attachment.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chat-attachment.tsx",
+      "content": "import * as React from \"react\";\nimport { FileText, X } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ChatAttachment = {\n  id: string;\n  /** `app` is a connected tool (Linear, Drive…), `file` is an uploaded file. */\n  kind: \"app\" | \"file\";\n  name: string;\n  /** Second line: file size, app type, anything short. */\n  sub: string;\n  /** Accent colour for `app` chips. */\n  color?: string;\n};\n\nfunction AppDot({ color, label }: { color?: string; label: string }) {\n  return (\n    <span className=\"grid size-6 shrink-0 place-items-center rounded-md text-[11px] font-semibold text-white\" style={{ background: color ?? \"#71717a\" }}>\n      {label[0]}\n    </span>\n  );\n}\n\ntype ChatAttachmentChipProps = { attachment: ChatAttachment; onRemove?: () => void; className?: string };\n\n/** A compact chip for a file or connected app. Pass `onRemove` to show the remove button. */\nfunction ChatAttachmentChip({ attachment: a, onRemove, className }: ChatAttachmentChipProps) {\n  return (\n    <div className={cn(\"group/chip relative flex max-w-60 items-center gap-2.5 rounded-xl border bg-muted/60 px-2.5 py-1.5\", className)}>\n      {a.kind === \"app\" ? (\n        <AppDot color={a.color} label={a.name} />\n      ) : (\n        <span className=\"grid size-6 shrink-0 place-items-center rounded-md bg-background\"><FileText className=\"size-3.5 text-muted-foreground\" /></span>\n      )}\n      <span className=\"min-w-0 leading-tight\">\n        <span className=\"block truncate text-[13px] font-medium\">{a.name}</span>\n        <span className=\"block truncate text-xs text-muted-foreground\">{a.sub}</span>\n      </span>\n      {onRemove && (\n        <button\n          type=\"button\"\n          aria-label={`Remove ${a.name}`}\n          onClick={onRemove}\n          className=\"absolute -right-1.5 -top-1.5 grid size-4 place-items-center rounded-full border bg-background text-muted-foreground opacity-0 transition-opacity hover:text-foreground focus-visible:opacity-100 group-hover/chip:opacity-100 max-md:opacity-100\"\n        >\n          <X className=\"size-2.5\" />\n        </button>\n      )}\n    </div>\n  );\n}\n\nexport { ChatAttachmentChip };\nexport type { ChatAttachment, ChatAttachmentChipProps };\n"
+    }
+  ]
+}

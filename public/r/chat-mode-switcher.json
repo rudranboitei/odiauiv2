@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-mode-switcher",
+  "type": "registry:ui",
+  "title": "Chat Mode Switcher",
+  "description": "A segmented control with a sliding highlight and arrow-key support.",
+  "dependencies": [
+    "lucide-react",
+    "motion"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/chat-mode-switcher.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chat-mode-switcher.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { motion } from \"motion/react\";\nimport type { LucideIcon } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ChatModeOption<T extends string = string> = { value: T; label: string; icon?: LucideIcon };\n\ntype ChatModeSwitcherProps<T extends string = string> = {\n  options: ChatModeOption<T>[];\n  value: T;\n  onValueChange: (value: T) => void;\n  disabled?: boolean;\n  className?: string;\n};\n\n/** A segmented control with a sliding highlight. Arrow keys move between modes. */\nfunction ChatModeSwitcher<T extends string = string>({ options, value, onValueChange, disabled, className }: ChatModeSwitcherProps<T>) {\n  const id = React.useId();\n  const onKey = (e: React.KeyboardEvent) => {\n    if (e.key !== \"ArrowRight\" && e.key !== \"ArrowLeft\") return;\n    e.preventDefault();\n    const i = options.findIndex((o) => o.value === value);\n    const next = options[(i + (e.key === \"ArrowRight\" ? 1 : options.length - 1)) % options.length];\n    onValueChange(next.value);\n    requestAnimationFrame(() => (e.currentTarget as HTMLElement).querySelector<HTMLElement>('[aria-selected=\"true\"]')?.focus());\n  };\n  return (\n    <div role=\"tablist\" aria-label=\"Mode\" onKeyDown={onKey} className={cn(\"inline-flex items-center gap-0.5 rounded-full border bg-muted/60 p-1\", disabled && \"opacity-60\", className)}>\n      {options.map((o) => {\n        const on = o.value === value;\n        return (\n          <button\n            key={o.value}\n            role=\"tab\"\n            type=\"button\"\n            aria-selected={on}\n            tabIndex={on ? 0 : -1}\n            disabled={disabled}\n            onClick={() => onValueChange(o.value)}\n            className={cn(\n              \"relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring\",\n              on ? \"font-medium text-foreground\" : \"text-muted-foreground hover:text-foreground\",\n            )}\n          >\n            {on && (\n              <motion.span layoutId={`mode-${id}`} transition={{ type: \"spring\", stiffness: 500, damping: 38 }} className=\"absolute inset-0 rounded-full border bg-background shadow-sm\" />\n            )}\n            <span className=\"relative flex items-center gap-1.5\">{o.icon && <o.icon className=\"size-3.5\" />}{o.label}</span>\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n\nexport { ChatModeSwitcher };\nexport type { ChatModeSwitcherProps, ChatModeOption };\n"
+    }
+  ]
+}

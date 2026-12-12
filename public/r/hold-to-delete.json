@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hold-to-delete",
+  "type": "registry:ui",
+  "title": "Hold to Delete",
+  "description": "A destructive button that only fires after you press and hold it.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/hold-to-delete.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/hold-to-delete.tsx",
+      "content": "\"use client\";\nimport * as React from \"react\";\nimport { Check, Trash2 } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype HoldToDeleteProps = Omit<React.ComponentProps<\"button\">, \"onClick\"> & {\n  /** Called once the button has been held for `duration` ms. */\n  onConfirm?: () => void;\n  /** Hold time in ms. */\n  duration?: number;\n  label?: string;\n  holdingLabel?: string;\n  doneLabel?: string;\n};\n\nfunction HoldToDelete({\n  onConfirm, duration = 1200, label = \"Hold to delete\", holdingLabel = \"Keep holding…\", doneLabel = \"Deleted\",\n  className, disabled, ...props\n}: HoldToDeleteProps) {\n  const [progress, setProgress] = React.useState(0);\n  const [done, setDone] = React.useState(false);\n  const raf = React.useRef<number | null>(null);\n  const start = React.useRef(0);\n\n  const stop = React.useCallback((reset = true) => {\n    if (raf.current) cancelAnimationFrame(raf.current);\n    raf.current = null;\n    if (reset) setProgress(0);\n  }, []);\n\n  const begin = React.useCallback(() => {\n    if (disabled || done || raf.current) return;\n    start.current = performance.now();\n    const tick = (now: number) => {\n      const p = Math.min(1, (now - start.current) / duration);\n      setProgress(p);\n      if (p >= 1) {\n        raf.current = null;\n        setDone(true);\n        onConfirm?.();\n        return;\n      }\n      raf.current = requestAnimationFrame(tick);\n    };\n    raf.current = requestAnimationFrame(tick);\n  }, [disabled, done, duration, onConfirm]);\n\n  React.useEffect(() => () => stop(false), [stop]);\n\n  const holding = progress > 0 && !done;\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"hold-to-delete\"\n      data-state={done ? \"done\" : holding ? \"holding\" : \"idle\"}\n      disabled={disabled}\n      aria-label={done ? doneLabel : `${label}. Press and hold ${Math.round(duration / 100) / 10} seconds.`}\n      onPointerDown={(e) => { e.currentTarget.setPointerCapture?.(e.pointerId); begin(); }}\n      onPointerUp={() => stop()}\n      onPointerCancel={() => stop()}\n      onPointerLeave={() => stop()}\n      onKeyDown={(e) => { if ((e.key === \" \" || e.key === \"Enter\") && !e.repeat) { e.preventDefault(); begin(); } }}\n      onKeyUp={(e) => { if (e.key === \" \" || e.key === \"Enter\") stop(); }}\n      onBlur={() => stop()}\n      onContextMenu={(e) => e.preventDefault()}\n      className={cn(\n        \"relative inline-flex h-11 min-w-48 touch-none items-center justify-center gap-2 overflow-hidden rounded-full border border-destructive/40 px-6 text-sm font-medium text-destructive outline-none select-none focus-visible:ring-2 focus-visible:ring-destructive/40 disabled:opacity-50\",\n        done && \"border-transparent text-white\",\n        className,\n      )}\n      {...props}\n    >\n      <span aria-hidden className=\"absolute inset-0 origin-left bg-destructive\" style={{ transform: `scaleX(${done ? 1 : progress})`, transition: holding ? \"none\" : \"transform 200ms ease-out\" }} />\n      <span className=\"relative flex items-center gap-2\" style={{ mixBlendMode: \"normal\" }}>\n        {done ? <Check className=\"size-4\" /> : <Trash2 className=\"size-4\" />}\n        <span className={cn(progress > 0.5 && \"text-white\")}>{done ? doneLabel : holding ? holdingLabel : label}</span>\n      </span>\n    </button>\n  );\n}\nexport { HoldToDelete };\n"
+    }
+  ]
+}

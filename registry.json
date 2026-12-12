@@ -1,0 +1,762 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "odiaui",
+  "homepage": "https://odiaui.xyz",
+  "items": [
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "A pill button with a soft gradient. Seven variants, loading/success/error states, hover arrow, and link support.",
+      "dependencies": [
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "A card with two looks: classic, or layered with a raised panel and a bottom-only footer tray. Same markup, one prop.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A dropdown on Base UI with groups, labels and two sizes. Opens under the trigger.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-sidebar",
+      "type": "registry:ui",
+      "title": "Chat Sidebar",
+      "description": "History grouped by day, pinned chats, projects, search, rename and delete, plus an account menu. Drawer on phones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json",
+        "https://odiaui.xyz/r/chat-popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-sidebar.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-sidebar.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-input",
+      "type": "registry:ui",
+      "title": "Chat Input",
+      "description": "Auto-growing message box with drag, drop and paste files, model picker, web search toggle and Send or Stop.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json",
+        "https://odiaui.xyz/r/chat-attachment.json",
+        "https://odiaui.xyz/r/chat-popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-input.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-message",
+      "type": "registry:ui",
+      "title": "Chat Message",
+      "description": "User and assistant messages with a collapsible reasoning row, copy, regenerate and feedback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json",
+        "https://odiaui.xyz/r/chat-attachment.json",
+        "https://odiaui.xyz/r/chat-markdown.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-message.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-message.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-markdown",
+      "type": "registry:ui",
+      "title": "Chat Markdown",
+      "description": "A small markdown renderer with highlighted code blocks that survives half-streamed text.",
+      "dependencies": [
+        "lucide-react",
+        "shiki"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-markdown.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-markdown.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-header",
+      "type": "registry:ui",
+      "title": "Chat Header",
+      "description": "A floating header with no bar: sidebar toggle, title and actions fade over the messages.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json",
+        "https://odiaui.xyz/r/chat-markdown.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/chat-header.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-header.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-welcome",
+      "type": "registry:ui",
+      "title": "Chat Welcome",
+      "description": "The empty state: a heading, your input and one-tap suggestions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-welcome.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-welcome.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-mode-switcher",
+      "type": "registry:ui",
+      "title": "Chat Mode Switcher",
+      "description": "A segmented control with a sliding highlight and arrow-key support.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-mode-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-mode-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-popover",
+      "type": "registry:ui",
+      "title": "Chat Popover",
+      "description": "A portal menu that flips to stay on screen, with arrow keys, Escape and focus return.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-popover.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-popover.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-attachment",
+      "type": "registry:ui",
+      "title": "Chat Attachment",
+      "description": "A chip for an uploaded file or a connected app, with a remove button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-attachment.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-attachment.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-logo",
+      "type": "registry:ui",
+      "title": "Chat Logo",
+      "description": "The Odia signet as a component. Swap the SVG to rebrand the chat.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/chat-logo.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/chat-logo.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "hold-to-delete",
+      "type": "registry:ui",
+      "title": "Hold to Delete",
+      "description": "A destructive button that only fires after you press and hold it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/hold-to-delete.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/hold-to-delete.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "swipe-to-action",
+      "type": "registry:ui",
+      "title": "Swipe to Action",
+      "description": "A list row that reveals actions when you swipe it either way.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/swipe-to-action.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/swipe-to-action.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "drag-to-reorder",
+      "type": "registry:ui",
+      "title": "Drag to Reorder",
+      "description": "A sortable list with a drag handle and keyboard reordering.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/drag-to-reorder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/drag-to-reorder.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "expandable-input",
+      "type": "registry:ui",
+      "title": "Expandable Input",
+      "description": "An icon that opens into a full input and folds back when empty.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/expandable-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/expandable-input.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "scratch-to-reveal",
+      "type": "registry:ui",
+      "title": "Scratch to Reveal",
+      "description": "A scratch-off layer over a coupon, prize or secret.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/scratch-to-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/scratch-to-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "undo-action",
+      "type": "registry:ui",
+      "title": "Undo Action",
+      "description": "Optimistic actions with a countdown bar and an Undo button.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/undo-action.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/undo-action.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before/After Slider",
+      "description": "Drag a divider to compare two versions of the same thing.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/before-after-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/before-after-slider.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "animated-todo",
+      "type": "registry:ui",
+      "title": "Animated Todo",
+      "description": "A checklist that strikes through and sinks completed items to the bottom.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/animated-todo.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/animated-todo.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "file-upload-pro",
+      "type": "registry:ui",
+      "title": "File Upload Pro",
+      "description": "Drop zone with type and size checks, previews, progress and retry.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/file-upload-pro.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-upload-pro.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "multi-step-form",
+      "type": "registry:ui",
+      "title": "Multi-step Form",
+      "description": "A stepper form with per-step validation and animated steps.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/multi-step-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/multi-step-form.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "otp-verification",
+      "type": "registry:ui",
+      "title": "OTP Verification",
+      "description": "A one-time-code flow with verify states, shake and resend timer.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/otp-verification.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/otp-verification.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "conditional-form",
+      "type": "registry:ui",
+      "title": "Conditional Form",
+      "description": "Describe fields as data; they appear and vanish by the answers.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/conditional-form.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/conditional-form.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "agent-timeline",
+      "type": "registry:ui",
+      "title": "Agent Timeline",
+      "description": "Every step an agent took: tools, timings, inputs and outputs.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/agent-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/agent-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "approval-gate",
+      "type": "registry:ui",
+      "title": "Approval Gate",
+      "description": "A permission prompt for a risky agent action, with risk level.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/approval-gate.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/approval-gate.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ai-diff-viewer",
+      "type": "registry:ui",
+      "title": "AI Diff Viewer",
+      "description": "Unified or split diff with accept and reject for each hunk.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/ai-diff-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ai-diff-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "ai-artifact-viewer",
+      "type": "registry:ui",
+      "title": "AI Artifact Viewer",
+      "description": "A generated artifact with preview, code, versions and download.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/ai-artifact-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/ai-artifact-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "context-meter",
+      "type": "registry:ui",
+      "title": "Context Meter",
+      "description": "How full a model's context window is, split by what fills it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/context-meter.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/context-meter.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "api-key-manager",
+      "type": "registry:ui",
+      "title": "API Key Manager",
+      "description": "Create, reveal-once, copy, rotate and revoke API keys.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/hold-to-delete.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/api-key-manager.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/api-key-manager.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "json-explorer",
+      "type": "registry:ui",
+      "title": "JSON Explorer",
+      "description": "A searchable, collapsible JSON tree with path copy.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/json-explorer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/json-explorer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "webhook-viewer",
+      "type": "registry:ui",
+      "title": "Webhook Viewer",
+      "description": "Browse webhook deliveries, inspect payloads and retry.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/json-explorer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/webhook-viewer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/webhook-viewer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "deployment-timeline",
+      "type": "registry:ui",
+      "title": "Deployment Timeline",
+      "description": "Builds and releases on a timeline with promote and rollback.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/deployment-timeline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/deployment-timeline.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "command-menu-pro",
+      "type": "registry:ui",
+      "title": "Command Menu Pro",
+      "description": "A fuzzy, nested command menu with shortcuts and recents.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/command-menu-pro.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/command-menu-pro.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "product-configurator",
+      "type": "registry:ui",
+      "title": "Product Configurator",
+      "description": "Pick colour, size and extras; the price and preview follow.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/product-configurator.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/product-configurator.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "bundle-builder",
+      "type": "registry:ui",
+      "title": "Bundle Builder",
+      "description": "Build a bundle with tiered discounts and a progress nudge.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/bundle-builder.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/bundle-builder.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "subscription-selector",
+      "type": "registry:ui",
+      "title": "Subscription Selector",
+      "description": "Plan, seats and billing interval with a live total.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/subscription-selector.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/subscription-selector.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "advanced-cart-drawer",
+      "type": "registry:ui",
+      "title": "Advanced Cart Drawer",
+      "description": "A cart with quantities, promo codes, shipping goal and totals.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/ui/advanced-cart-drawer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/advanced-cart-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "chat-ui",
+      "type": "registry:block",
+      "title": "Chat UI",
+      "description": "A complete chat workspace assembled from the chat-* parts. One install brings every part. Uses dummy data.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json",
+        "https://odiaui.xyz/r/card.json",
+        "https://odiaui.xyz/r/chat-attachment.json",
+        "https://odiaui.xyz/r/chat-header.json",
+        "https://odiaui.xyz/r/chat-input.json",
+        "https://odiaui.xyz/r/chat-logo.json",
+        "https://odiaui.xyz/r/chat-message.json",
+        "https://odiaui.xyz/r/chat-mode-switcher.json",
+        "https://odiaui.xyz/r/chat-popover.json",
+        "https://odiaui.xyz/r/chat-sidebar.json",
+        "https://odiaui.xyz/r/chat-welcome.json"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/chat-ui.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/chat-ui.tsx"
+        }
+      ]
+    }
+  ]
+}

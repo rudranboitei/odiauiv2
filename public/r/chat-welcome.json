@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-welcome",
+  "type": "registry:ui",
+  "title": "Chat Welcome",
+  "description": "The empty state: a heading, your input and one-tap suggestions.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "registry/ui/chat-welcome.tsx",
+      "type": "registry:ui",
+      "target": "components/ui/chat-welcome.tsx",
+      "content": "import * as React from \"react\";\nimport type { LucideIcon } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\ntype ChatSuggestion = { icon?: LucideIcon; label: string; prompt: string };\n\ntype ChatWelcomeProps = {\n  heading: string;\n  /** Mark shown above the heading. */\n  logo?: React.ReactNode;\n  /** Goes under the heading: a mode switcher, a project tag. */\n  header?: React.ReactNode;\n  suggestions?: ChatSuggestion[];\n  onSuggestion?: (suggestion: ChatSuggestion) => void;\n  /** The input goes here. */\n  children?: React.ReactNode;\n  className?: string;\n};\n\n/** The empty state: a heading, your input, and one-tap suggestions. */\nfunction ChatWelcome({ heading, logo, header, suggestions, onSuggestion, children, className }: ChatWelcomeProps) {\n  return (\n    <div className={cn(\"w-full max-w-2xl\", className)}>\n      <div className=\"mb-6 flex flex-col items-center gap-4 text-center\">\n        {logo && <span className=\"grid size-12 place-items-center rounded-2xl border bg-card shadow-sm\">{logo}</span>}\n        <h1 className=\"text-balance text-3xl font-medium tracking-tight md:text-[34px]\">{heading}</h1>\n        {header}\n      </div>\n      {children}\n      {suggestions && suggestions.length > 0 && (\n        <div className=\"mt-4 flex flex-wrap justify-center gap-2\">\n          {suggestions.map((s) => (\n            <button\n              key={s.label}\n              type=\"button\"\n              onClick={() => onSuggestion?.(s)}\n              className=\"flex items-center gap-2 rounded-full border bg-card px-3.5 py-2 text-sm text-muted-foreground outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring\"\n            >\n              {s.icon && <s.icon className=\"size-4\" />}{s.label}\n            </button>\n          ))}\n        </div>\n      )}\n    </div>\n  );\n}\n\nexport { ChatWelcome };\nexport type { ChatWelcomeProps, ChatSuggestion };\n"
+    }
+  ]
+}

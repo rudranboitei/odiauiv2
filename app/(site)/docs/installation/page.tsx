@@ -2,6 +2,14 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { Code } from "@/components/code";
 import { Command } from "@/components/install";
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Installation",
+  description: "How to install odiaui React components and blocks using the shadcn CLI or manual setup with Tailwind CSS.",
+  path: "/docs/installation",
+  keywords: ["odiaui installation", "shadcn cli", "Tailwind CSS setup"],
+});
 
 export default async function Installation() {
   const utils = await readFile(path.join(process.cwd(), "lib", "utils.ts"), "utf8");

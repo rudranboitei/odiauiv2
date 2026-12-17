@@ -1,8 +1,29 @@
 import Link from "next/link";
 import { blockItems, componentItems } from "@/lib/registry";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 import { Tabs } from "@/components/tabs";
 
+export const metadata = createMetadata({ path: "/" });
+
 export default function Home() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        name: SITE_NAME,
+        url: SITE_URL,
+        description: SITE_DESCRIPTION,
+      },
+      {
+        "@type": "Organization",
+        name: SITE_NAME,
+        url: SITE_URL,
+        logo: `${SITE_URL}/icon-512.png`,
+        sameAs: ["https://github.com/rudranboitei", "https://x.com/rudranboitei"],
+      },
+    ],
+  };
   const sections = [
     {
       href: "/components",
@@ -56,6 +77,7 @@ export default function Home() {
   );
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header className="px-5 pt-[76px] sm:px-9">
         <img src="/profile.jpg" alt="@rudranboitei" className="size-[46px] rounded-full object-cover" />
         <div className="mt-5">

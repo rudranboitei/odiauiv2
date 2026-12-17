@@ -77,8 +77,21 @@ export function Sidebar() {
   }, []);
 
   const brand = (
-    <Link href="/" className="inline-flex items-center">
-      <img src="/logo.svg" alt="odiaui" className="h-5 w-auto dark:invert" />
+    <Link href="/" className="inline-flex items-center" aria-label="odiaui home">
+      <img
+        src="/brand/wordmark-ink.svg"
+        alt="odiaui"
+        width={518}
+        height={196}
+        className="h-auto w-[96px] dark:hidden"
+      />
+      <img
+        src="/brand/wordmark-white.svg"
+        alt="odiaui"
+        width={518}
+        height={196}
+        className="hidden h-auto w-[96px] dark:block"
+      />
     </Link>
   );
 

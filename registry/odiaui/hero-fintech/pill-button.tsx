@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 type Props = {
   href?: string;
@@ -22,7 +23,7 @@ function Arrow({ className = "" }: { className?: string }) {
 export function PillButton({ href = "#", children, tone = "dark", className = "", onClick }: Props) {
   const color = tone === "dark" ? "bg-neutral-950 text-white" : "bg-white text-neutral-950";
   return (
-    <a href={href} onClick={onClick} className={`group inline-flex select-none items-center gap-0.5 ${className}`}>
+    <a href={href} onClick={onClick} className={cn("group inline-flex select-none items-center gap-0.5", className)}>
       <span className={`inline-flex h-12 flex-1 items-center justify-center whitespace-nowrap rounded-full px-6 text-[15px] font-semibold transition-transform duration-300 group-hover:-translate-x-0.5 ${color}`}>
         {children}
       </span>

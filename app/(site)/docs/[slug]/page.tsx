@@ -8,9 +8,22 @@ import { Code } from "@/components/code";
 import { Command } from "@/components/install";
 import { Tabs } from "@/components/tabs";
 import { FullPreviewActions } from "@/components/full-preview";
+import { SITE_URL, createMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = items.find((i) => i.slug === slug);
+  if (!item) return {};
+  return createMetadata({
+    title: item.title,
+    description: item.text,
+    path: `/docs/${slug}`,
+    keywords: [item.title, ...item.tags, "React", "shadcn", "odiaui"],
+  });
+}
 
 async function readSource(slug: string) {
   const single = path.join(process.cwd(), "registry", "odiaui", `${slug}.tsx`);
@@ -43,8 +56,34 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       {codeBlock}
     </div>
   );
+  const categoryHref = item.category === "block" ? "/blocks" : "/components";
+  const categoryName = item.category === "block" ? "Blocks" : "Components";
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        name: item.title,
+        description: item.text,
+        programmingLanguage: "TypeScript",
+        runtimePlatform: "React",
+        url: `${SITE_URL}/docs/${slug}`,
+        author: { "@type": "Person", name: "Rudran Boitei", url: "https://github.com/rudranboitei" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: categoryName, item: `${SITE_URL}${categoryHref}` },
+          { "@type": "ListItem", position: 3, name: item.title, item: `${SITE_URL}/docs/${slug}` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <div className="space-y-10 px-5 pb-10 pt-[76px] sm:px-9">
       <div>
         <h1 className="text-lg font-medium">{item.title}</h1>

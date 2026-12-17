@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PreviewFloatingBar } from "@/components/preview-floating-bar";
 import { items } from "@/lib/registry";
@@ -7,6 +8,15 @@ import { SiteHeader } from "@/registry/odiaui/hero-fintech/site-header";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const item = items.find((i) => i.slug === slug);
+  return {
+    title: item ? `${item.title} Preview` : "Preview",
+    robots: { index: false, follow: false },
+  };
+}
 
 const FULL_PREVIEWS: Record<string, () => React.ReactNode> = {
   "hero-fintech": () => (

@@ -76,7 +76,9 @@ export function SiteHeader({ links = NAV_LINKS, cta = "Get Started" }: { links?:
           ))}
         </ul>
 
-        <PillButton className="hidden md:inline-flex">{cta}</PillButton>
+        <div className="hidden md:block">
+          <PillButton>{cta}</PillButton>
+        </div>
 
         <button
           type="button"

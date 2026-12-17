@@ -4,6 +4,7 @@ import { SegmentDockDemo } from "@/components/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/velocity-tilt-progress-demo";
+import { HeroFintechDemo } from "@/components/hero-fintech-demo";
 
 export const items = [
   {
@@ -124,6 +125,32 @@ const [value, setValue] = useState(42)
       { name: "label", type: "string", default: '"Progress"', desc: "Accessible label for the progressbar." },
       { name: "onValueChange", type: "(value: number) => void", default: "—", desc: "When provided, enables dragging the bar to change value." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "hero-fintech", title: "Hero Fintech", tags: ["Block", "Hero"],
+    text: "A fintech landing hero with animated badge, headline, store buttons, and a floating phone mockup.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/hero-fintech/",
+    usage: `import { Hero } from "@/components/hero-fintech/hero"
+import { SiteHeader } from "@/components/hero-fintech/site-header"
+import { LogoSlider } from "@/components/hero-fintech/logo-slider"
+
+export default function Page() {
+  return (
+    <>
+      <SiteHeader />
+      <Hero />
+      <LogoSlider />
+    </>
+  )
+}`,
+    preview: <HeroFintechDemo />,
+    props: [
+      { name: "badge", type: "string", default: '"Dunepay 2.0 launching soon"', desc: "Badge text above the headline." },
+      { name: "title", type: "string", default: '"Run your business calmly, pay faster always"', desc: "Main headline." },
+      { name: "description", type: "string", default: '"Send invoices, split payroll..."', desc: "Supporting paragraph." },
+      { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows the full hero with phone stage; "simple" shows headline and CTA only.' },
     ],
   },
 ];

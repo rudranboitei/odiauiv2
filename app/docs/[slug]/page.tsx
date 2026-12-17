@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { notFound } from "next/navigation";
 import { items } from "@/lib/registry";
@@ -11,18 +11,35 @@ import { Tabs } from "@/components/tabs";
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
 
+async function readSource(slug: string) {
+  const single = path.join(process.cwd(), "registry", "odiaui", `${slug}.tsx`);
+  try {
+    const code = await readFile(single, "utf8");
+    return [{ name: `${slug}.tsx`, code }];
+  } catch {
+    const dir = path.join(process.cwd(), "registry", "odiaui", slug);
+    const names = (await readdir(dir)).filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"));
+    const ordered = names.sort((a, b) => (a === "index.ts" ? -1 : b === "index.ts" ? 1 : a.localeCompare(b)));
+    return Promise.all(ordered.map(async (name) => ({ name, code: await readFile(path.join(dir, name), "utf8") })));
+  }
+}
+
 export default async function Doc({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const item = items.find((i) => i.slug === slug);
   if (!item) notFound();
-  const source = await readFile(path.join(process.cwd(), "registry", "odiaui", `${slug}.tsx`), "utf8");
+  const files = await readSource(slug);
+  const source = files.map((f) => (files.length > 1 ? `// ${f.name}\n${f.code}` : f.code)).join("\n\n");
+  const codeBlock = files.length === 1
+    ? <Code code={files[0].code} />
+    : <Tabs tabs={files.map((f) => ({ label: f.name, node: <Code code={f.code} /> }))} />;
   const manual = (
     <div className="space-y-3">
       <p>1. Install the dependencies.</p>
       <Code lang="bash" code={`npm install ${item.deps}`} />
       <p>2. Add <code>lib/utils.ts</code> (see <a className="underline" href="/docs/installation">Installation</a>).{slug === "signature" && <> Also add the <a className="underline" href="/docs/button">Button</a> component.</>}</p>
-      <p>3. Copy this into <code>{item.target}</code>.</p>
-      <Code code={source} />
+      <p>3. Copy {files.length === 1 ? <>this into <code>{item.target}</code>.</> : <>these files into <code>{item.target}</code>.</>}</p>
+      {codeBlock}
     </div>
   );
   return (
@@ -32,7 +49,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         <h1 className="text-lg font-medium">{item.title}</h1>
         <p className="text-muted">{item.text}</p>
       </div>
-      <Tabs tabs={[{ label: "Preview", node: <Stage>{item.preview}</Stage> }, { label: "Code", node: <Code code={source} /> }]} />
+      <Tabs tabs={[{ label: "Preview", node: <Stage>{item.preview}</Stage> }, { label: "Code", node: codeBlock }]} />
       <section>
         <h3 className="mb-3 text-lg font-medium">Installation</h3>
         <Tabs tabs={[

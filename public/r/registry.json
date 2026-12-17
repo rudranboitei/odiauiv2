@@ -114,6 +114,63 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "hero-fintech",
+      "type": "registry:block",
+      "title": "Hero Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/odiaui/hero-fintech/index.ts",
+          "type": "registry:component",
+          "target": "components/hero-fintech/index.ts"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/hero.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/hero.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/hero-widgets.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/hero-widgets.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/phone-mockup.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/phone-mockup.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/pill-button.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/pill-button.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/site-header.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/site-header.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/store-buttons.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/store-buttons.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/logo-slider.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/logo-slider.tsx"
+        },
+        {
+          "path": "registry/odiaui/hero-fintech/logo.tsx",
+          "type": "registry:component",
+          "target": "components/hero-fintech/logo.tsx"
+        }
+      ]
     }
   ]
 }

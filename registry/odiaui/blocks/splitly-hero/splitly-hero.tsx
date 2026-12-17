@@ -60,9 +60,9 @@ export default function SplitlyHero({
     <MotionConfig reducedMotion="user">
       <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" />
       <section
-        className={`relative isolate w-full overflow-hidden bg-white font-['Figtree',system-ui,sans-serif] text-(--ink) antialiased [--card:#fff] [--ink:#151515] [--mute:#8b8b89] [--screen:#f4f3f1] [--soft:#e8e7e4] ${className}`}
+        className={`relative isolate w-full overflow-x-clip bg-white font-['Figtree',system-ui,sans-serif] text-(--ink) antialiased [--card:#fff] [--ink:#151515] [--mute:#8b8b89] [--screen:#f4f3f1] [--soft:#e8e7e4] ${className}`}
       >
-        <nav className="absolute left-1/2 top-4 z-20 flex h-14 w-[min(560px,calc(100%-24px))] -translate-x-1/2 items-center justify-between rounded-full border border-black/5 bg-white pl-4 pr-2 shadow-[0_1px_10px_rgba(0,0,0,.05)]">
+        <nav className="sticky top-4 z-30 mx-auto flex h-14 w-[min(560px,calc(100%-24px))] items-center justify-between rounded-full border border-black/5 bg-white pl-4 pr-2 shadow-[0_1px_10px_rgba(0,0,0,.05)]">
           <div className="flex items-center gap-2 text-lg font-semibold">
             <svg width="30" height="30" viewBox="0 0 22 22">
               <defs><linearGradient id="splitly-lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#eeae8d" /><stop offset="1" stopColor="#c4623f" /></linearGradient></defs>
@@ -85,7 +85,7 @@ export default function SplitlyHero({
           </div>
         </nav>
 
-        <div className="px-5 pt-32 text-center">
+        <div className="px-5 pt-14 text-center">
           <motion.div {...rise(0)} className="mb-7 flex items-center justify-center gap-1">
             <Laurel />
             <p className="text-[5.5px] leading-snug text-(--mute)">

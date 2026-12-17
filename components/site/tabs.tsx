@@ -4,15 +4,22 @@ import { useState, type ReactNode } from "react";
 export function Tabs({ tabs, right, className = "mb-3" }: { tabs: { label: string; node: ReactNode }[]; right?: ReactNode; className?: string }) {
   const [active, setActive] = useState(0);
   return (
-    <div>
-      <div className={`flex gap-4 ${className}`}>
+    <div className="min-w-0">
+      <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className}`}>
         {tabs.map((t, i) => (
-          <button key={t.label} aria-pressed={i === active} onClick={() => setActive(i)}
-            className={i === active ? "text-fg" : "text-muted"}>{t.label}</button>
+          <button
+            key={t.label}
+            type="button"
+            aria-pressed={i === active}
+            onClick={() => setActive(i)}
+            className={`whitespace-nowrap ${i === active ? "text-fg" : "text-muted hover:text-fg"}`}
+          >
+            {t.label}
+          </button>
         ))}
-        <span className="ml-auto">{right}</span>
+        {right && <span className="ml-auto shrink-0">{right}</span>}
       </div>
-      <div key={tabs[active].label}>{tabs[active].node}</div>
+      <div key={tabs[active].label} className="min-w-0">{tabs[active].node}</div>
     </div>
   );
 }

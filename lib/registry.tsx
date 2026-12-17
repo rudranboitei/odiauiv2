@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/registry/odiaui/components/button";
 import SignatureCard from "@/registry/odiaui/components/signature";
 import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
+import { SplitlyHero } from "@/registry/odiaui/blocks/splitly-hero/splitly-hero";
 import { LogoSlider } from "@/registry/odiaui/blocks/hero-fintech/logo-slider";
 import { SiteHeader } from "@/registry/odiaui/blocks/hero-fintech/site-header";
 import { Features, FeatureOrbit } from "@/registry/odiaui/blocks/features-fintech/features";
@@ -15,6 +16,7 @@ import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
+import { SplitlyHeroDemo } from "@/components/demos/splitly-hero-demo";
 import { FeaturesFintechDemo } from "@/components/demos/features-fintech-demo";
 import { PricingFintechDemo } from "@/components/demos/pricing-fintech-demo";
 import { FaqFintechDemo } from "@/components/demos/faq-fintech-demo";
@@ -228,6 +230,35 @@ export default function Page() {
       { name: "title", type: "string", default: '"Run your business calmly, pay faster always"', desc: "Main headline." },
       { name: "description", type: "string", default: '"Send invoices, split payroll..."', desc: "Supporting paragraph." },
       { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows the full hero with phone stage; "simple" shows headline and CTA only.' },
+    ],
+  },
+  {
+    slug: "splitly-hero",
+    title: "Splitly Hero",
+    category: "block",
+    source: "blocks/splitly-hero",
+    tags: ["Block", "Hero"],
+    text: "Expense-splitting hero with floating pill navbar, store buttons, floating balance widgets, and a responsive phone stage.",
+    deps: "motion react-icons",
+    target: "components/splitly-hero/",
+    usage: `import SplitlyHero from "@/components/splitly-hero/splitly-hero"
+
+export default function Page() {
+  return <SplitlyHero />
+}`,
+    preview: <SplitlyHeroDemo />,
+    fullPreview: (
+      <div className="min-h-dvh bg-white">
+        <SplitlyHero />
+      </div>
+    ),
+    props: [
+      { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown in navbar and headline." },
+      { name: "iosHref", type: "string", default: '"#"', desc: "iOS download button link." },
+      { name: "androidHref", type: "string", default: '"#"', desc: "Android download button link." },
+      { name: "iosIcon", type: "ReactNode", default: "<FaApple />", desc: "Custom icon for the iOS button." },
+      { name: "androidIcon", type: "ReactNode", default: "<FaAndroid />", desc: "Custom icon for the Android button." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
   {

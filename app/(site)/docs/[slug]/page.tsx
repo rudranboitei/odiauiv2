@@ -5,6 +5,7 @@ import { items } from "@/lib/registry";
 import Link from "next/link";
 import { Preview, Stage } from "@/components/site/preview";
 import { Code } from "@/components/site/code";
+import { CodeFiles } from "@/components/site/code-files";
 import { Command } from "@/components/site/install";
 import { Tabs } from "@/components/site/tabs";
 import { FullPreviewActions } from "@/components/site/full-preview";
@@ -44,9 +45,17 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   const codeBlock =
     files.length === 1
       ? <Code code={files[0].code} />
-      : <Tabs tabs={files.map((f) => ({ label: f.name, node: <Code code={f.code} /> }))} />;
+      : (
+        <CodeFiles
+          files={files.map((f) => ({
+            name: f.name,
+            code: f.code,
+            node: <Code code={f.code} embedded />,
+          }))}
+        />
+      );
   const manual = (
-    <div className="space-y-3">
+    <div className="min-w-0 space-y-3">
       <p>1. Install the dependencies.</p>
       <Code lang="bash" code={`npm install ${item.deps}`} />
       <p>2. Add <code>lib/utils.ts</code> (see <a className="underline" href="/docs/installation">Installation</a>).{slug === "signature" && <> Also add the <a className="underline" href="/docs/button">Button</a> component.</>}</p>

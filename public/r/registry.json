@@ -175,6 +175,23 @@
       ]
     },
     {
+      "name": "splitly-hero",
+      "type": "registry:block",
+      "title": "Splitly Hero",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-hero/splitly-hero.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-hero/splitly-hero.tsx"
+        }
+      ]
+    },
+    {
       "name": "features-fintech",
       "type": "registry:block",
       "title": "Features Fintech",

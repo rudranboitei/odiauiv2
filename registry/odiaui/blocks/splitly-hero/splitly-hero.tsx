@@ -109,7 +109,7 @@ export default function SplitlyHero({
             {stores.map((s) => (
               <motion.a key={s.label} href={s.href} whileHover={{ y: -2 }} whileTap={{ scale: 0.96 }} className="flex h-9 items-center justify-center gap-2 rounded-full bg-[#111] px-4 text-[12.5px] font-semibold text-white shadow-[0_6px_16px_rgba(0,0,0,.14)]">
                 {s.icon}
-                <span>Download for {s.label}</span>
+                <span>{s.label}</span>
               </motion.a>
             ))}
           </motion.div>

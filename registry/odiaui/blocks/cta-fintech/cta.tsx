@@ -71,7 +71,7 @@ export function Cta({
           </p>
 
           {submitted ? (
-            <div className="mt-7 inline-flex items-center gap-3 rounded-full bg-white/90 px-5 py-3 text-sm font-medium text-neutral-950">
+            <div className="mt-7 inline-flex items-center gap-3 rounded-full bg-white px-5 py-3 text-sm font-medium text-neutral-950 shadow-[0_8px_24px_rgb(0_0_0/0.08)] ring-1 ring-black/[0.06]">
               <span>Invite sent to {submitted}</span>
               <button
                 type="button"
@@ -84,7 +84,7 @@ export function Cta({
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="mt-7 flex max-w-md flex-col gap-2 sm:flex-row sm:items-center sm:rounded-full sm:bg-white/90 sm:p-1.5"
+              className="mt-7 flex max-w-md flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-1.5 sm:rounded-full sm:bg-white sm:p-1.5 sm:shadow-[0_8px_24px_rgb(0_0_0/0.08)] sm:ring-1 sm:ring-black/[0.06] sm:focus-within:ring-2 sm:focus-within:ring-neutral-950/25"
             >
               <label htmlFor={`${id}-email`} className="sr-only">
                 Work email
@@ -96,11 +96,11 @@ export function Cta({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your work email"
-                className="h-11 flex-1 rounded-full bg-white/90 px-4 text-sm text-neutral-950 placeholder:text-neutral-500 focus:outline-none sm:h-10 sm:bg-transparent"
+                className="h-12 w-full appearance-none rounded-full border-0 bg-white px-5 text-sm text-neutral-950 shadow-[0_8px_24px_rgb(0_0_0/0.06)] ring-1 ring-black/[0.06] placeholder:text-neutral-500 focus:ring-2 focus:ring-neutral-950/25 focus:outline-none sm:h-10 sm:min-w-0 sm:flex-1 sm:bg-transparent sm:px-4 sm:shadow-none sm:ring-0 sm:focus:ring-0"
               />
               <button
                 type="submit"
-                className="h-11 shrink-0 rounded-full bg-neutral-950 px-5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 sm:h-10"
+                className="h-12 w-full shrink-0 rounded-full bg-neutral-950 px-6 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 sm:h-10 sm:w-auto"
               >
                 Get access
               </button>

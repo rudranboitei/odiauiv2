@@ -43,7 +43,6 @@ export const DEFAULT_COLUMNS: FooterColumn[] = [
 export function Footer({
   brand = "Dunepay",
   description = "Run your business calmly, pay faster always. Built for modern finance teams.",
-  status = "All systems operational",
   columns = DEFAULT_COLUMNS,
   legal = [
     { label: "Terms of Service", href: "#" },
@@ -53,7 +52,6 @@ export function Footer({
 }: {
   brand?: string;
   description?: string;
-  status?: string;
   columns?: FooterColumn[];
   legal?: { label: string; href: string }[];
 }) {
@@ -66,10 +64,6 @@ export function Footer({
               <Logo />
             </a>
             <p className="text-sm leading-relaxed text-neutral-600">{description}</p>
-            <p className="flex items-center gap-2 text-xs text-neutral-500">
-              <span className="size-1.5 rounded-full bg-emerald-600" />
-              {status}
-            </p>
             <div className="flex items-center gap-4 pt-1 text-xs font-medium text-neutral-600">
               <a href="#" className="transition-colors hover:text-neutral-950">X (Twitter)</a>
               <a href="#" className="transition-colors hover:text-neutral-950">GitHub</a>

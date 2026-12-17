@@ -42,6 +42,24 @@
         "utils",
         "https://odiaui.xyz/r/button.json"
       ]
+    },
+    {
+      "name": "segment-dock",
+      "type": "registry:block",
+      "title": "Segment Dock",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/segment-dock.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

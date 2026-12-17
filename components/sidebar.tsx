@@ -66,8 +66,8 @@ export function Sidebar() {
   }, []);
 
   const brand = (
-    <Link href="/" className="flex items-center gap-2 font-medium">
-      <img src="/logo.svg" alt="" className="size-7 rounded-full" />odiaui
+    <Link href="/" className="inline-flex items-center">
+      <img src="/logo.svg" alt="odiaui" className="h-5 w-auto dark:invert" />
     </Link>
   );
 
@@ -75,6 +75,7 @@ export function Sidebar() {
     <>
       {/* Desktop: the original quiet text column */}
       <aside className="sticky top-0 hidden h-dvh w-[136px] justify-self-end overflow-y-auto pt-[76px] text-sm lg:block">
+        <div className="mb-5">{brand}</div>
         <Menu searchRef={search} />
       </aside>
 

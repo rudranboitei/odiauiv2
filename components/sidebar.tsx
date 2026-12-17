@@ -23,15 +23,26 @@ function Menu({ searchRef }: { searchRef?: React.Ref<HTMLInputElement> }) {
         <Link href="/docs/installation" className={link("/docs/installation")}>Installation</Link>
         {nav.map((group) => {
           const links = group.links.filter((l) => l.title.toLowerCase().includes(q));
-          if (!links.length) return null;
+          const groupMatches = group.title.toLowerCase().includes(q);
+          if (!links.length && !groupMatches) return null;
           const shown = q !== "" || !closed.includes(group.title);
           return (
             <div key={group.title} className="mt-2">
-              <button aria-expanded={shown} className="flex w-full justify-between py-0.5"
-                onClick={() => setClosed(shown ? [...closed, group.title] : closed.filter((t) => t !== group.title))}>
-                {group.title}<span className="text-muted">{shown ? "−" : "+"}</span>
-              </button>
-              {shown && (
+              <div className="flex w-full items-center justify-between py-0.5">
+                <Link href={group.href} className={path === group.href ? "font-medium text-fg" : "hover:text-fg"}>
+                  {group.title}
+                </Link>
+                <button
+                  type="button"
+                  aria-label={`Toggle ${group.title}`}
+                  aria-expanded={shown}
+                  className="px-1 text-muted hover:text-fg"
+                  onClick={() => setClosed(shown ? [...closed, group.title] : closed.filter((t) => t !== group.title))}
+                >
+                  {shown ? "−" : "+"}
+                </button>
+              </div>
+              {shown && links.length > 0 && (
                 <div className="border-l border-line pl-3">
                   {links.map((l) => <Link key={l.href} href={l.href} className={link(l.href)}>{l.title}</Link>)}
                 </div>
@@ -74,19 +85,19 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop: the original quiet text column */}
-      <aside className="sticky top-0 hidden h-dvh w-[136px] justify-self-end overflow-y-auto pt-[76px] text-sm lg:block">
+      <aside className="sticky top-0 z-40 hidden h-dvh w-[136px] justify-self-end overflow-y-auto pt-[76px] text-sm lg:block">
         <div className="mb-5">{brand}</div>
         <Menu searchRef={search} />
       </aside>
 
       {/* Mobile: top bar and slide-in sidebar */}
-      <div className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-bg px-5 py-3 text-sm lg:hidden">
+      <div className="sticky top-0 z-40 flex items-center justify-between border-b border-line bg-bg px-5 py-3 text-sm lg:hidden">
         {brand}
         <button aria-expanded={open} onClick={() => setOpen(true)}>Menu</button>
       </div>
       <AnimatePresence>
         {open && (
-          <div className="fixed inset-0 z-30 lg:hidden">
+          <div className="fixed inset-0 z-50 lg:hidden">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} className="absolute inset-0 bg-black/40" />
             <motion.aside initial={{ x: "-100%" }} animate={{ x: 0 }} exit={{ x: "-100%" }} transition={{ type: "tween", duration: 0.2 }}
               className="absolute inset-y-0 left-0 w-64 overflow-y-auto border-r border-line bg-bg p-5 text-sm">

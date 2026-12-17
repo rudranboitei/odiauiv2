@@ -7,6 +7,7 @@ import { Preview, Stage } from "@/components/preview";
 import { Code } from "@/components/code";
 import { Command } from "@/components/install";
 import { Tabs } from "@/components/tabs";
+import { FullPreviewActions } from "@/components/full-preview";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
@@ -49,7 +50,10 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         <h1 className="text-lg font-medium">{item.title}</h1>
         <p className="text-muted">{item.text}</p>
       </div>
-      <Tabs tabs={[{ label: "Preview", node: <Stage>{item.preview}</Stage> }, { label: "Code", node: codeBlock }]} />
+      <Tabs
+        tabs={[{ label: "Preview", node: <Stage>{item.preview}</Stage> }, { label: "Code", node: codeBlock }]}
+        right={item.category === "block" ? <FullPreviewActions slug={item.slug} title={item.title} /> : undefined}
+      />
       <section>
         <h3 className="mb-3 text-lg font-medium">Installation</h3>
         <Tabs tabs={[

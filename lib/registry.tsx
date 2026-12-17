@@ -8,7 +8,7 @@ import { HeroFintechDemo } from "@/components/hero-fintech-demo";
 
 export const items = [
   {
-    slug: "button", title: "Button", tags: ["Component", "shadcn"],
+    slug: "button", title: "Button", category: "component" as const, tags: ["Component", "shadcn"],
     text: "Pill-shaped buttons with four variants and four sizes, ready for light and dark.",
     deps: "@radix-ui/react-slot class-variance-authority clsx tailwind-merge",
     target: "components/ui/button.tsx",
@@ -28,7 +28,7 @@ export const items = [
     ],
   },
   {
-    slug: "signature", title: "Signature", tags: ["Block", "Contract"],
+    slug: "signature", title: "Signature", category: "component" as const, tags: ["Component", "Contract"],
     text: "Sign a contract in a popup: draw, undo, save signatures and accept the terms.",
     deps: "motion @hugeicons/react @hugeicons/core-free-icons @radix-ui/react-slot class-variance-authority clsx tailwind-merge",
     target: "components/signature.tsx",
@@ -40,7 +40,7 @@ export const items = [
     ],
   },
   {
-    slug: "segment-dock", title: "Segment Dock", tags: ["Block", "Navigation"],
+    slug: "segment-dock", title: "Segment Dock", category: "component" as const, tags: ["Component", "Navigation"],
     text: "A floating pill that tracks reading progress across sections and expands into a jump menu.",
     deps: "motion clsx tailwind-merge",
     target: "components/segment-dock.tsx",
@@ -57,7 +57,7 @@ export const items = [
     ],
   },
   {
-    slug: "hold-to-delete", title: "Hold to Delete", tags: ["Component", "Button"],
+    slug: "hold-to-delete", title: "Hold to Delete", category: "component" as const, tags: ["Component", "Button"],
     text: "A press-and-hold delete button with progress, error shake, and undo. Default variant is icon (neutral).",
     deps: "motion clsx tailwind-merge",
     target: "components/ui/hold-to-delete.tsx",
@@ -79,7 +79,7 @@ export const items = [
     ],
   },
   {
-    slug: "rounded-carousel", title: "Rounded Carousel", tags: ["Block", "Carousel"],
+    slug: "rounded-carousel", title: "Rounded Carousel", category: "component" as const, tags: ["Component", "Carousel"],
     text: "A draggable, auto-playing image carousel with rounded cards, depth, and a soft intro.",
     deps: "motion clsx tailwind-merge",
     target: "components/rounded-carousel.tsx",
@@ -109,7 +109,7 @@ export default function Demo() {
     ],
   },
   {
-    slug: "velocity-tilt-progress", title: "Velocity Tilt Progress", tags: ["Component", "Progress"],
+    slug: "velocity-tilt-progress", title: "Velocity Tilt Progress", category: "component" as const, tags: ["Component", "Progress"],
     text: "A progress bar that tilts with motion velocity. Comes in tag and slats variants.",
     deps: "motion clsx tailwind-merge",
     target: "components/ui/velocity-tilt-progress.tsx",
@@ -128,7 +128,7 @@ const [value, setValue] = useState(42)
     ],
   },
   {
-    slug: "hero-fintech", title: "Hero Fintech", tags: ["Block", "Hero"],
+    slug: "hero-fintech", title: "Hero Fintech", category: "block" as const, tags: ["Block", "Hero"],
     text: "A fintech landing hero with animated badge, headline, store buttons, and a floating phone mockup.",
     deps: "motion clsx tailwind-merge",
     target: "components/hero-fintech/",
@@ -155,3 +155,5 @@ export default function Page() {
   },
 ];
 export type Item = (typeof items)[number];
+export const componentItems = items.filter((item) => item.category === "component");
+export const blockItems = items.filter((item) => item.category === "block");

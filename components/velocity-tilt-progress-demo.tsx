@@ -4,20 +4,23 @@ import * as React from "react";
 import { VelocityTiltProgress } from "@/registry/odiaui/velocity-tilt-progress";
 
 export function VelocityTiltProgressDemo() {
-  const [value, setValue] = React.useState(42);
+  const [value, setValue] = React.useState(35);
+
   return (
-    <div className="w-full max-w-sm space-y-8 px-2">
-      <VelocityTiltProgress value={value} variant="tag" label="Progress" />
-      <VelocityTiltProgress value={value} variant="slats" label="Progress" />
-      <input
-        type="range"
-        min={0}
-        max={100}
+    <div className="flex w-full max-w-[280px] flex-col gap-6">
+      <VelocityTiltProgress value={value} onValueChange={setValue} />
+      <VelocityTiltProgress
         value={value}
-        onChange={(e) => setValue(Number(e.target.value))}
-        className="w-full accent-neutral-900 dark:accent-white"
-        aria-label="Progress value"
+        onValueChange={setValue}
+        variant="slats"
       />
+      <button
+        type="button"
+        onClick={() => setValue((v) => (v > 50 ? 15 : 85))}
+        className="self-center rounded-full border border-line px-4 py-2 text-sm active:scale-[0.97]"
+      >
+        Jump
+      </button>
     </div>
   );
 }

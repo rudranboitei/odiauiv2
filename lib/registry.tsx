@@ -114,12 +114,15 @@ export default function Demo() {
     target: "components/ui/velocity-tilt-progress.tsx",
     usage: `import { VelocityTiltProgress } from "@/components/ui/velocity-tilt-progress"
 
-<VelocityTiltProgress value={42} variant="tag" label="Progress" />`,
+const [value, setValue] = useState(42)
+
+<VelocityTiltProgress value={value} onValueChange={setValue} variant="tag" label="Progress" />`,
     preview: <VelocityTiltProgressDemo />,
     props: [
       { name: "value", type: "number", default: "—", desc: "Progress value from 0 to 100." },
       { name: "variant", type: '"tag" | "slats"', default: '"tag"', desc: "Visual style." },
       { name: "label", type: "string", default: '"Progress"', desc: "Accessible label for the progressbar." },
+      { name: "onValueChange", type: "(value: number) => void", default: "—", desc: "When provided, enables dragging the bar to change value." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
     ],
   },

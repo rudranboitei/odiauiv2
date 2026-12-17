@@ -20,6 +20,8 @@ export type VelocityTiltProgressProps = {
   value: number
   variant?: "tag" | "slats"
   label?: string
+  /** Pass this to let people drag the bar. */
+  onValueChange?: (value: number) => void
   className?: string
 }
 
@@ -30,6 +32,7 @@ export function VelocityTiltProgress({
   value,
   variant = "tag",
   label = "Progress",
+  onValueChange,
   className,
 }: VelocityTiltProgressProps) {
   const reduced = useReducedMotion()
@@ -69,20 +72,25 @@ export function VelocityTiltProgress({
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(target)}
-      className={cn("w-full", className)}
+      className={cn(
+        // same colours and width as the preview, whatever your theme is
+        "relative w-full max-w-[280px] [--vt-bg:#fff] [--vt-fg:#171717] [--vt-track:#e8e8e8]",
+        "dark:[--vt-bg:#0f0f0f] dark:[--vt-fg:#f4f4f4] dark:[--vt-track:#292929]",
+        className,
+      )}
     >
       {variant === "tag" ? (
         <div className="relative h-[72px] w-full">
-          <div className="bg-muted absolute inset-x-0 bottom-0 h-3 rounded-full" />
+          <div className="bg-(--vt-track) absolute inset-x-0 bottom-0 h-3 rounded-full" />
           {!reduced && (
             <motion.div
               style={{ width: trailWidth, scaleY: barScale }}
-              className="bg-foreground/20 absolute bottom-0 left-0 h-3 rounded-full"
+              className="bg-(--vt-fg)/20 absolute bottom-0 left-0 h-3 rounded-full"
             />
           )}
           <motion.div
             style={{ width, scaleY: barScale }}
-            className="bg-foreground absolute bottom-0 left-0 h-3 rounded-full"
+            className="bg-(--vt-fg) absolute bottom-0 left-0 h-3 rounded-full"
           />
           <motion.div
             style={{ left: width }}
@@ -97,10 +105,10 @@ export function VelocityTiltProgress({
               }}
               className="absolute bottom-0 -left-8 w-16"
             >
-              <motion.span className="bg-foreground text-background relative z-10 block rounded-xl py-2 text-center text-[15px] font-semibold tabular-nums">
+              <motion.span className="bg-(--vt-fg) text-(--vt-bg) relative z-10 block rounded-xl py-2 text-center text-[15px] font-semibold tabular-nums">
                 {text}
               </motion.span>
-              <span className="bg-foreground absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px]" />
+              <span className="bg-(--vt-fg) absolute -bottom-1 left-1/2 size-2.5 -translate-x-1/2 rotate-45 rounded-[2px]" />
             </motion.div>
           </motion.div>
         </div>
@@ -115,6 +123,17 @@ export function VelocityTiltProgress({
             {text}
           </motion.span>
         </div>
+      )}
+      {onValueChange && (
+        <input
+          type="range"
+          min={0}
+          max={100}
+          value={target}
+          aria-label={label}
+          onChange={(e) => onValueChange(Number(e.target.value))}
+          className="absolute inset-0 z-20 size-full cursor-grab touch-pan-y opacity-0"
+        />
       )}
     </div>
   )
@@ -161,9 +180,9 @@ function Slat({ i, pos, tilt }: SlatProps) {
       style={{ rotate, rotateY, scaleY }}
       className={cn(
         "flex-1 rounded-[1px]",
-        state === "off" && "bg-muted",
-        state === "on" && "bg-foreground",
-        state === "edge" && "bg-orange-600",
+        state === "off" && "bg-(--vt-track)",
+        state === "on" && "bg-(--vt-fg)",
+        state === "edge" && "bg-[#e4572e]",
       )}
     />
   )

@@ -1,4 +1,4 @@
-import { Sidebar } from "@/components/sidebar";
+import { Sidebar } from "@/components/site/sidebar";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (

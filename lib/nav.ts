@@ -1,24 +1,22 @@
+import { blockItems, componentItems, templateItems } from "./registry";
+
 export const nav = [
   {
     title: "Components",
     href: "/components",
-    links: [
-      { title: "Button", href: "/docs/button" },
-      { title: "Signature", href: "/docs/signature" },
-      { title: "Segment Dock", href: "/docs/segment-dock" },
-      { title: "Hold to Delete", href: "/docs/hold-to-delete" },
-      { title: "Rounded Carousel", href: "/docs/rounded-carousel" },
-      { title: "Velocity Tilt Progress", href: "/docs/velocity-tilt-progress" },
-    ],
+    links: componentItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` })),
   },
   {
     title: "Blocks",
     href: "/blocks",
-    links: [{ title: "Hero Fintech", href: "/docs/hero-fintech" }],
+    links: blockItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` })),
   },
   {
     title: "Templates",
     href: "/templates",
-    links: [{ title: "Coming soon", href: "/templates" }],
+    links:
+      templateItems.length > 0
+        ? templateItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` }))
+        : [{ title: "Coming soon", href: "/templates" }],
   },
 ];

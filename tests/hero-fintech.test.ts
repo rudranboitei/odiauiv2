@@ -4,12 +4,12 @@ import fs from "node:fs";
 test("hero-fintech source files exist", () => {
   const files = ["index.ts","hero.tsx","hero-widgets.tsx","phone-mockup.tsx","pill-button.tsx","site-header.tsx","store-buttons.tsx","logo-slider.tsx","logo.tsx"];
   for (const f of files) {
-    expect(fs.existsSync(`registry/odiaui/hero-fintech/${f}`)).toBe(true);
+    expect(fs.existsSync(`registry/odiaui/blocks/hero-fintech/${f}`)).toBe(true);
   }
 });
 
 test("hero has default variant", () => {
-  const src = fs.readFileSync("registry/odiaui/hero-fintech/hero.tsx", "utf8");
+  const src = fs.readFileSync("registry/odiaui/blocks/hero-fintech/hero.tsx", "utf8");
   expect(src).toContain('variant = "default"');
   expect(src).toContain("export function Hero");
 });

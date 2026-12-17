@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { VelocityTiltProgress } from "@/registry/odiaui/velocity-tilt-progress";
+import { VelocityTiltProgress } from "@/registry/odiaui/components/velocity-tilt-progress";
 
 export function VelocityTiltProgressDemo() {
   const [value, setValue] = React.useState(35);

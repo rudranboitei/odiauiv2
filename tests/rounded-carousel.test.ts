@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import fs from "node:fs";
 
 test("rounded-carousel source exists and has default variant", () => {
-  const src = fs.readFileSync("registry/odiaui/rounded-carousel.tsx", "utf8");
+  const src = fs.readFileSync("registry/odiaui/components/rounded-carousel.tsx", "utf8");
   expect(src).toContain("export function RoundedCarousel");
   expect(src).toContain('variant = "default"');
   expect(src).toContain('"use client"');

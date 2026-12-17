@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import { Code } from "@/components/code";
-import { Command } from "@/components/install";
+import { Code } from "@/components/site/code";
+import { Command } from "@/components/site/install";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({

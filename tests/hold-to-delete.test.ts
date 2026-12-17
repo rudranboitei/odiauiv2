@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import fs from "node:fs";
 
 test("hold-to-delete source exists and defaults to icon variant", () => {
-  const src = fs.readFileSync("registry/odiaui/hold-to-delete.tsx", "utf8");
+  const src = fs.readFileSync("registry/odiaui/components/hold-to-delete.tsx", "utf8");
   expect(src).toContain('export function HoldToDelete');
   expect(src).toContain('variant = "icon"');
   expect(src).toContain('"use client"');
@@ -26,7 +26,7 @@ test("built registry json exists", () => {
 
 test("all registry components expose variant prop", () => {
   for (const name of ["button.tsx", "signature.tsx", "segment-dock.tsx", "hold-to-delete.tsx"]) {
-    const src = fs.readFileSync(`registry/odiaui/${name}`, "utf8");
+    const src = fs.readFileSync(`registry/odiaui/components/${name}`, "utf8");
     expect(src.toLowerCase()).toContain("variant");
   }
 });

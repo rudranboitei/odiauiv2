@@ -1,6 +1,6 @@
 "use client";
 
-import { RoundedCarousel } from "@/registry/odiaui/rounded-carousel";
+import { RoundedCarousel } from "@/registry/odiaui/components/rounded-carousel";
 
 const url = (seed: string) => `https://picsum.photos/seed/${seed}/800/1200`;
 

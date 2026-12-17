@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import fs from "node:fs";
 
 test("velocity-tilt-progress source exists and has default variant", () => {
-  const src = fs.readFileSync("registry/odiaui/velocity-tilt-progress.tsx", "utf8");
+  const src = fs.readFileSync("registry/odiaui/components/velocity-tilt-progress.tsx", "utf8");
   expect(src).toContain("export function VelocityTiltProgress");
   expect(src).toContain('variant = "tag"');
   expect(src).toContain('"use client"');

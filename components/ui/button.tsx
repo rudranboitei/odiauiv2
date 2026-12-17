@@ -1,1 +1,1 @@
-export * from "@/registry/odiaui/button";
+export * from "@/registry/odiaui/components/button";

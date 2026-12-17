@@ -1,4 +1,4 @@
-import { CatalogPage } from "@/components/catalog-page";
+import { CatalogPage } from "@/components/site/catalog-page";
 import { componentItems } from "@/lib/registry";
 import { createMetadata } from "@/lib/seo";
 

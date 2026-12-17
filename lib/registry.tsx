@@ -1,14 +1,58 @@
-import { Button } from "@/registry/odiaui/button";
-import SignatureCard from "@/registry/odiaui/signature";
-import { SegmentDockDemo } from "@/components/segment-dock-demo";
-import { HoldToDeleteDemo } from "@/components/hold-to-delete-demo";
-import { RoundedCarouselDemo } from "@/components/rounded-carousel-demo";
-import { VelocityTiltProgressDemo } from "@/components/velocity-tilt-progress-demo";
-import { HeroFintechDemo } from "@/components/hero-fintech-demo";
+import type { ReactNode } from "react";
+import { Button } from "@/registry/odiaui/components/button";
+import SignatureCard from "@/registry/odiaui/components/signature";
+import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
+import { LogoSlider } from "@/registry/odiaui/blocks/hero-fintech/logo-slider";
+import { SiteHeader } from "@/registry/odiaui/blocks/hero-fintech/site-header";
+import { Features, FeatureOrbit } from "@/registry/odiaui/blocks/features-fintech/features";
+import { Pricing } from "@/registry/odiaui/blocks/pricing-fintech/pricing";
+import { Cta } from "@/registry/odiaui/blocks/cta-fintech/cta";
+import { Footer } from "@/registry/odiaui/blocks/footer-fintech/footer";
+import { FintechLandingTemplate } from "@/registry/odiaui/templates/fintech-landing/page";
+import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
+import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
+import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
+import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
+import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
+import { FeaturesFintechDemo } from "@/components/demos/features-fintech-demo";
+import { PricingFintechDemo } from "@/components/demos/pricing-fintech-demo";
+import { CtaFintechDemo } from "@/components/demos/cta-fintech-demo";
+import { FooterFintechDemo } from "@/components/demos/footer-fintech-demo";
+import { FintechTemplateDemo } from "@/components/demos/fintech-template-demo";
 
-export const items = [
+export type RegistryCategory = "component" | "block" | "template";
+
+export type RegistryProp = {
+  name: string;
+  type: string;
+  default: string;
+  desc: string;
+};
+
+export type Item = {
+  slug: string;
+  title: string;
+  category: RegistryCategory;
+  /** Path relative to `registry/odiaui/` (either a `.tsx` file or a directory). */
+  source: string;
+  tags: string[];
+  text: string;
+  deps: string;
+  target: string;
+  usage: string;
+  preview: ReactNode;
+  /** Optional full-viewport preview used by `/preview/[slug]` (defaults to `preview`). */
+  fullPreview?: ReactNode;
+  props?: RegistryProp[];
+};
+
+export const items: Item[] = [
   {
-    slug: "button", title: "Button", category: "component" as const, tags: ["Component", "shadcn"],
+    slug: "button",
+    title: "Button",
+    category: "component",
+    source: "components/button.tsx",
+    tags: ["Component", "shadcn"],
     text: "Pill-shaped buttons with four variants and four sizes, ready for light and dark.",
     deps: "@radix-ui/react-slot class-variance-authority clsx tailwind-merge",
     target: "components/ui/button.tsx",
@@ -28,7 +72,11 @@ export const items = [
     ],
   },
   {
-    slug: "signature", title: "Signature", category: "component" as const, tags: ["Component", "Contract"],
+    slug: "signature",
+    title: "Signature",
+    category: "component",
+    source: "components/signature.tsx",
+    tags: ["Component", "Contract"],
     text: "Sign a contract in a popup: draw, undo, save signatures and accept the terms.",
     deps: "motion @hugeicons/react @hugeicons/core-free-icons @radix-ui/react-slot class-variance-authority clsx tailwind-merge",
     target: "components/signature.tsx",
@@ -40,7 +88,11 @@ export const items = [
     ],
   },
   {
-    slug: "segment-dock", title: "Segment Dock", category: "component" as const, tags: ["Component", "Navigation"],
+    slug: "segment-dock",
+    title: "Segment Dock",
+    category: "component",
+    source: "components/segment-dock.tsx",
+    tags: ["Component", "Navigation"],
     text: "A floating pill that tracks reading progress across sections and expands into a jump menu.",
     deps: "motion clsx tailwind-merge",
     target: "components/segment-dock.tsx",
@@ -57,7 +109,11 @@ export const items = [
     ],
   },
   {
-    slug: "hold-to-delete", title: "Hold to Delete", category: "component" as const, tags: ["Component", "Button"],
+    slug: "hold-to-delete",
+    title: "Hold to Delete",
+    category: "component",
+    source: "components/hold-to-delete.tsx",
+    tags: ["Component", "Button"],
     text: "A press-and-hold delete button with progress, error shake, and undo. Default variant is icon (neutral).",
     deps: "motion clsx tailwind-merge",
     target: "components/ui/hold-to-delete.tsx",
@@ -79,7 +135,11 @@ export const items = [
     ],
   },
   {
-    slug: "rounded-carousel", title: "Rounded Carousel", category: "component" as const, tags: ["Component", "Carousel"],
+    slug: "rounded-carousel",
+    title: "Rounded Carousel",
+    category: "component",
+    source: "components/rounded-carousel.tsx",
+    tags: ["Component", "Carousel"],
     text: "A draggable, auto-playing image carousel with rounded cards, depth, and a soft intro.",
     deps: "motion clsx tailwind-merge",
     target: "components/rounded-carousel.tsx",
@@ -109,7 +169,11 @@ export default function Demo() {
     ],
   },
   {
-    slug: "velocity-tilt-progress", title: "Velocity Tilt Progress", category: "component" as const, tags: ["Component", "Progress"],
+    slug: "velocity-tilt-progress",
+    title: "Velocity Tilt Progress",
+    category: "component",
+    source: "components/velocity-tilt-progress.tsx",
+    tags: ["Component", "Progress"],
     text: "A progress bar that tilts with motion velocity. Comes in tag and slats variants.",
     deps: "motion clsx tailwind-merge",
     target: "components/ui/velocity-tilt-progress.tsx",
@@ -128,7 +192,11 @@ const [value, setValue] = useState(42)
     ],
   },
   {
-    slug: "hero-fintech", title: "Hero Fintech", category: "block" as const, tags: ["Block", "Hero"],
+    slug: "hero-fintech",
+    title: "Hero Fintech",
+    category: "block",
+    source: "blocks/hero-fintech",
+    tags: ["Block", "Hero"],
     text: "A fintech landing hero with animated badge, headline, store buttons, and a floating phone mockup.",
     deps: "motion clsx tailwind-merge",
     target: "components/hero-fintech/",
@@ -146,6 +214,13 @@ export default function Page() {
   )
 }`,
     preview: <HeroFintechDemo />,
+    fullPreview: (
+      <div className="min-h-dvh bg-white text-neutral-950">
+        <SiteHeader />
+        <Hero />
+        <LogoSlider />
+      </div>
+    ),
     props: [
       { name: "badge", type: "string", default: '"Dunepay 2.0 launching soon"', desc: "Badge text above the headline." },
       { name: "title", type: "string", default: '"Run your business calmly, pay faster always"', desc: "Main headline." },
@@ -153,7 +228,142 @@ export default function Page() {
       { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows the full hero with phone stage; "simple" shows headline and CTA only.' },
     ],
   },
+  {
+    slug: "features-fintech",
+    title: "Features Fintech",
+    category: "block",
+    source: "blocks/features-fintech",
+    tags: ["Block", "Features"],
+    text: "Responsive fintech bento grid with animated counters, treasury chart, interactive checklist, and dark orbit showcase.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/features-fintech/",
+    usage: `import { Features, FeatureOrbit } from "@/components/features-fintech/features"
+
+export default function Page() {
+  return (
+    <>
+      <Features />
+      <FeatureOrbit />
+    </>
+  )
+}`,
+    preview: <FeaturesFintechDemo />,
+    fullPreview: (
+      <div className="min-h-dvh bg-white text-neutral-950">
+        <Features />
+        <FeatureOrbit />
+      </div>
+    ),
+    props: [
+      { name: "eyebrow", type: "string", default: '"Key benefits"', desc: "Small badge above the Features heading." },
+      { name: "title", type: "string", default: '"We are simplifying finances"', desc: "Section heading." },
+      { name: "description", type: "string", default: '"Everything you need, nothing you don’t..."', desc: "Supporting copy." },
+    ],
+  },
+  {
+    slug: "pricing-fintech",
+    title: "Pricing Fintech",
+    category: "block",
+    source: "blocks/pricing-fintech",
+    tags: ["Block", "Pricing"],
+    text: "Layered pricing cards with a monthly/yearly animated toggle and a bottom highlight tab peeking behind each card.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/pricing-fintech/",
+    usage: `import { Pricing } from "@/components/pricing-fintech/pricing"
+
+export default function Page() {
+  return <Pricing />
+}`,
+    preview: <PricingFintechDemo />,
+    fullPreview: (
+      <div className="min-h-dvh bg-white text-neutral-950">
+        <Pricing />
+      </div>
+    ),
+    props: [
+      { name: "eyebrow", type: "string", default: '"Pricing"', desc: "Badge label above the heading." },
+      { name: "title", type: "string", default: '"Simple pricing that grows with you"', desc: "Section heading." },
+      { name: "description", type: "string", default: '"No hidden fees. Switch plans or cancel any time."', desc: "Supporting copy." },
+      { name: "plans", type: "Plan[]", default: "PLANS", desc: "Plans array with monthly/yearly prices, features, and optional highlight tab label." },
+    ],
+  },
+  {
+    slug: "cta-fintech",
+    title: "CTA Fintech",
+    category: "block",
+    source: "blocks/cta-fintech",
+    tags: ["Block", "CTA"],
+    text: "Scroll-linked word reveal call-to-action card with Dunepay sage gradient and interactive booking pill.",
+    deps: "motion",
+    target: "components/cta-fintech/",
+    usage: `import { Cta } from "@/components/cta-fintech/cta"
+
+export default function Page() {
+  return <Cta />
+}`,
+    preview: <CtaFintechDemo />,
+    fullPreview: (
+      <div className="grid min-h-dvh place-items-center bg-white text-neutral-950">
+        <div className="w-full">
+          <Cta />
+        </div>
+      </div>
+    ),
+    props: [
+      { name: "eyebrow", type: "string", default: '"Ready when you are"', desc: "Badge text above the statement." },
+      { name: "text", type: "string", default: '"Move money with a team..."', desc: "Scroll-revealed headline copy." },
+      { name: "label", type: "string", default: '"Book a Call"', desc: "Primary CTA label." },
+      { name: "sublabel", type: "string", default: '"Let’s talk about your business"', desc: "Secondary text under the CTA label." },
+      { name: "href", type: "string", default: '"#"', desc: "CTA link target." },
+    ],
+  },
+  {
+    slug: "footer-fintech",
+    title: "Footer Fintech",
+    category: "block",
+    source: "blocks/footer-fintech",
+    tags: ["Block", "Footer"],
+    text: "Complete fintech footer with brand logo, live status pill, navigation columns, oversized display wordmark, and legal bar.",
+    deps: "motion",
+    target: "components/footer-fintech/",
+    usage: `import { Footer } from "@/components/footer-fintech/footer"
+
+export default function Page() {
+  return <Footer />
+}`,
+    preview: <FooterFintechDemo />,
+    fullPreview: (
+      <div className="flex min-h-dvh flex-col justify-end bg-white text-neutral-950">
+        <Footer />
+      </div>
+    ),
+    props: [
+      { name: "brand", type: "string", default: '"Dunepay"', desc: "Brand name displayed in the large gradient wordmark and copyright." },
+      { name: "description", type: "string", default: '"Run your business calmly..."', desc: "Short footer summary." },
+      { name: "status", type: "string", default: '"All systems operational"', desc: "Live operational status badge text." },
+      { name: "columns", type: "FooterColumn[]", default: "DEFAULT_COLUMNS", desc: "Footer navigation columns." },
+      { name: "legal", type: "{ label: string; href: string }[]", default: "3 links", desc: "Legal bar links." },
+    ],
+  },
+  {
+    slug: "fintech-landing",
+    title: "Fintech Landing",
+    category: "template",
+    source: "templates/fintech-landing",
+    tags: ["Template", "Fintech"],
+    text: "Complete Dunepay landing page combining header, hero, logo slider, bento features, orbit showcase, layered pricing, CTA, and footer.",
+    deps: "motion clsx tailwind-merge",
+    target: "app/page.tsx",
+    usage: `import { FintechLandingTemplate } from "@/components/templates/fintech-landing/page"
+
+export default function Page() {
+  return <FintechLandingTemplate />
+}`,
+    preview: <FintechTemplateDemo />,
+    fullPreview: <FintechLandingTemplate />,
+  },
 ];
-export type Item = (typeof items)[number];
+
 export const componentItems = items.filter((item) => item.category === "component");
 export const blockItems = items.filter((item) => item.category === "block");
+export const templateItems = items.filter((item) => item.category === "template");

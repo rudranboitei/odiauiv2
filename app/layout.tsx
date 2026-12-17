@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Figtree } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { ThemeColorSync } from "@/components/theme-color-sync";
+import { ThemeColorSync } from "@/components/site/theme-color-sync";
 import {
   OG_IMAGE,
   SITE_DESCRIPTION,

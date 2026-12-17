@@ -23,7 +23,7 @@ export function Preview({ item }: { item: Item }) {
       <div className="flex flex-wrap gap-3 text-xs text-muted">
         <Copy className="hover:text-fg" label="Copy install command" text={`npx shadcn@latest add https://odiaui.xyz/r/${item.slug}.json`} />
         <Link href={`/docs/${item.slug}`} className="hover:text-fg">View docs</Link>
-        {item.category === "block" && <FullPreviewActions slug={item.slug} title={item.title} />}
+        {item.fullPreview && <FullPreviewActions slug={item.slug} title={item.title} />}
       </div>
     </Card>
   );

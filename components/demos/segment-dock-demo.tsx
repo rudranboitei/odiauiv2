@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { SegmentDock } from "@/registry/odiaui/segment-dock";
+import { SegmentDock } from "@/registry/odiaui/components/segment-dock";
 
 const sections = [
   { id: "dock-why", title: "Why motion matters" },

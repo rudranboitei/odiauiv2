@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { blockItems, componentItems } from "@/lib/registry";
+import { blockItems, componentItems, templateItems } from "@/lib/registry";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
-import { Tabs } from "@/components/tabs";
+import { Tabs } from "@/components/site/tabs";
 
 export const metadata = createMetadata({ path: "/" });
 
@@ -35,9 +35,16 @@ export default function Home() {
     {
       href: "/blocks",
       title: "Blocks",
-      description: "Full-section page blocks ready to drop into your app, including Hero Fintech.",
+      description: "Full-section page blocks ready to drop into your app: Hero, Features, Pricing, CTA, and Footer.",
       cta: "Browse blocks",
       items: blockItems,
+    },
+    {
+      href: "/templates",
+      title: "Templates",
+      description: "Complete multi-section landing pages assembled from odiaui blocks, starting with Fintech Landing.",
+      cta: "Browse templates",
+      items: templateItems,
     },
   ];
   const overview = (
@@ -61,11 +68,6 @@ export default function Home() {
           <span className="mt-4 inline-block text-xs text-muted underline">{section.cta}</span>
         </Link>
       ))}
-      <Link href="/templates" className="grid grid-cols-2 gap-1 px-5 py-9 sm:px-9">
-        {["Templates", "Coming soon"].map((t) => (
-          <span key={t} className="grid aspect-[4/3] place-items-center bg-panel text-muted">{t}</span>
-        ))}
-      </Link>
     </div>
   );
   const info = (

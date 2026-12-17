@@ -1,16 +1,25 @@
+import { CatalogPage } from "@/components/site/catalog-page";
+import { templateItems } from "@/lib/registry";
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Templates",
-  description: "Full Next.js and React templates from odiaui — coming soon.",
+  description: "Full Next.js and React templates from odiaui, including the complete Dunepay Fintech Landing template.",
   path: "/templates",
+  keywords: ["React templates", "Next.js templates", "fintech landing page", "odiaui templates"],
 });
 
-export default function Templates() {
+export default function TemplatesPage() {
   return (
-    <div className="p-6 py-20 text-center">
-      <h1 className="text-lg font-medium">Templates are coming soon</h1>
-      <p className="mt-2 text-muted">For now, try the Signature block or the Button component.</p>
-    </div>
+    <>
+      <CatalogPage
+        title="Templates"
+        description="Complete multi-section pages built from odiaui blocks and components."
+        items={templateItems}
+      />
+      <div className="px-5 py-12 text-center text-xs text-muted sm:px-9">
+        More templates are coming soon.
+      </div>
+    </>
   );
 }

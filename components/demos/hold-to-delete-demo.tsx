@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { HoldToDelete } from "@/registry/odiaui/hold-to-delete";
+import { HoldToDelete } from "@/registry/odiaui/components/hold-to-delete";
 
 export function HoldToDeleteDemo() {
   const [key, setKey] = React.useState(0);

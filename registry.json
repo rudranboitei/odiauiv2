@@ -96,6 +96,24 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "velocity-tilt-progress",
+      "type": "registry:ui",
+      "title": "Velocity Tilt Progress",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/velocity-tilt-progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

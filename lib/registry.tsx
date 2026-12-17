@@ -3,6 +3,7 @@ import SignatureCard from "@/registry/odiaui/signature";
 import { SegmentDockDemo } from "@/components/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/rounded-carousel-demo";
+import { VelocityTiltProgressDemo } from "@/components/velocity-tilt-progress-demo";
 
 export const items = [
   {
@@ -103,6 +104,22 @@ export default function Demo() {
       { name: "delay", type: "number", default: "3000", desc: "Autoplay delay in ms." },
       { name: "label", type: "string", default: '"Featured"', desc: "Accessible carousel label." },
       { name: "variant", type: '"default" | "minimal"', default: '"default"', desc: '"default" shows the next button; "minimal" hides it (drag/keyboard still work).' },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "velocity-tilt-progress", title: "Velocity Tilt Progress", tags: ["Component", "Progress"],
+    text: "A progress bar that tilts with motion velocity. Comes in tag and slats variants.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/velocity-tilt-progress.tsx",
+    usage: `import { VelocityTiltProgress } from "@/components/ui/velocity-tilt-progress"
+
+<VelocityTiltProgress value={42} variant="tag" label="Progress" />`,
+    preview: <VelocityTiltProgressDemo />,
+    props: [
+      { name: "value", type: "number", default: "—", desc: "Progress value from 0 to 100." },
+      { name: "variant", type: '"tag" | "slats"', default: '"tag"', desc: "Visual style." },
+      { name: "label", type: "string", default: '"Progress"', desc: "Accessible label for the progressbar." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
     ],
   },

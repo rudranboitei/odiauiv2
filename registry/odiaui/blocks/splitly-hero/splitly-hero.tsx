@@ -73,12 +73,12 @@ export default function SplitlyHero({
             {brand}
             <sup className="-ml-1.5 text-[8px]">®</sup>
           </div>
-          <div className="flex items-center gap-2 text-[13px] font-semibold">
-            <span className="flex items-center h-10 gap-1.5 rounded-full border border-[#e4e4e2] px-3">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 7 8M12 5c-.5 4-3 7-8 9M14 20l4-9 4 9M15.5 17h5" /></svg>
+          <div className="flex items-center gap-2 text-[12.5px] font-semibold">
+            <span className="flex h-9 items-center gap-1.5 rounded-full border border-[#e4e4e2] px-4">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 5h9M8.5 3v2M6 5c0 4 3 7 7 8M12 5c-.5 4-3 7-8 9M14 20l4-9 4 9M15.5 17h5" /></svg>
               EN
             </span>
-            <a href="#download" className="flex h-10 items-center rounded-full bg-[#111] px-4 text-white transition hover:bg-black/80">
+            <a href="#download" className="flex h-9 items-center rounded-full bg-[#111] px-4 text-white transition hover:bg-black/80">
               <span className="max-[380px]:hidden">Download free</span>
               <span className="hidden max-[380px]:inline">Get app</span>
             </a>

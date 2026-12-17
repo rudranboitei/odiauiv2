@@ -83,14 +83,14 @@ export function Sidebar() {
         alt="odiaui"
         width={518}
         height={196}
-        className="h-auto w-[96px] dark:hidden"
+        className="h-6 w-auto dark:hidden"
       />
       <img
         src="/brand/wordmark-white.svg"
         alt="odiaui"
         width={518}
         height={196}
-        className="hidden h-auto w-[96px] dark:block"
+        className="hidden h-6 w-auto dark:block"
       />
     </Link>
   );

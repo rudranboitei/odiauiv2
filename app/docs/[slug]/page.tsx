@@ -47,8 +47,8 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       {"props" in item && item.props && (
         <section>
           <h3 className="mb-3 text-lg font-medium">Props</h3>
-          <div className="overflow-x-auto border border-line">
-            <table className="w-full text-left text-sm">
+          <div className="hidden overflow-x-auto border border-line sm:block">
+            <table className="w-full min-w-[560px] text-left text-sm">
               <thead className="border-b border-line bg-panel text-muted">
                 <tr>
                   <th className="px-3 py-2 font-medium">Prop</th>
@@ -69,9 +69,21 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
               </tbody>
             </table>
           </div>
+          <div className="divide-y divide-line border border-line sm:hidden">
+            {item.props.map((p) => (
+              <div key={p.name} className="space-y-1.5 p-3 text-sm">
+                <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                  <span className="font-mono text-[13px] font-medium">{p.name}</span>
+                  <span className="font-mono text-[12px] text-muted">{p.default !== "—" ? `default: ${p.default}` : "required"}</span>
+                </div>
+                <p className="font-mono text-[12px] text-muted break-words">{p.type}</p>
+                <p className="text-muted">{p.desc}</p>
+              </div>
+            ))}
+          </div>
         </section>
       )}
-      <nav className="flex justify-between">
+      <nav className="flex flex-wrap justify-between gap-3">
         {[["Previous", -1], ["Next", 1]].map(([label, step]) => {
           const other = items[(items.indexOf(item) + Number(step) + items.length) % items.length];
           return <Link key={label} href={`/docs/${other.slug}`} className="text-muted hover:text-fg">{label}: {other.title}</Link>;

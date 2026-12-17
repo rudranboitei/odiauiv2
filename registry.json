@@ -1,0 +1,47 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "odiaui",
+  "homepage": "https://odiaui.xyz",
+  "items": [
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "signature",
+      "type": "registry:block",
+      "title": "Signature",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "@hugeicons/react",
+        "@hugeicons/core-free-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/signature.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/button.json"
+      ]
+    }
+  ]
+}

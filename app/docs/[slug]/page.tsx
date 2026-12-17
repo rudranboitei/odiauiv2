@@ -1,0 +1,58 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { notFound } from "next/navigation";
+import { items } from "@/lib/registry";
+import Link from "next/link";
+import { Preview, Stage } from "@/components/preview";
+import { Code } from "@/components/code";
+import { Command } from "@/components/install";
+import { Tabs } from "@/components/tabs";
+
+export const dynamicParams = false;
+export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
+
+export default async function Doc({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const item = items.find((i) => i.slug === slug);
+  if (!item) notFound();
+  const source = await readFile(path.join(process.cwd(), "registry", "odiaui", `${slug}.tsx`), "utf8");
+  const manual = (
+    <div className="space-y-3">
+      <p>1. Install the dependencies.</p>
+      <Code lang="bash" code={`npm install ${item.deps}`} />
+      <p>2. Add <code>lib/utils.ts</code> (see <a className="underline" href="/docs/installation">Installation</a>).{slug === "signature" && <> Also add the <a className="underline" href="/docs/button">Button</a> component.</>}</p>
+      <p>3. Copy this into <code>{item.target}</code>.</p>
+      <Code code={source} />
+    </div>
+  );
+  return (
+    <div>
+    <div className="space-y-10 px-5 pb-10 pt-[76px] sm:px-9">
+      <div>
+        <h1 className="text-lg font-medium">{item.title}</h1>
+        <p className="text-muted">{item.text}</p>
+      </div>
+      <Tabs tabs={[{ label: "Preview", node: <Stage>{item.preview}</Stage> }, { label: "Code", node: <Code code={source} /> }]} />
+      <section>
+        <h3 className="mb-3 text-lg font-medium">Installation</h3>
+        <Tabs tabs={[
+          { label: "Command", node: <Command args={`add https://odiaui.xyz/r/${slug}.json`} /> },
+          { label: "Manual", node: manual },
+        ]} />
+      </section>
+      <section>
+        <h3 className="mb-3 text-lg font-medium">Usage</h3>
+        <Code code={item.usage} />
+      </section>
+      <nav className="flex justify-between">
+        {[["Previous", -1], ["Next", 1]].map(([label, step]) => {
+          const other = items[(items.indexOf(item) + Number(step) + items.length) % items.length];
+          return <Link key={label} href={`/docs/${other.slug}`} className="text-muted hover:text-fg">{label}: {other.title}</Link>;
+        })}
+      </nav>
+    </div>
+    <h3 className="border-y border-line px-5 py-4 sm:px-9">Related</h3>
+    {items.filter((i) => i.slug !== slug).map((i) => <Preview key={i.slug} item={i} />)}
+    </div>
+  );
+}

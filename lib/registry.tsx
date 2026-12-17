@@ -1,6 +1,7 @@
 import { Button } from "@/registry/odiaui/button";
 import SignatureCard from "@/registry/odiaui/signature";
 import { SegmentDockDemo } from "@/components/segment-dock-demo";
+import { HoldToDeleteDemo } from "@/components/hold-to-delete-demo";
 
 export const items = [
   {
@@ -17,6 +18,11 @@ export const items = [
         <Button variant="destructive">Delete</Button>
       </div>
     ),
+    props: [
+      { name: "variant", type: '"default" | "secondary" | "ghost" | "destructive"', default: '"default"', desc: "Visual style." },
+      { name: "size", type: '"sm" | "default" | "lg" | "icon"', default: '"default"', desc: "Button size." },
+      { name: "asChild", type: "boolean", default: "false", desc: "Render as the child element using Radix Slot." },
+    ],
   },
   {
     slug: "signature", title: "Signature", tags: ["Block", "Contract"],
@@ -25,6 +31,10 @@ export const items = [
     target: "components/signature.tsx",
     usage: `import SignatureCard from "@/components/signature"\n\n<SignatureCard onSign={(strokes) => console.log(strokes)} />`,
     preview: <SignatureCard />,
+    props: [
+      { name: "onSign", type: "(strokes: string[]) => void", default: "—", desc: "Called when the signature is confirmed." },
+      { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows saved-signature controls; "simple" hides them.' },
+    ],
   },
   {
     slug: "segment-dock", title: "Segment Dock", tags: ["Block", "Navigation"],
@@ -33,6 +43,37 @@ export const items = [
     target: "components/segment-dock.tsx",
     usage: `import { SegmentDock } from "@/components/segment-dock"\n\nconst sections = [\n  { id: "why", title: "Why motion matters" },\n  { id: "feedback", title: "Feedback loops" },\n]\n\n<SegmentDock sections={sections} />`,
     preview: <SegmentDockDemo />,
+    props: [
+      { name: "sections", type: "{ id: string; title: string }[]", default: "—", desc: "Headings in document order. id must match an element id." },
+      { name: "introLabel", type: "string | false", default: '"Intro"', desc: "Label for content above the first heading. Pass false to omit." },
+      { name: "containerRef", type: "React.RefObject<HTMLElement | null>", default: "—", desc: "Scrolling element. Defaults to the window." },
+      { name: "showAfter", type: "number", default: "40", desc: "Pixels scrolled before the dock appears." },
+      { name: "scrollOffset", type: "number", default: "40", desc: "Space left above a heading after jumping to it." },
+      { name: "variant", type: '"dark" | "light"', default: '"dark"', desc: "Visual style." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "hold-to-delete", title: "Hold to Delete", tags: ["Component", "Button"],
+    text: "A press-and-hold delete button with progress, error shake, and undo. Default variant is icon (neutral).",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/hold-to-delete.tsx",
+    usage: `import { HoldToDelete } from "@/components/ui/hold-to-delete"\n\n<HoldToDelete\n  onConfirm={async () => {\n    await deleteItem()\n  }}\n  onUndo={async () => {\n    await restoreItem()\n  }}\n/>`,
+    preview: <HoldToDeleteDemo />,
+    props: [
+      { name: "onConfirm", type: "() => void | Promise<void>", default: "—", desc: "Called when the hold completes. Reject to show the error state." },
+      { name: "onUndo", type: "() => void | Promise<void>", default: "—", desc: "If provided, shows an Undo action after delete." },
+      { name: "holdDuration", type: "number", default: "1200", desc: "How long the user must hold, in ms." },
+      { name: "variant", type: '"icon" | "pixel"', default: '"icon"', desc: 'Visual style. "icon" is the neutral default; "pixel" is the playful creature.' },
+      { name: "width", type: "number", default: "208", desc: "Pill width in px (height is fixed at 52)." },
+      { name: "disabled", type: "boolean", default: "false", desc: "Disables the button." },
+      { name: "label", type: "string", default: '"Hold to delete"', desc: "Idle label." },
+      { name: "hintLabel", type: "string", default: '"Press and hold"', desc: "Label shown on a quick tap." },
+      { name: "errorLabel", type: "string", default: '"Failed. Try again"', desc: "Label shown when confirm rejects." },
+      { name: "deletedLabel", type: "string", default: '"Deleted"', desc: "Label shown after success." },
+      { name: "undoLabel", type: "string", default: '"Undo"', desc: "Undo button label." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
+    ],
   },
 ];
 export type Item = (typeof items)[number];

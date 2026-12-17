@@ -60,6 +60,24 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "hold-to-delete",
+      "type": "registry:ui",
+      "title": "Hold to Delete",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/hold-to-delete.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

@@ -12,7 +12,13 @@ const KEY = "sigs";
 const ink = "fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]";
 const Sig = () => <HugeiconsIcon icon={SignatureIcon} size={16} strokeWidth={1.7} />;
 
-export default function SignatureCard({ onSign }: { onSign?: (strokes: string[]) => void }) {
+export type SignatureCardProps = {
+  onSign?: (strokes: string[]) => void;
+  /** "default" shows saved-signature controls. "simple" hides them. */
+  variant?: "default" | "simple";
+};
+
+export default function SignatureCard({ onSign, variant = "default" }: SignatureCardProps) {
   const dialog = React.useRef<HTMLDialogElement>(null);
   const pointer = React.useRef<number | null>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -121,10 +127,12 @@ export default function SignatureCard({ onSign }: { onSign?: (strokes: string[])
                     <Button variant="ghost" size="sm" disabled={empty} onClick={() => setStrokes((s) => s.slice(0, -1))}>Undo</Button>
                     <Button variant="ghost" size="sm" disabled={empty} onClick={() => setStrokes([])}>Clear</Button>
                   </div>
-                  <Button variant="ghost" size="sm" disabled={empty}
-                    onClick={() => { store([{ w: pad.current.clientWidth - 16, s: strokes }, ...saved].slice(0, 3)); setManage(true); }}>
-                    Save signature
-                  </Button>
+                  {variant !== "simple" && (
+                    <Button variant="ghost" size="sm" disabled={empty}
+                      onClick={() => { store([{ w: pad.current.clientWidth - 16, s: strokes }, ...saved].slice(0, 3)); setManage(true); }}>
+                      Save signature
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -150,7 +158,9 @@ export default function SignatureCard({ onSign }: { onSign?: (strokes: string[])
               {error && <p role="alert" className="px-2 text-red-600 dark:text-red-400">{error}</p>}
 
               <div className="flex justify-between gap-2">
-                <Button variant="ghost" aria-expanded={manage} onClick={() => setManage((v) => !v)}><Sig />Saved</Button>
+                {variant !== "simple" ? (
+                  <Button variant="ghost" aria-expanded={manage} onClick={() => setManage((v) => !v)}><Sig />Saved</Button>
+                ) : <span />}
                 <div className="flex gap-2">
                   <Button variant="secondary" onClick={close}>Cancel</Button>
                   <Button disabled={done} onClick={sign}><Sig />Sign</Button>

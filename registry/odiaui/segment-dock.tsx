@@ -26,6 +26,8 @@ export interface SegmentDockProps {
   showAfter?: number
   /** Space left above a heading after jumping to it (sticky header height). */
   scrollOffset?: number
+  /** Visual style. "dark" is the default. */
+  variant?: "dark" | "light"
   className?: string
 }
 
@@ -109,10 +111,10 @@ function useSections(
   return items
 }
 
-function Fill({ progress, item, className }: { progress: MotionValue<number>; item: Item; className?: string }) {
+function Fill({ progress, item, className, trackClassName }: { progress: MotionValue<number>; item: Item; className?: string; trackClassName?: string }) {
   const scaleX = useTransform(progress, (y) => ratio(y, item))
   return (
-    <span className={cn("block overflow-hidden rounded-full bg-white/15", className)}>
+    <span className={cn("block overflow-hidden rounded-full", trackClassName ?? "bg-white/15", className)}>
       <motion.span
         className="block size-full origin-left bg-(--dock-accent,#c8f542)"
         style={{ scaleX }}
@@ -156,6 +158,7 @@ export function SegmentDock({
   containerRef,
   showAfter = 40,
   scrollOffset = 40,
+  variant = "dark",
   className,
 }: SegmentDockProps) {
   const reduced = useReducedMotion() ?? false
@@ -237,6 +240,10 @@ export function SegmentDock({
 
   const current = items[state.active] ?? items[0]
   if (!current) return null
+  const tone =
+    variant === "light"
+      ? { shell: "bg-white text-neutral-900 shadow-lg ring-1 ring-black/10", track: "bg-black/10", hover: "hover:bg-black/5" }
+      : { shell: "bg-neutral-950 text-neutral-100 shadow-2xl ring-1 ring-white/10", track: "bg-white/15", hover: "hover:bg-white/7" }
 
   return (
     <motion.nav
@@ -249,7 +256,7 @@ export function SegmentDock({
       className={cn(
         "fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom,0px)+1rem)] z-50 mx-auto",
         "w-[min(23rem,calc(100vw-1.75rem))] overflow-hidden rounded-[1.625rem]",
-        "bg-neutral-950 text-neutral-100 shadow-2xl ring-1 ring-white/10",
+        tone.shell,
         className,
       )}
     >
@@ -270,13 +277,13 @@ export function SegmentDock({
                     type="button"
                     onClick={() => jump(item)}
                     aria-current={i === state.active ? "location" : undefined}
-                    className="grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-1.5 rounded-2xl px-3 py-2.5 text-left text-sm outline-none hover:bg-white/7 focus-visible:ring-2 focus-visible:ring-(--dock-accent,#c8f542) focus-visible:ring-inset"
+                    className={cn("grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_auto] gap-x-2.5 gap-y-1.5 rounded-2xl px-3 py-2.5 text-left text-sm outline-none focus-visible:ring-2 focus-visible:ring-(--dock-accent,#c8f542) focus-visible:ring-inset", tone.hover)}
                   >
                     <span className={cn("truncate", i === state.active && "text-(--dock-accent,#c8f542)")}>
                       {item.title}
                     </span>
                     <RowPercent progress={progress} item={item} />
-                    <Fill progress={progress} item={item} className="col-span-2 h-[3px]" />
+                    <Fill progress={progress} item={item} className="col-span-2 h-[3px]" trackClassName={tone.track} />
                   </button>
                 </li>
               ))}
@@ -305,7 +312,7 @@ export function SegmentDock({
         </span>
         <span aria-hidden className="flex min-w-0 flex-1 gap-[3px]">
           {items.map((item) => (
-            <Fill key={item.id ?? "intro"} progress={progress} item={item} className="h-[5px] min-w-0 flex-1" />
+            <Fill key={item.id ?? "intro"} progress={progress} item={item} className="h-[5px] min-w-0 flex-1" trackClassName={tone.track} />
           ))}
         </span>
         <Percent value={state.percent} reduced={reduced} />

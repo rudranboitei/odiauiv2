@@ -44,6 +44,33 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         <h3 className="mb-3 text-lg font-medium">Usage</h3>
         <Code code={item.usage} />
       </section>
+      {"props" in item && item.props && (
+        <section>
+          <h3 className="mb-3 text-lg font-medium">Props</h3>
+          <div className="overflow-x-auto border border-line">
+            <table className="w-full text-left text-sm">
+              <thead className="border-b border-line bg-panel text-muted">
+                <tr>
+                  <th className="px-3 py-2 font-medium">Prop</th>
+                  <th className="px-3 py-2 font-medium">Type</th>
+                  <th className="px-3 py-2 font-medium">Default</th>
+                  <th className="px-3 py-2 font-medium">Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                {item.props.map((p) => (
+                  <tr key={p.name} className="border-b border-line last:border-b-0 align-top">
+                    <td className="px-3 py-2 font-mono text-[13px]">{p.name}</td>
+                    <td className="px-3 py-2 font-mono text-[13px] text-muted whitespace-nowrap">{p.type}</td>
+                    <td className="px-3 py-2 font-mono text-[13px] text-muted">{p.default}</td>
+                    <td className="px-3 py-2 text-muted">{p.desc}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
       <nav className="flex justify-between">
         {[["Previous", -1], ["Next", 1]].map(([label, step]) => {
           const other = items[(items.indexOf(item) + Number(step) + items.length) % items.length];

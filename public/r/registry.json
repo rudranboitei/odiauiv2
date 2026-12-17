@@ -78,6 +78,24 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "rounded-carousel",
+      "type": "registry:block",
+      "title": "Rounded Carousel",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/rounded-carousel.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }

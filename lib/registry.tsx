@@ -2,6 +2,7 @@ import { Button } from "@/registry/odiaui/button";
 import SignatureCard from "@/registry/odiaui/signature";
 import { SegmentDockDemo } from "@/components/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/hold-to-delete-demo";
+import { RoundedCarouselDemo } from "@/components/rounded-carousel-demo";
 
 export const items = [
   {
@@ -73,6 +74,36 @@ export const items = [
       { name: "deletedLabel", type: "string", default: '"Deleted"', desc: "Label shown after success." },
       { name: "undoLabel", type: "string", default: '"Undo"', desc: "Undo button label." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "rounded-carousel", title: "Rounded Carousel", tags: ["Block", "Carousel"],
+    text: "A draggable, auto-playing image carousel with rounded cards, depth, and a soft intro.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/rounded-carousel.tsx",
+    usage: `import { RoundedCarousel } from "@/components/rounded-carousel"
+
+const slides = [
+  {
+    image: "https://picsum.photos/seed/amber/800/1200",
+    title: "Built for every hour of the day",
+    text: "One calm place to see what matters and act on it, morning or midnight.",
+  },
+  { image: "https://picsum.photos/seed/harbor/800/1200", alt: "Harbor" },
+  { image: "https://picsum.photos/seed/forest/800/1200", alt: "Forest" },
+]
+
+export default function Demo() {
+  return <RoundedCarousel slides={slides} className="py-10" />
+}`,
+    preview: <RoundedCarouselDemo />,
+    props: [
+      { name: "slides", type: "{ image: string; alt?: string; title?: string; text?: string }[]", default: "—", desc: "Slides to display." },
+      { name: "autoPlay", type: "boolean", default: "true", desc: "Automatically advance slides." },
+      { name: "delay", type: "number", default: "3000", desc: "Autoplay delay in ms." },
+      { name: "label", type: "string", default: '"Featured"', desc: "Accessible carousel label." },
+      { name: "variant", type: '"default" | "minimal"', default: '"default"', desc: '"default" shows the next button; "minimal" hides it (drag/keyboard still work).' },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
     ],
   },
 ];

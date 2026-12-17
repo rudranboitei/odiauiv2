@@ -28,7 +28,7 @@ const ico = "size-[13px] fill-none stroke-white";
 
 export function PayrollWidget() {
   return (
-    <Glass className="hidden w-60 lg:block lg:left-[calc(50%-470px)] lg:top-[330px]">
+    <Glass className="hidden w-48 md:block md:left-4 md:top-[250px] lg:left-[calc(50%-470px)] lg:top-[330px] lg:w-60">
       <Label icon={<svg aria-hidden viewBox="0 0 24 24" className={ico} strokeWidth={2.4} strokeLinecap="round"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>}>Upcoming Payroll</Label>
       <div className="flex items-center gap-3.5">
         <svg aria-hidden viewBox="0 0 70 70" className="size-[70px]">
@@ -46,9 +46,9 @@ export function PayrollWidget() {
 
 export function SalariesWidget() {
   return (
-    <Glass delay={1} className="hidden w-[290px] lg:block lg:left-[calc(50%+230px)] lg:top-[290px]">
+    <Glass delay={1} className="hidden w-52 md:block md:right-4 md:top-[230px] lg:left-[calc(50%+230px)] lg:right-auto lg:top-[290px] lg:w-[290px]">
       <Label icon={<svg aria-hidden viewBox="0 0 24 24" className={ico} strokeWidth={2.4} strokeLinecap="round"><path d="M3 17l6-6 4 4 8-8" /></svg>} extra={<span className="ml-auto text-xs font-semibold text-emerald-700">▲ 6.2%</span>}>Total Salaries</Label>
-      <div className="text-[30px] font-bold tracking-tight">₹12,40,000<span className="text-neutral-400">.00</span></div>
+      <div className="text-xl font-bold tracking-tight lg:text-[30px]">₹12,40,000<span className="text-neutral-400">.00</span></div>
       <svg aria-hidden viewBox="0 0 260 60" className="mt-2 h-[58px] w-full">
         <defs><linearGradient id="dp-spark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#111" stopOpacity=".25" /><stop offset="1" stopColor="#111" stopOpacity="0" /></linearGradient></defs>
         <path d="M0 46C30 40 40 50 70 36S110 30 140 34 190 12 220 18 245 8 260 6V60H0z" fill="url(#dp-spark)" />

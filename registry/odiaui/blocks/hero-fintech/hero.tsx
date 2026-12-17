@@ -22,13 +22,9 @@ export type HeroProps = {
 
 function Badge({ children }: { children: string }) {
   return (
-    <span className="inline-flex h-8 items-center gap-2 rounded-full border border-black/10 bg-white/80 py-1 pl-2.5 pr-3.5 text-xs font-medium uppercase leading-none tracking-wide text-neutral-800 shadow-sm backdrop-blur">
-      <span className="relative grid size-2.5 place-items-center">
-        <span className="absolute size-full animate-ping rounded-full bg-emerald-400/70" />
-        <span className="relative size-2 rounded-full bg-emerald-500" />
-      </span>
+    <p className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">
       {children}
-    </span>
+    </p>
   );
 }
 
@@ -40,7 +36,7 @@ export function Hero({
 }: HeroProps) {
   return (
     <section className="relative pt-[100px] md:pt-[124px]">
-      <div className="mx-auto max-w-7xl px-5 text-center">
+      <div className="mx-auto max-w-[1200px] px-5 text-center">
         <motion.div {...rise(0)}><Badge>{badge}</Badge></motion.div>
 
         <motion.h1 {...rise(0.08)} className="mx-auto mb-5 mt-6 max-w-4xl text-balance text-[40px] font-semibold leading-[1.06] tracking-[-0.035em] text-neutral-950 sm:text-6xl lg:text-7xl">

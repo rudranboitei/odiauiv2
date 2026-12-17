@@ -32,7 +32,7 @@ export const DEFAULT_COLUMNS: FooterColumn[] = [
   {
     title: "Resources",
     links: [
-      { label: "Documentation", href: "#" },
+      { label: "FAQ", href: "#faq" },
       { label: "Help Center", href: "#" },
       { label: "API Status", href: "#" },
       { label: "Security", href: "#" },
@@ -59,20 +59,17 @@ export function Footer({
 }) {
   return (
     <footer className="overflow-hidden border-t border-black/[0.07] bg-white px-5 pt-16 text-neutral-950 sm:pt-20">
-      <div className="mx-auto max-w-[1280px]">
+      <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 pb-14 lg:grid-cols-[1.2fr_1.8fr] lg:gap-16">
           <div className="max-w-sm space-y-5">
             <a href="#" aria-label={brand} className="inline-block">
               <Logo />
             </a>
             <p className="text-sm leading-relaxed text-neutral-600">{description}</p>
-            <div className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-[#eef3e2]/70 px-3 py-1.5 text-xs font-medium text-[#27401f]">
-              <span className="relative grid size-2 place-items-center">
-                <span className="absolute size-full animate-ping rounded-full bg-emerald-400/70" />
-                <span className="relative size-2 rounded-full bg-emerald-500" />
-              </span>
+            <p className="flex items-center gap-2 text-xs text-neutral-500">
+              <span className="size-1.5 rounded-full bg-emerald-600" />
               {status}
-            </div>
+            </p>
             <div className="flex items-center gap-4 pt-1 text-xs font-medium text-neutral-600">
               <a href="#" className="transition-colors hover:text-neutral-950">X (Twitter)</a>
               <a href="#" className="transition-colors hover:text-neutral-950">GitHub</a>

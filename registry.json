@@ -213,6 +213,22 @@
       ]
     },
     {
+      "name": "faq-fintech",
+      "type": "registry:block",
+      "title": "FAQ Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/faq-fintech/faq.tsx",
+          "type": "registry:component",
+          "target": "components/faq-fintech/faq.tsx"
+        }
+      ]
+    },
+    {
       "name": "cta-fintech",
       "type": "registry:block",
       "title": "CTA Fintech",
@@ -220,7 +236,9 @@
       "dependencies": [
         "motion"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/hero-fintech.json"
+      ],
       "files": [
         {
           "path": "registry/odiaui/blocks/cta-fintech/cta.tsx",
@@ -260,6 +278,7 @@
         "https://odiaui.xyz/r/hero-fintech.json",
         "https://odiaui.xyz/r/features-fintech.json",
         "https://odiaui.xyz/r/pricing-fintech.json",
+        "https://odiaui.xyz/r/faq-fintech.json",
         "https://odiaui.xyz/r/cta-fintech.json",
         "https://odiaui.xyz/r/footer-fintech.json"
       ],

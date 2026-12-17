@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Figtree } from "next/font/google";
+import { Figtree, Instrument_Serif } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import { ThemeColorSync } from "@/components/site/theme-color-sync";
 import {
@@ -13,6 +13,12 @@ import {
 } from "@/lib/seo";
 
 const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree" });
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-serif",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -87,7 +93,7 @@ export const viewport: Viewport = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${figtree.variable} font-sans antialiased`}>
+      <body className={`${figtree.variable} ${instrumentSerif.variable} font-sans antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ThemeColorSync />
           {children}

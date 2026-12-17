@@ -6,6 +6,7 @@ import { LogoSlider } from "@/registry/odiaui/blocks/hero-fintech/logo-slider";
 import { SiteHeader } from "@/registry/odiaui/blocks/hero-fintech/site-header";
 import { Features, FeatureOrbit } from "@/registry/odiaui/blocks/features-fintech/features";
 import { Pricing } from "@/registry/odiaui/blocks/pricing-fintech/pricing";
+import { Faq } from "@/registry/odiaui/blocks/faq-fintech/faq";
 import { Cta } from "@/registry/odiaui/blocks/cta-fintech/cta";
 import { Footer } from "@/registry/odiaui/blocks/footer-fintech/footer";
 import { FintechLandingTemplate } from "@/registry/odiaui/templates/fintech-landing/page";
@@ -16,6 +17,7 @@ import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progr
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
 import { FeaturesFintechDemo } from "@/components/demos/features-fintech-demo";
 import { PricingFintechDemo } from "@/components/demos/pricing-fintech-demo";
+import { FaqFintechDemo } from "@/components/demos/faq-fintech-demo";
 import { CtaFintechDemo } from "@/components/demos/cta-fintech-demo";
 import { FooterFintechDemo } from "@/components/demos/footer-fintech-demo";
 import { FintechTemplateDemo } from "@/components/demos/fintech-template-demo";
@@ -288,12 +290,45 @@ export default function Page() {
     ],
   },
   {
+    slug: "faq-fintech",
+    title: "FAQ Fintech",
+    category: "block",
+    source: "blocks/faq-fintech",
+    tags: ["Block", "FAQ"],
+    text: "Two-column fintech FAQ section with sticky header and animated hairline accordion.",
+    deps: "motion",
+    target: "components/faq-fintech/",
+    usage: `import { Faq } from "@/components/faq-fintech/faq"
+
+export default function Page() {
+  return <Faq />
+}`,
+    preview: <FaqFintechDemo />,
+    fullPreview: (
+      <div className="grid min-h-dvh place-items-center bg-[#f8f9f6] text-neutral-950">
+        <div className="w-full">
+          <Faq />
+        </div>
+      </div>
+    ),
+    props: [
+      { name: "id", type: "string", default: '"faq"', desc: "Section anchor id." },
+      { name: "eyebrow", type: "string", default: '"FAQ"', desc: "Small label above the heading." },
+      { name: "title", type: "string", default: '"Frequently asked"', desc: "Main heading text." },
+      { name: "accent", type: "string", default: '"questions"', desc: "Optional suffix appended to the heading." },
+      { name: "description", type: "string", default: '"Everything you need to know..."', desc: "Supporting paragraph copy." },
+      { name: "faqs", type: "FaqItem[]", default: "FAQ_ITEMS", desc: "FAQ entries with question and answer copy." },
+      { name: "defaultOpen", type: "number | null", default: "0", desc: "Index of the item open initially (null closes all)." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
+    ],
+  },
+  {
     slug: "cta-fintech",
     title: "CTA Fintech",
     category: "block",
     source: "blocks/cta-fintech",
     tags: ["Block", "CTA"],
-    text: "Scroll-linked word reveal call-to-action card with Dunepay sage gradient and interactive booking pill.",
+    text: "Two-column fintech CTA banner with work-email invite capture and a flush phone mockup.",
     deps: "motion",
     target: "components/cta-fintech/",
     usage: `import { Cta } from "@/components/cta-fintech/cta"
@@ -303,18 +338,18 @@ export default function Page() {
 }`,
     preview: <CtaFintechDemo />,
     fullPreview: (
-      <div className="grid min-h-dvh place-items-center bg-white text-neutral-950">
+      <div className="grid min-h-dvh place-items-center bg-[#a3bc82] text-neutral-950">
         <div className="w-full">
           <Cta />
         </div>
       </div>
     ),
     props: [
-      { name: "eyebrow", type: "string", default: '"Ready when you are"', desc: "Badge text above the statement." },
-      { name: "text", type: "string", default: '"Move money with a team..."', desc: "Scroll-revealed headline copy." },
-      { name: "label", type: "string", default: '"Book a Call"', desc: "Primary CTA label." },
-      { name: "sublabel", type: "string", default: '"Let’s talk about your business"', desc: "Secondary text under the CTA label." },
-      { name: "href", type: "string", default: '"#"', desc: "CTA link target." },
+      { name: "id", type: "string", default: '"contact"', desc: "Section anchor id." },
+      { name: "title", type: "string", default: '"Run your business finances from"', desc: "Main headline text." },
+      { name: "highlight", type: "string", default: '"one app."', desc: "Highlighted closing phrase in the headline." },
+      { name: "description", type: "string", default: '"Send invoices, run payroll..."', desc: "Supporting paragraph copy." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
   {
@@ -351,7 +386,7 @@ export default function Page() {
     category: "template",
     source: "templates/fintech-landing",
     tags: ["Template", "Fintech"],
-    text: "Complete Dunepay landing page combining header, hero, logo slider, bento features, orbit showcase, layered pricing, CTA, and footer.",
+    text: "Complete Dunepay landing page combining header, hero, logo slider, bento features, orbit showcase, layered pricing, FAQ, CTA, and footer.",
     deps: "motion clsx tailwind-merge",
     target: "app/page.tsx",
     usage: `import { FintechLandingTemplate } from "@/components/templates/fintech-landing/page"

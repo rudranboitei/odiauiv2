@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
 function StoreButton({ href = "#", small, label, icon }: { href?: string; small: string; label: string; icon: ReactNode }) {
   return (
@@ -12,9 +13,9 @@ function StoreButton({ href = "#", small, label, icon }: { href?: string; small:
   );
 }
 
-export function StoreButtons() {
+export function StoreButtons({ className }: { className?: string }) {
   return (
-    <div className="flex flex-wrap items-center justify-center gap-3">
+    <div className={cn("flex flex-wrap items-center justify-center gap-3", className)}>
       <StoreButton
         small="Download on the"
         label="App Store"

@@ -1,8 +1,8 @@
 "use client";
 
-import { animate, motion, useInView } from "motion/react";
+import { AnimatePresence, animate, motion, useInView } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { PhoneMockup } from "../hero-fintech/phone-mockup";
+import { PhoneMockup, type PhoneFeatureScreen } from "../hero-fintech/phone-mockup";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 const fade = "[mask-image:linear-gradient(#000_58%,transparent)]";
@@ -67,7 +67,15 @@ const TX = [
   ["Cafe Mocha", "Yesterday", "−₹320"],
 ];
 
+const SPEND_MODES = [
+  { key: "Top up", label: "Available balance", amount: 500000 },
+  { key: "Transfer", label: "Daily transfer limit", amount: 250000 },
+  { key: "Exchange", label: "USD reserve account", amount: 185000 },
+] as const;
+
 function SpendCard() {
+  const [modeIndex, setModeIndex] = useState(0);
+  const current = SPEND_MODES[modeIndex];
   return (
     <Card className="min-h-[480px] justify-between gap-6 lg:col-span-2 lg:row-span-2">
       <div className={`relative mx-auto h-[320px] w-full max-w-[260px] shrink-0 sm:h-[340px] ${fade}`}>
@@ -77,13 +85,25 @@ function SpendCard() {
             <span className="size-2 rounded-full bg-emerald-500" />
           </div>
           <div className="rounded-2xl border border-black/[0.08] bg-[#eef3e2]/45 p-3">
-            <div className="text-[11px] text-neutral-600">Available balance</div>
-            <CountUp to={500000} className="text-2xl font-semibold tracking-tight text-neutral-950" />
+            <div className="text-[11px] text-neutral-600">{current.label}</div>
+            <div className="text-2xl font-semibold tracking-tight text-neutral-950 tabular-nums">
+              {modeIndex === 0 ? <CountUp to={current.amount} /> : `₹${current.amount.toLocaleString("en-IN")}`}
+            </div>
             <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-medium">
-              {["Top up", "Transfer", "Exchange"].map((b) => (
-                <span key={b} className="rounded-full border border-black/10 bg-white px-2.5 py-1 text-neutral-800">
-                  {b}
-                </span>
+              {SPEND_MODES.map((m, idx) => (
+                <button
+                  key={m.key}
+                  type="button"
+                  aria-pressed={idx === modeIndex}
+                  onClick={() => setModeIndex(idx)}
+                  className={`rounded-full border px-2.5 py-1 transition-colors ${
+                    idx === modeIndex
+                      ? "border-neutral-950 bg-neutral-950 text-white"
+                      : "border-black/10 bg-white text-neutral-800 hover:border-black/25"
+                  }`}
+                >
+                  {m.key}
+                </button>
               ))}
             </div>
           </div>
@@ -159,11 +179,10 @@ function GrowCard() {
 const TODO = ["Review spending summary", "Allocate next week’s budget", "Schedule payroll payout"];
 
 function ControlCard() {
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    const t = setInterval(() => setN((v) => (v + 1) % 4), 1200);
-    return () => clearInterval(t);
-  }, []);
+  const [checked, setChecked] = useState<boolean[]>([true, false, false]);
+  const toggle = (idx: number) =>
+    setChecked((prev) => prev.map((v, i) => (i === idx ? !v : v)));
+
   return (
     <Card className="justify-between gap-6 lg:col-span-2">
       <Copy title="Feel in control" text="A clean, modern interface that turns complex finances into clear, simple steps." />
@@ -180,14 +199,22 @@ function ControlCard() {
         <div className={`${surfaceCard} ml-auto -mt-6 w-full max-w-[250px] p-3 text-[11px]`}>
           <div className="mb-2 flex items-center justify-between font-semibold">
             <span className="text-[12px]">To do list</span>
-            <span className="rounded-full bg-[#eef3e2] px-2 py-0.5 text-[9px] font-medium text-[#27401f]">Add task +</span>
+            <span className="rounded-full bg-[#eef3e2] px-2 py-0.5 text-[9px] font-medium text-[#27401f]">
+              {checked.filter(Boolean).length}/{TODO.length} done
+            </span>
           </div>
           {TODO.map((t, i) => {
-            const done = i < n;
+            const done = checked[i];
             return (
-              <div key={t} className="flex items-center gap-2 border-t border-neutral-100 py-1.5">
+              <button
+                key={t}
+                type="button"
+                aria-pressed={done}
+                onClick={() => toggle(i)}
+                className="flex w-full items-center gap-2 border-t border-neutral-100 py-1.5 text-left"
+              >
                 <span
-                  className={`grid size-3.5 shrink-0 place-items-center rounded-[4px] border transition-colors duration-300 ${
+                  className={`grid size-3.5 shrink-0 place-items-center rounded-[4px] border transition-colors duration-200 ${
                     done ? "border-[#4f7036] bg-[#4f7036]" : "border-neutral-300 bg-white"
                   }`}
                 >
@@ -196,7 +223,7 @@ function ControlCard() {
                   </svg>
                 </span>
                 <span className={`truncate transition-colors ${done ? "text-neutral-400 line-through" : "text-neutral-700"}`}>{t}</span>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -235,10 +262,8 @@ export function Features({
     <section id="features" className="scroll-mt-24 bg-white px-5 py-20 text-neutral-950 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="text-center">
-          <span className="inline-flex items-center rounded-full border border-black/10 bg-[#eef3e2]/70 px-3 py-1 text-xs font-medium uppercase tracking-wide text-[#27401f]">
-            {eyebrow}
-          </span>
-          <h2 className="mx-auto mb-3 mt-4 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">{eyebrow}</p>
+          <h2 className="mx-auto mb-3 mt-3 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
             {title}
           </h2>
           <p className="text-base text-neutral-600 sm:text-lg">{description}</p>
@@ -254,25 +279,190 @@ export function Features({
   );
 }
 
-/* ---------- Dark "orbit" section: phone with floating feature labels ---------- */
+/* ---------- Dark "orbit" section: phone with interactive feature labels ---------- */
 
-const LEFT = [
-  ["Invoices", "#97b16f"],
-  ["Payroll", "#34d399"],
-  ["Cards", "#b4cc82"],
-  ["Transfers", "#7d9a4f"],
-  ["Budgets", "#6ee7b7"],
-];
-const RIGHT = [
-  ["Analytics", "#86efac"],
-  ["Approvals", "#97b16f"],
-  ["Reports", "#34d399"],
-  ["Payouts", "#b4cc82"],
-  ["Taxes", "#a7f3d0"],
-];
+const ORBIT_ITEMS: Record<string, { color: string; detail: string; screen: PhoneFeatureScreen }> = {
+  Invoices: {
+    color: "#97b16f",
+    detail: "Send GST-compliant invoices with one-click UPI and NEFT payment links.",
+    screen: {
+      header: "Invoices",
+      tag: "GST Billing · Dec 2026",
+      amount: "₹3,42,000",
+      subtitle: "6 invoices open · 2 paid today",
+      listTitle: "Recent invoices",
+      actionLabel: "New +",
+      rows: [
+        { title: "Orbitly Pvt Ltd", meta: "INV-1042 · Paid via UPI", amount: "₹48,000" },
+        { title: "Kaveri Logistics", meta: "INV-1041 · Due in 3 days", amount: "₹92,500" },
+      ],
+    },
+  },
+  Payroll: {
+    color: "#34d399",
+    detail: "Schedule salaries, TDS deductions, and contractor payouts in under two minutes.",
+    screen: {
+      header: "Monthly Payroll",
+      tag: "Dunepay Payroll · Run #24",
+      amount: "₹12,40,000",
+      subtitle: "28 team members · TDS calculated",
+      listTitle: "Team payouts",
+      actionLabel: "Run all",
+      rows: [
+        { title: "Riya Mohanty", meta: "Design Lead", amount: "₹84,000" },
+        { title: "Arjun Das", meta: "Engineering", amount: "₹72,000" },
+      ],
+    },
+  },
+  Cards: {
+    color: "#b4cc82",
+    detail: "Issue physical and virtual corporate cards with per-vendor spend caps.",
+    screen: {
+      header: "Virtual Cards",
+      tag: "Corporate Cards · 10 active",
+      amount: "₹1,84,200",
+      subtitle: "Spent of ₹5,00,000 monthly cap",
+      listTitle: "Active cards",
+      actionLabel: "Issue",
+      rows: [
+        { title: "AWS Cloud", meta: "•••• 4821 · Cap ₹2.5L", amount: "₹1,12,000" },
+        { title: "Meta Ads", meta: "•••• 9014 · Cap ₹1.5L", amount: "₹72,200" },
+      ],
+    },
+  },
+  Transfers: {
+    color: "#7d9a4f",
+    detail: "Instant IMPS and RTGS payouts with zero reconciliation spreadsheets.",
+    screen: {
+      header: "Instant Transfers",
+      tag: "IMPS & RTGS · 24/7 Rail",
+      amount: "₹4,95,000",
+      subtitle: "Median settlement: 1.4 seconds",
+      listTitle: "Settled today",
+      actionLabel: "Send",
+      rows: [
+        { title: "Apex Studio", meta: "IMPS · Settled in 1.4s", amount: "₹24,000" },
+        { title: "Peakline Design", meta: "UPI · Settled in 1.1s", amount: "₹65,000" },
+      ],
+    },
+  },
+  Budgets: {
+    color: "#6ee7b7",
+    detail: "Set department limits and receive real-time alerts before overspending.",
+    screen: {
+      header: "Team Budgets",
+      tag: "Q4 Guardrails · 4 teams",
+      amount: "₹8,60,000",
+      subtitle: "68% of quarterly budget left",
+      listTitle: "Departments",
+      actionLabel: "Edit",
+      rows: [
+        { title: "Engineering", meta: "₹2.1L of ₹4.0L used", amount: "52%" },
+        { title: "Operations", meta: "₹1.4L of ₹2.5L used", amount: "56%" },
+      ],
+    },
+  },
+  Analytics: {
+    color: "#86efac",
+    detail: "Track cash runway, burn rate, and vendor spend across every account.",
+    screen: {
+      header: "Cash Runway",
+      tag: "Treasury Overview",
+      amount: "18.4 mo",
+      subtitle: "Net burn down 12% vs last month",
+      listTitle: "Accounts synced",
+      actionLabel: "Export",
+      rows: [
+        { title: "HDFC Current", meta: "Primary operating rail", amount: "₹28,90,000" },
+        { title: "Reserve Yield", meta: "+6.4% APY auto-sweep", amount: "₹1,15,600" },
+      ],
+    },
+  },
+  Approvals: {
+    color: "#97b16f",
+    detail: "Custom multi-step approval rules for invoices and card requests.",
+    screen: {
+      header: "Approvals",
+      tag: "Maker-Checker Queue",
+      amount: "2 pending",
+      subtitle: "Bills above ₹25,000 require sign-off",
+      listTitle: "Waiting review",
+      actionLabel: "Approve",
+      rows: [
+        { title: "Vendor #409", meta: "Submitted by Arjun D.", amount: "₹42,000" },
+        { title: "SaaS Renewal", meta: "Submitted by Riya M.", amount: "₹31,500" },
+      ],
+    },
+  },
+  Reports: {
+    color: "#34d399",
+    detail: "Export clean audit-ready ledgers straight into Tally or Zoho Books.",
+    screen: {
+      header: "Ledger Exports",
+      tag: "Tally & Zoho Sync",
+      amount: "100% synced",
+      subtitle: "Last export 12 mins ago",
+      listTitle: "Ready packs",
+      actionLabel: "Download",
+      rows: [
+        { title: "Dec Daybook", meta: "148 entries · Categorized", amount: "CSV" },
+        { title: "CA Audit Pack", meta: "Vouchers + UTR refs", amount: "PDF" },
+      ],
+    },
+  },
+  Payouts: {
+    color: "#b4cc82",
+    detail: "Batch-disburse vendor bills from a single CSV or ERP sync.",
+    screen: {
+      header: "Batch Payouts",
+      tag: "Vendor Run · Batch #19",
+      amount: "₹6,18,000",
+      subtitle: "24 vendors · Auto-TDS applied",
+      listTitle: "Batch queue",
+      actionLabel: "Disburse",
+      rows: [
+        { title: "Fleet Hub South", meta: "IMPS · Verified GSTIN", amount: "₹1,80,000" },
+        { title: "Cloud Infra", meta: "NEFT · Scheduled 4 PM", amount: "₹95,000" },
+      ],
+    },
+  },
+  Taxes: {
+    color: "#a7f3d0",
+    detail: "Automatic GST input credit matching and monthly TDS challans.",
+    screen: {
+      header: "GST & TDS",
+      tag: "Compliance · Dec 2026",
+      amount: "₹1,18,500",
+      subtitle: "Form 26Q & GSTR-2B reconciled",
+      listTitle: "Filings ready",
+      actionLabel: "Challan",
+      rows: [
+        { title: "GSTR-2B Match", meta: "14/14 GSTINs verified", amount: "₹32,400" },
+        { title: "TDS Sec 194J", meta: "Contractor deductions", amount: "₹86,100" },
+      ],
+    },
+  },
+};
+
+const LEFT = ["Invoices", "Payroll", "Cards", "Transfers", "Budgets"] as const;
+const RIGHT = ["Analytics", "Approvals", "Reports", "Payouts", "Taxes"] as const;
 const OFFSET = [0, 20, 36, 20, 0];
 
-function Chip({ label, color, i, dur = 0 }: { label: string; color: string; i: number; dur?: number }) {
+function Chip({
+  label,
+  color,
+  active,
+  onSelect,
+  i,
+  dur = 0,
+}: {
+  label: string;
+  color: string;
+  active: boolean;
+  onSelect: () => void;
+  i: number;
+  dur?: number;
+}) {
   return (
     <motion.span
       initial={{ opacity: 0, y: 10 }}
@@ -280,14 +470,21 @@ function Chip({ label, color, i, dur = 0 }: { label: string; color: string; i: n
       viewport={{ once: true }}
       transition={{ duration: 0.45, delay: i * 0.06 }}
     >
-      <motion.span
+      <motion.button
+        type="button"
+        aria-pressed={active}
+        onClick={onSelect}
         animate={{ y: [0, -4, 0] }}
         transition={{ duration: 4.8 + dur, repeat: Infinity, ease: "easeInOut" }}
-        className="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.07] px-3 py-2 text-xs font-medium text-white backdrop-blur sm:text-sm"
+        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium backdrop-blur transition-colors sm:text-sm ${
+          active
+            ? "border-white/40 bg-white text-neutral-950"
+            : "border-white/10 bg-white/[0.07] text-white hover:border-white/25 hover:bg-white/[0.12]"
+        }`}
       >
         <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} />
         {label}
-      </motion.span>
+      </motion.button>
     </motion.span>
   );
 }
@@ -297,43 +494,76 @@ export function FeatureOrbit({
   title = "A calmer way to move money",
   description = "Dunepay makes business finance natural and effortless. Pay, invoice, and track everything from one calm place without switching tools.",
 }: { badge?: string; title?: string; description?: string }) {
+  const [selected, setSelected] = useState<string>("Payroll");
+
   return (
-    <section id="how" className="scroll-mt-24 bg-white px-4 pb-16 sm:px-6 md:pb-24">
-      <div className="relative mx-auto max-w-[1280px] overflow-hidden rounded-[28px] bg-neutral-950 bg-[radial-gradient(65%_45%_at_50%_0,#27401f_0,transparent_70%)] px-5 pt-16 text-white sm:rounded-[36px] md:pt-20">
+    <section id="how" className="scroll-mt-24 bg-white px-5 pb-16 md:pb-24">
+      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[28px] bg-neutral-950 bg-[radial-gradient(65%_45%_at_50%_0,#27401f_0,transparent_70%)] px-5 pt-16 text-white sm:rounded-[36px] md:pt-20">
         <div className="text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium uppercase tracking-wide text-[#d6e2bf]">
-            <span className="size-1.5 rounded-full bg-emerald-400" />
-            {badge}
-          </span>
-          <h2 className="mx-auto mb-4 mt-5 max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#97b16f]">{badge}</p>
+          <h2 className="mx-auto mb-4 mt-3 max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
             {title}
           </h2>
           <p className="mx-auto max-w-xl text-pretty text-sm leading-relaxed text-white/65 sm:text-base">{description}</p>
+          <p className="mx-auto mt-4 min-h-5 max-w-lg text-xs text-[#d6e2bf] sm:text-sm">
+            <strong className="font-semibold text-white">{selected}:</strong> {ORBIT_ITEMS[selected]?.detail}
+          </p>
         </div>
 
-        <div className="mt-8 flex flex-wrap justify-center gap-2 lg:hidden">
-          {[...LEFT, ...RIGHT].map(([l, c], i) => (
-            <Chip key={l} label={l} color={c} i={i} />
+        <div className="mt-7 flex flex-wrap justify-center gap-2 lg:hidden">
+          {[...LEFT, ...RIGHT].map((label, i) => (
+            <Chip
+              key={label}
+              label={label}
+              color={ORBIT_ITEMS[label].color}
+              active={selected === label}
+              onSelect={() => setSelected(label)}
+              i={i}
+            />
           ))}
         </div>
 
-        <div className="relative mx-auto mt-10 h-[420px] sm:h-[520px] lg:h-[580px]">
-          <div className="absolute left-1/2 top-0 origin-top -translate-x-1/2 scale-[.68] sm:scale-[.82] lg:scale-[.8] [mask-image:linear-gradient(#000_62%,transparent)]">
-            <PhoneMockup />
+        <div className="relative mx-auto mt-9 h-[255px] overflow-hidden sm:h-[290px] lg:h-[310px]">
+          <div className="absolute left-1/2 top-0 origin-top -translate-x-1/2 scale-[.72] sm:scale-[.82] lg:scale-[.88] [mask-image:linear-gradient(#000_78%,transparent)]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={selected}
+                initial={{ opacity: 0.75, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0.75, y: -6 }}
+                transition={{ duration: 0.2, ease: EASE }}
+              >
+                <PhoneMockup variant="feature" feature={ORBIT_ITEMS[selected]?.screen} />
+              </motion.div>
+            </AnimatePresence>
           </div>
-          <div className="absolute right-[calc(50%+152px)] top-10 hidden flex-col items-end gap-5 lg:flex">
-            {LEFT.map(([l, c], i) => (
-              <div key={l} className="flex items-center" style={{ marginRight: OFFSET[i] }}>
-                <Chip label={l} color={c} i={i} dur={i * 0.4} />
-                <span className="h-px w-8 bg-linear-to-r from-white/10 to-white/30" />
+          <div className="absolute right-[calc(50%+167px)] top-3 hidden flex-col items-end gap-3 lg:flex">
+            {LEFT.map((label, i) => (
+              <div key={label} className="flex items-center" style={{ marginRight: OFFSET[i] }}>
+                <Chip
+                  label={label}
+                  color={ORBIT_ITEMS[label].color}
+                  active={selected === label}
+                  onSelect={() => setSelected(label)}
+                  i={i}
+                  dur={i * 0.4}
+                />
+                <span className="h-px w-5 bg-linear-to-r from-white/10 to-white/30 xl:w-8" />
               </div>
             ))}
           </div>
-          <div className="absolute left-[calc(50%+152px)] top-10 hidden flex-col items-start gap-5 lg:flex">
-            {RIGHT.map(([l, c], i) => (
-              <div key={l} className="flex flex-row-reverse items-center" style={{ marginLeft: OFFSET[i] }}>
-                <Chip label={l} color={c} i={i} dur={i * 0.4} />
-                <span className="h-px w-8 bg-linear-to-l from-white/10 to-white/30" />
+          <div className="absolute left-[calc(50%+167px)] top-3 hidden flex-col items-start gap-3 lg:flex">
+            {RIGHT.map((label, i) => (
+              <div key={label} className="flex flex-row-reverse items-center" style={{ marginLeft: OFFSET[i] }}>
+                <Chip
+                  label={label}
+                  color={ORBIT_ITEMS[label].color}
+                  active={selected === label}
+                  onSelect={() => setSelected(label)}
+                  i={i}
+                  dur={i * 0.4}
+                />
+                <span className="h-px w-5 bg-linear-to-l from-white/10 to-white/30 xl:w-8" />
               </div>
             ))}
           </div>

@@ -10,13 +10,14 @@
     "https://odiaui.xyz/r/hero-fintech.json",
     "https://odiaui.xyz/r/features-fintech.json",
     "https://odiaui.xyz/r/pricing-fintech.json",
+    "https://odiaui.xyz/r/faq-fintech.json",
     "https://odiaui.xyz/r/cta-fintech.json",
     "https://odiaui.xyz/r/footer-fintech.json"
   ],
   "files": [
     {
       "path": "registry/odiaui/templates/fintech-landing/page.tsx",
-      "content": "\"use client\";\n\nimport { SiteHeader } from \"../../blocks/hero-fintech/site-header\";\nimport { Hero } from \"../../blocks/hero-fintech/hero\";\nimport { LogoSlider } from \"../../blocks/hero-fintech/logo-slider\";\nimport { Features, FeatureOrbit } from \"../../blocks/features-fintech/features\";\nimport { Pricing } from \"../../blocks/pricing-fintech/pricing\";\nimport { Cta } from \"../../blocks/cta-fintech/cta\";\nimport { Footer } from \"../../blocks/footer-fintech/footer\";\n\nconst TEMPLATE_LINKS = [\n  { label: \"Features\", href: \"#features\" },\n  { label: \"One App\", href: \"#how\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n  { label: \"Contact\", href: \"#contact\" },\n];\n\nexport function FintechLandingTemplate() {\n  return (\n    <div className=\"min-h-dvh bg-white text-neutral-950\">\n      <SiteHeader links={TEMPLATE_LINKS} />\n      <main>\n        <Hero />\n        <LogoSlider />\n        <Features />\n        <FeatureOrbit />\n        <Pricing />\n        <Cta />\n      </main>\n      <Footer />\n    </div>\n  );\n}\n",
+      "content": "\"use client\";\n\nimport { MotionConfig } from \"motion/react\";\nimport { SiteHeader } from \"../../blocks/hero-fintech/site-header\";\nimport { Hero } from \"../../blocks/hero-fintech/hero\";\nimport { LogoSlider } from \"../../blocks/hero-fintech/logo-slider\";\nimport { Features, FeatureOrbit } from \"../../blocks/features-fintech/features\";\nimport { Pricing } from \"../../blocks/pricing-fintech/pricing\";\nimport { Faq } from \"../../blocks/faq-fintech/faq\";\nimport { Cta } from \"../../blocks/cta-fintech/cta\";\nimport { Footer } from \"../../blocks/footer-fintech/footer\";\n\nconst TEMPLATE_LINKS = [\n  { label: \"Features\", href: \"#features\" },\n  { label: \"One App\", href: \"#how\" },\n  { label: \"Pricing\", href: \"#pricing\" },\n  { label: \"FAQ\", href: \"#faq\" },\n  { label: \"Contact\", href: \"#contact\" },\n];\n\nexport function FintechLandingTemplate() {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <div className=\"min-h-dvh scroll-smooth bg-white text-neutral-950\">\n        <SiteHeader links={TEMPLATE_LINKS} ctaHref=\"#contact\" />\n        <main>\n          <Hero />\n          <LogoSlider />\n          <Features />\n          <FeatureOrbit />\n          <Pricing ctaHref=\"#contact\" />\n          <Faq />\n          <Cta />\n        </main>\n        <Footer />\n      </div>\n    </MotionConfig>\n  );\n}\n",
       "type": "registry:component",
       "target": "components/templates/fintech-landing/page.tsx"
     }

@@ -90,17 +90,16 @@ export function Pricing({
   title = "Simple pricing that grows with you",
   description = "No hidden fees. Switch plans or cancel any time.",
   plans = PLANS,
-}: { eyebrow?: string; title?: string; description?: string; plans?: Plan[] }) {
+  ctaHref = "#contact",
+}: { eyebrow?: string; title?: string; description?: string; plans?: Plan[]; ctaHref?: string }) {
   const [yearly, setYearly] = useState(true);
 
   return (
     <section id="pricing" className="scroll-mt-24 bg-white px-5 py-20 text-neutral-950 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="text-center">
-          <span className="inline-flex items-center rounded-full border border-black/10 bg-[#eef3e2]/70 px-3 py-1 text-xs font-medium uppercase tracking-wide text-[#27401f]">
-            {eyebrow}
-          </span>
-          <h2 className="mx-auto mb-3 mt-4 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">{eyebrow}</p>
+          <h2 className="mx-auto mb-3 mt-3 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
             {title}
           </h2>
           <p className="text-base text-neutral-600 sm:text-lg">{description}</p>
@@ -198,7 +197,7 @@ export function Pricing({
                       </ul>
 
                       <div className="mt-auto pt-8">
-                        <PillButton tone={dark ? "light" : "dark"} className="flex w-full">
+                        <PillButton href={ctaHref} tone={dark ? "light" : "dark"} className="flex w-full">
                           {p.cta}
                         </PillButton>
                       </div>
@@ -209,6 +208,10 @@ export function Pricing({
             );
           })}
         </div>
+
+        <p className="mt-10 text-center text-xs text-neutral-500 sm:text-sm">
+          All plans include 256-bit encryption, RBI-compliant payment rails, and automated GST &amp; TDS exports.
+        </p>
       </div>
     </section>
   );

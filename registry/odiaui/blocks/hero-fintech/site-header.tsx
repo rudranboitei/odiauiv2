@@ -27,7 +27,15 @@ const item: Variants = {
   exit: { opacity: 0, y: -8, transition: { duration: 0.15 } },
 };
 
-export function SiteHeader({ links = NAV_LINKS, cta = "Get Started" }: { links?: typeof NAV_LINKS; cta?: string }) {
+export function SiteHeader({
+  links = NAV_LINKS,
+  cta = "Get Started",
+  ctaHref = "#",
+}: {
+  links?: typeof NAV_LINKS;
+  cta?: string;
+  ctaHref?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -61,7 +69,7 @@ export function SiteHeader({ links = NAV_LINKS, cta = "Get Started" }: { links?:
         aria-hidden
         className={`absolute inset-0 -z-10 border-b border-black/5 bg-white/80 backdrop-blur-xl transition-opacity duration-300 ${scrolled && !open ? "opacity-100" : "opacity-0"}`}
       />
-      <nav className="relative z-50 mx-auto flex h-[72px] max-w-7xl items-center justify-between px-5 md:h-[88px]">
+      <nav className="relative z-50 mx-auto flex h-[72px] max-w-[1200px] items-center justify-between px-5 md:h-[88px]">
         <a href="#" aria-label="Home" onClick={() => setOpen(false)}>
           <Logo />
         </a>
@@ -77,7 +85,7 @@ export function SiteHeader({ links = NAV_LINKS, cta = "Get Started" }: { links?:
         </ul>
 
         <div className="hidden md:block">
-          <PillButton>{cta}</PillButton>
+          <PillButton href={ctaHref}>{cta}</PillButton>
         </div>
 
         <button
@@ -118,7 +126,7 @@ export function SiteHeader({ links = NAV_LINKS, cta = "Get Started" }: { links?:
               ))}
             </ul>
             <motion.div variants={item} className="mx-auto mt-auto w-full max-w-md pt-8">
-              <PillButton className="flex w-full" onClick={() => setOpen(false)}>
+              <PillButton href={ctaHref} className="flex w-full" onClick={() => setOpen(false)}>
                 {cta}
               </PillButton>
             </motion.div>

@@ -374,24 +374,23 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
                 className="text-[40px] leading-none font-extrabold tracking-[-1.5px] text-[#d7ea3b] [text-shadow:0_1px_0_#6d7a10]"
                 style={{ fontFamily: '"Trebuchet MS","Segoe UI",system-ui,sans-serif' }}
               >
-                billo
+                odiaui
               </div>
               <div className="mt-1.5 text-base text-[#d3d9d8]">Mobile Printer</div>
             </div>
 
             <div className="flex items-center gap-4 rounded-[30px] border border-[#3a4241] bg-[linear-gradient(#171c1b,#0f1312)] px-[18px] py-3 shadow-[inset_0_2px_8px_#000,0_1px_0_rgba(255,255,255,.07)]">
-              {/* POWER = TEAR OFF */}
               <button
                 type="button"
-                aria-label="Power — tear off paper"
-                title="Tear off"
-                aria-disabled={!canTear}
-                data-down={down === "power" || undefined}
-                onClick={power}
-                className={ring + " " + (canTear ? "cursor-pointer " + ringPress : "cursor-default")}
+                aria-label="Feed paper"
+                data-down={down === "feed" || undefined}
+                onClick={feed}
+                className={ring + " cursor-pointer " + ringPress}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                  <path d="M12 3v8M6.4 6.8a8 8 0 1 0 11.2 0" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="9" cy="12" r="5" />
+                  <circle cx="9" cy="12" r="1.6" />
+                  <path d="M14 12h7M14 7h6" />
                 </svg>
               </button>
 
@@ -411,17 +410,19 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
                 />
               </div>
 
+              {/* TEAR OFF */}
               <button
                 type="button"
-                aria-label="Feed paper"
-                data-down={down === "feed" || undefined}
-                onClick={feed}
-                className={ring + " cursor-pointer " + ringPress}
+                aria-label="Tear off paper"
+                title="Tear off"
+                aria-disabled={!canTear}
+                data-down={down === "power" || undefined}
+                onClick={power}
+                className={ring + " " + (canTear ? "cursor-pointer " + ringPress : "cursor-default")}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <circle cx="9" cy="12" r="5" />
-                  <circle cx="9" cy="12" r="1.6" />
-                  <path d="M14 12h7M14 7h6" />
+                  <path d="M6 3h12v17l-3-2-3 2-3-2-3 2z" />
+                  <path d="M9 8h6M9 12h4" />
                 </svg>
               </button>
             </div>
@@ -471,7 +472,7 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
             className="invisible absolute bottom-full left-1/2 -ml-[140px] w-[280px] cursor-grab px-5 pt-14 pb-4 text-[11.5px]/[17px] text-[#1b1d1a] shadow-[0_0_24px_rgba(0,0,0,.4)] outline-none will-change-transform active:cursor-grabbing focus-visible:shadow-[0_0_0_2px_#8f6bff]"
           >
             <div className="text-center text-base/6 tracking-[1px]"><b>STUDIO LUMEN</b></div>
-            <div className={sm}>Plot No. 123, Bhubaneswar</div>
+            <div className={sm}>12 Sample Street, Your City</div>
             <div className={sm}>GSTIN 21ABCDE1234F1Z5 · 98765 43210</div>
             <div className={rule} />
             <div className="text-center"><b>TAX INVOICE</b></div>

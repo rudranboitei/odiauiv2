@@ -192,6 +192,90 @@
       ]
     },
     {
+      "name": "splitly-how-it-works",
+      "type": "registry:block",
+      "title": "Splitly How It Works",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-how-it-works/splitly-how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-how-it-works/splitly-how-it-works.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-inside-app",
+      "type": "registry:block",
+      "title": "Splitly Inside App",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-inside-app/splitly-inside-app.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-inside-app/splitly-inside-app.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-faq",
+      "type": "registry:block",
+      "title": "Splitly FAQ",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-faq/splitly-faq.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-faq/splitly-faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-features",
+      "type": "registry:block",
+      "title": "Splitly Features",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-features/splitly-features.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-features/splitly-features.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-footer",
+      "type": "registry:block",
+      "title": "Splitly Footer",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/splitly-footer/splitly-footer.tsx",
+          "type": "registry:component",
+          "target": "components/splitly-footer/splitly-footer.tsx"
+        }
+      ]
+    },
+    {
       "name": "features-fintech",
       "type": "registry:block",
       "title": "Features Fintech",
@@ -304,6 +388,32 @@
           "path": "registry/odiaui/templates/fintech-landing/page.tsx",
           "type": "registry:component",
           "target": "components/templates/fintech-landing/page.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-landing",
+      "type": "registry:block",
+      "title": "Splitly Landing",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-hero.json",
+        "https://odiaui.xyz/r/splitly-how-it-works.json",
+        "https://odiaui.xyz/r/splitly-features.json",
+        "https://odiaui.xyz/r/splitly-inside-app.json",
+        "https://odiaui.xyz/r/splitly-faq.json",
+        "https://odiaui.xyz/r/splitly-footer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/templates/splitly-landing/page.tsx",
+          "type": "registry:component",
+          "target": "components/templates/splitly-landing/page.tsx"
         }
       ]
     }

@@ -21,6 +21,8 @@ import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
+import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
+import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
 import { SplitlyHeroDemo } from "@/components/demos/splitly-hero-demo";
 import { SplitlyHowItWorksDemo } from "@/components/demos/splitly-how-it-works-demo";
@@ -148,6 +150,58 @@ export const items: Item[] = [
       { name: "deletedLabel", type: "string", default: '"Deleted"', desc: "Label shown after success." },
       { name: "undoLabel", type: "string", default: '"Undo"', desc: "Undo button label." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "confetti-button",
+    title: "Confetti Button",
+    category: "component",
+    source: "components/confetti-button.tsx",
+    tags: ["Component", "Button"],
+    text: "A button with four confetti effects: fullscreen, burst, cannons and rain. Confetti is drawn on a temporary canvas and respects reduced-motion preferences.",
+    deps: "@radix-ui/react-slot class-variance-authority clsx tailwind-merge",
+    target: "components/ui/confetti-button.tsx",
+    usage: `import { ConfettiButton } from "@/components/ui/confetti-button"
+
+<ConfettiButton>Celebrate</ConfettiButton>
+
+<ConfettiButton effect="burst" variant="secondary">Like</ConfettiButton>
+<ConfettiButton effect="cannons" size="lg">Order placed</ConfettiButton>
+<ConfettiButton effect="rain" variant="secondary">Welcome</ConfettiButton>
+
+<ConfettiButton confetti={{ count: 320, colors: ["#f59e0b", "#fbbf24", "#fb923c"] }}>
+  Odia gold
+</ConfettiButton>`,
+    preview: <ConfettiButtonDemo />,
+    props: [
+      { name: "effect", type: '"fullscreen" | "burst" | "cannons" | "rain"', default: '"fullscreen"', desc: "Which confetti pattern to fire on click." },
+      { name: "confetti", type: "{ count?: number; spread?: number; gravity?: number; colors?: string[] }", default: "—", desc: "Override particle count, spread, gravity, or colors." },
+      { name: "variant", type: '"default" | "secondary" | "ghost" | "destructive"', default: '"default"', desc: "Button variant (inherited from Button)." },
+      { name: "size", type: '"sm" | "default" | "lg" | "icon"', default: '"default"', desc: "Button size (inherited from Button)." },
+      { name: "onClick", type: "React.MouseEventHandler<HTMLButtonElement>", default: "—", desc: "Your click handler; confetti fires after it runs." },
+    ],
+  },
+  {
+    slug: "invoice-printer",
+    title: "Invoice Printer",
+    category: "component",
+    source: "components/invoice-printer.tsx",
+    tags: ["Component", "Invoice", "Printer"],
+    text: "An interactive thermal printer that prints a receipt-style invoice with a QR code, editable line items, and tear-off animations.",
+    deps: "motion qrcode-generator",
+    target: "components/ui/invoice-printer.tsx",
+    usage: `import { useRef } from "react"
+import InvoicePrinter, { type InvoicePrinterHandle } from "@/components/ui/invoice-printer"
+
+const ref = useRef<InvoicePrinterHandle>(null)
+
+<InvoicePrinter ref={ref} />
+
+<button onClick={() => ref.current?.print()}>Print invoice</button>
+<button onClick={() => ref.current?.tear()}>Tear off</button>`,
+    preview: <InvoicePrinterDemo />,
+    props: [
+      { name: "ref", type: "Ref<InvoicePrinterHandle>", default: "—", desc: "Optional handle exposing print() to print an invoice and tear() to tear the paper off." },
     ],
   },
   {

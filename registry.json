@@ -80,6 +80,39 @@
       ]
     },
     {
+      "name": "confetti-button",
+      "type": "registry:ui",
+      "title": "Confetti Button",
+      "author": "@rudranboitei",
+      "description": "A button with four confetti effects: fullscreen, burst, cannons and rain.",
+      "registryDependencies": [
+        "https://odiaui.xyz/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/confetti-button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "invoice-printer",
+      "type": "registry:ui",
+      "title": "Invoice Printer",
+      "author": "@rudranboitei",
+      "description": "An interactive thermal printer that prints a receipt-style invoice with a QR code, editable line items, and tear-off animations.",
+      "dependencies": [
+        "motion",
+        "qrcode-generator"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/invoice-printer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rounded-carousel",
       "type": "registry:block",
       "title": "Rounded Carousel",

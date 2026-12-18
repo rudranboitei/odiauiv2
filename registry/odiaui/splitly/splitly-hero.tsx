@@ -8,23 +8,39 @@ import {
   type ReactNode,
 } from "react";
 import {
+  AnimatePresence,
   MotionConfig,
   animate,
   motion,
+  useInView,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
+  useScroll,
   useTransform,
   type MotionValue,
 } from "motion/react";
 import { FaApple, FaGooglePlay, FaSuitcase } from "react-icons/fa";
+import { cssArt, duo } from "./splitly-art";
+import {
+  ClipIn,
+  EASE,
+  Mask,
+  RevealText,
+  usePageReady,
+} from "./splitly-motion";
+import { TransitionLink } from "./splitly-transition";
 
 /* -------------------------------------------------------------------------- */
 /* Types                                                                      */
 /* -------------------------------------------------------------------------- */
 
+export type SplitlyNavLink = { label: string; href: string };
+
 export type SplitlyHeroProps = {
   brand?: string;
-  links?: string[];
+  /** Plain strings become "#slug" anchors. Objects take any href. */
+  links?: (string | SplitlyNavLink)[];
   iosHref?: string;
   androidHref?: string;
   iosIcon?: ReactNode;
@@ -32,8 +48,21 @@ export type SplitlyHeroProps = {
   className?: string;
 };
 
+const DEFAULT_LINKS: SplitlyNavLink[] = [
+  { label: "Features", href: "#features" },
+  { label: "How it works", href: "#how-it-works" },
+  { label: "The app", href: "#app" },
+  { label: "FAQs", href: "#faq" },
+  { label: "About", href: "/about" },
+];
+
+const toLink = (link: string | SplitlyNavLink): SplitlyNavLink =>
+  typeof link === "string"
+    ? { label: link, href: `#${link.toLowerCase().replace(/\s+/g, "-")}` }
+    : link;
+
 /* -------------------------------------------------------------------------- */
-/* Design constants                                                           */
+/* Design constants (the phone + orbit stage is a fixed canvas, scaled)       */
 /* -------------------------------------------------------------------------- */
 
 const STAGE_W = 1032;
@@ -56,8 +85,8 @@ const SLICES = 12;
 const SLICE_W = CARD_W / SLICES;
 const PERSPECTIVE = 2500;
 
-const face = (from: string, to: string) =>
-  `radial-gradient(circle at 35% 40%, #e7bc96 0 16%, transparent 18%), radial-gradient(circle at 68% 45%, #d9a47a 0 16%, transparent 18%), linear-gradient(135deg, ${from}, ${to})`;
+/** Flat placeholder portrait: background tone + shoulder tone (no gradients). */
+const face = (bg: string, shade: string) => cssArt(duo(bg, shade));
 
 type GroupCard = {
   title: string;
@@ -148,15 +177,6 @@ const CARDS: GroupCard[] = [
   },
 ];
 
-const rise = (delay: number) => ({
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  transition: {
-    duration: 0.8,
-    delay,
-    ease: [0.2, 0.7, 0.2, 1] as const,
-  },
-});
 
 /* -------------------------------------------------------------------------- */
 /* Main component                                                             */
@@ -164,24 +184,29 @@ const rise = (delay: number) => ({
 
 export function SplitlyHero({
   brand = "Splitly",
-  links = ["About", "PRO", "Tools", "Blog", "FAQs"],
+  links = DEFAULT_LINKS,
   iosHref = "#",
   androidHref = "#",
   iosIcon = <FaApple />,
   androidIcon = <FaGooglePlay />,
   className = "",
 }: SplitlyHeroProps) {
+  const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
 
   const [scale, setScale] = useState(1);
   const [measured, setMeasured] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
+  const ready = usePageReady();
 
-  const uid = useId().replace(/:/g, "");
-  const logoGradientId = `${uid}-logo-gradient`;
+  /* the phone sinks slightly slower than the page scrolls */
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start start", "end start"],
+  });
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, 56]);
 
   /* ---------------------------------------------------------------------- */
-  /* Parent-based responsive scaling                                       */
+  /* Parent-based responsive scaling                                        */
   /* ---------------------------------------------------------------------- */
 
   useEffect(() => {
@@ -190,20 +215,14 @@ export function SplitlyHero({
 
     const update = (width: number) => {
       if (!width) return;
-
-      // Scale against the actual design width, not an arbitrary breakpoint.
-      const nextScale = Math.min(1, width / STAGE_W);
-
-      setScale(nextScale);
+      setScale(Math.min(1, width / STAGE_W));
       setMeasured(true);
     };
 
     const observer = new ResizeObserver(([entry]) => {
       update(entry.contentRect.width);
     });
-
     observer.observe(element);
-
     update(element.getBoundingClientRect().width);
 
     return () => observer.disconnect();
@@ -212,225 +231,73 @@ export function SplitlyHero({
   const stageHeight = STAGE_H * scale;
 
   const stores = [
-    {
-      small: "Download on the",
-      label: "App Store",
-      href: iosHref,
-      icon: iosIcon,
-    },
-    {
-      small: "Get it on",
-      label: "Google Play",
-      href: androidHref,
-      icon: androidIcon,
-    },
+    { small: "Download on the", label: "App Store", href: iosHref, icon: iosIcon },
+    { small: "Get it on", label: "Google Play", href: androidHref, icon: androidIcon },
   ];
-
-  /* ---------------------------------------------------------------------- */
-  /* Render                                                                 */
-  /* ---------------------------------------------------------------------- */
 
   return (
     <MotionConfig reducedMotion="user">
       <section
+        ref={sectionRef}
         className={[
-          "relative isolate flex w-full min-w-0 flex-col items-center",
-          "overflow-x-clip bg-[#ebebe6] text-[#121211]",
-          "font-sans antialiased",
+          "relative flex w-full min-w-0 flex-col items-center",
+          "overflow-x-clip bg-paper pt-24 text-ink antialiased md:pt-28",
           className,
         ].join(" ")}
       >
-        {/* NAVIGATION */}
-
-        <nav className="sticky top-3 z-40 mx-auto mt-3 flex h-12 w-[calc(100%-24px)] max-w-[920px] items-center justify-between rounded-full bg-white pl-5 pr-3 shadow-[0_2px_14px_rgba(0,0,0,0.06)] sm:h-[52px] sm:pl-6 sm:pr-4 md:top-5 md:mt-5 md:h-[60px] md:pl-7 md:pr-2.5">
-          {/* BRAND */}
-
-          <a
-            href="#"
-            className="flex shrink-0 items-center gap-2 text-xl font-medium tracking-tight sm:text-[22px] md:gap-2.5 md:text-[23px]"
-          >
-            <svg viewBox="0 0 22 22" className="size-7 md:size-[34px]">
-              <defs>
-                <linearGradient
-                  id={logoGradientId}
-                  x1="0"
-                  y1="0"
-                  x2="1"
-                  y2="1"
-                >
-                  <stop offset="0" stopColor="#eeae8d" />
-                  <stop offset="1" stopColor="#c4623f" />
-                </linearGradient>
-              </defs>
-
-              <rect
-                width="22"
-                height="22"
-                rx="6"
-                fill={`url(#${logoGradientId})`}
-              />
-
-              <path
-                d="M11 4.5a6.5 6.5 0 1 0 0 13z"
-                fill="#fff"
-              />
-
-              <path
-                d="M11 4.5a6.5 6.5 0 0 1 0 13z"
-                fill="#fff"
-                opacity=".45"
-              />
-            </svg>
-
-            <span>
-              {brand}
-              <sup className="ml-0.5 align-super text-[9px]">®</sup>
-            </span>
-          </a>
-
-          {/* DESKTOP LINKS */}
-
-          <div className="hidden items-center gap-5 md:flex lg:gap-7">
-            <ul className="flex items-center gap-6 text-[15px] font-medium text-[#333] lg:gap-7 lg:text-base">
-              {links.map((link) => (
-                <li key={link}>
-                  <a
-                    href="#"
-                    className="transition-colors hover:text-black/55"
-                  >
-                    {link}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            <LanguageSelector />
-
-            <a
-              href="#download"
-              className="flex h-11 items-center rounded-full bg-[#111] px-6 text-sm font-semibold text-white transition-colors hover:bg-black/75 lg:text-base"
-            >
-              Download
-            </a>
-          </div>
-
-          {/* MOBILE CONTROLS */}
-
-          <div className="flex items-center gap-2 md:hidden">
-            <LanguageSelector />
-
-            <button
-              type="button"
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-              onClick={() => setMenuOpen((open) => !open)}
-              className="grid size-9 place-items-center rounded-full transition-colors hover:bg-black/5"
-            >
-              <span className="flex w-5 flex-col gap-[5px]">
-                <i
-                  className={`h-0.5 w-full rounded-full bg-[#222] transition-transform ${menuOpen ? "translate-y-[3.5px] rotate-45" : ""
-                    }`}
-                />
-                <i
-                  className={`h-0.5 w-full rounded-full bg-[#222] transition-transform ${menuOpen ? "-translate-y-[3.5px] -rotate-45" : ""
-                    }`}
-                />
-              </span>
-            </button>
-          </div>
-
-          {/* MOBILE DROPDOWN */}
-
-          {menuOpen && (
-            <div className="absolute left-0 right-0 top-[calc(100%+10px)] rounded-2xl border border-black/5 bg-white p-3 shadow-lg md:hidden">
-              <div className="flex flex-col">
-                {links.map((link) => (
-                  <a
-                    key={link}
-                    href="#"
-                    onClick={() => setMenuOpen(false)}
-                    className="rounded-xl px-4 py-3 text-sm font-medium text-[#333] transition-colors hover:bg-[#f4f3f0]"
-                  >
-                    {link}
-                  </a>
-                ))}
-
-                <a
-                  href="#download"
-                  onClick={() => setMenuOpen(false)}
-                  className="mt-2 flex h-11 items-center justify-center rounded-full bg-[#111] text-sm font-semibold text-white"
-                >
-                  Download
-                </a>
-              </div>
-            </div>
-          )}
-        </nav>
+        <SplitlyNav brand={brand} links={links.map(toLink)} />
 
         {/* HERO CONTENT */}
 
-        <div className="flex w-full min-w-0 flex-col items-center px-4 text-center sm:px-6">
-          <motion.h1
-            {...rise(0)}
-            className="mt-8 max-w-[700px] text-balance text-[32px] font-normal leading-[1.06] tracking-[-0.04em] sm:mt-10 sm:text-[40px] md:mt-14 md:text-[48px] lg:text-[56px]"
+        <div className="page-container flex flex-col items-center text-center">
+          <RevealText
+            as="h1"
+            delay={0.1}
+            className="type-display mt-6 max-w-[19ch] md:mt-10"
           >
-            {brand}: settle up with friends, trips and roommates.
-          </motion.h1>
+            {`${brand}: settle up with friends, trips and roommates.`}
+          </RevealText>
 
-          <motion.p
-            {...rise(0.1)}
-            className="mt-5 max-w-[580px] text-pretty text-sm leading-[1.45] text-[#666665] sm:mt-6 sm:text-[15px] md:text-[17px] lg:text-lg"
-          >
-            Log who paid, see who owes and settle up in a tap. Made
-            for flatmates, weekend trips, couples and every group in
-            between.
-          </motion.p>
+          <Mask delay={0.35} className="mt-6 max-w-[34rem]">
+            <p className="type-lead text-sub">
+              Log who paid, see who owes and settle up in a tap. Made for
+              flatmates, weekend trips, couples and every group in between.
+            </p>
+          </Mask>
 
-          {/* STORE BUTTONS */}
-
-          <motion.div
-            {...rise(0.2)}
-            id="download"
-            className="mt-7 flex flex-wrap justify-center gap-2.5 sm:mt-8 md:mt-9 md:gap-3"
-          >
-            {stores.map((store) => (
-              <motion.a
-                key={store.label}
-                href={store.href}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="flex h-[48px] items-center gap-2.5 rounded-full bg-black px-4 text-white sm:h-[52px] sm:px-5 md:h-[56px] md:gap-3 md:px-6"
-              >
-                <span className="text-[20px] [&>svg]:size-[1em] md:text-[26px]">
-                  {store.icon}
-                </span>
-
-                <span className="flex flex-col text-left">
-                  <small className="text-[9.5px] leading-none opacity-90 md:text-[11px]">
-                    {store.small}
-                  </small>
-
-                  <b className="mt-[3px] text-[15px] font-semibold leading-none md:mt-1 md:text-[19px]">
-                    {store.label}
-                  </b>
-                </span>
-              </motion.a>
-            ))}
-          </motion.div>
+          <Mask delay={0.5} className="mt-8 md:mt-10">
+            <div id="download" className="flex flex-wrap justify-center gap-3">
+              {stores.map((store) => (
+                <motion.a
+                  key={store.label}
+                  href={store.href}
+                  whileTap={{ scale: 0.97 }}
+                  transition={{ duration: 0.15, ease: EASE.out }}
+                  className="flex h-14 items-center gap-3 rounded-full bg-ink px-6 text-white transition-colors duration-200 hover:bg-accent"
+                >
+                  <span className="text-[1.625rem] [&>svg]:size-[1em]" aria-hidden>
+                    {store.icon}
+                  </span>
+                  <span className="flex flex-col text-left">
+                    <small className="type-micro opacity-80">{store.small}</small>
+                    <b className="mt-1 text-[1.1875rem] font-semibold leading-none tracking-[-0.01em]">
+                      {store.label}
+                    </b>
+                  </span>
+                </motion.a>
+              ))}
+            </div>
+          </Mask>
         </div>
 
         {/* PHONE AND ORBIT STAGE */}
 
         <div
           ref={stageRef}
-          className="relative mt-9 w-full min-w-0 overflow-hidden sm:mt-10 md:mt-14"
-          style={{
-            height: measured ? stageHeight : 0,
-          }}
+          className="relative mt-12 w-full min-w-0 overflow-hidden md:mt-16"
+          style={{ height: measured ? stageHeight : 0 }}
           aria-hidden="true"
         >
-          {/* Fixed design canvas, scaled to its parent */}
-
           <div
             className="absolute left-1/2 top-0 origin-top"
             style={{
@@ -441,35 +308,22 @@ export function SplitlyHero({
               visibility: measured ? "visible" : "hidden",
             }}
           >
-            <motion.div
-              initial={{ opacity: 0, y: 80 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 1,
-                delay: 0.35,
-                ease: [0.2, 0.7, 0.2, 1],
-              }}
-              className="absolute inset-0"
-            >
-              <Phone />
-              <Orbit />
+            <motion.div style={{ y: stageY }} className="absolute inset-0">
+              <ClipIn delay={0.55} duration={1.3} wrapperClassName="absolute inset-0" className="absolute inset-0">
+                <Phone />
+                <Orbit />
 
-              {/* TRIP BADGE */}
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{
-                  type: "spring",
-                  stiffness: 260,
-                  damping: 16,
-                  delay: 1.2,
-                }}
-                className="absolute left-[449px] top-[961px] flex h-[54px] w-[134px] items-center justify-center gap-2 rounded-full bg-gradient-to-b from-[#ff8c5e] to-[#ef6a45] text-2xl font-semibold text-white shadow-[0_12px_28px_rgba(239,106,69,0.4)]"
-              >
-                <FaSuitcase className="size-5" />
-                Trip
-              </motion.div>
+                {/* TRIP BADGE */}
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.7 }}
+                  animate={ready ? { opacity: 1, scale: 1 } : undefined}
+                  transition={{ duration: 0.6, delay: 1.7, ease: EASE.out }}
+                  className="absolute left-[449px] top-[961px] flex h-[54px] w-[134px] items-center justify-center gap-2 rounded-full bg-accent-bright text-2xl font-semibold text-white"
+                >
+                  <FaSuitcase className="size-5" />
+                  Trip
+                </motion.div>
+              </ClipIn>
             </motion.div>
           </div>
         </div>
@@ -481,17 +335,173 @@ export function SplitlyHero({
 export default SplitlyHero;
 
 /* -------------------------------------------------------------------------- */
-/* LANGUAGE SELECTOR                                                          */
+/* NAVIGATION                                                                 */
 /* -------------------------------------------------------------------------- */
 
-function LanguageSelector() {
+export function SplitlyNav({
+  brand = "Splitly",
+  links = DEFAULT_LINKS,
+}: {
+  brand?: string;
+  links?: SplitlyNavLink[];
+}) {
+  const uid = useId();
+  const ready = usePageReady();
+  const { scrollY } = useScroll();
+
+  const [hidden, setHidden] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hover, setHover] = useState<number | null>(null);
+
+  /* hides while you read down, comes back the moment you scroll up */
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const prev = scrollY.getPrevious() ?? 0;
+    if (y < 120 || y < prev - 2) setHidden(false);
+    else if (y > prev + 2) {
+      setHidden(true);
+      setMenuOpen(false);
+    }
+  });
+
+  return (
+    <motion.header
+      initial={{ y: "-170%" }}
+      animate={{ y: ready && !hidden ? "0%" : "-170%" }}
+      transition={{ duration: 0.6, ease: EASE.out }}
+      className="fixed inset-x-0 top-3 z-50 px-3 md:top-5"
+    >
+      <nav
+        aria-label="Main"
+        className="relative mx-auto flex h-14 w-full max-w-[920px] items-center justify-between rounded-full bg-white pl-5 pr-2 shadow-[0_2px_14px_rgba(18,18,17,0.06)] md:h-16 md:pl-7 md:pr-2.5"
+      >
+        {/* BRAND */}
+
+        <TransitionLink
+          href="/"
+          className="flex shrink-0 items-center gap-2.5 rounded-md text-xl font-semibold tracking-[-0.03em]"
+        >
+          <svg viewBox="0 0 22 22" className="size-8" aria-hidden>
+            <rect width="22" height="22" rx="6" fill="#ef6a45" />
+            <path d="M11 4.5a6.5 6.5 0 1 0 0 13z" fill="#fff" />
+            <path d="M11 4.5a6.5 6.5 0 0 1 0 13z" fill="#fff" opacity=".45" />
+          </svg>
+          {brand}
+        </TransitionLink>
+
+        {/* DESKTOP LINKS: one pill glides between them */}
+
+        <ul
+          className="hidden items-center md:flex"
+          onMouseLeave={() => setHover(null)}
+        >
+          {links.map((link, i) => (
+            <li key={link.label}>
+              <TransitionLink
+                href={link.href}
+                onMouseEnter={() => setHover(i)}
+                onFocus={() => setHover(i)}
+                onBlur={() => setHover(null)}
+                className="type-label relative block rounded-full px-4 py-2.5 text-ink"
+              >
+                {hover === i && (
+                  <motion.span
+                    layoutId={`${uid}-pill`}
+                    aria-hidden
+                    className="absolute inset-0 rounded-full bg-black/[0.06]"
+                    transition={{ duration: 0.35, ease: EASE.out }}
+                  />
+                )}
+                <span className="relative">{link.label}</span>
+              </TransitionLink>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden items-center gap-2 md:flex">
+          <LanguageButton />
+          <TransitionLink
+            href="#download"
+            className="type-label flex h-11 items-center rounded-full bg-ink px-6 text-white transition-colors duration-200 hover:bg-accent"
+          >
+            Download
+          </TransitionLink>
+        </div>
+
+        {/* MOBILE CONTROLS */}
+
+        <div className="flex items-center gap-1 md:hidden">
+          <LanguageButton />
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls={`${uid}-menu`}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid size-11 place-items-center rounded-full transition-colors hover:bg-black/5"
+          >
+            <span className="relative block h-3 w-5">
+              <motion.i
+                className="absolute left-0 top-0 h-0.5 w-full rounded-full bg-ink"
+                animate={menuOpen ? { y: 5, rotate: 45 } : { y: 0, rotate: 0 }}
+                transition={{ duration: 0.3, ease: EASE.out }}
+              />
+              <motion.i
+                className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-ink"
+                animate={menuOpen ? { y: -5, rotate: -45 } : { y: 0, rotate: 0 }}
+                transition={{ duration: 0.3, ease: EASE.out }}
+              />
+            </span>
+          </button>
+        </div>
+
+        {/* MOBILE MENU */}
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.div
+              id={`${uid}-menu`}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.28, ease: EASE.out }}
+              className="absolute inset-x-0 top-[calc(100%+8px)] rounded-3xl bg-white p-2 shadow-[0_8px_30px_rgba(18,18,17,0.12)] md:hidden"
+            >
+              <ul className="flex flex-col">
+                {links.map((link) => (
+                  <li key={link.label}>
+                    <TransitionLink
+                      href={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="type-label block rounded-2xl px-4 py-3.5 transition-colors hover:bg-surface"
+                    >
+                      {link.label}
+                    </TransitionLink>
+                  </li>
+                ))}
+              </ul>
+              <TransitionLink
+                href="#download"
+                onClick={() => setMenuOpen(false)}
+                className="type-label mt-1 flex h-12 items-center justify-center rounded-full bg-ink text-white"
+              >
+                Download
+              </TransitionLink>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </nav>
+    </motion.header>
+  );
+}
+
+function LanguageButton() {
   return (
     <button
       type="button"
-      className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-black/10 px-2.5 text-xs font-semibold transition-colors hover:bg-black/5 md:h-[46px] md:gap-2 md:px-3 md:text-sm"
       aria-label="Select language"
+      className="type-label flex h-11 shrink-0 items-center gap-2 rounded-full border border-hairline px-3 transition-colors hover:bg-black/5"
     >
-      <Flag className="size-[22px] md:size-[26px]" />
+      <Flag className="size-6" />
       EN
     </button>
   );
@@ -503,7 +513,7 @@ function LanguageSelector() {
 
 function Phone() {
   return (
-    <div className="absolute inset-x-0 top-0 h-[1070px] [mask-image:linear-gradient(#000_86%,transparent)]">
+    <div className="absolute inset-x-0 top-0 h-[1070px]">
       {/* HARDWARE BUTTONS */}
 
       {[
@@ -651,7 +661,7 @@ function Phone() {
         <div className="absolute left-[25px] top-[563px] grid h-[65px] w-[545px] grid-cols-2 items-center rounded-full bg-[#e9e8e5] p-[5px] text-[19px] font-medium">
           <span className="flex h-full items-center justify-center gap-3 rounded-full bg-white shadow-[0_1px_3px_rgba(0,0,0,0.06)]">
             Open
-            <Badge className="bg-gradient-to-br from-[#f3a07f] to-[#ee6c46]">
+            <Badge className="bg-accent-bright">
               2
             </Badge>
           </span>
@@ -734,41 +744,29 @@ const wrapAngle = (angle: number) =>
 function Orbit() {
   const rotation = useMotionValue(0);
   const reduceMotion = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref);
+  const ready = usePageReady();
 
+  /* turns one card every few seconds, only while it is on screen */
   useEffect(() => {
-    if (reduceMotion) return;
+    if (reduceMotion || !inView || !ready) return;
 
-    let step = 0;
-    let controls: ReturnType<typeof animate> | undefined;
+    let step = Math.round(-rotation.get() / SPACING);
 
     const interval = window.setInterval(() => {
       step += 1;
-
-      controls?.stop();
-
-      controls = animate(
-        rotation,
-        -step * SPACING,
-        {
-          duration: 1.4,
-          ease: [0.65, 0, 0.35, 1],
-        },
-      );
+      animate(rotation, -step * SPACING, {
+        duration: 1.5,
+        ease: EASE.inOut,
+      });
     }, 3600);
 
-    return () => {
-      window.clearInterval(interval);
-      controls?.stop();
-    };
-  }, [reduceMotion, rotation]);
+    return () => window.clearInterval(interval);
+  }, [reduceMotion, inView, ready, rotation]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.9, delay: 0.8 }}
-      className="pointer-events-none absolute inset-0"
-    >
+    <div ref={ref} className="pointer-events-none absolute inset-0">
       <div
         className="absolute left-1/2 h-0 w-0"
         style={{
@@ -802,7 +800,7 @@ function Orbit() {
           )}
         </motion.div>
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -852,7 +850,7 @@ function Slice({
       </div>
 
       <motion.i
-        className="absolute inset-0 bg-[#ebebe6]"
+        className="absolute inset-0 bg-paper"
         style={{ opacity: shade }}
       />
     </div>

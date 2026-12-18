@@ -11,12 +11,14 @@ import {
   useReducedMotion,
 } from "motion/react";
 import { FaApple, FaGooglePlay } from "react-icons/fa";
+import { art } from "./splitly-art";
+import { ClipIn, EASE, Mask, RevealText } from "./splitly-motion";
 
 export type InsideAppProps = {
   brand?: string;
   iosHref?: string;
   androidHref?: string;
-  /** Demo photos, swap for your own PNGs */
+  /** Demo photos, swap for your own images */
   personA?: string;
   personB?: string;
   personC?: string;
@@ -25,35 +27,13 @@ export type InsideAppProps = {
 };
 
 /* ================================================================== */
-/* TOKENS: defined once, used everywhere                               */
+/* Tokens live in splitly.css (@theme): text-ink, text-sub, text-mute, */
+/* bg-surface, bg-surface-2, border-hairline, bg-accent, bg-accent-bright, */
+/* text-pos, text-neg. Page type roles: type-h2, type-lead, type-h3,   */
+/* type-small, type-micro.                                              */
 /* ================================================================== */
-/*
-  Colour (all neutrals share one warm hue; three text colours only)
-    --ink      primary text                       #121211  (17.9:1 on white)
-    --sub      secondary text                     #5f5f5c  ( 6.3:1)
-    --mute     tertiary text                      #6f6f6b  ( 5.1:1, 4.7:1 on --surface)
-    --surface  tinted panel / app background      #f6f5f2
-    --surface2 chips, tracks, dividers fill       #ebeae6
-    --line     hairlines                          rgba(60,45,30,.1)
-    --accent   filled buttons (white text 4.8:1)  #c9441d
-    --accent-line  decorative progress line       #ef6a45
-    --pos / --neg  status text (5.4:1 / 5.3:1)    #1f7a47 / #c4342f
 
-  Type: section roles (site) and one separate scale for the app mock-up.
-*/
-const TOKENS =
-  "[--ink:#121211] [--sub:#5f5f5c] [--mute:#6f6f6b] [--surface:#f6f5f2] [--surface2:#ebeae6] [--line:rgba(60,45,30,.1)] [--accent:#c9441d] [--accent-line:#ef6a45] [--pos:#1f7a47] [--neg:#c4342f]";
-
-/* Section type roles (4 sizes, 2 weights) */
-const T = {
-  h2: "text-[clamp(1.75rem,1.2rem+1.9vw,2.25rem)] font-normal leading-[1.1] tracking-[-.03em] text-balance text-(--ink)",
-  lead: "text-[1.0625rem] font-normal leading-[1.45] text-(--sub) text-pretty",
-  label: "text-[1.0625rem] font-medium leading-6",
-  small: "text-sm font-normal leading-[1.5] text-(--sub) text-pretty",
-  micro: "text-[11px] font-normal leading-none",
-} as const;
-
-/* App mock-up type scale (5 sizes, 3 weights: 400 / 500 / 600) */
+/* App mock-up type scale (separate from the page: it imitates the app UI) */
 const U = {
   xs: "text-[9px] leading-[1.3]",
   sm: "text-[10.5px] leading-[1.3]",
@@ -62,17 +42,13 @@ const U = {
   num: "text-[22px] leading-[1.1] tracking-[-.02em] tabular-nums",
 } as const;
 
-const EASE_OUT = [0.2, 0.7, 0.2, 1] as const;
+const EASE_OUT = EASE.out;
 const DURATION = 6; // seconds each tab stays active
-
-/* Eased scrim: many stops that follow an ease curve, never a 2-stop linear fade */
-const EASE = [0, 0.013, 0.049, 0.104, 0.175, 0.259, 0.352, 0.45, 0.55, 0.648, 0.741, 0.825, 0.896, 0.951, 0.987, 1];
-const scrim = (dir: "to top" | "to bottom", max: number) =>
-  `linear-gradient(${dir}, ${EASE.map((a, i) => `rgba(32,22,14,${(a * max).toFixed(3)}) ${((i / (EASE.length - 1)) * 100).toFixed(1)}%`).join(",")})`;
 
 /* Shadows are tinted with the warm neutral, never pure black */
 const SHADOW_SM = "shadow-[0_1px_2px_rgba(60,45,30,.06)]";
-const SHADOW_PHONE = "shadow-[0_0_0_1.5px_rgba(60,45,30,.35),0_2px_6px_rgba(60,45,30,.08),0_18px_40px_rgba(60,45,30,.1)]";
+const SHADOW_PHONE =
+  "shadow-[0_0_0_1.5px_rgba(60,45,30,.35),0_2px_6px_rgba(60,45,30,.08),0_18px_40px_rgba(60,45,30,.1)]";
 
 const ITEMS = [
   { id: "overview", label: "Overview", text: "See what you owe and what you are owed across every group, the moment you open the app." },
@@ -90,10 +66,10 @@ export default function SplitlyInsideApp({
   brand = "Splitly",
   iosHref = "#",
   androidHref = "#",
-  personA = "https://randomuser.me/api/portraits/women/65.jpg",
-  personB = "https://randomuser.me/api/portraits/men/32.jpg",
-  personC = "https://randomuser.me/api/portraits/women/12.jpg",
-  coverImage = "https://picsum.photos/seed/splitly-puri/640/420",
+  personA = art.personA,
+  personB = art.personB,
+  personC = art.personC,
+  coverImage = art.beach,
   className = "",
 }: InsideAppProps) {
   const uid = useId();
@@ -144,9 +120,10 @@ export default function SplitlyInsideApp({
 
   return (
     <MotionConfig reducedMotion="user">
-      <link rel="stylesheet" precedence="default" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" />
       <section
-        className={`w-full bg-white px-6 py-16 font-['Figtree',system-ui,sans-serif] text-(--ink) antialiased selection:bg-(--accent-line)/25 selection:text-(--ink) md:py-[104px] ${TOKENS} ${className}`}
+        id="app"
+        aria-labelledby={`${uid}-title`}
+        className={`section-y bg-paper text-ink antialiased ${className}`}
       >
         <div
           ref={gridRef}
@@ -154,88 +131,86 @@ export default function SplitlyInsideApp({
           onPointerLeave={() => setHovered(false)}
           onFocusCapture={() => setFocused(true)}
           onBlurCapture={() => setFocused(false)}
-          className="mx-auto grid w-full max-w-[804px] gap-10 md:grid-cols-[278px_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-[100px]"
+          className="page-container grid gap-12 md:grid-cols-[18rem_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-x-24"
         >
           {/* heading + stores */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.4, ease: EASE_OUT }}
-            className="min-w-0 md:col-start-1 md:row-start-1"
-          >
-            <h2 className={T.h2}>Inside the {brand} app.</h2>
-            <p className={`mt-3 ${T.lead}`}>
-              See how to log expenses, choose how to split them and track balances without doing the
-              math manually.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {stores.map((s) => (
-                <motion.a
-                  key={s.label}
-                  href={s.href}
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.97 }}
-                  transition={{ duration: 0.15, ease: EASE_OUT }}
-                  className="flex h-11 items-center gap-2.5 whitespace-nowrap rounded-full bg-(--ink) pl-4 pr-5 text-white outline-offset-2 transition-colors duration-150 hover:bg-[#2c2a26] focus-visible:outline-2 focus-visible:outline-(--ink)"
-                >
-                  <span className="text-[22px] [&>svg]:size-[1em]" aria-hidden>{s.icon}</span>
-                  <span className="flex flex-col text-left">
-                    <small className={`${T.micro} opacity-90`}>{s.small}</small>
-                    <b className="mt-[3px] text-[1.0625rem] font-semibold leading-none">{s.label}</b>
-                  </span>
-                </motion.a>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* phone panel (decorative, the accordion text carries the meaning) */}
-          <div
-            aria-hidden
-            className="relative h-[620px] min-w-0 overflow-hidden rounded-[40px] bg-(--surface) md:col-start-2 md:row-span-2 md:row-start-1 md:h-[666px]"
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.4, delay: 0.1, ease: EASE_OUT }}
-              className="absolute left-1/2 top-[66px] -ml-[128px]"
-            >
-              <Phone>
-                <AnimatePresence initial={false} mode="wait">
-                  <motion.div
-                    key={active}
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0, transition: { duration: 0.35, ease: EASE_OUT } }}
-                    exit={{ opacity: 0, transition: { duration: 0.15 } }}
-                    className="absolute inset-0"
+          <div className="min-w-0 md:col-start-1 md:row-start-1">
+            <RevealText as="h2" id={`${uid}-title`} className="type-h2">
+              {`Inside the ${brand} app.`}
+            </RevealText>
+            <Mask delay={0.2} className="mt-4">
+              <p className="type-lead text-sub">
+                See how to log expenses, choose how to split them and track balances without doing
+                the math manually.
+              </p>
+            </Mask>
+            <Mask delay={0.3} className="mt-7">
+              <div className="flex flex-wrap gap-2">
+                {stores.map((s) => (
+                  <motion.a
+                    key={s.label}
+                    href={s.href}
+                    whileTap={{ scale: 0.97 }}
+                    transition={{ duration: 0.15, ease: EASE_OUT }}
+                    className="flex h-12 items-center gap-2.5 whitespace-nowrap rounded-full bg-ink pl-4 pr-5 text-white transition-colors duration-200 hover:bg-accent"
                   >
-                    {screens[active]}
-                  </motion.div>
-                </AnimatePresence>
-              </Phone>
-            </motion.div>
+                    <span className="text-[1.375rem] [&>svg]:size-[1em]" aria-hidden>
+                      {s.icon}
+                    </span>
+                    <span className="flex flex-col text-left">
+                      <small className="type-micro opacity-80">{s.small}</small>
+                      <b className="mt-1 text-[1.0625rem] font-semibold leading-none tracking-[-0.01em]">
+                        {s.label}
+                      </b>
+                    </span>
+                  </motion.a>
+                ))}
+              </div>
+            </Mask>
           </div>
 
-          {/* accordion */}
+          {/* phone panel (decorative, the tab text carries the meaning) */}
+          <ClipIn
+            delay={0.1}
+            duration={1.3}
+            wrapperClassName="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1"
+          >
+            <div
+              aria-hidden
+              className="relative h-[620px] overflow-hidden rounded-[2.5rem] bg-surface md:h-[680px]"
+            >
+              <div className="absolute left-1/2 top-[66px] -ml-[128px]">
+                <Phone>
+                  <AnimatePresence initial={false}>
+                    <motion.div
+                      key={active}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } }}
+                      exit={{ opacity: 0, transition: { duration: 0.35 } }}
+                      className="absolute inset-0"
+                    >
+                      {screens[active]}
+                    </motion.div>
+                  </AnimatePresence>
+                </Phone>
+              </div>
+            </div>
+          </ClipIn>
+
+          {/* tabs */}
           <ul className="min-w-0 md:col-start-1 md:row-start-2 md:self-end">
             {ITEMS.map((item, i) => {
               const open = i === active;
               const btnId = `${uid}-tab-${i}`;
               const panelId = `${uid}-panel-${i}`;
               return (
-                <motion.li
-                  key={item.id}
-                  layout="position"
-                  transition={{ duration: 0.35, ease: EASE_OUT }}
-                  className="relative border-t border-(--line)"
-                >
+                <li key={item.id} className="relative border-t border-hairline">
                   {open && (
                     <motion.i
                       key={`bar-${active}`}
                       aria-hidden
                       style={{ scaleX: progress }}
-                      className="absolute -top-px left-0 h-[1.5px] w-full origin-left bg-(--accent-line)"
+                      className="absolute -top-px left-0 h-[2px] w-full origin-left bg-accent-bright"
                     />
                   )}
                   <h3 className="m-0">
@@ -245,24 +220,33 @@ export default function SplitlyInsideApp({
                       aria-expanded={open}
                       aria-controls={panelId}
                       onClick={() => setActive(i)}
-                      className={`flex min-h-11 w-full items-center whitespace-nowrap rounded-md text-left outline-offset-2 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-(--ink) ${T.label} ${open ? "text-(--ink)" : "text-(--sub) hover:text-(--ink)"}`}
+                      className={`type-h3 flex min-h-12 w-full items-center whitespace-nowrap rounded-md text-left transition-colors duration-200 ${
+                        open ? "text-ink" : "text-sub hover:text-ink"
+                      }`}
                     >
                       {item.label}
                     </button>
                   </h3>
-                  <div id={panelId} role="region" aria-labelledby={btnId} hidden={!open}>
+                  <AnimatePresence initial={false}>
                     {open && (
-                      <motion.p
-                        initial={{ opacity: 0, y: 6 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.3, delay: 0.05, ease: EASE_OUT }}
-                        className={`pb-4 ${T.small}`}
+                      <motion.div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={btnId}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{
+                          height: { duration: 0.5, ease: EASE_OUT },
+                          opacity: { duration: 0.35, delay: 0.08 },
+                        }}
+                        className="overflow-hidden"
                       >
-                        {item.text}
-                      </motion.p>
+                        <p className="type-small pb-5 text-sub">{item.text}</p>
+                      </motion.div>
                     )}
-                  </div>
-                </motion.li>
+                  </AnimatePresence>
+                </li>
               );
             })}
           </ul>
@@ -344,9 +328,9 @@ function Phone({ children }: { children: ReactNode }) {
 
 function Status({ light }: { light?: boolean }) {
   return (
-    <div className={`absolute inset-x-0 top-[9px] z-10 flex items-center justify-between px-6 font-semibold ${U.xs} ${light ? "text-white" : "text-(--ink)"}`}>
+    <div className={`absolute inset-x-0 top-[9px] z-10 flex items-center justify-between px-6 font-semibold ${U.xs} ${light ? "text-white" : "text-ink"}`}>
       <span>19:12</span>
-      <span className={`rounded-[4px] px-1 ${light ? "bg-white/30 text-white" : "bg-(--ink) text-white"}`}>94</span>
+      <span className={`rounded-[4px] px-1 ${light ? "bg-white/30 text-white" : "bg-ink text-white"}`}>94</span>
     </div>
   );
 }
@@ -356,10 +340,10 @@ function Status({ light }: { light?: boolean }) {
 /* ================================================================== */
 function OverviewScreen({ m }: { m: Media }) {
   return (
-    <div className="relative size-full bg-(--surface) px-3 pt-10">
+    <div className="relative size-full bg-surface px-3 pt-10">
       <Status />
       <div className={`flex items-center justify-between font-medium ${U.sm}`}>
-        <span className="flex h-6 items-center gap-1.5 rounded-full bg-(--surface2) px-2.5">
+        <span className="flex h-6 items-center gap-1.5 rounded-full bg-surface-2 px-2.5">
           <Ic n="equal" className="size-3" /> Split
         </span>
         <span className="flex h-6 items-center gap-1.5 rounded-full bg-white pl-1 pr-2.5">
@@ -370,7 +354,7 @@ function OverviewScreen({ m }: { m: Media }) {
 
       <p className={`mt-5 font-semibold ${U.lg}`}>
         Hello, Aarav.
-        <span className="block font-medium text-(--mute)">What do you want to split today?</span>
+        <span className="block font-medium text-mute">What do you want to split today?</span>
       </p>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
@@ -379,11 +363,11 @@ function OverviewScreen({ m }: { m: Media }) {
       </div>
 
       <p className={`mt-5 font-semibold ${U.md}`}>Groups</p>
-      <div className={`mt-2 grid h-7 grid-cols-2 items-center rounded-full bg-(--surface2) p-0.5 font-medium ${U.sm}`}>
+      <div className={`mt-2 grid h-7 grid-cols-2 items-center rounded-full bg-surface-2 p-0.5 font-medium ${U.sm}`}>
         <span className="flex h-full items-center justify-center gap-1.5 rounded-full bg-white">
-          Open <i className={`grid size-4 place-items-center rounded-full bg-(--accent) not-italic text-white ${U.xs}`}>2</i>
+          Open <i className={`grid size-4 place-items-center rounded-full bg-accent not-italic text-white ${U.xs}`}>2</i>
         </span>
-        <span className="flex items-center justify-center gap-1.5 text-(--sub)">Archived</span>
+        <span className="flex items-center justify-center gap-1.5 text-sub">Archived</span>
       </div>
 
       <GroupRow img={m.cover} title="Puri Beach Trip 2026" line="You owe" strong="₹3,140.40 to Priya Mohanty." m={m} />
@@ -395,9 +379,9 @@ function OverviewScreen({ m }: { m: Media }) {
 function Stat({ label, amount, sub, dim }: { label: string; amount: string; sub: string; dim?: boolean }) {
   return (
     <div className={`rounded-xl bg-white p-2.5 ${SHADOW_SM}`}>
-      <p className={`text-(--sub) ${U.xs}`}>{label}</p>
-      <b className={`mt-1 block font-medium tabular-nums ${U.lg} ${dim ? "text-(--mute)" : ""}`}>{amount}</b>
-      <small className={`text-(--mute) ${U.xs}`}>{sub}</small>
+      <p className={`text-sub ${U.xs}`}>{label}</p>
+      <b className={`mt-1 block font-medium tabular-nums ${U.lg} ${dim ? "text-mute" : ""}`}>{amount}</b>
+      <small className={`text-mute ${U.xs}`}>{sub}</small>
     </div>
   );
 }
@@ -414,10 +398,10 @@ function GroupRow({ img, title, line, strong, m }: { img: string; title: string;
             <Photo src={m.b} size={12} className="rounded-full border border-white" />
           </span>
         </div>
-        <Ic n="right" className="size-3 text-(--mute)" />
+        <Ic n="right" className="size-3 text-mute" />
       </div>
-      <p className={`mt-2 text-(--sub) ${U.xs}`}>
-        {line} <b className="font-medium text-(--ink)">{strong}</b>
+      <p className={`mt-2 text-sub ${U.xs}`}>
+        {line} <b className="font-medium text-ink">{strong}</b>
       </p>
     </div>
   );
@@ -438,8 +422,7 @@ function GroupsScreen({ m }: { m: Media }) {
       <Status light />
       <div className="relative h-[150px]">
         <img src={m.cover} alt="" width={242} height={150} draggable={false} className="size-full object-cover" />
-        <span className="absolute inset-x-0 top-0 h-16" style={{ background: scrim("to top", 0.4) }} />
-        <span className="absolute inset-x-0 bottom-0 h-20" style={{ background: scrim("to bottom", 0.62) }} />
+        <span className="absolute inset-0 bg-black/40" />
         <span className="absolute left-3 top-10 grid size-6 place-items-center rounded-full bg-black/35 text-white">
           <Ic n="back" className="size-3" />
         </span>
@@ -457,7 +440,7 @@ function GroupsScreen({ m }: { m: Media }) {
 
       <div className="relative -mt-3 rounded-t-[20px] bg-white px-3 pt-3">
         <p className={`font-semibold ${U.md}`}>Expenses</p>
-        <ul className="mt-1 divide-y divide-(--line)">
+        <ul className="mt-1 divide-y divide-hairline">
           {rows.map((r, i) => (
             <motion.li
               key={r.t}
@@ -466,23 +449,23 @@ function GroupsScreen({ m }: { m: Media }) {
               transition={{ delay: 0.12 + i * 0.07, duration: 0.3, ease: EASE_OUT }}
               className="flex items-center gap-2 py-2"
             >
-              <span className="grid size-7 place-items-center rounded-full bg-(--surface2) text-(--sub)">
+              <span className="grid size-7 place-items-center rounded-full bg-surface-2 text-sub">
                 <Ic n={r.icon} className="size-3.5" />
               </span>
               <div className="min-w-0 flex-1">
                 <p className={`truncate font-medium ${U.sm}`}>{r.t}</p>
-                <p className={`text-(--mute) ${U.xs}`}>{r.s}</p>
+                <p className={`text-mute ${U.xs}`}>{r.s}</p>
               </div>
               <div className="text-right">
                 <p className={`font-semibold tabular-nums ${U.sm}`}>{r.a}</p>
-                <p className={`font-medium ${U.xs} ${r.neg ? "text-(--neg)" : "text-(--pos)"}`}>{r.st}</p>
+                <p className={`font-medium ${U.xs} ${r.neg ? "text-neg" : "text-pos"}`}>{r.st}</p>
               </div>
             </motion.li>
           ))}
         </ul>
       </div>
 
-      <span className={`absolute bottom-4 left-1/2 flex h-8 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-(--ink) px-4 font-semibold text-white shadow-[0_6px_14px_rgba(60,45,30,.25)] ${U.sm}`}>
+      <span className={`absolute bottom-4 left-1/2 flex h-8 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-ink px-4 font-semibold text-white shadow-[0_6px_14px_rgba(60,45,30,.25)] ${U.sm}`}>
         <Ic n="plus" className="size-3" /> Add expense
       </span>
     </div>
@@ -499,7 +482,7 @@ function ExpenseScreen({ m }: { m: Media }) {
       <Status light />
       <div className="absolute inset-x-0 top-0 h-[72px] overflow-hidden">
         <img src={m.cover} alt="" width={242} height={72} draggable={false} className="size-full object-cover" />
-        <span className="absolute inset-0" style={{ background: scrim("to top", 0.35) }} />
+        <span className="absolute inset-0 bg-black/35" />
       </div>
       <span className="absolute left-3 top-9 grid size-6 place-items-center rounded-full bg-black/35 text-white">
         <Ic n="back" className="size-3" />
@@ -509,33 +492,33 @@ function ExpenseScreen({ m }: { m: Media }) {
       </span>
 
       <div className="absolute inset-x-0 bottom-0 top-[63px] rounded-t-[20px] bg-white">
-        <div className="relative h-[238px] rounded-t-[20px] bg-(--surface)">
-          <span className="absolute left-3 top-3 grid size-6 place-items-center rounded-full bg-white text-(--ink)">
+        <div className="relative h-[238px] rounded-t-[20px] bg-surface">
+          <span className="absolute left-3 top-3 grid size-6 place-items-center rounded-full bg-white text-ink">
             <Ic n="close" className="size-3" />
           </span>
-          <span className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-(--ink) text-white">
+          <span className="absolute right-3 top-3 grid size-6 place-items-center rounded-full bg-ink text-white">
             <Ic n="check" className="size-3" />
           </span>
           <div className={`absolute inset-x-0 top-[15px] flex justify-center gap-4 ${U.md}`}>
             <span className="relative font-medium">
               Expense
-              <i className="absolute -bottom-1 left-1/2 h-[2px] w-3 -translate-x-1/2 rounded-full bg-(--accent-line)" />
+              <i className="absolute -bottom-1 left-1/2 h-[2px] w-3 -translate-x-1/2 rounded-full bg-accent-bright" />
             </span>
-            <span className="text-(--sub)">Transfer</span>
+            <span className="text-sub">Transfer</span>
           </div>
 
           <div className="absolute inset-x-3 top-14 flex items-center justify-between">
-            <span className={`rounded-full bg-(--surface2) px-2.5 py-1 font-semibold ${U.xs}`}>INR</span>
+            <span className={`rounded-full bg-surface-2 px-2.5 py-1 font-semibold ${U.xs}`}>INR</span>
             <span className={`flex items-center font-medium ${U.num}`}>
               ₹1,250.00
               <motion.i
                 aria-hidden
-                className="ml-0.5 inline-block h-[22px] w-[1.5px] bg-(--ink)"
+                className="ml-0.5 inline-block h-[22px] w-[1.5px] bg-ink"
                 animate={reduce ? undefined : { opacity: [1, 1, 0, 0] }}
                 transition={{ duration: 1.1, repeat: Infinity, times: [0, 0.5, 0.5, 1] }}
               />
             </span>
-            <span className="grid size-6 place-items-center rounded-lg border border-dashed border-(--line) text-(--mute)">
+            <span className="grid size-6 place-items-center rounded-lg border border-dashed border-hairline text-mute">
               <Ic n="scan" className="size-3.5" />
             </span>
           </div>
@@ -556,71 +539,71 @@ function ExpenseScreen({ m }: { m: Media }) {
             ))}
           </div>
 
-          <div className="absolute inset-x-3 top-[168px] flex h-[38px] items-center gap-2 rounded-xl bg-(--surface2) px-2">
+          <div className="absolute inset-x-3 top-[168px] flex h-[38px] items-center gap-2 rounded-xl bg-surface-2 px-2">
             <span className="relative grid size-6 place-items-center rounded-lg bg-white">
               <span className="flex h-3 items-center gap-[1.5px]">
                 {[0.5, 1, 0.7, 0.9].map((h, i) => (
                   <motion.i
                     key={i}
                     aria-hidden
-                    className="h-3 w-[1.5px] origin-center rounded-full bg-(--ink)"
+                    className="h-3 w-[1.5px] origin-center rounded-full bg-ink"
                     style={{ scaleY: h }}
                     animate={reduce ? undefined : { scaleY: [h, 1, h * 0.5, h] }}
                     transition={{ duration: 1.2, delay: i * 0.12, repeat: Infinity, ease: "easeInOut" }}
                   />
                 ))}
               </span>
-              <i className="absolute -right-1 -top-1 grid size-3 place-items-center rounded-full bg-(--accent) text-white">
+              <i className="absolute -right-1 -top-1 grid size-3 place-items-center rounded-full bg-accent text-white">
                 <Ic n="plus" className="size-2" />
               </i>
             </span>
             <span className="min-w-0">
               <b className={`block font-semibold ${U.sm}`}>Voice entry</b>
-              <small className={`block -indent-[.4em] text-(--sub) ${U.xs}`}>“Dinner, twelve fifty, split with Priya”</small>
+              <small className={`block -indent-[.4em] text-sub ${U.xs}`}>“Dinner, twelve fifty, split with Priya”</small>
             </span>
           </div>
 
           <span className="absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1" aria-hidden>
-            <i className="size-1 rounded-full bg-(--ink)" />
-            <i className="size-1 rounded-full bg-(--line)" />
+            <i className="size-1 rounded-full bg-ink" />
+            <i className="size-1 rounded-full bg-hairline" />
           </span>
         </div>
 
         <div className="px-3 pt-3">
-          <p className={`text-(--mute) ${U.xs}`}>Who paid and how to split</p>
-          <div className={`mt-2 flex h-8 items-center justify-between rounded-xl bg-(--surface) pl-3 pr-1 ${U.sm}`}>
+          <p className={`text-mute ${U.xs}`}>Who paid and how to split</p>
+          <div className={`mt-2 flex h-8 items-center justify-between rounded-xl bg-surface pl-3 pr-1 ${U.sm}`}>
             Paid by
             <span className={`flex h-6 items-center gap-1 whitespace-nowrap rounded-full bg-white pl-1 pr-2 font-medium ${U.xs}`}>
               <Photo src={m.b} size={16} className="rounded-full" />
-              Aarav <span className="font-normal text-(--mute)">(you)</span>
-              <Ic n="right" className="size-2.5 text-(--mute)" />
+              Aarav <span className="font-normal text-mute">(you)</span>
+              <Ic n="right" className="size-2.5 text-mute" />
             </span>
           </div>
 
-          <div className="mt-2 rounded-xl bg-(--surface) p-2">
+          <div className="mt-2 rounded-xl bg-surface p-2">
             <p className={`flex items-center justify-between px-1 ${U.sm}`}>
-              And split <Ic n="up" className="size-3 text-(--mute)" />
+              And split <Ic n="up" className="size-3 text-mute" />
             </p>
             <div className="mt-2 flex items-center gap-1.5">
-              <span className={`flex h-6 items-center gap-1 whitespace-nowrap rounded-full bg-(--ink) px-2.5 font-medium text-white ${U.xs}`}>
+              <span className={`flex h-6 items-center gap-1 whitespace-nowrap rounded-full bg-ink px-2.5 font-medium text-white ${U.xs}`}>
                 <Ic n="equal" className="size-3" /> Equally
               </span>
-              <span className="grid size-6 place-items-center rounded-full bg-(--surface2) text-(--sub)">
+              <span className="grid size-6 place-items-center rounded-full bg-surface-2 text-sub">
                 <Ic n="percent" className="size-3" />
               </span>
-              <span className={`grid size-6 place-items-center rounded-full bg-(--surface2) font-semibold text-(--sub) ${U.xs}`}>0.1</span>
+              <span className={`grid size-6 place-items-center rounded-full bg-surface-2 font-semibold text-sub ${U.xs}`}>0.1</span>
             </div>
-            <div className="mt-1 divide-y divide-(--line)">
+            <div className="mt-1 divide-y divide-hairline">
               {[
                 ["Aarav", "(you)", "₹625"],
                 ["Priya Mohanty", "", "₹625"],
               ].map(([n, y, a]) => (
                 <div key={n} className={`flex h-7 items-center gap-2 px-1 ${U.sm}`}>
-                  <i className="grid size-3.5 place-items-center rounded-full bg-(--ink) text-white">
+                  <i className="grid size-3.5 place-items-center rounded-full bg-ink text-white">
                     <Ic n="check" className="size-2" />
                   </i>
                   <span className="flex-1">
-                    {n} {y && <span className="text-(--mute)">{y}</span>}
+                    {n} {y && <span className="text-mute">{y}</span>}
                   </span>
                   <b className="font-medium tabular-nums">{a}</b>
                 </div>
@@ -643,18 +626,18 @@ function BalancesScreen({ m }: { m: Media }) {
     { img: m.c, n: "Meera Sahu", t: "Owes you", a: "₹820.00", btn: "Remind", primary: false },
   ];
   return (
-    <div className="relative size-full bg-(--surface) px-3 pt-10">
+    <div className="relative size-full bg-surface px-3 pt-10">
       <Status />
       <p className={`font-semibold ${U.lg}`}>Balances</p>
 
       <div className={`mt-3 rounded-xl bg-white p-3 ${SHADOW_SM}`}>
-        <p className={`text-(--sub) ${U.xs}`}>Overall you are owed</p>
-        <p className={`mt-1 font-medium text-(--pos) ${U.num}`}>₹5,309.60</p>
-        <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-(--surface2)">
-          <motion.i className="absolute inset-y-0 left-0 w-[63%] origin-left bg-(--pos)" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT }} />
-          <motion.i className="absolute inset-y-0 left-[63%] w-[22%] origin-left bg-(--neg)" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3, ease: EASE_OUT }} />
+        <p className={`text-sub ${U.xs}`}>Overall you are owed</p>
+        <p className={`mt-1 font-medium text-pos ${U.num}`}>₹5,309.60</p>
+        <div className="relative mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2">
+          <motion.i className="absolute inset-y-0 left-0 w-[63%] origin-left bg-pos" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.15, ease: EASE_OUT }} />
+          <motion.i className="absolute inset-y-0 left-[63%] w-[22%] origin-left bg-neg" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 0.6, delay: 0.3, ease: EASE_OUT }} />
         </div>
-        <div className={`mt-2 flex justify-between text-(--sub) ${U.xs}`}>
+        <div className={`mt-2 flex justify-between text-sub ${U.xs}`}>
           <span>Owed ₹8,450.10</span>
           <span>You owe ₹3,140.40</span>
         </div>
@@ -673,11 +656,11 @@ function BalancesScreen({ m }: { m: Media }) {
             <Photo src={p.img} size={28} className="rounded-full" />
             <div className="min-w-0 flex-1">
               <p className={`truncate font-medium ${U.sm}`}>{p.n}</p>
-              <p className={`text-(--sub) ${U.xs}`}>
-                {p.t} <b className={`font-semibold tabular-nums ${p.primary ? "text-(--neg)" : "text-(--pos)"}`}>{p.a}</b>
+              <p className={`text-sub ${U.xs}`}>
+                {p.t} <b className={`font-semibold tabular-nums ${p.primary ? "text-neg" : "text-pos"}`}>{p.a}</b>
               </p>
             </div>
-            <span className={`whitespace-nowrap rounded-full px-2.5 py-1 font-semibold ${U.xs} ${p.primary ? "bg-(--accent) text-white" : "bg-(--surface2) text-(--ink)"}`}>
+            <span className={`whitespace-nowrap rounded-full px-2.5 py-1 font-semibold ${U.xs} ${p.primary ? "bg-accent text-white" : "bg-surface-2 text-ink"}`}>
               {p.btn}
             </span>
           </motion.li>

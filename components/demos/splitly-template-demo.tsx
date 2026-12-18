@@ -6,7 +6,7 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function SplitlyTemplateDemo() {
   return (
     <ScaledStagePreview>
-      <SplitlyLandingTemplate />
+      <SplitlyLandingTemplate interactive={false} />
     </ScaledStagePreview>
   );
 }

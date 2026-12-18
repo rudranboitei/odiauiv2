@@ -1,0 +1,164 @@
+/*
+  Splitly design tokens + type scale.
+  Import this once from app/globals.css (after `@import "tailwindcss"`).
+
+  One typeface (Instrument Sans, loaded in app/layout.tsx), one content width,
+  one type scale, flat colour only: no gradients anywhere in the template.
+*/
+
+@theme {
+  --font-sans: var(--font-instrument, ui-sans-serif), system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+
+  --color-paper: #ebebe6;
+  --color-ink: #121211;
+  --color-sub: #5f5f5c;
+  --color-mute: #6f6f6b;
+  --color-surface: #f6f5f2;
+  --color-surface-2: #ebeae6;
+  --color-hairline: rgb(60 45 30 / 0.1);
+  --color-accent: #c9441d;
+  --color-accent-bright: #ef6a45;
+  --color-pos: #1f7a47;
+  --color-neg: #c4342f;
+
+  /* the single content width used by every section: max-w-page */
+  --container-page: 64rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Type scale: six roles, two weights (500 / 600)                       */
+/* Colour is applied separately (text-ink / text-sub) so it never       */
+/* fights with utility order.                                           */
+/* ------------------------------------------------------------------ */
+@utility type-display {
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  font-stretch: 92%;
+  text-wrap: balance;
+}
+@utility type-h2 {
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  font-stretch: 92%;
+  text-wrap: balance;
+}
+@utility type-h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+  text-wrap: pretty;
+}
+@utility type-body {
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@utility type-small {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+@utility type-label {
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+@utility type-micro {
+  font-size: 0.6875rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Layout helpers                                                       */
+/* ------------------------------------------------------------------ */
+@utility page-container {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 48rem) {
+    padding-inline: 2rem;
+  }
+}
+@utility section-y {
+  padding-block: 5rem;
+  @media (min-width: 48rem) {
+    padding-block: 7.5rem;
+  }
+}
+/* A section that slides over the one above it, like a sheet of paper */
+@utility sheet {
+  position: relative;
+  margin-top: -2.5rem;
+  border-top-left-radius: 2.5rem;
+  border-top-right-radius: 2.5rem;
+  @media (min-width: 48rem) {
+    margin-top: -3.5rem;
+    border-top-left-radius: 3.5rem;
+    border-top-right-radius: 3.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-accent-bright) 28%, transparent);
+  }
+}
+.footer-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Lenis (smooth scroll) required rules                                 */
+/* ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

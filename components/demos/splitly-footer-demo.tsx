@@ -1,12 +1,14 @@
 "use client";
 
-import { SplitlyFooter } from "@/registry/odiaui/blocks/splitly-footer/splitly-footer";
+import { SplitlyFooter } from "@/registry/odiaui/splitly/splitly-footer";
 import { ScaledStagePreview } from "./scaled-stage-preview";
 
 export function SplitlyFooterDemo() {
   return (
     <ScaledStagePreview>
-      <SplitlyFooter />
+      <div className="splitly-surface">
+        <SplitlyFooter />
+      </div>
     </ScaledStagePreview>
   );
 }

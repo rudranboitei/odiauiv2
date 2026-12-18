@@ -2,13 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import {
-  AnimatePresence,
-  MotionConfig,
-  motion,
-  type Variants,
-} from "motion/react";
-import { Check, ChevronDown } from "lucide-react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { useLenis } from "lenis/react";
+import { EASE, useReveal } from "./splitly-motion";
+import { TransitionLink } from "./splitly-transition";
 
 /* -------------------------------------------------------------------------- */
 /*  Content: edit everything here, the layout below doesn't need to change.   */
@@ -32,29 +29,29 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#" },
-      { label: "Integrations", href: "#" },
+      { label: "Features", href: "#features" },
+      { label: "How it works", href: "#how-it-works" },
+      { label: "The app", href: "#app" },
       { label: "Changelog", href: "#", badge: "New" },
       { label: "Pricing", href: "#" },
-      { label: "Roadmap", href: "#" },
       { label: "Status", href: "#" },
     ],
   },
   {
-    title: "Teams",
+    title: "Use cases",
     links: [
-      { label: "Startups", href: "#" },
-      { label: "Agencies", href: "#" },
-      { label: "Open source", href: "#" },
-      { label: "Remote teams", href: "#" },
+      { label: "Trips", href: "#" },
+      { label: "Flatmates", href: "#" },
+      { label: "Couples", href: "#" },
+      { label: "Events", href: "#" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About", href: "#" },
+      { label: "About", href: "/about" },
       { label: "Blog", href: "#" },
-      { label: "Careers", href: "#" },
+      { label: "FAQs", href: "#faq" },
       { label: "Help center", href: "#" },
     ],
   },
@@ -83,7 +80,7 @@ const LANGUAGES = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Icons (inline so there are no brand-icon version issues)                  */
+/*  Icons (inline: no icon-pack version issues)                               */
 /* -------------------------------------------------------------------------- */
 
 const iconProps = {
@@ -119,81 +116,43 @@ const SOCIALS = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/*  Motion                                                                    */
-/* -------------------------------------------------------------------------- */
-
-const ease = [0.22, 1, 0.36, 1] as const;
-
-const columnVariants: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.045 } },
-};
-
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 8 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease } },
-};
-
-const wordmarkLetter: Variants = {
-  hidden: { y: "60%", opacity: 0 },
-  show: (i: number) => ({
-    y: "0%",
-    opacity: 1,
-    transition: { duration: 0.7, ease, delay: i * 0.04 },
-  }),
-};
-
-/* -------------------------------------------------------------------------- */
 /*  Small pieces                                                              */
 /* -------------------------------------------------------------------------- */
 
 function Logo({ brand }: { brand: string }) {
   return (
-    <a
+    <TransitionLink
       href="/"
-      className="inline-flex items-center gap-2.5 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+      className="inline-flex items-center gap-2.5 rounded-md text-xl font-semibold tracking-[-0.03em] text-white"
     >
-      <motion.svg
-        width="26"
-        height="26"
-        viewBox="0 0 22 22"
-        fill="none"
-        aria-hidden
-        whileHover={{ rotate: -8, scale: 1.06 }}
-        transition={{ type: "spring", stiffness: 300, damping: 15 }}
-      >
-        <rect width="22" height="22" rx="6" className="fill-orange-500" />
+      <svg viewBox="0 0 22 22" className="size-8" aria-hidden>
+        <rect width="22" height="22" rx="6" fill="#ef6a45" />
         <path d="M11 4.5a6.5 6.5 0 1 0 0 13z" fill="#fff" />
-        <path d="M11 4.5a6.5 6.5 0 0 1 0 13z" fill="#fff" opacity=".55" />
-      </motion.svg>
-      <span className="text-lg font-semibold tracking-tight text-white">
-        {brand}
-      </span>
-    </a>
+        <path d="M11 4.5a6.5 6.5 0 0 1 0 13z" fill="#fff" opacity=".45" />
+      </svg>
+      {brand}
+    </TransitionLink>
   );
 }
 
-/** Link with an underline that draws in from the left on hover / focus. */
-function NavLink({
+/** Link with an underline that draws in from the left on hover and focus. */
+function FooterNavLink({
   href,
   children,
-  external,
 }: {
   href: string;
   children: ReactNode;
-  external?: boolean;
 }) {
   return (
-    <a
+    <TransitionLink
       href={href}
-      {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
-      className="group/link relative inline-flex items-center gap-2 rounded-sm py-0.5 text-sm text-neutral-400 transition-colors duration-200 hover:text-white focus-visible:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+      className="group/link type-small relative inline-flex items-center gap-2 rounded-sm py-0.5 text-white/60 transition-colors duration-200 hover:text-white focus-visible:text-white"
     >
-      <span className="relative">
+      <span className="relative inline-flex items-center gap-2">
         {children}
-        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-orange-400 transition-transform duration-300 ease-out group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100" />
+        <span className="absolute -bottom-0.5 left-0 h-px w-full origin-left scale-x-0 bg-accent-bright transition-transform duration-500 ease-out group-hover/link:scale-x-100 group-focus-visible/link:scale-x-100" />
       </span>
-    </a>
+    </TransitionLink>
   );
 }
 
@@ -223,27 +182,37 @@ function LanguageSelect() {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] pr-3.5 pl-3.5 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/[0.06] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+        className="type-label flex h-12 items-center gap-2.5 rounded-full border border-white/15 px-4 text-white transition-colors duration-200 hover:bg-white/10"
       >
         <span aria-hidden className="text-base leading-none">
           {current.flag}
         </span>
         {current.label}
-        <motion.span animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.25, ease }}>
-          <ChevronDown size={14} className="text-neutral-400" />
-        </motion.span>
+        <motion.svg
+          viewBox="0 0 24 24"
+          className="size-4 text-white/60"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden
+          animate={{ rotate: open ? 180 : 0 }}
+          transition={{ duration: 0.3, ease: EASE.out }}
+        >
+          <path d="M6 9l6 6 6-6" />
+        </motion.svg>
       </button>
 
       <AnimatePresence>
         {open && (
           <motion.ul
             role="listbox"
-            initial={{ opacity: 0, y: 6, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 6, scale: 0.97 }}
-            transition={{ duration: 0.18, ease }}
-            style={{ transformOrigin: "bottom right" }}
-            className="absolute right-0 bottom-full z-20 mb-2 w-48 overflow-hidden rounded-2xl border border-white/10 bg-neutral-900 p-1.5 shadow-2xl shadow-black/60 lg:top-full lg:bottom-auto lg:mt-2 lg:mb-0"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.25, ease: EASE.out }}
+            className="absolute right-0 bottom-full z-20 mb-2 w-52 overflow-hidden rounded-2xl border border-white/10 bg-[#1c1b19] p-1.5 lg:top-full lg:bottom-auto lg:mt-2 lg:mb-0"
           >
             {LANGUAGES.map((lang) => {
               const active = lang.code === current.code;
@@ -255,11 +224,15 @@ function LanguageSelect() {
                       setCurrent(lang);
                       setOpen(false);
                     }}
-                    className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2 text-left text-sm text-neutral-300 transition-colors hover:bg-white/[0.06] hover:text-white"
+                    className="type-small flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-white/75 transition-colors duration-150 hover:bg-white/10 hover:text-white"
                   >
                     <span aria-hidden>{lang.flag}</span>
                     <span className="flex-1">{lang.label}</span>
-                    {active && <Check size={14} className="text-orange-400" />}
+                    {active && (
+                      <svg viewBox="0 0 24 24" className="size-4 text-accent-bright" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    )}
                   </button>
                 </li>
               );
@@ -271,32 +244,34 @@ function LanguageSelect() {
   );
 }
 
+/** The one big moment: the brand name rises out of the bottom edge, cropped by it. */
 function Wordmark({ brand }: { brand: string }) {
   const letters = brand.toLowerCase().split("");
+  const { ref, show } = useReveal("-5% 0px");
+
   return (
-    <motion.div
+    <div
+      ref={ref}
       aria-hidden
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, amount: 0.6 }}
-      className="pointer-events-none flex select-none justify-between overflow-hidden px-1 leading-[0.8] font-semibold tracking-tighter"
+      className="page-container pointer-events-none mt-4 flex select-none justify-center overflow-hidden font-semibold tracking-[-0.06em] text-white/[0.07]"
       style={{
-        fontSize: "clamp(4rem, 17.5vw, 16rem)",
-        WebkitMaskImage: "linear-gradient(to bottom, #000 25%, transparent 92%)",
-        maskImage: "linear-gradient(to bottom, #000 25%, transparent 92%)",
+        fontSize: "clamp(4.5rem, 20vw, 17rem)",
+        lineHeight: 0.8,
+        height: "0.62em",
       }}
     >
       {letters.map((char, i) => (
         <motion.span
           key={`${char}-${i}`}
-          custom={i}
-          variants={wordmarkLetter}
-          className="bg-gradient-to-b from-white/25 to-white/[0.03] bg-clip-text pb-[0.12em] text-transparent"
+          className="rv-word inline-block"
+          initial={{ y: "115%" }}
+          animate={{ y: show ? "0%" : "115%" }}
+          transition={{ duration: 1.1, delay: i * 0.06, ease: EASE.out }}
         >
           {char}
         </motion.span>
       ))}
-    </motion.div>
+    </div>
   );
 }
 
@@ -310,33 +285,28 @@ export function SplitlyFooter({
   email = "support@splitly.app",
   className = "",
 }: SplitlyFooterProps) {
+  const lenis = useLenis();
+
+  const toTop = () => {
+    if (lenis) lenis.scrollTo(0, { duration: 1.8 });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
     <MotionConfig reducedMotion="user">
-      <footer className={`relative overflow-hidden bg-neutral-950 text-neutral-400 ${className}`}>
-        {/* soft glow behind the brand block */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-40 -left-40 h-96 w-96 rounded-full bg-orange-500/10 blur-3xl"
-        />
-
-        <div className="relative mx-auto max-w-6xl px-6 pt-16 sm:px-8">
+      <footer
+        className={`footer-dark relative overflow-hidden bg-ink text-white/60 antialiased ${className}`}
+      >
+        <div className="page-container pt-20 md:pt-24">
           {/* Top: brand + columns + language */}
-          <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)_auto] lg:gap-10">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.5, ease }}
-              className="max-w-xs"
-            >
+          <div className="grid gap-12 lg:grid-cols-[1.5fr_repeat(3,1fr)_auto] lg:gap-10">
+            <div className="max-w-xs">
               <Logo brand={brand} />
-              <p className="mt-4 text-sm leading-relaxed text-pretty">
-                {description}
-              </p>
+              <p className="type-small mt-4">{description}</p>
 
               <a
                 href={`mailto:${email}`}
-                className="mt-5 inline-block text-sm text-white underline decoration-white/20 underline-offset-4 transition-colors hover:decoration-orange-400 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+                className="type-small mt-5 inline-block text-white underline decoration-white/25 underline-offset-4 transition-colors duration-200 hover:decoration-accent-bright"
               >
                 {email}
               </a>
@@ -347,48 +317,35 @@ export function SplitlyFooter({
                     <motion.a
                       href={s.href}
                       aria-label={`${brand} on ${s.label}`}
-                      whileHover={{ y: -3 }}
                       whileTap={{ scale: 0.92 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                      className="flex size-10 items-center justify-center rounded-full border border-white/10 text-neutral-400 transition-colors hover:border-orange-400/60 hover:bg-orange-500/10 hover:text-orange-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+                      transition={{ duration: 0.15, ease: EASE.out }}
+                      className="flex size-11 items-center justify-center rounded-full border border-white/15 text-white/60 transition-colors duration-200 hover:bg-white hover:text-ink"
                     >
                       {s.icon}
                     </motion.a>
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
 
             {COLUMNS.map((col) => (
-              <motion.nav
-                key={col.title}
-                aria-label={col.title}
-                variants={columnVariants}
-                initial="hidden"
-                whileInView="show"
-                viewport={{ once: true, amount: 0.3 }}
-              >
-                <motion.h3
-                  variants={itemVariants}
-                  className="mb-4 text-sm font-semibold text-white"
-                >
-                  {col.title}
-                </motion.h3>
+              <nav key={col.title} aria-label={col.title}>
+                <h3 className="type-label mb-4 text-white">{col.title}</h3>
                 <ul className="space-y-2.5">
                   {col.links.map((link) => (
-                    <motion.li key={link.label} variants={itemVariants}>
-                      <NavLink href={link.href}>
+                    <li key={link.label}>
+                      <FooterNavLink href={link.href}>
                         {link.label}
                         {link.badge && (
-                          <span className="rounded-md bg-orange-500 px-1.5 py-0.5 text-[10px] leading-none font-bold text-white">
+                          <span className="type-micro rounded bg-accent px-1.5 py-1 text-white">
                             {link.badge}
                           </span>
                         )}
-                      </NavLink>
-                    </motion.li>
+                      </FooterNavLink>
+                    </li>
                   ))}
                 </ul>
-              </motion.nav>
+              </nav>
             ))}
 
             <div className="lg:justify-self-end">
@@ -397,43 +354,49 @@ export function SplitlyFooter({
           </div>
 
           {/* Ask AI */}
-          <div className="mt-14 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-8">
-            <p className="text-sm">Ask your AI about {brand}</p>
+          <div className="mt-16 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/10 pt-8">
+            <p className="type-small">Ask your AI about {brand}</p>
             <ul className="flex flex-wrap gap-2">
               {AI_ASSISTANTS.map((ai) => (
                 <li key={ai.label}>
-                  <motion.a
+                  <a
                     href={ai.href}
                     target="_blank"
                     rel="noreferrer"
-                    whileHover={{ scale: 1.04 }}
-                    whileTap={{ scale: 0.96 }}
-                    className="inline-block rounded-full border border-white/10 px-3.5 py-1.5 text-xs font-medium text-neutral-300 transition-colors hover:border-white/30 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+                    className="type-small inline-block rounded-full border border-white/15 px-4 py-2 text-white/75 transition-colors duration-200 hover:bg-white hover:text-ink"
                   >
                     {ai.label}
-                  </motion.a>
+                  </a>
                 </li>
               ))}
             </ul>
           </div>
 
           {/* Legal */}
-          <div className="mt-8 flex flex-col gap-3 border-t border-white/10 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} {brand}. All rights reserved.</p>
-            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="mt-8 flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="type-small">
+              © {new Date().getFullYear()} {brand}. All rights reserved.
+            </p>
+            <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {LEGAL.map((l) => (
                 <li key={l.label}>
-                  <NavLink href={l.href}>{l.label}</NavLink>
+                  <FooterNavLink href={l.href}>{l.label}</FooterNavLink>
                 </li>
               ))}
+              <li>
+                <button
+                  type="button"
+                  onClick={toTop}
+                  className="type-small rounded-full border border-white/15 px-4 py-2 text-white/75 transition-colors duration-200 hover:bg-white hover:text-ink"
+                >
+                  Back to top
+                </button>
+              </li>
             </ul>
           </div>
         </div>
 
-        {/* The one memorable thing: a huge wordmark that rises in once */}
-        <div className="relative mx-auto max-w-[110rem] px-4">
-          <Wordmark brand={brand} />
-        </div>
+        <Wordmark brand={brand} />
       </footer>
     </MotionConfig>
   );

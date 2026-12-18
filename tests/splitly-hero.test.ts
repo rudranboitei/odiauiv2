@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import fs from "node:fs";
 
 test("splitly-hero source file exists and exports SplitlyHero", () => {
-  const path = "registry/odiaui/blocks/splitly-hero/splitly-hero.tsx";
+  const path = "registry/odiaui/splitly/splitly-hero.tsx";
   expect(fs.existsSync(path)).toBe(true);
   const src = fs.readFileSync(path, "utf8");
   expect(src).toContain("export function SplitlyHero");

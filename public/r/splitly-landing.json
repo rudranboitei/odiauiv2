@@ -3,10 +3,11 @@
   "name": "splitly-landing",
   "title": "Splitly Landing",
   "author": "@rudranboitei",
+  "description": "Splitly landing template with Lenis smooth scroll, motion reveals, page transitions and shared section blocks.",
   "dependencies": [
+    "lenis",
     "motion",
-    "react-icons",
-    "lucide-react"
+    "react-icons"
   ],
   "registryDependencies": [
     "https://odiaui.xyz/r/splitly-hero.json",
@@ -19,10 +20,20 @@
   "files": [
     {
       "path": "registry/odiaui/templates/splitly-landing/page.tsx",
-      "content": "\"use client\";\n\nimport { MotionConfig } from \"motion/react\";\nimport { SplitlyHero } from \"../../blocks/splitly-hero/splitly-hero\";\nimport { SplitlyHowItWorks } from \"../../blocks/splitly-how-it-works/splitly-how-it-works\";\nimport { SplitlyFeatures } from \"../../blocks/splitly-features/splitly-features\";\nimport { SplitlyInsideApp } from \"../../blocks/splitly-inside-app/splitly-inside-app\";\nimport { SplitlyFaq } from \"../../blocks/splitly-faq/splitly-faq\";\nimport { SplitlyFooter } from \"../../blocks/splitly-footer/splitly-footer\";\n\nexport function SplitlyLandingTemplate() {\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <div className=\"min-h-dvh scroll-smooth bg-white text-[#121211]\">\n        <main>\n          <SplitlyHero />\n          <SplitlyHowItWorks />\n          <SplitlyFeatures />\n          <SplitlyInsideApp />\n          <SplitlyFaq />\n        </main>\n        <SplitlyFooter />\n      </div>\n    </MotionConfig>\n  );\n}\n\nexport default SplitlyLandingTemplate;\n",
+      "content": "\"use client\";\n\nimport { MotionConfig } from \"motion/react\";\nimport {\n  PageTransitionProvider,\n  ScrollProgress,\n  SmoothScroll,\n  SplitlyFaq,\n  SplitlyFeatures,\n  SplitlyFooter,\n  SplitlyHero,\n  SplitlyHowItWorks,\n  SplitlyInsideApp,\n} from \"../../splitly\";\n\nexport type SplitlyLandingTemplateProps = {\n  /** Brand name shown across the hero, app section, FAQ and footer. */\n  brand?: string;\n  /**\n   * Full template chrome: Lenis smooth scroll, page transition curtain and\n   * scroll progress. Set false for embedded previews.\n   */\n  interactive?: boolean;\n  className?: string;\n};\n\n/*\n  Section order and surfaces\n    hero          paper\n    how it works  white   (sheet)\n    inside app    paper   (sheet)\n    features      white   (sheet)\n    faq           white\n    footer        ink     (sheet)\n\n  `sheet` makes a section slide over the one above it with a rounded top edge.\n  Remove the class from any section you want flush.\n*/\nexport function SplitlyLandingTemplate({\n  brand = \"Splitly\",\n  interactive = true,\n  className = \"\",\n}: SplitlyLandingTemplateProps) {\n  const content = (\n    <>\n      <main>\n        <SplitlyHero brand={brand} />\n        <SplitlyHowItWorks className=\"sheet\" />\n        <SplitlyInsideApp brand={brand} className=\"sheet\" />\n        <SplitlyFeatures brand={brand} className=\"sheet\" />\n        <SplitlyFaq brand={brand} />\n      </main>\n      <SplitlyFooter brand={brand} className=\"sheet\" />\n    </>\n  );\n\n  return (\n    <MotionConfig reducedMotion=\"user\">\n      <div\n        className={`splitly-surface min-h-dvh bg-paper text-ink antialiased ${className}`}\n      >\n        {interactive ? (\n          <SmoothScroll>\n            <PageTransitionProvider brand={brand}>\n              <ScrollProgress />\n              {content}\n            </PageTransitionProvider>\n          </SmoothScroll>\n        ) : (\n          content\n        )}\n      </div>\n    </MotionConfig>\n  );\n}\n\nexport default SplitlyLandingTemplate;\n",
       "type": "registry:component",
       "target": "components/templates/splitly-landing/page.tsx"
+    },
+    {
+      "path": "registry/odiaui/splitly/index.ts",
+      "content": "export { SplitlyHero, SplitlyNav } from \"./splitly-hero\";\nexport { default as SplitlyHowItWorks } from \"./splitly-how-it-works\";\nexport { default as SplitlyInsideApp } from \"./splitly-inside-app\";\nexport { default as SplitlyFeatures } from \"./splitly-features\";\nexport { default as SplitlyFaq } from \"./splitly-faq\";\nexport { default as SplitlyFooter } from \"./splitly-footer\";\n\nexport { SmoothScroll } from \"./splitly-smooth-scroll\";\nexport {\n  PageTransitionProvider,\n  TransitionLink,\n  usePageTransition,\n} from \"./splitly-transition\";\nexport {\n  ClipIn,\n  EASE,\n  Mask,\n  RevealText,\n  ScrollProgress,\n} from \"./splitly-motion\";\nexport { art, cssArt, duo, portrait, beach } from \"./splitly-art\";\n",
+      "type": "registry:component",
+      "target": "components/splitly/index.ts"
     }
   ],
+  "css": {
+    "@import \"../components/splitly/splitly.css\"": {}
+  },
+  "docs": "Optional: load Instrument Sans with next/font/google (variable: --font-instrument) in app/layout.tsx for the intended typeface. The template includes Lenis smooth scroll, page transition curtain and scroll progress.",
   "type": "registry:block"
 }

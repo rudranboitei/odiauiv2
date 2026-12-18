@@ -208,107 +208,6 @@
       ]
     },
     {
-      "name": "splitly-hero",
-      "type": "registry:block",
-      "title": "Splitly Hero",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion",
-        "react-icons"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-hero/splitly-hero.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-hero/splitly-hero.tsx"
-        }
-      ]
-    },
-    {
-      "name": "splitly-how-it-works",
-      "type": "registry:block",
-      "title": "Splitly How It Works",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion",
-        "react-icons"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-how-it-works/splitly-how-it-works.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-how-it-works/splitly-how-it-works.tsx"
-        }
-      ]
-    },
-    {
-      "name": "splitly-inside-app",
-      "type": "registry:block",
-      "title": "Splitly Inside App",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion",
-        "react-icons"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-inside-app/splitly-inside-app.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-inside-app/splitly-inside-app.tsx"
-        }
-      ]
-    },
-    {
-      "name": "splitly-faq",
-      "type": "registry:block",
-      "title": "Splitly FAQ",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-faq/splitly-faq.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-faq/splitly-faq.tsx"
-        }
-      ]
-    },
-    {
-      "name": "splitly-features",
-      "type": "registry:block",
-      "title": "Splitly Features",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion",
-        "react-icons"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-features/splitly-features.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-features/splitly-features.tsx"
-        }
-      ]
-    },
-    {
-      "name": "splitly-footer",
-      "type": "registry:block",
-      "title": "Splitly Footer",
-      "author": "@rudranboitei",
-      "dependencies": [
-        "motion",
-        "lucide-react"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/blocks/splitly-footer/splitly-footer.tsx",
-          "type": "registry:component",
-          "target": "components/splitly-footer/splitly-footer.tsx"
-        }
-      ]
-    },
-    {
       "name": "features-fintech",
       "type": "registry:block",
       "title": "Features Fintech",
@@ -425,14 +324,194 @@
       ]
     },
     {
+      "name": "splitly-core",
+      "type": "registry:block",
+      "title": "Splitly Core",
+      "author": "@rudranboitei",
+      "description": "Shared Splitly design tokens, motion primitives, page transitions, Lenis smooth scroll and flat placeholder artwork.",
+      "dependencies": [
+        "motion",
+        "lenis"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly.css",
+          "type": "registry:file",
+          "target": "components/splitly/splitly.css"
+        },
+        {
+          "path": "registry/odiaui/splitly/splitly-art.ts",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-art.ts"
+        },
+        {
+          "path": "registry/odiaui/splitly/splitly-motion.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-motion.tsx"
+        },
+        {
+          "path": "registry/odiaui/splitly/splitly-smooth-scroll.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-smooth-scroll.tsx"
+        },
+        {
+          "path": "registry/odiaui/splitly/splitly-transition.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-transition.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-hero",
+      "type": "registry:block",
+      "title": "Splitly Hero",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "lenis",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-hero.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-how-it-works",
+      "type": "registry:block",
+      "title": "Splitly How It Works",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-how-it-works.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-inside-app",
+      "type": "registry:block",
+      "title": "Splitly Inside App",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-inside-app.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-inside-app.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-faq",
+      "type": "registry:block",
+      "title": "Splitly FAQ",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-faq.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-faq.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-features",
+      "type": "registry:block",
+      "title": "Splitly Features",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "react-icons"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-features.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-features.tsx"
+        }
+      ]
+    },
+    {
+      "name": "splitly-footer",
+      "type": "registry:block",
+      "title": "Splitly Footer",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion",
+        "lenis"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/splitly-core.json"
+      ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/splitly/splitly-footer.tsx",
+          "type": "registry:component",
+          "target": "components/splitly/splitly-footer.tsx"
+        }
+      ]
+    },
+    {
       "name": "splitly-landing",
       "type": "registry:block",
       "title": "Splitly Landing",
       "author": "@rudranboitei",
+      "description": "Splitly landing template with Lenis smooth scroll, motion reveals, page transitions and shared section blocks.",
       "dependencies": [
+        "lenis",
         "motion",
-        "react-icons",
-        "lucide-react"
+        "react-icons"
       ],
       "registryDependencies": [
         "https://odiaui.xyz/r/splitly-hero.json",
@@ -442,11 +521,20 @@
         "https://odiaui.xyz/r/splitly-faq.json",
         "https://odiaui.xyz/r/splitly-footer.json"
       ],
+      "css": {
+        "@import \"../components/splitly/splitly.css\"": {}
+      },
+      "docs": "Optional: load Instrument Sans with next/font/google (variable: --font-instrument) in app/layout.tsx for the intended typeface. The template includes Lenis smooth scroll, page transition curtain and scroll progress.",
       "files": [
         {
           "path": "registry/odiaui/templates/splitly-landing/page.tsx",
           "type": "registry:component",
           "target": "components/templates/splitly-landing/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/splitly/index.ts",
+          "type": "registry:component",
+          "target": "components/splitly/index.ts"
         }
       ]
     }

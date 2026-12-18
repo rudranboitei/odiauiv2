@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../registry/odiaui/splitly/splitly.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root { --bg:#fff; --fg:#171717; --muted:#737373; --panel:#f4f4f4; --line:#ececec; color-scheme:light; }
@@ -17,3 +18,9 @@ body { background:var(--bg); color:var(--fg); }
 * { scrollbar-width: none; }
 *::-webkit-scrollbar { display: none; }
 button:not(:disabled), summary { cursor: pointer; }
+
+/* Splitly previews always use its own typeface, even inside the site's Figtree shell */
+.splitly-surface,
+.splitly-surface .font-sans {
+  font-family: var(--font-instrument, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}

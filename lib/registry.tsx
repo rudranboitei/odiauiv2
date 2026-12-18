@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 import { Button } from "@/registry/odiaui/components/button";
 import SignatureCard from "@/registry/odiaui/components/signature";
 import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
-import { SplitlyHero } from "@/registry/odiaui/blocks/splitly-hero/splitly-hero";
-import { SplitlyHowItWorks } from "@/registry/odiaui/blocks/splitly-how-it-works/splitly-how-it-works";
-import { SplitlyInsideApp } from "@/registry/odiaui/blocks/splitly-inside-app/splitly-inside-app";
-import { SplitlyFaq } from "@/registry/odiaui/blocks/splitly-faq/splitly-faq";
-import { SplitlyFeatures } from "@/registry/odiaui/blocks/splitly-features/splitly-features";
-import { SplitlyFooter } from "@/registry/odiaui/blocks/splitly-footer/splitly-footer";
+import { SplitlyHero } from "@/registry/odiaui/splitly/splitly-hero";
+import { SplitlyHowItWorks } from "@/registry/odiaui/splitly/splitly-how-it-works";
+import { SplitlyInsideApp } from "@/registry/odiaui/splitly/splitly-inside-app";
+import { SplitlyFaq } from "@/registry/odiaui/splitly/splitly-faq";
+import { SplitlyFeatures } from "@/registry/odiaui/splitly/splitly-features";
+import { SplitlyFooter } from "@/registry/odiaui/splitly/splitly-footer";
 import { LogoSlider } from "@/registry/odiaui/blocks/hero-fintech/logo-slider";
 import { SiteHeader } from "@/registry/odiaui/blocks/hero-fintech/site-header";
 import { Features, FeatureOrbit } from "@/registry/odiaui/blocks/features-fintech/features";
@@ -302,29 +302,29 @@ export default function Page() {
     slug: "splitly-hero",
     title: "Splitly Hero",
     category: "block",
-    source: "blocks/splitly-hero",
+    source: "splitly/splitly-hero.tsx",
     tags: ["Block", "Hero"],
-    text: "Expense-splitting hero with floating pill navbar, store buttons, floating balance widgets, and a responsive phone stage.",
-    deps: "motion react-icons",
-    target: "components/splitly-hero/",
-    usage: `import SplitlyHero from "@/components/splitly-hero/splitly-hero"
+    text: "Expense-splitting hero with a hide-on-scroll pill navbar, word-by-word masked headline reveal, store buttons, parallax phone orbit stage, and flat placeholder artwork.",
+    deps: "motion lenis react-icons",
+    target: "components/splitly/splitly-hero.tsx",
+    usage: `import { SplitlyHero } from "@/components/splitly/splitly-hero"
 
 export default function Page() {
   return <SplitlyHero />
 }`,
     preview: <SplitlyHeroDemo />,
     fullPreview: (
-      <div className="min-h-dvh bg-white">
+      <div className="splitly-surface min-h-dvh">
         <SplitlyHero />
       </div>
     ),
     props: [
-      { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown in navbar and headline." },
+      { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown in navbar, headline and logo." },
+      { name: "links", type: '(string | { label: string; href: string })[]', default: "DEFAULT_LINKS", desc: "Navigation links. Plain strings become #anchor hrefs; objects take any href." },
       { name: "iosHref", type: "string", default: '"#"', desc: "iOS download button link." },
       { name: "androidHref", type: "string", default: '"#"', desc: "Android download button link." },
       { name: "iosIcon", type: "ReactNode", default: "<FaApple />", desc: "Custom icon for the iOS button." },
       { name: "androidIcon", type: "ReactNode", default: "<FaGooglePlay />", desc: "Custom icon for the Android button." },
-      { name: "links", type: "string[]", default: '["About", "PRO", "Tools", "Blog", "FAQs"]', desc: "Navigation links shown in the desktop navbar." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
@@ -332,25 +332,25 @@ export default function Page() {
     slug: "splitly-how-it-works",
     title: "Splitly How It Works",
     category: "block",
-    source: "blocks/splitly-how-it-works",
+    source: "splitly/splitly-how-it-works.tsx",
     tags: ["Block", "How it works"],
-    text: "Three-step expense-splitting explainer with animated group, expense and settle-up artwork, folder tab label, and perks row.",
+    text: "Three-step expense-splitting explainer with a folder tab label, clipped panel reveal, animated group, expense and settle-up artwork, and perks row.",
     deps: "motion react-icons",
-    target: "components/splitly-how-it-works/",
-    usage: `import { SplitlyHowItWorks } from "@/components/splitly-how-it-works/splitly-how-it-works"
+    target: "components/splitly/splitly-how-it-works.tsx",
+    usage: `import { SplitlyHowItWorks } from "@/components/splitly/splitly-how-it-works"
 
 export default function Page() {
   return <SplitlyHowItWorks />
 }`,
     preview: <SplitlyHowItWorksDemo />,
     fullPreview: (
-      <div className="min-h-dvh bg-white">
+      <div className="splitly-surface min-h-dvh">
         <SplitlyHowItWorks />
       </div>
     ),
     props: [
-      { name: "personA", type: "string", default: '"https://randomuser.me/api/portraits/women/65.jpg"', desc: "Portrait used in the couple card and settle-up step." },
-      { name: "personB", type: "string", default: '"https://randomuser.me/api/portraits/men/32.jpg"', desc: "Second portrait used in the couple card and settle-up step." },
+      { name: "personA", type: "string", default: "art.personA", desc: "Portrait used in the couple card and settle-up step. Defaults to built-in flat artwork." },
+      { name: "personB", type: "string", default: "art.personB", desc: "Second portrait used in the couple card and settle-up step." },
       { name: "tripImage", type: "string", default: "—", desc: "Optional cover photo for the trip card in step 1." },
       { name: "coupleImage", type: "string", default: "—", desc: "Optional cover photo for the couple card in step 1." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
@@ -360,19 +360,19 @@ export default function Page() {
     slug: "splitly-inside-app",
     title: "Splitly Inside App",
     category: "block",
-    source: "blocks/splitly-inside-app",
+    source: "splitly/splitly-inside-app.tsx",
     tags: ["Block", "Inside app"],
-    text: "Interactive app showcase with an animated phone cycling through overview, groups, add-expense and balances screens, plus tabbed accordion and store buttons.",
+    text: "Interactive app showcase with an auto-cycling phone mock-up across overview, groups, add-expense and balances screens, tabbed accordion, and store buttons.",
     deps: "motion react-icons",
-    target: "components/splitly-inside-app/",
-    usage: `import { SplitlyInsideApp } from "@/components/splitly-inside-app/splitly-inside-app"
+    target: "components/splitly/splitly-inside-app.tsx",
+    usage: `import { SplitlyInsideApp } from "@/components/splitly/splitly-inside-app"
 
 export default function Page() {
   return <SplitlyInsideApp />
 }`,
     preview: <SplitlyInsideAppDemo />,
     fullPreview: (
-      <div className="min-h-dvh bg-white">
+      <div className="splitly-surface min-h-dvh">
         <SplitlyInsideApp />
       </div>
     ),
@@ -380,9 +380,10 @@ export default function Page() {
       { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name used in the section heading." },
       { name: "iosHref", type: "string", default: '"#"', desc: "App Store button link." },
       { name: "androidHref", type: "string", default: '"#"', desc: "Google Play button link." },
-      { name: "personA", type: "string", default: '"https://randomuser.me/api/portraits/women/65.jpg"', desc: "Primary demo portrait used across the phone screens." },
-      { name: "personB", type: "string", default: '"https://randomuser.me/api/portraits/men/32.jpg"', desc: "Second demo portrait used for the current user." },
-      { name: "coverImage", type: "string", default: '"https://picsum.photos/seed/splitly-puri/640/420"', desc: "Cover photo for the trip group and expense screens." },
+      { name: "personA", type: "string", default: "art.personA", desc: "Primary demo portrait used across the phone screens." },
+      { name: "personB", type: "string", default: "art.personB", desc: "Second demo portrait used for the current user." },
+      { name: "personC", type: "string", default: "art.personC", desc: "Third demo portrait used in group rows." },
+      { name: "coverImage", type: "string", default: "art.beach", desc: "Cover photo for the trip group and expense screens." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
@@ -390,19 +391,19 @@ export default function Page() {
     slug: "splitly-faq",
     title: "Splitly FAQ",
     category: "block",
-    source: "blocks/splitly-faq",
+    source: "splitly/splitly-faq.tsx",
     tags: ["Block", "FAQ"],
-    text: "Splitly frequently asked questions accordion with sticky heading, support email button, animated plus-to-close icons, and FAQPage JSON-LD schema.",
+    text: "Splitly frequently asked questions accordion with sticky heading, masked text reveal, support email button, animated plus-to-close icons, and FAQPage JSON-LD schema.",
     deps: "motion",
-    target: "components/splitly-faq/",
-    usage: `import { SplitlyFaq } from "@/components/splitly-faq/splitly-faq"
+    target: "components/splitly/splitly-faq.tsx",
+    usage: `import { SplitlyFaq } from "@/components/splitly/splitly-faq"
 
 export default function Page() {
   return <SplitlyFaq />
 }`,
     preview: <SplitlyFaqDemo />,
     fullPreview: (
-      <div className="min-h-dvh bg-white">
+      <div className="splitly-surface min-h-dvh">
         <SplitlyFaq />
       </div>
     ),
@@ -417,25 +418,25 @@ export default function Page() {
     slug: "splitly-features",
     title: "Splitly Features",
     category: "block",
-    source: "blocks/splitly-features",
+    source: "splitly/splitly-features.tsx",
     tags: ["Block", "Features"],
-    text: "Splitly feature grid with twelve icon cards, Pro badge, home-screen widget mock-up, animated budget bar, and iOS/Android availability row.",
+    text: "Splitly feature grid with twelve inline-stroke icon cards, Pro badge, home-screen widget mock-up, animated budget bar, and iOS/Android availability row.",
     deps: "motion react-icons",
-    target: "components/splitly-features/",
-    usage: `import { SplitlyFeatures } from "@/components/splitly-features/splitly-features"
+    target: "components/splitly/splitly-features.tsx",
+    usage: `import { SplitlyFeatures } from "@/components/splitly/splitly-features"
 
 export default function Page() {
   return <SplitlyFeatures />
 }`,
     preview: <SplitlyFeaturesDemo />,
     fullPreview: (
-      <div className="min-h-dvh bg-white">
+      <div className="splitly-surface min-h-dvh">
         <SplitlyFeatures />
       </div>
     ),
     props: [
       { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name used in the section subheading." },
-      { name: "coverImage", type: "string", default: '"https://picsum.photos/seed/splitly-puri/160/160"', desc: "Cover photo for the trip widget mock-up." },
+      { name: "coverImage", type: "string", default: "art.beach", desc: "Cover photo for the trip widget mock-up." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
@@ -443,18 +444,22 @@ export default function Page() {
     slug: "splitly-footer",
     title: "Splitly Footer",
     category: "block",
-    source: "blocks/splitly-footer",
+    source: "splitly/splitly-footer.tsx",
     tags: ["Block", "Footer"],
-    text: "Dark Splitly footer with brand block, link columns, language dropdown, AI assistant links, legal row, and an animated oversized wordmark.",
-    deps: "motion lucide-react",
-    target: "components/splitly-footer/",
-    usage: `import { SplitlyFooter } from "@/components/splitly-footer/splitly-footer"
+    text: "Dark Splitly footer with brand block, link columns, language select, AI assistant links, Lenis back-to-top button, legal row, and a letter-by-letter oversized wordmark.",
+    deps: "motion lenis",
+    target: "components/splitly/splitly-footer.tsx",
+    usage: `import { SplitlyFooter } from "@/components/splitly/splitly-footer"
 
 export default function Page() {
   return <SplitlyFooter />
 }`,
     preview: <SplitlyFooterDemo />,
-    fullPreview: <SplitlyFooter />,
+    fullPreview: (
+      <div className="splitly-surface">
+        <SplitlyFooter />
+      </div>
+    ),
     props: [
       { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown in the logo, AI row, legal line, and wordmark." },
       { name: "description", type: "string", default: '"Split expenses with friends, trips and roommates..."', desc: "Short brand description under the footer logo." },
@@ -635,16 +640,24 @@ export default function Page() {
     category: "template",
     source: "templates/splitly-landing",
     tags: ["Template", "Splitly"],
-    text: "Splitly landing page combining the animated expense-splitting hero, three-step how-it-works section, features grid with widget mock-up, interactive inside-the-app showcase, FAQ accordion, and dark footer.",
-    deps: "motion react-icons",
-    target: "app/page.tsx",
+    text: "Splitly landing page with Lenis smooth scroll, masked word-by-word reveals, clipped panel entrances, page transition curtain, sticky hide-on-scroll navbar, interactive app showcase, features grid, FAQ accordion, and dark footer.",
+    deps: "lenis motion react-icons",
+    target: "components/templates/splitly-landing/page.tsx",
     usage: `import { SplitlyLandingTemplate } from "@/components/templates/splitly-landing/page"
 
 export default function Page() {
   return <SplitlyLandingTemplate />
-}`,
+}
+
+// Embedded preview without smooth scroll / page transition overlay:
+// <SplitlyLandingTemplate interactive={false} />`,
     preview: <SplitlyTemplateDemo />,
     fullPreview: <SplitlyLandingTemplate />,
+    props: [
+      { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown across the hero, app section, FAQ, footer and transition curtain." },
+      { name: "interactive", type: "boolean", default: "true", desc: "Includes Lenis smooth scroll, page transition provider, scroll progress and intro curtain. Set false for embedded previews." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the template root." },
+    ],
   },
 ];
 

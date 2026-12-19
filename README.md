@@ -1,62 +1,162 @@
-# odiaui
+<div align="center">
 
-Copy-paste React components, full-section UI blocks, and landing page templates built on the [shadcn registry](https://ui.shadcn.com/docs/registry) with Tailwind CSS v4 and Motion.
+<br />
 
-- **Website:** [odiaui.xyz](https://odiaui.xyz)
-- **Author:** Rudran Boitei ([@rudranboitei](https://github.com/rudranboitei) · [X](https://x.com/rudranboitei))
+<a href="https://odiaui.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./public/brand/logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./public/brand/logo.svg" />
+    <img alt="odiaui" src="./public/brand/logo.svg" width="220" />
+  </picture>
+</a>
 
-## Quick Install
+<br />
+<br />
 
-Install any component, block, or template directly into your project via the shadcn CLI:
+**Copy-paste React components, UI blocks, and full-page templates built on the shadcn registry.**
+
+<p>
+  <a href="https://odiaui.xyz">Website</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://odiaui.xyz/components">Components</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://odiaui.xyz/blocks">Blocks</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://odiaui.xyz/templates">Templates</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://odiaui.xyz/docs/installation">Installation</a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-0b0c0e?style=flat-square" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/React-19-0b0c0e?style=flat-square" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS-v4-0b0c0e?style=flat-square" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/shadcn-registry-0b0c0e?style=flat-square" alt="shadcn registry" />
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-8f9ba3?style=flat-square" alt="MIT License" /></a>
+</p>
+
+<br />
+
+<a href="https://odiaui.xyz">
+  <img src="./public/og-image.png" alt="odiaui preview banner" width="100%" />
+</a>
+
+</div>
+
+---
+
+## Why odiaui
+
+- **Own the code** — installs straight into your codebase via the `shadcn` CLI or manual copy-paste.
+- **Tactile motion** — built with Motion, Lenis smooth scroll, and accessible keyboard/reduced-motion support.
+- **Ready-to-ship sections** — drop in standalone interactive primitives, full marketing blocks, or complete templates.
+- **Zero lock-in** — Tailwind CSS v4 tokens and clean TypeScript with documented props.
+
+---
+
+## Quick Start
+
+Install any component, block, or template with one command:
 
 ```bash
 npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 ```
 
-See the full [Installation guide](https://odiaui.xyz/docs/installation) for manual setup and Tailwind v4 configuration.
+Or with your preferred package manager:
+
+```bash
+pnpm dlx shadcn@latest add https://odiaui.xyz/r/inky-chat.json
+bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
+```
+
+> First time setting up Tailwind v4 or `lib/utils.ts`? Follow the [Installation Guide](https://odiaui.xyz/docs/installation).
+
+---
+
+## Registry Catalog
+
+### Components (`9`)
+
+| Component | Description | Docs |
+| :--- | :--- | :--- |
+| **Inky Chat** | Streaming AI chat workspace with thinking trace, tool steps, and follow-ups | [Docs](https://odiaui.xyz/docs/inky-chat) |
+| **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
+| **Hold to Delete** | Press-and-hold destructive action button with radial/progress confirmation | [Docs](https://odiaui.xyz/docs/hold-to-delete) |
+| **Segment Dock** | Floating reading-progress pill and table-of-contents section dock | [Docs](https://odiaui.xyz/docs/segment-dock) |
+| **Signature** | Interactive contract signing modal with stroke draw, undo, and save | [Docs](https://odiaui.xyz/docs/signature) |
+| **Confetti Button** | Tactile trigger with burst confetti celebration | [Docs](https://odiaui.xyz/docs/confetti-button) |
+| **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
+| **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |
+| **Button** | Foundational button primitive with variant and size tokens | [Docs](https://odiaui.xyz/docs/button) |
+
+### Blocks (`12`)
+
+| Collection | Included Blocks | Docs |
+| :--- | :--- | :--- |
+| **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
+| **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
+
+### Templates (`2`)
+
+| Template | Description | Docs |
+| :--- | :--- | :--- |
+| **Fintech Landing** | Complete multi-section Dunepay fintech landing page | [Docs](https://odiaui.xyz/docs/fintech-landing) |
+| **Splitly Landing** | Animated Motion + Lenis multi-section product landing page | [Docs](https://odiaui.xyz/docs/splitly-landing) |
+
+---
 
 ## Local Development
 
 ```bash
+git clone https://github.com/rudranboitei/odiauiv2.git
+cd odiauiv2
 bun install
 bun run dev
 ```
 
-Build the shadcn registry manifests (`public/r/*.json`) and Next.js production app:
+Build all registry JSON manifests (`public/r/*.json`) and the Next.js production bundle:
 
 ```bash
 bun run build
 ```
 
-## Project Structure
+<details>
+<summary><strong>Project Architecture & Adding New Items</strong></summary>
 
-- `registry/odiaui/components/` — Reusable interactive UI components (`button.tsx`, `hold-to-delete.tsx`, `inky/`, `invoice-printer.tsx`, etc.)
-- `registry/odiaui/blocks/` — Full-section Fintech UI blocks (`hero-fintech/`, `features-fintech/`, `pricing-fintech/`, `faq-fintech/`, `cta-fintech/`, `footer-fintech/`)
-- `registry/odiaui/splitly/` — Splitly sections (`splitly-hero.tsx`, `splitly-how-it-works.tsx`, `splitly-inside-app.tsx`, `splitly-features.tsx`, `splitly-faq.tsx`, `splitly-footer.tsx`)
-- `registry/odiaui/templates/` — Multi-section page templates (`fintech-landing/`, `splitly-landing/`)
-- `components/demos/` — Demo wrappers rendered inside catalog/doc previews
-- `components/site/` — Docs site UI (`sidebar.tsx`, `command-box.tsx`, `code.tsx`, `code-files.tsx`, `preview.tsx`, `full-preview.tsx`, `catalog-page.tsx`)
-- `lib/registry.tsx` — Single source of truth for catalog items, docs previews, props tables, and sidebar navigation (`lib/nav.ts`)
-- `lib/seo.ts` — Metadata helper, Open Graph, Twitter cards, and canonical configuration
-- `public/brand/` — Official SVG/PNG logo, mark, and wordmark assets (light & dark)
-- `registry.json` — shadcn CLI registry manifest (compiled into `public/r/` by `shadcn build`)
+<br />
 
-## Adding a New Component, Block, or Template
+```text
+├── app/                     # Next.js App Router pages, previews, SEO routes (sitemap, robots, llms.txt)
+├── components/
+│   ├── demos/               # Live demo wrappers for catalog & doc stages
+│   └── site/                # Docs chrome (sidebar, command box, code viewer, preview modal)
+├── lib/
+│   ├── registry.tsx         # Single source of truth for docs, demos, props, and navigation
+│   └── seo.ts               # Open Graph, Twitter cards, canonical URLs, and metadata helpers
+├── public/
+│   ├── brand/               # Official light/dark SVG & PNG brand marks
+│   └── r/                   # Compiled shadcn registry JSON artifacts
+├── registry/odiaui/         # Source files for components, blocks, splitly, and templates
+└── registry.json            # shadcn CLI registry manifest
+```
 
-1. **Add source files** under `registry/odiaui/components/<slug>.tsx`, `registry/odiaui/blocks/<slug>/`, or `registry/odiaui/templates/<slug>/`.
-2. **Add a demo wrapper** (if needed) in `components/demos/<slug>-demo.tsx`.
-3. **Register once in `lib/registry.tsx`** (set `category`, `source`, `preview`, and optional `fullPreview` for blocks/templates) — sidebar navigation (`lib/nav.ts`), `CommandBox`, `/components` or `/blocks` or `/templates`, `/docs/<slug>`, `/preview/<slug>`, `/sitemap.xml`, and `/llms.txt` update automatically.
-4. **Add to `registry.json`** and run `bun run build` (`shadcn build && next build`) to emit `public/r/<slug>.json`.
+1. Add source files under `registry/odiaui/components/<slug>.tsx`, `registry/odiaui/blocks/<slug>/`, or `registry/odiaui/templates/<slug>/`.
+2. Add a demo wrapper (if needed) in `components/demos/<slug>-demo.tsx`.
+3. Register the item in `lib/registry.tsx` — sidebar navigation (`lib/nav.ts`), `CommandBox`, catalog pages, `/docs/<slug>`, `/preview/<slug>`, `/sitemap.xml`, and `/llms.txt` update automatically.
+4. Add the manifest entry to `registry.json` and run `bun run build`.
 
-## SEO & Discovery Routes
+</details>
 
-- `/sitemap.xml` — Dynamic sitemap covering all pages and registry docs
-- `/robots.txt` — Crawl rules allowing public docs while disallowing `/preview/`
-- `/llms.txt` — Plain-text index of components, blocks, templates, and CLI commands for AI search
-- `/manifest.webmanifest` — PWA web app manifest with brand icons and maskable icon
+---
 
-## License & Legal
+## License & Brand
 
-- **Code License:** Component, block, and template source code is open-source under the [MIT License](./LICENSE).
-- **Brand & Marks:** The **odiaui** name, wordmark, logo tiles, and brand kit assets in `public/brand/` are reserved and may not be used to impersonate the official documentation site.
-- **Privacy:** No third-party analytics, ad trackers, or tracking cookies are used (see [/legal](https://odiaui.xyz/legal)).
+- **Code:** Open-source under the [MIT License](./LICENSE).
+- **Brand Assets:** The **odiaui** name, wordmark, logo tiles, and brand assets in `public/brand/` are reserved.
+- **Privacy & Terms:** Zero third-party tracking or cookies — see [odiaui.xyz/legal](https://odiaui.xyz/legal).
+
+<br />
+
+<div align="center">
+  <sub>Built by <a href="https://github.com/rudranboitei">Rudran Boitei</a> &middot; <a href="https://x.com/rudranboitei">@rudranboitei</a></sub>
+</div>

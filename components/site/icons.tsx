@@ -81,6 +81,38 @@ export function XIcon({ className = "size-3.5 shrink-0" }: { className?: string 
   );
 }
 
+export function SearchIcon({ className = "size-3.5 shrink-0" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      className={`${className} fill-none stroke-current`}
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="M10.5 10.5L14 14" />
+    </svg>
+  );
+}
+
+export function DocsIcon({ className = "size-3.5 shrink-0" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 16 16"
+      className={`${className} fill-none stroke-current`}
+      strokeWidth={1.4}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M4 2.25h5.25l3.25 3.25V13a.75.75 0 0 1-.75.75H4A.75.75 0 0 1 3.25 13V3A.75.75 0 0 1 4 2.25Z" />
+      <path d="M9.25 2.25V5.5h3.25M5.5 8.5h5M5.5 11h3.5" />
+    </svg>
+  );
+}
+
 export function CategoryIcon({
   category,
   className = "size-3.5 shrink-0",

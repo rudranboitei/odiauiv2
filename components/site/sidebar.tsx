@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/lib/nav";
-import { CategoryIcon, GitHubIcon, XIcon } from "./icons";
+import { CommandBox } from "./command-box";
+import { CategoryIcon, GitHubIcon, SearchIcon, XIcon } from "./icons";
 
 function MenuIcon() {
   return (
@@ -84,11 +85,9 @@ function ThemeSwitch() {
   );
 }
 
-function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>; idPrefix: string }) {
+function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: string }) {
   const path = usePathname();
-  const [query, setQuery] = useState("");
   const [closed, setClosed] = useState<string[]>([]);
-  const q = query.trim().toLowerCase();
 
   const NavItem = ({ href, label }: { href: string; label: string }) => {
     const active = path === href;
@@ -115,42 +114,24 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* Search bar */}
+      {/* Search command trigger */}
       <div className="border-b border-line p-3">
-        <div className="relative flex items-center">
-          <svg
-            aria-hidden
-            viewBox="0 0 16 16"
-            className="pointer-events-none absolute left-2.5 size-3.5 fill-none stroke-muted"
-            strokeWidth={1.6}
-            strokeLinecap="round"
-          >
-            <circle cx="7" cy="7" r="4.5" />
-            <path d="M10.5 10.5L14 14" />
-          </svg>
-          <input
-            ref={searchRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="search..."
-            aria-label="Search components"
-            className="w-full rounded-md border border-line bg-panel/60 py-1.5 pl-8 pr-8 font-mono text-[11.5px] text-fg outline-none transition-colors placeholder:text-muted/80 focus:border-fg/35 focus:bg-surface"
-          />
-          {query ? (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => setQuery("")}
-              className="absolute right-2 rounded px-1 font-mono text-xs text-muted hover:text-fg"
-            >
-              ×
-            </button>
-          ) : (
-            <kbd className="pointer-events-none absolute right-2 rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted">
-              /
+        <button
+          type="button"
+          onClick={onOpenSearch}
+          aria-label="Open command search"
+          className="flex w-full items-center justify-between gap-2 rounded-md border border-line bg-panel/60 px-2.5 py-1.5 font-mono text-[11.5px] text-muted/85 transition-colors hover:border-fg/35 hover:bg-surface hover:text-fg"
+        >
+          <span className="inline-flex items-center gap-2 truncate">
+            <SearchIcon className="size-3.5 shrink-0 text-muted" />
+            <span>search...</span>
+          </span>
+          <span className="flex shrink-0 items-center gap-1">
+            <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              ⌘K
             </kbd>
-          )}
-        </div>
+          </span>
+        </button>
       </div>
 
       {/* Navigation list */}
@@ -161,10 +142,7 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
         </div>
 
         {nav.map((group) => {
-          const links = group.links.filter((l) => l.title.toLowerCase().includes(q));
-          const groupMatches = group.title.toLowerCase().includes(q);
-          if (!links.length && !groupMatches) return null;
-          const shown = q !== "" || !closed.includes(group.title);
+          const shown = !closed.includes(group.title);
           return (
             <div key={group.title} className="space-y-1.5">
               <div className="flex items-center justify-between px-1.5">
@@ -202,7 +180,7 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
                 </div>
               </div>
               <AnimatePresence initial={false}>
-                {shown && links.length > 0 && (
+                {shown && group.links.length > 0 && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
@@ -211,7 +189,7 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
                     className="overflow-hidden"
                   >
                     <div className="ml-2 space-y-0.5 border-l border-line pl-2">
-                      {links.map((l) => (
+                      {group.links.map((l) => (
                         <NavItem key={l.href} href={l.href} label={l.title} />
                       ))}
                     </div>
@@ -260,16 +238,27 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
 export function Sidebar() {
   const path = usePathname();
   const [open, setOpen] = useState(false);
-  const search = useRef<HTMLInputElement>(null);
+  const [cmdOpen, setCmdOpen] = useState(false);
 
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-      if (e.key !== "/" || (e.target as HTMLElement).closest("input, textarea")) return;
-      if (!search.current?.offsetParent) return;
-      e.preventDefault();
-      search.current.focus();
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setOpen(false);
+        setCmdOpen((prev) => !prev);
+        return;
+      }
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      if (e.key === "/" && !target?.closest("input, textarea, [contenteditable]")) {
+        e.preventDefault();
+        setOpen(false);
+        setCmdOpen(true);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -311,16 +300,24 @@ export function Sidebar() {
               </span>
             </div>
             <div className="min-h-0 flex-1">
-              <Menu searchRef={search} idPrefix="desktop" />
+              <Menu onOpenSearch={() => setCmdOpen(true)} idPrefix="desktop" />
             </div>
           </div>
         </div>
       </aside>
 
-      {/* Mobile: frosted header with icon theme toggle & menu icon */}
+      {/* Mobile: frosted header with search, icon theme toggle & menu icon */}
       <header className="sticky top-0 z-40 -mx-4 flex items-center justify-between border-b border-line bg-bg/90 px-4 py-2.5 backdrop-blur-md sm:-mx-6 sm:px-6 lg:hidden">
         {brand}
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            aria-label="Open command search"
+            onClick={() => setCmdOpen(true)}
+            className="grid size-8 place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-fg/30 hover:text-fg"
+          >
+            <SearchIcon className="size-3.5 shrink-0" />
+          </button>
           <ThemeSwitch />
           <button
             type="button"
@@ -364,12 +361,20 @@ export function Sidebar() {
                 </button>
               </div>
               <div className="min-h-0 flex-1">
-                <Menu idPrefix="mobile" />
+                <Menu
+                  onOpenSearch={() => {
+                    setOpen(false);
+                    setCmdOpen(true);
+                  }}
+                  idPrefix="mobile"
+                />
               </div>
             </motion.aside>
           </div>
         )}
       </AnimatePresence>
+
+      <CommandBox open={cmdOpen} onOpenChange={setCmdOpen} />
     </>
   );
 }

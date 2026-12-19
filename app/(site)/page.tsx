@@ -65,8 +65,8 @@ export default function Home() {
   const overview = (
     <div className="space-y-8">
       <div className="space-y-7">
-        {featured.map((item) => (
-          <Preview key={item.slug} item={item} />
+        {featured.map((item, idx) => (
+          <Preview key={item.slug} item={item} eager={idx < 2} />
         ))}
       </div>
 
@@ -180,7 +180,7 @@ export default function Home() {
                 <BlocksIcon className="size-3.5 shrink-0 text-muted" />
                 <span>blocks</span>
               </Link>
-              <Link href="/templates" className="inline-flex items-center gap-1.5 text-muted hover:text-fg hover:underline">
+              <Link href="/templates" className="inline-flex items-center gap-1.5 text-fg hover:underline">
                 <TemplatesIcon className="size-3.5 shrink-0 text-muted" />
                 <span>templates</span>
               </Link>
@@ -202,7 +202,7 @@ export default function Home() {
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 font-mono text-xs text-muted">
               <Link href="/components" className="inline-flex items-center gap-1.5 hover:text-fg">
-                <span className="text-fg">{componentItems.length}</span> / {items.length} components
+                <span className="text-fg">{componentItems.length}</span> components
               </Link>
               <Link href="/blocks" className="inline-flex items-center gap-1.5 hover:text-fg">
                 <span className="text-fg">{blockItems.length}</span> blocks
@@ -210,7 +210,7 @@ export default function Home() {
               <Link href="/templates" className="inline-flex items-center gap-1.5 hover:text-fg">
                 <span className="text-fg">{templateItems.length}</span> templates
               </Link>
-              <span className="ml-auto hidden sm:inline">tailwind v4 · motion</span>
+              <span className="sm:ml-auto">tailwind v4 · motion</span>
             </div>
           </div>
         </Card>

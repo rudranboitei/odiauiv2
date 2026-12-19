@@ -37,7 +37,7 @@ export function CodeFiles({ files }: { files: CodeFileEntry[] }) {
                 aria-label="Select file"
                 value={active}
                 onChange={(e) => setActive(Number(e.target.value))}
-                className="w-full appearance-none truncate rounded-md border border-line bg-surface py-1 pl-2.5 pr-7 font-mono text-xs text-fg focus:outline-none"
+                className="w-full appearance-none truncate rounded-md border border-line bg-surface py-1 pl-2.5 pr-7 font-mono text-xs text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
               >
                 {files.map((f, i) => (
                   <option key={f.name} value={i}>
@@ -82,7 +82,7 @@ export function CodeFiles({ files }: { files: CodeFileEntry[] }) {
                   type="button"
                   aria-current={selected ? "true" : undefined}
                   onClick={() => setActive(i)}
-                  className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
+                  className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
                     selected
                       ? "border-line bg-surface font-medium text-fg"
                       : "border-transparent text-muted hover:bg-surface/60 hover:text-fg"

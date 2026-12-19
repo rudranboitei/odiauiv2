@@ -1,17 +1,28 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Copy({
   text,
   label = "Copy",
-  className = "inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg",
+  title,
+  className = "inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30",
 }: {
   text: string;
   label?: string;
+  title?: string;
   className?: string;
 }) {
   const [state, setState] = useState<string>();
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, []);
+
   async function copy() {
+    if (timerRef.current) clearTimeout(timerRef.current);
     try {
       await navigator.clipboard.writeText(text);
       setState("Copied");
@@ -30,10 +41,16 @@ export function Copy({
       }
       document.body.removeChild(ta);
     }
-    setTimeout(() => setState(undefined), 1500);
+    timerRef.current = setTimeout(() => setState(undefined), 1500);
   }
   return (
-    <button type="button" onClick={copy} className={className}>
+    <button
+      type="button"
+      onClick={copy}
+      title={title ?? text}
+      aria-label={state === "Copied" ? `${label} — copied to clipboard` : `${label}: ${text}`}
+      className={className}
+    >
       {state === "Copied" ? (
         <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-emerald-600 dark:stroke-emerald-400" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
           <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
@@ -44,7 +61,7 @@ export function Copy({
           <path d="M3.5 10.5V4a1 1 0 0 1 1-1h6.5" />
         </svg>
       )}
-      <span>{state ?? label}</span>
+      <span aria-live="polite">{state ?? label}</span>
     </button>
   );
 }

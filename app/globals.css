@@ -62,9 +62,32 @@ body { background: var(--bg); color: var(--fg); }
   );
 }
 
-/* Scroll still works; the bars are hidden everywhere */
-* { scrollbar-width: none; }
-*::-webkit-scrollbar { display: none; }
+/* Subtle architectural scrollbars that stay discoverable without visual clutter */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 button:not(:disabled), summary { cursor: pointer; }
 
 /* Splitly previews always use its own typeface, even inside the site's Figtree shell */

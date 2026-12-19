@@ -2,7 +2,6 @@ export function Card({
   children,
   className = "p-5 sm:p-6",
 }: {
-  href?: string;
   children: React.ReactNode;
   className?: string;
 }) {

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/lib/nav";
@@ -88,13 +88,20 @@ function ThemeSwitch() {
 function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: string }) {
   const path = usePathname();
   const [closed, setClosed] = useState<string[]>([]);
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const activeEl = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    activeEl?.scrollIntoView({ block: "nearest" });
+  }, [path]);
 
   const NavItem = ({ href, label }: { href: string; label: string }) => {
     const active = path === href;
     return (
       <Link
         href={href}
-        className={`relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors ${
+        aria-current={active ? "page" : undefined}
+        className={`relative flex items-center justify-between rounded-md px-2.5 py-1.5 text-[12.5px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
           active ? "font-medium text-fg" : "text-muted hover:bg-panel/60 hover:text-fg"
         }`}
       >
@@ -120,7 +127,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
           type="button"
           onClick={onOpenSearch}
           aria-label="Open command search"
-          className="flex w-full items-center justify-between gap-2 rounded-md border border-line bg-panel/60 px-2.5 py-1.5 font-mono text-[11.5px] text-muted/85 transition-colors hover:border-fg/35 hover:bg-surface hover:text-fg"
+          className="flex w-full items-center justify-between gap-2 rounded-md border border-line bg-panel/60 px-2.5 py-1.5 font-mono text-[11.5px] text-muted/85 transition-colors hover:border-fg/35 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
         >
           <span className="inline-flex items-center gap-2 truncate">
             <SearchIcon className="size-3.5 shrink-0 text-muted" />
@@ -135,7 +142,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
       </div>
 
       {/* Navigation list */}
-      <nav className="flex-1 space-y-4 overflow-y-auto p-3">
+      <nav ref={navRef} className="flex-1 space-y-4 overflow-y-auto p-3">
         <div className="space-y-0.5">
           <NavItem href="/" label="Overview" />
           <NavItem href="/docs/installation" label="Installation" />
@@ -161,7 +168,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
                     type="button"
                     aria-label={`Toggle ${group.title}`}
                     aria-expanded={shown}
-                    className="grid size-5 place-items-center rounded border border-transparent text-muted transition-colors hover:border-line hover:bg-panel hover:text-fg"
+                    className="grid size-5 place-items-center rounded border border-transparent text-muted transition-colors hover:border-line hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
                     onClick={() =>
                       setClosed(shown ? [...closed, group.title] : closed.filter((t) => t !== group.title))
                     }
@@ -215,7 +222,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
             rel="noopener noreferrer"
             aria-label="GitHub (@rudranboitei)"
             title="GitHub"
-            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg"
+            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
           >
             <GitHubIcon className="size-3.5 shrink-0" />
           </a>
@@ -225,7 +232,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
             rel="noopener noreferrer"
             aria-label="Follow @rudranboitei on X"
             title="X (@rudranboitei)"
-            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg"
+            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
           >
             <XIcon className="size-3.5 shrink-0" />
           </a>
@@ -286,7 +293,7 @@ export function Sidebar() {
   return (
     <>
       {/* Desktop: hatched-offset architectural sidebar rail */}
-      <aside className="sticky top-0 z-30 hidden h-dvh py-10 lg:block">
+      <aside className="sticky top-0 z-30 hidden h-dvh py-5 lg:block xl:py-10">
         <div className="relative h-full ml-1">
           <div
             aria-hidden
@@ -314,7 +321,7 @@ export function Sidebar() {
             type="button"
             aria-label="Open command search"
             onClick={() => setCmdOpen(true)}
-            className="grid size-8 place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-fg/30 hover:text-fg"
+            className="grid size-8 place-items-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-fg/30 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
           >
             <SearchIcon className="size-3.5 shrink-0" />
           </button>
@@ -324,7 +331,7 @@ export function Sidebar() {
             aria-label="Open menu"
             aria-expanded={open}
             onClick={() => setOpen(true)}
-            className="grid size-8 place-items-center rounded-md border border-line bg-surface text-fg transition-colors hover:border-fg/30"
+            className="grid size-8 place-items-center rounded-md border border-line bg-surface text-fg transition-colors hover:border-fg/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
           >
             <MenuIcon />
           </button>

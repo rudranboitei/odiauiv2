@@ -26,8 +26,8 @@ export function CatalogPage({
       </header>
 
       <div className="space-y-7">
-        {items.map((item) => (
-          <Preview key={item.slug} item={item} />
+        {items.map((item, idx) => (
+          <Preview key={item.slug} item={item} eager={idx < 2} />
         ))}
       </div>
     </div>

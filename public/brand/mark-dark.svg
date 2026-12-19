@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="10 7 220 220"><defs><pattern id="hn" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#171b1f"/><line x1="0" y1="0" x2="0" y2="10" stroke="#2c353b" stroke-width="2.6"/></pattern>
+<pattern id="dn" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.3" fill="#000" fill-opacity=".07"/><circle cx="10.5" cy="10.5" r="1.3" fill="#000" fill-opacity=".07"/></pattern>
+<linearGradient id="fn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e8ea"/></linearGradient></defs><g transform="translate(0 0)"><rect x="22" y="44" width="170" height="170" rx="40" fill="url(#hn)" stroke="#3a454c" stroke-width="3"/>
+<rect x="48" y="20" width="170" height="170" rx="40" fill="url(#fn)"/><rect x="48" y="20" width="170" height="170" rx="40" fill="url(#dn)"/>
+<rect x="49.5" y="21.5" width="167" height="167" rx="38.5" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="3"/>
+<circle cx="133" cy="105" r="38" fill="none" stroke="#0b0c0e" stroke-width="21"/><rect x="123" y="95" width="20" height="20" rx="6" fill="#6f7b83"/></g></svg>

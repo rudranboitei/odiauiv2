@@ -4,13 +4,14 @@ import Link from "next/link";
 import { Card } from "@/components/site/card";
 import { Code } from "@/components/site/code";
 import { Command } from "@/components/site/install";
-import { createMetadata } from "@/lib/seo";
+import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Installation",
-  description: "How to install odiaui React components and blocks using the shadcn CLI or manual setup with Tailwind CSS.",
+  description: "How to install odiaui React components and blocks using the shadcn CLI or manual setup with Tailwind CSS v4.",
   path: "/docs/installation",
-  keywords: ["odiaui installation", "shadcn cli", "Tailwind CSS setup"],
+  type: "article",
+  keywords: ["odiaui installation", "shadcn cli", "Tailwind CSS v4 setup", "React UI setup"],
 });
 
 export default async function Installation() {
@@ -50,8 +51,31 @@ export default async function Installation() {
     },
   ];
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        headline: "Installing odiaui React components & blocks",
+        description:
+          "How to install odiaui React components and blocks using the shadcn CLI or manual setup with Tailwind CSS v4.",
+        url: `${SITE_URL}/docs/installation`,
+        author: { "@type": "Person", name: AUTHOR_NAME, url: AUTHOR_URL },
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Installation", item: `${SITE_URL}/docs/installation` },
+        ],
+      },
+    ],
+  };
+
   return (
     <div className="space-y-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 px-1 font-mono text-xs text-muted">
         <Link href="/" className="hover:text-fg">home</Link>
         <span aria-hidden>/</span>

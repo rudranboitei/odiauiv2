@@ -4,9 +4,17 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Blocks",
-  description: "Full-section React and Tailwind CSS UI blocks ready to drop into your project, including Hero Fintech.",
+  description:
+    "Full-section React and Tailwind CSS UI blocks ready to drop into your project: Fintech Hero, Features, Pricing, FAQ, CTA, Footer, and Splitly landing sections.",
   path: "/blocks",
-  keywords: ["UI blocks", "React hero section", "fintech hero", "odiaui blocks"],
+  keywords: [
+    "React UI blocks",
+    "Tailwind CSS sections",
+    "Fintech hero block",
+    "Splitly blocks",
+    "SaaS pricing block",
+    "odiaui blocks",
+  ],
 });
 
 export default function BlocksPage() {
@@ -14,6 +22,7 @@ export default function BlocksPage() {
     <CatalogPage
       title="Blocks"
       description="Full-section UI blocks ready to drop into your project."
+      path="/blocks"
       items={blockItems}
     />
   );

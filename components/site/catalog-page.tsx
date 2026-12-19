@@ -1,18 +1,56 @@
 import type { Item } from "@/lib/registry";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import { Preview } from "./preview";
 
-/** Renders a section header and architectural preview cards for a collection of registry items. */
+/** Renders a section header, structured catalog JSON-LD, and architectural preview cards. */
 export function CatalogPage({
   title,
   description,
+  path,
   items,
 }: {
   title: string;
   description: string;
+  path: string;
   items: readonly Item[];
 }) {
+  const pageUrl = `${SITE_URL}${path}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `${title} — ${SITE_NAME}`,
+        description,
+        url: pageUrl,
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: title, item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: `odiaui ${title}`,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.title,
+          description: item.text,
+          url: `${SITE_URL}/docs/${item.slug}`,
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="space-y-7">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+
       <header className="space-y-2 px-1">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">

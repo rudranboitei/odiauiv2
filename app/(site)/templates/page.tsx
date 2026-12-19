@@ -5,9 +5,16 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Templates",
-  description: "Full Next.js and React templates from odiaui, including the complete Dunepay Fintech Landing template.",
+  description:
+    "Complete Next.js and React landing page templates from odiaui, including the Dunepay Fintech Landing and Splitly Landing templates.",
   path: "/templates",
-  keywords: ["React templates", "Next.js templates", "fintech landing page", "odiaui templates"],
+  keywords: [
+    "React templates",
+    "Next.js landing page template",
+    "Fintech landing template",
+    "Splitly template",
+    "odiaui templates",
+  ],
 });
 
 export default function TemplatesPage() {
@@ -16,6 +23,7 @@ export default function TemplatesPage() {
       <CatalogPage
         title="Templates"
         description="Complete multi-section pages built from odiaui blocks and components."
+        path="/templates"
         items={templateItems}
       />
       <Card className="bg-dot-grid px-5 py-6 text-center font-mono text-xs text-muted">

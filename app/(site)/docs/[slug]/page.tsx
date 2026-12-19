@@ -12,7 +12,7 @@ import { Copy } from "@/components/site/copy";
 import { Command } from "@/components/site/install";
 import { Tabs } from "@/components/site/tabs";
 import { FullPreviewActions } from "@/components/site/full-preview";
-import { SITE_URL, createMetadata } from "@/lib/seo";
+import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => items.map(({ slug }) => ({ slug }));
@@ -25,7 +25,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: item.title,
     description: item.text,
     path: `/docs/${slug}`,
-    keywords: [item.title, ...item.tags, "React", "shadcn", "odiaui"],
+    type: "article",
+    keywords: [item.title, `React ${item.category}`, ...item.tags, "React", "Tailwind CSS", "shadcn", "odiaui"],
   });
 }
 
@@ -160,10 +161,13 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         "@type": "SoftwareSourceCode",
         name: item.title,
         description: item.text,
-        programmingLanguage: "TypeScript",
+        codeRepository: REPO_URL,
+        programmingLanguage: ["TypeScript", "TSX"],
         runtimePlatform: "React",
+        keywords: item.tags.join(", "),
         url: `${SITE_URL}/docs/${slug}`,
-        author: { "@type": "Person", name: "Rudran Boitei", url: "https://github.com/rudranboitei" },
+        isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+        author: { "@type": "Person", name: AUTHOR_NAME, url: AUTHOR_URL },
       },
       {
         "@type": "BreadcrumbList",

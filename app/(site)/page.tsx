@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { blockItems, componentItems, items, templateItems, type Item } from "@/lib/registry";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
+import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 import { Card } from "@/components/site/card";
 import { Code } from "@/components/site/code";
 import { BlocksIcon, CategoryIcon, ComponentIcon, TemplatesIcon } from "@/components/site/icons";
@@ -27,16 +27,43 @@ export default function Home() {
     "@graph": [
       {
         "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
         name: SITE_NAME,
         url: SITE_URL,
         description: SITE_DESCRIPTION,
+        publisher: { "@id": `${SITE_URL}/#organization` },
       },
       {
         "@type": "Organization",
+        "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
         url: SITE_URL,
-        logo: `${SITE_URL}/icon-512.png`,
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/icon-512.png`,
+          width: 512,
+          height: 512,
+        },
+        founder: { "@id": `${SITE_URL}/#author` },
         sameAs: ["https://github.com/rudranboitei", "https://x.com/rudranboitei"],
+      },
+      {
+        "@type": "Person",
+        "@id": `${SITE_URL}/#author`,
+        name: AUTHOR_NAME,
+        url: AUTHOR_URL,
+        sameAs: ["https://github.com/rudranboitei", "https://x.com/rudranboitei"],
+      },
+      {
+        "@type": "ItemList",
+        name: "Featured odiaui components & blocks",
+        numberOfItems: featured.length,
+        itemListElement: featured.map((item, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: item.title,
+          url: `${SITE_URL}/docs/${item.slug}`,
+        })),
       },
     ],
   };
@@ -145,7 +172,9 @@ export default function Home() {
             <div className="flex items-center gap-2.5">
               <img
                 src="/profile.jpg"
-                alt="@rudranboitei"
+                alt="Rudran Boitei (@rudranboitei)"
+                width={28}
+                height={28}
                 className="size-7 rounded-md border border-line object-cover"
               />
               <span className="font-mono text-xs text-muted">

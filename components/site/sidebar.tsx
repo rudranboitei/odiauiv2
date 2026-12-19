@@ -276,16 +276,16 @@ export function Sidebar() {
       <img
         src="/logo.svg"
         alt="odiaui"
-        width={460}
-        height={140}
-        className="h-[18px] w-auto dark:hidden"
+        width={800}
+        height={240}
+        className="h-[22px] w-auto dark:hidden"
       />
       <img
         src="/logo-white.svg"
         alt="odiaui"
-        width={460}
-        height={140}
-        className="hidden h-[18px] w-auto dark:block"
+        width={800}
+        height={240}
+        className="hidden h-[22px] w-auto dark:block"
       />
     </Link>
   );

@@ -4,9 +4,18 @@ import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
   title: "Components",
-  description: "Copy-paste React components built on the shadcn registry: buttons, signature cards, segment docks, hold-to-delete, carousels, and progress bars.",
+  description:
+    "Copy-paste React components built on the shadcn registry: Inky AI Chat, Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Rounded Carousel, Velocity Tilt Progress, Signature, and Button.",
   path: "/components",
-  keywords: ["React components", "shadcn components", "UI components", "odiaui"],
+  keywords: [
+    "React components",
+    "shadcn components",
+    "Inky AI chat",
+    "Invoice printer React",
+    "Hold to delete button",
+    "Segment dock",
+    "odiaui components",
+  ],
 });
 
 export default function ComponentsPage() {
@@ -14,6 +23,7 @@ export default function ComponentsPage() {
     <CatalogPage
       title="Components"
       description="Copy-paste React components built on the shadcn registry."
+      path="/components"
       items={componentItems}
     />
   );

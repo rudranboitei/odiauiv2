@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/lib/nav";
+import { CategoryIcon } from "./icons";
 
 function MenuIcon() {
   return (
@@ -169,11 +170,12 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
               <div className="flex items-center justify-between px-1.5">
                 <Link
                   href={group.href}
-                  className={`font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] transition-colors ${
                     path === group.href ? "text-fg" : "text-muted hover:text-fg"
                   }`}
                 >
-                  {group.title}
+                  <CategoryIcon category={group.title} className="size-3 shrink-0 opacity-75" />
+                  <span>{group.title}</span>
                 </Link>
                 <div className="flex items-center gap-1">
                   <span className="font-mono text-[10px] text-muted">{group.links.length}</span>

@@ -3,6 +3,7 @@ import { blockItems, componentItems, items, templateItems, type Item } from "@/l
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 import { Card } from "@/components/site/card";
 import { Code } from "@/components/site/code";
+import { BlocksIcon, CategoryIcon, ComponentIcon, TemplatesIcon } from "@/components/site/icons";
 import { Preview } from "@/components/site/preview";
 import { Tabs } from "@/components/site/tabs";
 
@@ -15,17 +16,6 @@ const FEATURED_SLUGS = [
   "segment-dock",
   "splitly-hero",
 ] as const;
-
-function BranchIcon() {
-  return (
-    <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 shrink-0 fill-none stroke-muted" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="4.5" cy="3.5" r="1.5" />
-      <circle cx="11.5" cy="3.5" r="1.5" />
-      <circle cx="4.5" cy="12.5" r="1.5" />
-      <path d="M4.5 5v6M11.5 5c0 3-7 2-7 6" />
-    </svg>
-  );
-}
 
 export default function Home() {
   const featured = FEATURED_SLUGS.map((slug) => items.find((item) => item.slug === slug)).filter(
@@ -99,7 +89,10 @@ export default function Home() {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-semibold text-fg">{section.title}</h3>
+                    <div className="flex items-center gap-2">
+                      <CategoryIcon category={section.title} className="size-3.5 shrink-0 text-muted" />
+                      <h3 className="text-sm font-semibold text-fg">{section.title}</h3>
+                    </div>
                     <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted">
                       {section.items.length}
                     </span>
@@ -180,15 +173,15 @@ export default function Home() {
             />
             <div className="bg-dot-grid relative z-[1] flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-1.5 font-mono text-xs">
               <Link href="/components" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <BranchIcon />
+                <ComponentIcon className="size-3.5 shrink-0 text-muted" />
                 <span>components</span>
               </Link>
               <Link href="/blocks" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <BranchIcon />
+                <BlocksIcon className="size-3.5 shrink-0 text-muted" />
                 <span>blocks</span>
               </Link>
               <Link href="/templates" className="inline-flex items-center gap-1.5 text-muted hover:text-fg hover:underline">
-                <BranchIcon />
+                <TemplatesIcon className="size-3.5 shrink-0 text-muted" />
                 <span>templates</span>
               </Link>
             </div>

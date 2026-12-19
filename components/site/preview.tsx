@@ -28,7 +28,7 @@ export function Preview({ item, eager = true }: { item: Item; eager?: boolean })
           {item.fullPreview && <FullPreviewActions slug={item.slug} title={item.title} />}
           <Link
             href={`/docs/${item.slug}`}
-            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+            className="inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5"
           >
             <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current opacity-75" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
               <path d="M9.5 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 2z" />

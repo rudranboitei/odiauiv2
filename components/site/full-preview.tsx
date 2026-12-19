@@ -30,7 +30,7 @@ function MobileStatusBar() {
 }
 
 const actionBtn =
-  "inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5";
 
 /** Provides full-screen modal preview (desktop/mobile) and open-in-new-tab actions for block items. */
 export function FullPreviewActions({ slug, title }: { slug: string; title: string }) {
@@ -88,8 +88,15 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
           </svg>
           <span>preview</span>
         </button>
-        <a href={href} target="_blank" rel="noopener noreferrer" className={actionBtn}>
-          <span>new tab</span>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`Open ${title} preview in new tab`}
+          title="Open in new tab"
+          className={`${actionBtn} w-7 px-0 sm:w-auto sm:px-2.5`}
+        >
+          <span className="hidden sm:inline">new tab</span>
           <span aria-hidden>↗</span>
         </a>
       </span>
@@ -104,8 +111,8 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
             onClick={(e) => e.stopPropagation()}
             className="fixed inset-0 z-[100] flex flex-col bg-bg text-fg"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2.5 text-xs">
-              <span className="font-mono font-medium">{title}</span>
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line bg-surface px-3 py-2.5 text-xs sm:gap-3 sm:px-4">
+              <span className="max-w-[140px] truncate font-mono font-medium sm:max-w-none">{title}</span>
               <div className="flex items-center gap-1 rounded-md border border-line bg-panel p-0.5">
                 {(["desktop", "mobile"] as const).map((mode) => (
                   <button

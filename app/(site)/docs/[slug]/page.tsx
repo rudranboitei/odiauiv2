@@ -182,14 +182,14 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
 
       {/* Monospace breadcrumb & quick pager */}
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted">
-        <div className="flex items-center gap-1.5">
-          <Link href="/" className="hover:text-fg">home</Link>
+        <div className="flex min-w-0 items-center gap-1.5 truncate">
+          <Link href="/" className="shrink-0 hover:text-fg">home</Link>
           <span aria-hidden>/</span>
-          <Link href={categoryHref} className="hover:text-fg">{categoryName.toLowerCase()}</Link>
+          <Link href={categoryHref} className="shrink-0 hover:text-fg">{categoryName.toLowerCase()}</Link>
           <span aria-hidden>/</span>
-          <span className="font-medium text-fg">{item.slug}</span>
+          <span className="truncate font-medium text-fg">{item.slug}</span>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="hidden items-center gap-3 sm:flex">
           <Link href={`/docs/${prevItem.slug}`} className="hover:text-fg">← {prevItem.title}</Link>
           <Link href={`/docs/${nextItem.slug}`} className="hover:text-fg">{nextItem.title} →</Link>
         </div>
@@ -197,10 +197,11 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
 
       {/* Header */}
       <header className="space-y-2.5 px-1">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[30px]">{item.title}</h1>
           <Copy
             label="copy cli"
+            title={`Copy npx command for ${item.title}`}
             text={`npx shadcn@latest add https://odiaui.xyz/r/${slug}.json`}
           />
         </div>

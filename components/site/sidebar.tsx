@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
 import { nav } from "@/lib/nav";
-import { CategoryIcon } from "./icons";
+import { CategoryIcon, GitHubIcon, XIcon } from "./icons";
 
 function MenuIcon() {
   return (
@@ -226,15 +226,32 @@ function Menu({ searchRef, idPrefix }: { searchRef?: React.Ref<HTMLInputElement>
       {/* Architectural footer bar */}
       <div className="flex items-center justify-between gap-2 border-t border-line bg-panel/50 px-3 py-2.5 text-xs">
         <ThemeSwitch />
-        <a
-          href="https://github.com/rudranboitei"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2.5 py-1 font-mono text-[11px] text-muted transition-colors hover:border-fg/30 hover:text-fg"
+        <div
+          role="group"
+          aria-label="Social links"
+          className="inline-flex items-center gap-0.5 rounded-md border border-line bg-panel p-0.5"
         >
-          <span>github</span>
-          <span aria-hidden>↗</span>
-        </a>
+          <a
+            href="https://github.com/rudranboitei"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub (@rudranboitei)"
+            title="GitHub"
+            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg"
+          >
+            <GitHubIcon className="size-3.5 shrink-0" />
+          </a>
+          <a
+            href="https://x.com/rudranboitei"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Follow @rudranboitei on X"
+            title="X (@rudranboitei)"
+            className="grid size-6 place-items-center rounded-[5px] border border-transparent text-muted transition-colors hover:border-line hover:bg-surface hover:text-fg"
+          >
+            <XIcon className="size-3.5 shrink-0" />
+          </a>
+        </div>
       </div>
     </div>
   );

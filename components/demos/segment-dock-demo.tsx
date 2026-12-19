@@ -14,7 +14,7 @@ const sections = [
 export function SegmentDockDemo() {
   const scroller = React.useRef<HTMLDivElement>(null);
   return (
-    <div className="relative isolate h-full w-full overflow-hidden rounded-2xl border border-line bg-bg">
+    <div className="relative isolate h-[340px] w-full max-w-[440px] overflow-hidden rounded-lg border border-line bg-surface sm:h-[380px]">
       <div ref={scroller} className="h-full overflow-y-auto px-5 pt-4 pb-24">
         <p className="text-[10px] uppercase tracking-wide text-muted">Scroll to read</p>
         <h1 className="mt-1 text-base font-bold">The quiet craft of interface motion</h1>

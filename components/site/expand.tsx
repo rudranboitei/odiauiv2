@@ -7,12 +7,17 @@ export function Expand({ long, children }: { long: boolean; children: React.Reac
   if (!long) return <>{children}</>;
   return (
     <div>
-      <motion.div initial={false} animate={{ height: open ? "auto" : 288 }} className="relative overflow-hidden">
+      <motion.div initial={false} animate={{ height: open ? "auto" : 300 }} className="relative overflow-hidden">
         {children}
-        {!open && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-panel" />}
+        {!open && <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-surface via-surface/85 to-transparent" />}
       </motion.div>
-      <button aria-expanded={open} onClick={() => setOpen(!open)} className="w-full border-t border-line py-2 text-xs font-medium">
-        {open ? "Show less" : "Show more"}
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+        className="flex w-full items-center justify-center gap-1.5 border-t border-line bg-panel/60 py-2 font-mono text-[11px] font-medium text-muted transition-colors hover:bg-panel hover:text-fg"
+      >
+        <span>{open ? "collapse" : "expand full file"}</span>
       </button>
     </div>
   );

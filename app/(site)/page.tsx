@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { blockItems, componentItems, items, templateItems, type Item } from "@/lib/registry";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
+import { Card } from "@/components/site/card";
+import { Code } from "@/components/site/code";
 import { Preview } from "@/components/site/preview";
 import { Tabs } from "@/components/site/tabs";
 
@@ -13,6 +15,17 @@ const FEATURED_SLUGS = [
   "segment-dock",
   "splitly-hero",
 ] as const;
+
+function BranchIcon() {
+  return (
+    <svg aria-hidden viewBox="0 0 16 16" className="size-3.5 shrink-0 fill-none stroke-muted" strokeWidth={1.4} strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="4.5" cy="3.5" r="1.5" />
+      <circle cx="11.5" cy="3.5" r="1.5" />
+      <circle cx="4.5" cy="12.5" r="1.5" />
+      <path d="M4.5 5v6M11.5 5c0 3-7 2-7 6" />
+    </svg>
+  );
+}
 
 export default function Home() {
   const featured = FEATURED_SLUGS.map((slug) => items.find((item) => item.slug === slug)).filter(
@@ -37,91 +50,207 @@ export default function Home() {
       },
     ],
   };
+
   const sections = [
     {
       href: "/components",
       title: "Components",
-      description: "Interactive React components: AI chat, thermal invoice printer, segment docks, hold-to-delete, carousels, and progress bars.",
-      cta: "Browse all components",
+      description: "Interactive React components: AI chat, thermal invoice printer, segment docks, hold-to-delete, and more.",
       items: componentItems,
     },
     {
       href: "/blocks",
       title: "Blocks",
-      description: "Full-section page blocks ready to drop into your app: Hero, Features, Pricing, FAQ, CTA, and Footer.",
-      cta: "Browse all blocks",
+      description: "Full-section page blocks ready to drop in: Hero, Features, Pricing, FAQ, CTA, and Footer.",
       items: blockItems,
     },
     {
       href: "/templates",
       title: "Templates",
-      description: "Complete multi-section landing pages assembled from odiaui blocks, including Fintech Landing and Splitly Landing.",
-      cta: "Browse all templates",
+      description: "Multi-section landing pages assembled from odiaui blocks, including Fintech and Splitly.",
       items: templateItems,
     },
   ];
+
   const overview = (
-    <>
-      <div className="flex items-center justify-between border-b border-line px-5 py-3 text-xs text-muted sm:px-9">
-        <span>Featured previews ({featured.length} of {items.length})</span>
-        <Link href="/components" className="hover:text-fg hover:underline">
-          View all →
-        </Link>
-      </div>
-      {featured.map((item) => (
-        <Preview key={item.slug} item={item} />
-      ))}
-      <div className="divide-y divide-line">
-        {sections.map((section) => (
-          <Link key={section.href} href={section.href} className="block px-5 py-9 transition-colors hover:bg-panel/40 sm:px-9">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="font-medium">{section.title}</h2>
-              <span className="font-mono text-xs text-muted">
-                {section.items.length} {section.items.length === 1 ? "item" : "items"}
-              </span>
-            </div>
-            <p className="mt-1 text-muted">{section.description}</p>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              {section.items.map((item) => (
-                <span key={item.slug} className="rounded border border-line px-1.5 py-0.5 font-mono text-[10px] uppercase text-muted">
-                  {item.title}
-                </span>
-              ))}
-            </div>
-            <span className="mt-4 inline-block text-xs text-muted underline">{section.cta}</span>
-          </Link>
+    <div className="space-y-8">
+      <div className="space-y-7">
+        {featured.map((item) => (
+          <Preview key={item.slug} item={item} />
         ))}
       </div>
-    </>
-  );
-  const info = (
-    <div className="space-y-3 px-5 py-9 sm:px-9">
-      <p>odiaui is a copy-paste React component library built on the shadcn registry.</p>
-      <p className="text-muted">Install with one command or copy the source. The code lives in your project, so you can change anything.</p>
-      <Link href="/docs/installation" className="underline">Get started</Link>
+
+      {/* Category directory */}
+      <section className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted">Browse catalog</h2>
+          <span className="font-mono text-xs text-muted">{items.length} items</span>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {sections.map((section) => (
+            <div key={section.href} className="relative mb-1.5 ml-1">
+              <div
+                aria-hidden
+                className="bg-arch-hatch pointer-events-none absolute -bottom-[4px] -left-[4px] right-[4px] top-[4px] rounded-[10px] border border-line"
+              />
+              <Link
+                href={section.href}
+                className="group relative z-[1] flex h-full flex-col justify-between rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-fg">{section.title}</h3>
+                    <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                      {section.items.length}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">{section.description}</p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-fg group-hover:underline">
+                  <span>explore</span>
+                  <span aria-hidden>→</span>
+                </span>
+              </Link>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
+
+  const info = (
+    <Card>
+      <div className="space-y-4">
+        <div className="space-y-1.5">
+          <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Built to copy, paste, and own</h2>
+          <p className="text-sm leading-relaxed text-muted">
+            odiaui is an open-source React component and UI block library built on the shadcn registry. Every item installs directly into your codebase so you can edit markup, motion, and tokens freely.
+          </p>
+        </div>
+        <Code lang="bash" title="quick-install" code="npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json" />
+        <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+          <Link href="/docs/installation" className="font-medium text-fg underline">
+            installation guide →
+          </Link>
+          <Link href="/components" className="text-muted hover:text-fg hover:underline">
+            browse components
+          </Link>
+        </div>
+      </div>
+    </Card>
+  );
+
   return (
-    <>
+    <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="px-5 pt-[76px] sm:px-9">
-        <img src="/profile.jpg" alt="@rudranboitei" className="size-[46px] rounded-full object-cover" />
-        <div className="mt-5">
-          <h1>odiaui</h1>
-          <p>React components &amp; UI blocks by @rudranboitei</p>
-          <a href="https://odiaui.xyz" className="underline">odiaui.xyz</a>
+
+      {/* Architectural hero inspired by technical wireframe cards & monospace callouts */}
+      <header className="space-y-4 pt-1">
+        {/* Top callout row with T-leader lines */}
+        <div className="flex flex-wrap items-end justify-between gap-4 px-1">
+          <div className="flex flex-col items-start">
+            <div className="flex items-center gap-2.5">
+              <img
+                src="/profile.jpg"
+                alt="@rudranboitei"
+                className="size-7 rounded-md border border-line object-cover"
+              />
+              <span className="font-mono text-xs text-muted">
+                odiaui.xyz <span className="mx-1 text-line">/</span>{" "}
+                <a
+                  href="https://github.com/rudranboitei"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-fg hover:underline"
+                >
+                  @rudranboitei
+                </a>
+              </span>
+            </div>
+            <div className="ml-3.5 mt-1.5 flex items-center" aria-hidden>
+              <span className="h-3 w-px bg-line" />
+            </div>
+          </div>
+
+          {/* Mini branch bar */}
+          <div className="relative mb-1 ml-1">
+            <div
+              aria-hidden
+              className="bg-arch-hatch pointer-events-none absolute -bottom-[3px] -left-[3px] right-[3px] top-[3px] rounded-lg border border-line"
+            />
+            <div className="bg-dot-grid relative z-[1] flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-1.5 font-mono text-xs">
+              <Link href="/components" className="inline-flex items-center gap-1.5 text-fg hover:underline">
+                <BranchIcon />
+                <span>components</span>
+              </Link>
+              <Link href="/blocks" className="inline-flex items-center gap-1.5 text-fg hover:underline">
+                <BranchIcon />
+                <span>blocks</span>
+              </Link>
+              <Link href="/templates" className="inline-flex items-center gap-1.5 text-muted hover:text-fg hover:underline">
+                <BranchIcon />
+                <span>templates</span>
+              </Link>
+            </div>
+          </div>
         </div>
-        <p className="mt-4 text-xs text-muted">Free to copy<br />Built on the shadcn registry</p>
-        <div className="mt-4 flex flex-wrap gap-4 text-xs text-muted">
-          <Link href="/components" className="hover:text-fg underline">Components ({componentItems.length})</Link>
-          <Link href="/blocks" className="hover:text-fg underline">Blocks ({blockItems.length})</Link>
-          <Link href="/templates" className="hover:text-fg underline">Templates ({templateItems.length})</Link>
-          <Link href="/docs/installation" className="hover:text-fg underline">Installation</Link>
+
+        {/* Main architectural hero card */}
+        <Card className="bg-dot-grid p-5 sm:p-6">
+          <div className="space-y-4">
+            <div>
+              <h1 className="text-2xl font-semibold leading-[1.2] tracking-[-0.025em] text-fg sm:text-[30px]">
+                Copy-paste React components &amp; UI blocks.
+              </h1>
+              <p className="mt-1.5 max-w-[600px] text-sm leading-relaxed text-muted">
+                Built on the shadcn registry with Tailwind CSS v4 and Motion. Inspect live previews below, copy the source, or install with one CLI command.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 font-mono text-xs text-muted">
+              <Link href="/components" className="inline-flex items-center gap-1.5 hover:text-fg">
+                <span className="text-fg">{componentItems.length}</span> / {items.length} components
+              </Link>
+              <Link href="/blocks" className="inline-flex items-center gap-1.5 hover:text-fg">
+                <span className="text-fg">{blockItems.length}</span> blocks
+              </Link>
+              <Link href="/templates" className="inline-flex items-center gap-1.5 hover:text-fg">
+                <span className="text-fg">{templateItems.length}</span> templates
+              </Link>
+              <span className="ml-auto hidden sm:inline">tailwind v4 · motion</span>
+            </div>
+          </div>
+        </Card>
+
+        {/* Bottom callout ticks */}
+        <div className="hidden grid-cols-2 px-6 font-mono text-[11px] text-muted sm:grid">
+          <div className="flex flex-col items-start">
+            <span className="ml-6 h-3 w-px bg-line" aria-hidden />
+            <span className="-mt-px ml-3 h-px w-6 bg-line" aria-hidden />
+            <span className="mt-1">live previews</span>
+          </div>
+          <div className="flex flex-col items-end">
+            <span className="mr-6 h-3 w-px bg-line" aria-hidden />
+            <span className="-mt-px mr-3 h-px w-6 bg-line" aria-hidden />
+            <span className="mt-1">shadcn registry cli</span>
+          </div>
         </div>
+
+        {/* macOS-styled quick CLI block */}
+        <Code lang="bash" title="terminal — quick add" code="npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json" />
       </header>
-      <Tabs className="mt-8 border-b border-line px-5 pb-4 sm:px-9"
-        right={<a href="https://github.com/rudranboitei" className="text-muted hover:text-fg">GitHub</a>}
-        tabs={[{ label: "Overview", node: overview }, { label: "Information", node: info }]} />
-    </>
+
+      <Tabs
+        right={
+          <Link href="/components" className="font-mono text-xs text-muted hover:text-fg hover:underline">
+            all {items.length} items →
+          </Link>
+        }
+        tabs={[
+          { label: `featured (${featured.length})`, node: overview },
+          { label: "information", node: info },
+        ]}
+      />
+    </div>
   );
 }

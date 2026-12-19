@@ -98,11 +98,11 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
 
             <div className={`flex-1 overflow-hidden ${viewport === "mobile" ? "flex items-center justify-center bg-panel p-4 sm:p-6" : ""}`}>
               {viewport === "desktop" ? (
-                <iframe src={href} title={`${title} desktop preview`} className="size-full border-0 bg-white" />
+                <iframe src={href} title={`${title} desktop preview`} className="size-full border-0 bg-bg" />
               ) : (
                 <div className="flex h-full max-h-[820px] w-[390px] max-w-full flex-col overflow-hidden rounded-[36px] border border-line bg-bg shadow-2xl">
                   <MobileStatusBar />
-                  <iframe src={href} title={`${title} mobile preview`} className="w-full flex-1 border-0 bg-white" />
+                  <iframe src={href} title={`${title} mobile preview`} className="w-full flex-1 border-0 bg-bg" />
                 </div>
               )}
             </div>

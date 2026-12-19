@@ -14,7 +14,7 @@ export function InkyChatDemo({ full = false }: { full?: boolean }) {
       className={
         full
           ? "mx-auto h-[min(800px,calc(100dvh-40px))] w-full max-w-[760px]"
-          : "h-full w-full"
+          : "h-[420px] w-full max-w-[640px] sm:h-[460px]"
       }
     >
       <InkyChat

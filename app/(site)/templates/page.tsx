@@ -17,8 +17,8 @@ export default function TemplatesPage() {
         description="Complete multi-section pages built from odiaui blocks and components."
         items={templateItems}
       />
-      <div className="px-5 py-12 text-center text-xs text-muted sm:px-9">
-        More templates are coming soon.
+      <div className="mt-6 rounded-[10px] border border-line bg-surface px-5 py-6 text-center font-mono text-xs text-muted">
+        more templates coming soon
       </div>
     </>
   );

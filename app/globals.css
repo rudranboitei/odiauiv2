@@ -3,17 +3,64 @@
 @import "../registry/odiaui/components/inky/inky.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:root { --bg:#fff; --fg:#171717; --muted:#737373; --panel:#f4f4f4; --line:#ececec; color-scheme:light; }
-.dark { --bg:#0a0a0a; --fg:#ededed; --muted:#9a9a9a; --panel:#161616; --line:#242424; color-scheme:dark; }
-@theme inline {
-  --color-bg:var(--bg); --color-fg:var(--fg); --color-muted:var(--muted);
-  --color-panel:var(--panel); --color-line:var(--line);
-  --font-sans:var(--font-figtree), system-ui, sans-serif;
-  --font-serif:var(--font-serif), Georgia, serif;
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --panel: #f4f4f5;
+  --stage: #fcfcfd;
+  --fg: #111113;
+  --muted: #71717a;
+  --line: rgba(17, 17, 19, 0.14);
+  --dot: rgba(17, 17, 19, 0.11);
+  --hatch: rgba(17, 17, 19, 0.12);
+  color-scheme: light;
 }
-body { background:var(--bg); color:var(--fg); }
-.shiki span { color:var(--shiki-light); }
-.dark .shiki span { color:var(--shiki-dark); }
+.dark {
+  --bg: #09090b;
+  --surface: #111113;
+  --panel: #18181b;
+  --stage: #0d0d10;
+  --fg: #f4f4f5;
+  --muted: #9898a2;
+  --line: rgba(255, 255, 255, 0.15);
+  --dot: rgba(255, 255, 255, 0.1);
+  --hatch: rgba(255, 255, 255, 0.11);
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-stage: var(--stage);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+body { background: var(--bg); color: var(--fg); }
+.shiki span { color: var(--shiki-light); }
+.dark .shiki span { color: var(--shiki-dark); }
+
+/* Subtle dotted canvas inside architectural cards and stages */
+.bg-dot-grid {
+  background-color: var(--stage);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Diagonal hatch fill for architectural offset shadow strips */
+.bg-arch-hatch {
+  background-color: var(--bg);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--hatch) 0,
+    var(--hatch) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
 
 /* Scroll still works; the bars are hidden everywhere */
 * { scrollbar-width: none; }

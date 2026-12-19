@@ -13,7 +13,7 @@
 <br />
 <br />
 
-**Copy-paste React components, UI blocks, and full-page templates built on the shadcn registry.**
+**Crafted React components, UI blocks, and full-page templates built on the shadcn registry.**
 
 <p>
   <a href="https://odiaui.xyz">Website</a>
@@ -47,7 +47,7 @@
 
 ## Why odiaui
 
-- **Own the code** — installs straight into your codebase via the `shadcn` CLI or manual copy-paste.
+- **Own the code** — installs straight into your codebase via the `shadcn` CLI or direct source.
 - **Tactile motion** — built with Motion, Lenis smooth scroll, and accessible keyboard/reduced-motion support.
 - **Ready-to-ship sections** — drop in standalone interactive primitives, full marketing blocks, or complete templates.
 - **Zero lock-in** — Tailwind CSS v4 tokens and clean TypeScript with documented props.

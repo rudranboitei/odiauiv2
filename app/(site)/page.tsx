@@ -225,10 +225,10 @@ export default function Home() {
           <div className="space-y-4">
             <div>
               <h1 className="text-2xl font-semibold leading-[1.2] tracking-[-0.025em] text-fg sm:text-[30px]">
-                Copy-paste React components &amp; UI blocks.
+                Crafted React components &amp; UI blocks.
               </h1>
               <p className="mt-1.5 max-w-[600px] text-sm leading-relaxed text-muted">
-                Built on the shadcn registry with Tailwind CSS v4 and Motion. Inspect live previews below, copy the source, or install with one CLI command.
+                Built on the shadcn registry with Tailwind CSS v4 and Motion. Inspect live previews below, install with one CLI command, or grab the source directly.
               </p>
             </div>
 

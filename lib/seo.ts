@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 
 export const SITE_URL = "https://odiaui.xyz";
 export const SITE_NAME = "odiaui";
-export const SITE_TITLE = "odiaui — Copy-paste React components & UI blocks";
+export const SITE_TITLE = "odiaui — Crafted React components & UI blocks";
 export const SITE_DESCRIPTION =
-  "Copy-paste React components, interactive UI blocks, and full-page templates built on the shadcn registry with Tailwind CSS v4 and Motion by @rudranboitei.";
+  "Crafted React components, interactive UI blocks, and full-page templates built on the shadcn registry with Tailwind CSS v4 and Motion by @rudranboitei.";
 export const TWITTER_HANDLE = "@rudranboitei";
 export const AUTHOR_NAME = "Rudran Boitei";
 export const AUTHOR_URL = "https://github.com/rudranboitei";
@@ -14,14 +14,14 @@ export const OG_IMAGE = {
   url: "/og-image.png",
   width: 1200,
   height: 630,
-  alt: "odiaui — Copy-paste React components & UI blocks",
+  alt: "odiaui — Crafted React components & UI blocks",
 };
 
 export const TWITTER_IMAGE = {
   url: "/twitter-image.png",
   width: 1200,
   height: 600,
-  alt: "odiaui — Copy-paste React components & UI blocks",
+  alt: "odiaui — Crafted React components & UI blocks",
 };
 
 const DEFAULT_KEYWORDS = [
@@ -33,7 +33,7 @@ const DEFAULT_KEYWORDS = [
   "Tailwind CSS v4",
   "Motion components",
   "Next.js UI library",
-  "copy paste React components",
+  "animated React components",
 ];
 
 /** Builds consistent page-level SEO, Open Graph, Twitter, and canonical metadata. */

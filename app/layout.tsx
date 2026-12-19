@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     "Tailwind CSS v4",
     "Motion",
     "Next.js components",
-    "copy paste UI",
+    "animated React components",
   ],
   alternates: { canonical: SITE_URL },
   openGraph: {

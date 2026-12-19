@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Components",
   description:
-    "Copy-paste React components built on the shadcn registry: Inky AI Chat, Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Rounded Carousel, Velocity Tilt Progress, Signature, and Button.",
+    "Crafted React components built on the shadcn registry: Inky AI Chat, Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Rounded Carousel, Velocity Tilt Progress, Signature, and Button.",
   path: "/components",
   keywords: [
     "React components",
@@ -22,7 +22,7 @@ export default function ComponentsPage() {
   return (
     <CatalogPage
       title="Components"
-      description="Copy-paste React components built on the shadcn registry."
+      description="Crafted React components built on the shadcn registry."
       path="/components"
       items={componentItems}
     />

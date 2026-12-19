@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../registry/odiaui/splitly/splitly.css";
+@import "../registry/odiaui/blocks/fintech-core/fintech.css";
 @import "../registry/odiaui/components/inky/inky.css";
 @custom-variant dark (&:where(.dark, .dark *));
 

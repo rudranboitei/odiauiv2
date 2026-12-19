@@ -2,7 +2,8 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { PillButton } from "../hero-fintech/pill-button";
+import { SplitText } from "@/components/motion/split-text";
+import { PillButton } from "@/components/hero-fintech/pill-button";
 
 export type Plan = {
   name: string;
@@ -46,8 +47,6 @@ export const PLANS: Plan[] = [
   },
 ];
 
-const EASE = [0.22, 1, 0.36, 1] as const;
-
 const Check = ({ className = "" }: { className?: string }) => (
   <svg aria-hidden viewBox="0 0 24 24" className={`mt-0.5 size-[18px] shrink-0 fill-none ${className}`} strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
     <circle cx="12" cy="12" r="10" className="stroke-current opacity-25" />
@@ -86,23 +85,29 @@ function Layered({ dark, highlight, children }: { dark?: boolean; highlight?: st
 }
 
 export function Pricing({
-  eyebrow = "Pricing",
+  eyebrow = "",
   title = "Simple pricing that grows with you",
   description = "No hidden fees. Switch plans or cancel any time.",
   plans = PLANS,
   ctaHref = "#contact",
-}: { eyebrow?: string; title?: string; description?: string; plans?: Plan[]; ctaHref?: string }) {
+}: {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  plans?: Plan[];
+  ctaHref?: string;
+}) {
   const [yearly, setYearly] = useState(true);
 
   return (
     <section id="pricing" className="scroll-mt-24 bg-white px-5 py-20 text-neutral-950 md:py-28">
       <div className="mx-auto max-w-[1200px]">
         <div className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">{eyebrow}</p>
-          <h2 className="mx-auto mb-3 mt-3 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+          {eyebrow && <p className="text-sm font-medium text-[#4f7036]">{eyebrow}</p>}
+          <SplitText className="mx-auto mb-4 mt-3 max-w-[16ch] text-[40px] leading-[1.04] tracking-[-0.01em] sm:text-6xl">
             {title}
-          </h2>
-          <p className="text-base text-neutral-600 sm:text-lg">{description}</p>
+          </SplitText>
+          <p className="mx-auto max-w-[46ch] text-base leading-relaxed text-neutral-600 sm:text-lg">{description}</p>
 
           <div className="relative mt-8 inline-flex rounded-full border border-black/[0.06] bg-[#f6f6f8] p-1 text-sm font-medium" role="tablist" aria-label="Billing period">
             {["Monthly", "Yearly"].map((label, i) => {
@@ -134,18 +139,11 @@ export function Pricing({
         </div>
 
         <div className="mt-14 grid items-stretch gap-8 md:grid-cols-3 md:gap-6">
-          {plans.map((p, idx) => {
+          {plans.map((p) => {
             const price = yearly ? p.yearly : p.monthly;
             const dark = !!p.featured;
             return (
-              <motion.div
-                key={p.name}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE }}
-                className="flex"
-              >
+              <div key={p.name} className="flex">
                 <div className="w-full">
                   <Layered dark={dark} highlight={p.highlight}>
                     <div
@@ -156,7 +154,7 @@ export function Pricing({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h3 className="text-xl font-semibold tracking-tight">{p.name}</h3>
+                        <h3 className={`text-xl font-semibold tracking-tight ${dark ? "!text-white" : ""}`}>{p.name}</h3>
                         {dark && (
                           <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-[#b4cc82]">
                             <span className="size-1.5 rounded-full bg-emerald-400" />
@@ -173,8 +171,8 @@ export function Pricing({
                             initial={{ y: 12, opacity: 0 }}
                             animate={{ y: 0, opacity: 1 }}
                             exit={{ y: -12, opacity: 0 }}
-                            transition={{ duration: 0.2 }}
-                            className="text-4xl font-semibold tracking-[-0.04em] sm:text-5xl"
+                            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                            className="text-4xl font-semibold tracking-[-0.01em] tabular-nums sm:text-5xl"
                           >
                             {price === 0 ? "Free" : `₹${price.toLocaleString("en-IN")}`}
                           </motion.span>
@@ -204,7 +202,7 @@ export function Pricing({
                     </div>
                   </Layered>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

@@ -6,7 +6,9 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function CtaFintechDemo() {
   return (
     <ScaledStagePreview>
-      <Cta />
+      <div className="fintech-surface bg-[#a3bc82]">
+        <Cta />
+      </div>
     </ScaledStagePreview>
   );
 }

@@ -6,7 +6,9 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function PricingFintechDemo() {
   return (
     <ScaledStagePreview>
-      <Pricing />
+      <div className="fintech-surface bg-white">
+        <Pricing />
+      </div>
     </ScaledStagePreview>
   );
 }

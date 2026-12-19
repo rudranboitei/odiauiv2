@@ -1,9 +1,7 @@
 "use client";
 
-import { motion } from "motion/react";
-import { Logo } from "../hero-fintech/logo";
-
-const EASE = [0.22, 1, 0.36, 1] as const;
+import { TLink } from "@/components/motion/page-transition";
+import { Logo } from "@/components/hero-fintech/logo";
 
 export type FooterColumn = {
   title: string;
@@ -14,28 +12,28 @@ export const DEFAULT_COLUMNS: FooterColumn[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#features" },
-      { label: "One App", href: "#how" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "Virtual Cards", href: "#" },
+      { label: "Features", href: "/#features" },
+      { label: "How it works", href: "/#how-it-works" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "FAQ", href: "/pricing#faq" },
+    ],
+  },
+  {
+    title: "Developers",
+    links: [
+      { label: "Quickstart", href: "/developers#quickstart" },
+      { label: "SDKs", href: "/developers#sdks" },
+      { label: "Webhooks", href: "/developers#webhooks" },
+      { label: "API reference", href: "/developers#reference" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "About Us", href: "#" },
-      { label: "Customers", href: "#" },
-      { label: "Careers", href: "#" },
-      { label: "Contact", href: "#contact" },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "FAQ", href: "#faq" },
-      { label: "Help Center", href: "#" },
-      { label: "API Status", href: "#" },
-      { label: "Security", href: "#" },
+      { label: "About", href: "/about" },
+      { label: "Customers", href: "/#customers" },
+      { label: "Careers", href: "/about" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
@@ -56,31 +54,31 @@ export function Footer({
   legal?: { label: string; href: string }[];
 }) {
   return (
-    <footer className="overflow-hidden border-t border-black/[0.07] bg-white px-5 pt-16 text-neutral-950 sm:pt-20">
+    <footer className="overflow-hidden bg-[#0f1a0b] px-5 pt-16 text-white/65 sm:pt-20">
       <div className="mx-auto max-w-[1200px]">
         <div className="grid gap-12 pb-14 lg:grid-cols-[1.2fr_1.8fr] lg:gap-16">
           <div className="max-w-sm space-y-5">
-            <a href="#" aria-label={brand} className="inline-block">
-              <Logo />
-            </a>
-            <p className="text-sm leading-relaxed text-neutral-600">{description}</p>
-            <div className="flex items-center gap-4 pt-1 text-xs font-medium text-neutral-600">
-              <a href="#" className="transition-colors hover:text-neutral-950">X (Twitter)</a>
-              <a href="#" className="transition-colors hover:text-neutral-950">GitHub</a>
-              <a href="#" className="transition-colors hover:text-neutral-950">LinkedIn</a>
+            <TLink href="/" aria-label={brand} className="inline-block">
+              <Logo name={brand} className="!text-white" />
+            </TLink>
+            <p className="max-w-[36ch] text-[15px] leading-relaxed">{description}</p>
+            <div className="flex items-center gap-5 pt-1 text-sm">
+              <a href="#" className="transition-colors hover:text-white">X (Twitter)</a>
+              <a href="#" className="transition-colors hover:text-white">GitHub</a>
+              <a href="#" className="transition-colors hover:text-white">LinkedIn</a>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {columns.map((col) => (
               <div key={col.title}>
-                <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-neutral-950">{col.title}</h3>
-                <ul className="mt-4 space-y-2.5 text-sm text-neutral-600">
+                <h3 className="font-sans text-sm font-medium tracking-normal !text-white">{col.title}</h3>
+                <ul className="mt-4 space-y-2.5 text-[15px]">
                   {col.links.map((link) => (
                     <li key={link.label}>
-                      <a href={link.href} className="transition-colors hover:text-neutral-950">
+                      <TLink href={link.href} className="transition-colors hover:text-white">
                         {link.label}
-                      </a>
+                      </TLink>
                     </li>
                   ))}
                 </ul>
@@ -89,26 +87,19 @@ export function Footer({
           </div>
         </div>
 
-        <motion.div
-          aria-hidden
-          initial={{ y: "18%", opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, margin: "-10%" }}
-          transition={{ duration: 1, ease: EASE }}
-          className="select-none whitespace-nowrap bg-linear-to-b from-[#27401f]/25 via-[#4f7036]/15 to-transparent bg-clip-text pt-4 text-center text-[clamp(74px,21vw,320px)] font-semibold leading-[0.8] tracking-[-0.06em] text-transparent [mask-image:linear-gradient(#000_32%,transparent_94%)]"
-        >
-          {brand}
-        </motion.div>
-
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-black/[0.06] py-6 text-xs text-neutral-600">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6 text-sm">
           <span>© 2026 {brand}. All rights reserved.</span>
-          <nav aria-label="Legal" className="flex flex-wrap gap-5 text-neutral-900">
+          <nav aria-label="Legal" className="flex flex-wrap gap-5">
             {legal.map((l) => (
-              <a key={l.label} href={l.href} className="hover:underline">
+              <TLink key={l.label} href={l.href} className="hover:text-white">
                 {l.label}
-              </a>
+              </TLink>
             ))}
           </nav>
+        </div>
+
+        <div aria-hidden className="-mb-[0.09em] select-none whitespace-nowrap pt-2 text-center font-display text-[clamp(74px,22vw,340px)] font-[350] leading-[0.85] tracking-[-0.03em] text-[#a3bc82]">
+          {brand}
         </div>
       </div>
     </footer>

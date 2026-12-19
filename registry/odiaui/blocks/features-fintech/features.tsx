@@ -1,278 +1,208 @@
 "use client";
 
-import { AnimatePresence, animate, motion, useInView } from "motion/react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { PhoneMockup, type PhoneFeatureScreen } from "../hero-fintech/phone-mockup";
+import { AnimatePresence, motion } from "motion/react";
+import { useState, type ReactNode } from "react";
+import { SplitText } from "@/components/motion/split-text";
+import { TLink } from "@/components/motion/page-transition";
+import { PhoneMockup, type PhoneFeatureScreen } from "@/components/hero-fintech/phone-mockup";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
-const fade = "[mask-image:linear-gradient(#000_58%,transparent)]";
-const surfaceCard = "rounded-2xl bg-white shadow-[0_8px_28px_rgb(0_0_0/0.07)] ring-1 ring-black/[0.06]";
 
-function CountUp({ to, prefix = "₹", className = "" }: { to: number; prefix?: string; className?: string }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-15%" });
-  useEffect(() => {
-    if (!inView) return;
-    const c = animate(0, to, {
-      duration: 1.5,
-      ease: "easeOut",
-      onUpdate: (v) => {
-        if (ref.current) ref.current.textContent = prefix + Math.round(v).toLocaleString("en-IN");
-      },
-    });
-    return () => c.stop();
-  }, [inView, to, prefix]);
-  return <span ref={ref} className={className}>{prefix}0</span>;
-}
-
-function Card({ className = "", children }: { className?: string; children: ReactNode }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-10%" }}
-      transition={{ duration: 0.65, ease: EASE }}
-      className={`relative flex flex-col overflow-hidden rounded-3xl border border-black/[0.07] bg-[#f6f6f8] p-6 sm:p-7 ${className}`}
-    >
+const Icon = ({ children }: { children: ReactNode }) => (
+  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white shadow-[0_1px_3px_rgb(0_0_0/0.1)]">
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-none stroke-[#27401f]" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
       {children}
-    </motion.div>
-  );
-}
-
-const Copy = ({ title, text }: { title: string; text: string }) => (
-  <div>
-    <h3 className="text-xl font-semibold tracking-tight text-neutral-950 sm:text-[22px]">{title}</h3>
-    <p className="mt-2 max-w-[380px] text-sm leading-relaxed text-neutral-600 sm:text-base">{text}</p>
-  </div>
+    </svg>
+  </span>
 );
 
-/** Faded phone top used as a subtle backdrop in feature cards. */
-const GhostPhone = ({ className = "" }: { className?: string }) => (
-  <div className={`rounded-t-[34px] border-[6px] border-b-0 border-neutral-950 bg-white p-3.5 ${fade} ${className}`}>
-    <div className="mx-auto h-4 w-16 rounded-full bg-neutral-950" />
-    <div className="mt-4 space-y-2">
-      <div className="h-2.5 w-20 rounded bg-neutral-200" />
-      <div className="h-14 rounded-xl bg-[#eef3e2]" />
-      <div className="flex gap-2">
-        <div className="h-6 flex-1 rounded-full bg-neutral-100" />
-        <div className="h-6 flex-1 rounded-full bg-neutral-100" />
-      </div>
-    </div>
-  </div>
-);
-
-const TX = [
-  ["To Orbitly Pvt Ltd", "Today, 3:30 PM", "−₹2,500"],
-  ["Salary credit", "Today, 11:02 AM", "+₹48,000"],
-  ["Cafe Mocha", "Yesterday", "−₹320"],
+const LIST = [
+  { icon: <><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></>, t: "Settlement in seconds", d: "IMPS and UPI payouts land in about 1.4 seconds." },
+  { icon: <><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3" /><path d="M18 3v4h-4M6 21v-4h4" /></>, t: "Payroll on autopilot", d: "TDS, approvals and payslips run on a schedule." },
+  { icon: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="M3 10h18" /></>, t: "Cards with caps", d: "A virtual card per vendor, frozen in one tap." },
 ];
 
-const SPEND_MODES = [
-  { key: "Top up", label: "Available balance", amount: 500000 },
-  { key: "Transfer", label: "Daily transfer limit", amount: 250000 },
-  { key: "Exchange", label: "USD reserve account", amount: 185000 },
-] as const;
+const SEARCH_ROWS = [
+  "Kaveri Logistics · IMPS · ₹18,500",
+  "Cloud Infra · NEFT · ₹95,000",
+  "Apex Studio · UPI · ₹24,000",
+  "Peakline Design · UPI · ₹65,000",
+];
 
-function SpendCard() {
-  const [modeIndex, setModeIndex] = useState(0);
-  const current = SPEND_MODES[modeIndex];
+function SearchCard() {
   return (
-    <Card className="min-h-[480px] justify-between gap-6 lg:col-span-2 lg:row-span-2">
-      <div className={`relative mx-auto h-[320px] w-full max-w-[260px] shrink-0 sm:h-[340px] ${fade}`}>
-        <div className="h-full rounded-t-[36px] border-[7px] border-b-0 border-neutral-950 bg-white p-3 pt-5 text-left">
-          <div className="mb-3 flex items-center justify-between px-1 text-[13px] font-semibold">
-            Dunepay
-            <span className="size-2 rounded-full bg-emerald-500" />
-          </div>
-          <div className="rounded-2xl border border-black/[0.08] bg-[#eef3e2]/45 p-3">
-            <div className="text-[11px] text-neutral-600">{current.label}</div>
-            <div className="text-2xl font-semibold tracking-tight text-neutral-950 tabular-nums">
-              {modeIndex === 0 ? <CountUp to={current.amount} /> : `₹${current.amount.toLocaleString("en-IN")}`}
-            </div>
-            <div className="mt-2.5 flex flex-wrap gap-1.5 text-[10px] font-medium">
-              {SPEND_MODES.map((m, idx) => (
-                <button
-                  key={m.key}
-                  type="button"
-                  aria-pressed={idx === modeIndex}
-                  onClick={() => setModeIndex(idx)}
-                  className={`rounded-full border px-2.5 py-1 transition-colors ${
-                    idx === modeIndex
-                      ? "border-neutral-950 bg-neutral-950 text-white"
-                      : "border-black/10 bg-white text-neutral-800 hover:border-black/25"
-                  }`}
-                >
-                  {m.key}
-                </button>
-              ))}
-            </div>
-          </div>
-          <div className="mb-1.5 mt-3 flex justify-between px-1 text-[11px]">
-            <span className="text-neutral-500">Transactions</span>
-            <span className="font-medium text-[#4f7036]">See All</span>
-          </div>
-          {TX.map(([a, b, c], i) => (
-            <motion.div
-              key={a}
-              initial={{ opacity: 0, x: -12 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.35 + i * 0.2, ease: EASE }}
-              className="flex items-center gap-2.5 border-b border-neutral-100 py-2 text-[11px]"
-            >
-              <span className="grid size-7 shrink-0 place-items-center rounded-full bg-[#eef3e2] text-[10px] font-semibold text-[#27401f]">
-                {a[3] ?? a[0]}
-              </span>
-              <span className="min-w-0 flex-1 leading-tight">
-                <span className="block truncate">{a}</span>
-                <small className="block text-neutral-400">{b}</small>
-              </span>
-              <b className="shrink-0">{c}</b>
-            </motion.div>
+    <div className="relative flex min-h-[380px] flex-col overflow-hidden rounded-[28px] bg-[#13200e] p-7 text-white">
+      <h3 className="text-[28px] leading-[1.1] !text-white">Find any payment, fast</h3>
+      <p className="mt-2 max-w-[32ch] text-[15px] leading-relaxed text-white/60">Search by vendor, amount or UTR across every account.</p>
+      <div className="relative mt-auto">
+        <ul aria-hidden className="space-y-2.5 opacity-30">
+          {SEARCH_ROWS.map((r) => (
+            <li key={r} className="rounded-xl bg-white/10 px-4 py-3 text-sm">{r}</li>
           ))}
+        </ul>
+        <div className="absolute inset-x-0 top-1/2 flex -translate-y-1/2 items-center justify-between rounded-full bg-white py-2 pl-6 pr-2 text-[15px] text-neutral-800 shadow-[0_10px_30px_rgb(0_0_0/0.35)]">
+          Search across 50k+ payments
+          <span className="grid size-10 place-items-center rounded-full bg-neutral-950">
+            <svg aria-hidden viewBox="0 0 24 24" className="size-4 fill-none stroke-white" strokeWidth={2} strokeLinecap="round">
+              <circle cx="11" cy="11" r="6.5" />
+              <path d="M16 16l4 4" />
+            </svg>
+          </span>
         </div>
       </div>
-      <Copy title="Spend smarter" text="Track your expenses automatically, with no manual updates or spreadsheets needed." />
-    </Card>
+    </div>
   );
 }
 
-function GrowCard() {
+function CashCard() {
+  const rows = [
+    ["Total balance", "₹28,90,000"],
+    ["Today’s inflow", "+₹1,48,000"],
+    ["Runway", "18.4 months"],
+    ["Reserve yield", "6.4% APY"],
+  ];
   return (
-    <Card className="gap-6 lg:col-span-4 lg:grid lg:grid-cols-[1fr_minmax(0,360px)] lg:items-center">
-      <Copy title="Grow your money" text="Put idle cash to work with automated treasury yields and smart reserves." />
-      <div className="relative h-[210px] w-full overflow-hidden rounded-2xl bg-[#eef3e2]/70 p-3 sm:h-[225px] sm:p-4">
-        <GhostPhone className="pointer-events-none absolute right-3 top-4 h-[210px] w-[195px] sm:w-[230px]" />
-        <div className={`${surfaceCard} relative z-10 mt-5 w-full max-w-[230px] p-3.5 sm:mt-6`}>
-          <div className="flex items-center justify-between text-[13px] font-semibold">
-            <span>Treasury yield</span>
-            <span className="rounded-full bg-[#eef3e2] px-2 py-0.5 text-[10px] font-medium text-[#27401f]">Live</span>
+    <div className="relative flex min-h-[380px] flex-col overflow-hidden rounded-[28px] bg-[#3d5a2a] p-7 text-white">
+      <h3 className="text-[28px] leading-[1.1] !text-white">See your cash position</h3>
+      <p className="mt-2 max-w-[32ch] text-[15px] leading-relaxed text-white/70">Balances, burn and yield across every bank account.</p>
+      <div className="mt-auto rounded-2xl bg-white p-4 text-neutral-950 shadow-[0_14px_40px_rgb(0_0_0/0.25)]">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs">Cash position</p>
+            <p className="font-display text-3xl leading-tight">₹28,90,000</p>
           </div>
-          <svg viewBox="0 0 220 60" className="mt-2 h-14 w-full rounded-lg bg-[#f6f6f8]">
+          <svg aria-hidden viewBox="0 0 80 32" className="h-8 w-20">
             <motion.path
-              d="M0 44 L28 38 L52 40 L78 24 L104 28 L136 16 L168 20 L204 8"
+              d="M2 26L16 20 28 23 42 12 56 15 78 4"
               fill="none"
               stroke="#4f7036"
-              strokeWidth={2.5}
+              strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
-              animate={{ pathLength: [0, 1] }}
-              transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 1.6, ease: "easeInOut" }}
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1.4, ease: EASE }}
             />
           </svg>
-          <div className="mt-2.5 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-2">
-              <i className="size-3.5 rounded-full bg-[#97b16f]" />
-              <b>Reserve Fund</b>
-            </span>
-            <span className="text-right">
-              <b>₹1,15,600</b>
-              <small className="block font-semibold text-emerald-600">+6.4% APY</small>
-            </span>
-          </div>
         </div>
+        <dl className="mt-3 divide-y divide-black/[0.07] text-sm">
+          {rows.map(([k, v]) => (
+            <div key={k} className="flex justify-between py-2">
+              <dt>{k}</dt>
+              <dd className="font-medium text-neutral-950">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </Card>
+    </div>
   );
 }
 
-const TODO = ["Review spending summary", "Allocate next week’s budget", "Schedule payroll payout"];
+const PEOPLE = [
+  ["RM", 0, -105],
+  ["AD", -125, -38],
+  ["SR", 125, -38],
+  ["KP", -78, 80],
+  ["TS", 78, 80],
+] as const;
 
-function ControlCard() {
-  const [checked, setChecked] = useState<boolean[]>([true, false, false]);
-  const toggle = (idx: number) =>
-    setChecked((prev) => prev.map((v, i) => (i === idx ? !v : v)));
-
+function TeamCard() {
   return (
-    <Card className="justify-between gap-6 lg:col-span-2">
-      <Copy title="Feel in control" text="A clean, modern interface that turns complex finances into clear, simple steps." />
-      <div className="flex flex-col gap-3">
-        <div className={`${surfaceCard} w-full max-w-[220px] p-4`}>
-          <div className="flex items-center justify-between">
-            <span className="grid size-8 place-items-center rounded-xl bg-[#eef3e2] text-xs font-semibold text-[#27401f]">₹</span>
-            <span className="text-xs font-semibold text-emerald-600">+24%</span>
-          </div>
-          <div className="mt-3 text-xs text-neutral-500">Available balance</div>
-          <CountUp to={234850} className="text-2xl font-semibold tracking-tight text-neutral-950" />
+    <div className="relative flex min-h-[380px] flex-col overflow-hidden rounded-[28px] border border-black/[0.07] bg-white p-7">
+      <h3 className="text-[28px] leading-[1.1]">Approvals the whole team can follow</h3>
+      <p className="mt-2 max-w-[32ch] text-[15px] leading-relaxed">Route bills to the right person, with every decision on record.</p>
+      <div className="relative mt-auto h-[220px]">
+        <svg aria-hidden viewBox="-150 -125 300 250" className="absolute inset-0 size-full">
+          {PEOPLE.map(([n, x, y]) => (
+            <motion.line
+              key={n}
+              x1="0"
+              y1="10"
+              x2={x}
+              y2={y}
+              stroke="#bccf98"
+              strokeWidth="1.5"
+              initial={{ pathLength: 0 }}
+              whileInView={{ pathLength: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 1, ease: EASE }}
+            />
+          ))}
+        </svg>
+        <div className="absolute left-1/2 top-1/2 grid size-14 -translate-x-1/2 -translate-y-[40%] place-items-center rounded-full bg-[#27401f] font-display text-lg text-white">
+          You
         </div>
-
-        <div className={`${surfaceCard} ml-auto -mt-6 w-full max-w-[250px] p-3 text-[11px]`}>
-          <div className="mb-2 flex items-center justify-between font-semibold">
-            <span className="text-[12px]">To do list</span>
-            <span className="rounded-full bg-[#eef3e2] px-2 py-0.5 text-[9px] font-medium text-[#27401f]">
-              {checked.filter(Boolean).length}/{TODO.length} done
-            </span>
+        {PEOPLE.map(([n, x, y], i) => (
+          <div
+            key={n}
+            className="absolute left-1/2 top-1/2 grid size-11 place-items-center rounded-full border-2 border-white bg-[#d6e2bf] text-sm font-semibold text-[#27401f] shadow-sm"
+            style={{ transform: `translate(calc(-50% + ${x * 0.9}px), calc(-50% + ${y * 0.8 + 10}px))` }}
+          >
+            {n}
+            {i === 0 && <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-white bg-emerald-500" />}
           </div>
-          {TODO.map((t, i) => {
-            const done = checked[i];
-            return (
-              <button
-                key={t}
-                type="button"
-                aria-pressed={done}
-                onClick={() => toggle(i)}
-                className="flex w-full items-center gap-2 border-t border-neutral-100 py-1.5 text-left"
-              >
-                <span
-                  className={`grid size-3.5 shrink-0 place-items-center rounded-[4px] border transition-colors duration-200 ${
-                    done ? "border-[#4f7036] bg-[#4f7036]" : "border-neutral-300 bg-white"
-                  }`}
-                >
-                  <svg viewBox="0 0 12 12" className={`size-2.5 fill-none stroke-white transition-opacity ${done ? "opacity-100" : "opacity-0"}`} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2.5 6.5l2.2 2L9.5 3.5" />
-                  </svg>
-                </span>
-                <span className={`truncate transition-colors ${done ? "text-neutral-400 line-through" : "text-neutral-700"}`}>{t}</span>
-              </button>
-            );
-          })}
-        </div>
+        ))}
       </div>
-    </Card>
-  );
-}
-
-function GoalsCard() {
-  return (
-    <Card className="justify-between gap-6 lg:col-span-2">
-      <Copy title="Hit your goals" text="Set custom targets and stay motivated with real-time progress tracking." />
-      <div className="relative h-[180px] overflow-hidden rounded-2xl bg-[#eef3e2]/65 p-3">
-        <GhostPhone className="pointer-events-none absolute right-2 top-8 h-[175px] w-[170px] sm:w-[195px]" />
-        <div className={`${surfaceCard} relative z-10 w-full max-w-[220px] p-4`}>
-          <div className="flex items-start justify-between">
-            <span className="text-xs text-neutral-500">Monthly revenue</span>
-            <span className="text-xs font-semibold text-emerald-600">+200%</span>
-          </div>
-          <CountUp to={100000} className="mt-1 block text-2xl font-semibold tracking-tight text-neutral-950 sm:text-[28px]" />
-          <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-neutral-100">
-            <div className="h-full w-4/5 rounded-full bg-[#4f7036]" />
-          </div>
-        </div>
-      </div>
-    </Card>
+    </div>
   );
 }
 
 export function Features({
-  eyebrow = "Key benefits",
-  title = "We are simplifying finances",
-  description = "Everything you need, nothing you don’t. We do the heavy lifting.",
-}: { eyebrow?: string; title?: string; description?: string }) {
+  title = "Everything your finance team touches, in one place",
+  description = "Payments, payroll, cards and reporting that share one set of rules, so nothing falls between tools.",
+}: {
+  title?: string;
+  description?: string;
+}) {
   return (
-    <section id="features" className="scroll-mt-24 bg-white px-5 py-20 text-neutral-950 md:py-28">
+    <section id="features" className="scroll-mt-24 px-5 pb-20 pt-6 md:pb-28">
       <div className="mx-auto max-w-[1200px]">
-        <div className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">{eyebrow}</p>
-          <h2 className="mx-auto mb-3 mt-3 max-w-2xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl">
+        <div className="mb-12 text-center">
+          <SplitText className="mx-auto max-w-[18ch] text-[40px] leading-[1.06] sm:text-[56px] sm:leading-[60px]">
             {title}
-          </h2>
-          <p className="text-base text-neutral-600 sm:text-lg">{description}</p>
+          </SplitText>
+          <p className="mx-auto mt-5 max-w-[48ch] text-base leading-relaxed">{description}</p>
         </div>
-        <div className="mt-12 grid gap-5 lg:grid-cols-6">
-          <SpendCard />
-          <GrowCard />
-          <ControlCard />
-          <GoalsCard />
+
+        <div className="grid gap-5 lg:grid-cols-3">
+          <div className="relative grid overflow-hidden rounded-[28px] border border-black/[0.07] bg-[#f6f6f6] lg:col-span-3 lg:grid-cols-2">
+            <div className="p-7 sm:p-10">
+              <h3 className="max-w-[16ch] text-[34px] leading-[1.08] sm:text-[44px]">Become the calmest team in the room</h3>
+              <p className="mt-4 max-w-[44ch] text-base leading-relaxed">
+                Choose how money moves and let Dunepay handle the follow-through. Your plan stays on track without another spreadsheet.
+              </p>
+              <ul className="mt-8 space-y-5">
+                {LIST.map((l) => (
+                  <li key={l.t} className="flex items-center gap-4">
+                    <Icon>{l.icon}</Icon>
+                    <div>
+                      <p className="font-medium text-neutral-950">{l.t}</p>
+                      <p className="text-sm">{l.d}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <TLink
+                href="/contact"
+                className="mt-10 inline-flex h-12 items-center rounded-full bg-neutral-950 px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#27401f]"
+              >
+                Get a demo
+              </TLink>
+            </div>
+            <div className="relative hidden min-h-[460px] overflow-hidden lg:block">
+              <div className="absolute left-[8%] top-12 origin-top-left -rotate-[12deg] scale-[.62]">
+                <PhoneMockup variant="payroll" />
+              </div>
+              <div className="absolute left-[52%] top-0 origin-top-left -rotate-[12deg] scale-[.62]">
+                <PhoneMockup variant="overview" />
+              </div>
+            </div>
+          </div>
+
+          <SearchCard />
+          <CashCard />
+          <TeamCard />
         </div>
       </div>
     </section>
@@ -453,30 +383,19 @@ function Chip({
   color,
   active,
   onSelect,
-  i,
-  dur = 0,
 }: {
   label: string;
   color: string;
   active: boolean;
   onSelect: () => void;
-  i: number;
-  dur?: number;
 }) {
   return (
-    <motion.span
-      initial={{ opacity: 0, y: 10 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.45, delay: i * 0.06 }}
-    >
-      <motion.button
+    <span>
+      <button
         type="button"
         aria-pressed={active}
         onClick={onSelect}
-        animate={{ y: [0, -4, 0] }}
-        transition={{ duration: 4.8 + dur, repeat: Infinity, ease: "easeInOut" }}
-        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium backdrop-blur transition-colors sm:text-sm ${
+        className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-xs font-medium transition-colors duration-300 sm:text-sm ${
           active
             ? "border-white/40 bg-white text-neutral-950"
             : "border-white/10 bg-white/[0.07] text-white hover:border-white/25 hover:bg-white/[0.12]"
@@ -484,47 +403,50 @@ function Chip({
       >
         <span className="size-2.5 shrink-0 rounded-full" style={{ background: color }} />
         {label}
-      </motion.button>
-    </motion.span>
+      </button>
+    </span>
   );
 }
 
 export function FeatureOrbit({
-  badge = "One app",
+  badge = "",
   title = "A calmer way to move money",
   description = "Dunepay makes business finance natural and effortless. Pay, invoice, and track everything from one calm place without switching tools.",
-}: { badge?: string; title?: string; description?: string }) {
+}: {
+  badge?: string;
+  title?: string;
+  description?: string;
+}) {
   const [selected, setSelected] = useState<string>("Payroll");
 
   return (
     <section id="how" className="scroll-mt-24 bg-white px-5 pb-16 md:pb-24">
-      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[28px] bg-neutral-950 bg-[radial-gradient(65%_45%_at_50%_0,#27401f_0,transparent_70%)] px-5 pt-16 text-white sm:rounded-[36px] md:pt-20">
+      <div className="relative mx-auto max-w-[1200px] overflow-hidden rounded-[28px] bg-neutral-950 px-5 pt-16 text-white sm:rounded-[36px] md:pt-20">
         <div className="text-center">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#97b16f]">{badge}</p>
-          <h2 className="mx-auto mb-4 mt-3 max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl">
+          {badge && <p className="text-sm font-medium text-[#97b16f]">{badge}</p>}
+          <SplitText className="mx-auto mb-5 mt-3 max-w-[18ch] text-[40px] leading-[1.04] tracking-[-0.01em] !text-white sm:text-6xl">
             {title}
-          </h2>
-          <p className="mx-auto max-w-xl text-pretty text-sm leading-relaxed text-white/65 sm:text-base">{description}</p>
-          <p className="mx-auto mt-4 min-h-5 max-w-lg text-xs text-[#d6e2bf] sm:text-sm">
+          </SplitText>
+          <p className="mx-auto max-w-[48ch] text-base leading-relaxed text-white/65 sm:text-lg">{description}</p>
+          <p className="mx-auto mt-5 min-h-12 max-w-[52ch] text-sm leading-relaxed text-[#d6e2bf] sm:text-[15px]">
             <strong className="font-semibold text-white">{selected}:</strong> {ORBIT_ITEMS[selected]?.detail}
           </p>
         </div>
 
         <div className="mt-7 flex flex-wrap justify-center gap-2 lg:hidden">
-          {[...LEFT, ...RIGHT].map((label, i) => (
+          {[...LEFT, ...RIGHT].map((label) => (
             <Chip
               key={label}
               label={label}
               color={ORBIT_ITEMS[label].color}
               active={selected === label}
               onSelect={() => setSelected(label)}
-              i={i}
             />
           ))}
         </div>
 
         <div className="relative mx-auto mt-9 h-[255px] overflow-hidden sm:h-[290px] lg:h-[310px]">
-          <div className="absolute left-1/2 top-0 origin-top -translate-x-1/2 scale-[.72] sm:scale-[.82] lg:scale-[.88] [mask-image:linear-gradient(#000_78%,transparent)]">
+          <div className="absolute left-1/2 top-0 origin-top -translate-x-1/2 scale-[.72] sm:scale-[.82] lg:scale-[.88]">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={selected}
@@ -545,10 +467,8 @@ export function FeatureOrbit({
                   color={ORBIT_ITEMS[label].color}
                   active={selected === label}
                   onSelect={() => setSelected(label)}
-                  i={i}
-                  dur={i * 0.4}
                 />
-                <span className="h-px w-5 bg-linear-to-r from-white/10 to-white/30 xl:w-8" />
+                <span className="h-px w-5 bg-white/25 xl:w-8" />
               </div>
             ))}
           </div>
@@ -560,10 +480,8 @@ export function FeatureOrbit({
                   color={ORBIT_ITEMS[label].color}
                   active={selected === label}
                   onSelect={() => setSelected(label)}
-                  i={i}
-                  dur={i * 0.4}
                 />
-                <span className="h-px w-5 bg-linear-to-l from-white/10 to-white/30 xl:w-8" />
+                <span className="h-px w-5 bg-white/25 xl:w-8" />
               </div>
             ))}
           </div>

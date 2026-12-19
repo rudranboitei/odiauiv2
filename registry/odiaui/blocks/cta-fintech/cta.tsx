@@ -1,8 +1,8 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
 import { useState, type FormEvent } from "react";
-import { PhoneMockup } from "../hero-fintech/phone-mockup";
+import { SplitText } from "@/components/motion/split-text";
+import { PhoneMockup } from "@/components/hero-fintech/phone-mockup";
 
 /**
  * Cta: single-surface app download section for a fintech landing page.
@@ -13,8 +13,6 @@ import { PhoneMockup } from "../hero-fintech/phone-mockup";
  *   #a3bc82  section background
  *   #27401f  highlighted words
  */
-
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export type CtaProps = {
   id?: string;
@@ -34,7 +32,6 @@ export function Cta({
 }: CtaProps) {
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState<string | null>(null);
-  const reduceMotion = useReducedMotion();
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -44,29 +41,18 @@ export function Cta({
     setEmail("");
   };
 
-  const reveal = (distance: number, duration: number) =>
-    reduceMotion
-      ? {}
-      : {
-        initial: { opacity: 0, y: distance },
-        whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, margin: "-10%" },
-        transition: { duration, ease: EASE },
-      };
-
   return (
     <section
       id={id}
       className={`scroll-mt-24 overflow-hidden bg-[#a3bc82] px-5 pt-14 text-neutral-950 sm:px-8 sm:pt-20 lg:pt-0 ${className}`}
     >
       <div className="mx-auto grid max-w-[1200px] items-end gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-8">
-        <motion.div {...reveal(18, 0.65)} className="lg:self-center lg:py-20">
-          <h2 className="max-w-lg text-balance text-3xl font-semibold leading-[1.1] tracking-[-0.03em] sm:text-4xl lg:text-[46px]">
-            {title}
-            {highlight && <span className="text-[#27401f]"> {highlight}</span>}
-          </h2>
+        <div className="lg:self-center lg:py-20">
+          <SplitText className="max-w-[16ch] text-[38px] leading-[1.04] tracking-[-0.01em] sm:text-5xl lg:text-[56px]">
+            {highlight ? `${title} ${highlight}` : title}
+          </SplitText>
 
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-900/75 sm:text-base">
+          <p className="mt-5 max-w-[42ch] text-base leading-relaxed text-neutral-900/75">
             {description}
           </p>
 
@@ -106,16 +92,13 @@ export function Cta({
               </button>
             </form>
           )}
-        </motion.div>
+        </div>
 
-        <motion.div
-          {...reveal(28, 0.75)}
-          className="mx-auto h-[280px] w-[274px] overflow-hidden sm:h-[330px] sm:w-[312px] lg:ml-auto lg:mr-0 lg:h-[380px] lg:w-[330px]"
-        >
+        <div className="mx-auto h-[280px] w-[274px] overflow-hidden sm:h-[330px] sm:w-[312px] lg:ml-auto lg:mr-0 lg:h-[380px] lg:w-[330px]">
           <div className="origin-top-left scale-[0.72] sm:scale-[0.82] lg:scale-[0.868]">
             <PhoneMockup variant="transfers" />
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

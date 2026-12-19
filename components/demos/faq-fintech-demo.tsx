@@ -6,7 +6,9 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function FaqFintechDemo() {
   return (
     <ScaledStagePreview>
-      <Faq />
+      <div className="fintech-surface bg-[#f8f9f6]">
+        <Faq />
+      </div>
     </ScaledStagePreview>
   );
 }

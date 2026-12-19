@@ -1,0 +1,77 @@
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/newsreader";
+@import "lenis/dist/lenis.css";
+
+/*
+  Dunepay / Fintech design tokens and typography.
+  Import once from app/globals.css (after `@import "tailwindcss"`).
+  Optional licensed display font: add `/public/fonts/ABCMarist-Light.woff2` or
+  Newsreader Variable will automatically be used as the fallback.
+*/
+@font-face {
+  font-family: "ABC Marist";
+  src: url("/fonts/ABCMarist-Light.woff2") format("woff2");
+  font-weight: 300 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-fintech-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "ABC Marist", "Newsreader Variable", Georgia, serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.fintech-surface {
+  font-family: var(--font-fintech-sans);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+  letter-spacing: 0.08px;
+  color: #666;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.fintech-surface h1,
+.fintech-surface h2,
+.fintech-surface h3 {
+  font-family: var(--font-display);
+  font-weight: 350;
+  color: #120c08;
+  text-wrap: balance;
+  letter-spacing: -0.01em;
+}
+
+.fintech-surface p,
+.fintech-surface li {
+  text-wrap: pretty;
+}
+
+.fintech-surface em,
+.fintech-surface i {
+  font-style: normal;
+}
+
+.fintech-surface ::selection {
+  background: #27401f;
+  color: #fff;
+}
+
+.fintech-surface :focus-visible {
+  outline: 2px solid #27401f;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fintech-surface *,
+  .fintech-surface *::before,
+  .fintech-surface *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

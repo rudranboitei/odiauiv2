@@ -6,7 +6,7 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function FintechTemplateDemo() {
   return (
     <ScaledStagePreview>
-      <FintechLandingTemplate />
+      <FintechLandingTemplate interactive={false} />
     </ScaledStagePreview>
   );
 }

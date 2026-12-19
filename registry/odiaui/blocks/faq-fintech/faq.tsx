@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useId, useState } from "react";
+import { SplitText } from "@/components/motion/split-text";
 
 /**
  * Faq: two-column FAQ section for a fintech landing page.
@@ -61,7 +62,7 @@ export type FaqProps = {
 
 export function Faq({
   id = "faq",
-  eyebrow = "FAQ",
+  eyebrow = "",
   title = "Frequently asked",
   accent = "questions",
   description = "Everything you need to know before getting started. Can't find it here? Reach out and we'll help.",
@@ -76,20 +77,15 @@ export function Faq({
   return (
     <section
       id={id}
-      aria-labelledby={`${uid}-title`}
       className={`scroll-mt-24 border-t border-black/[0.06] bg-[#f8f9f6] px-5 py-20 text-neutral-950 md:py-28 ${className}`}
     >
       <div className="mx-auto grid max-w-[1200px] gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-[#4f7036]">{eyebrow}</p>
-          <h2
-            id={`${uid}-title`}
-            className="mt-3 text-balance text-3xl font-semibold leading-[1.08] tracking-[-0.03em] sm:text-5xl"
-          >
-            {title}
-            {accent && ` ${accent}`}
-          </h2>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-neutral-600 sm:text-base">
+          {eyebrow && <p className="text-sm font-medium text-[#4f7036]">{eyebrow}</p>}
+          <SplitText className="mt-3 max-w-[12ch] text-[40px] leading-[1.04] tracking-[-0.01em] sm:text-6xl">
+            {accent ? `${title} ${accent}` : title}
+          </SplitText>
+          <p className="mt-5 max-w-[40ch] text-base leading-relaxed text-neutral-600">
             {description}
           </p>
         </div>
@@ -136,7 +132,7 @@ export function Faq({
                       transition={{ duration: reduceMotion ? 0 : 0.25, ease: EASE }}
                       className="overflow-hidden"
                     >
-                      <p className="pb-6 pr-10 text-sm leading-relaxed text-neutral-600 sm:text-base">
+                      <p className="max-w-[60ch] pb-6 pr-10 text-[15px] leading-relaxed text-neutral-600 sm:text-base">
                         {item.a}
                       </p>
                     </motion.div>

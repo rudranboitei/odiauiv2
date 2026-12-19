@@ -31,16 +31,16 @@ export function LogoSlider({
   const reduce = useReducedMotion();
   const row = (k: string) =>
     logos.map((l) => (
-      <span key={`${k}-${l.name}`} className="mx-7 inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-bold tracking-tight text-neutral-600 sm:mx-11 sm:text-2xl">
+      <span key={`${k}-${l.name}`} className="mx-7 inline-flex shrink-0 items-center gap-2.5 whitespace-nowrap text-xl font-semibold tracking-[-0.01em] text-neutral-500 sm:mx-11 sm:text-2xl">
         {l.mark}
         {l.name}
       </span>
     ));
 
   return (
-    <section className="py-16 md:py-20">
-      <p className="mb-10 px-5 text-center text-xl text-neutral-700 sm:text-2xl md:mb-11">{title}</p>
-      <div className="overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_12%,#000_88%,transparent)]">
+    <section className="py-16 md:py-24">
+      <p className="mx-auto mb-10 max-w-[34ch] px-5 text-center text-lg leading-snug text-neutral-600 sm:text-xl md:mb-12">{title}</p>
+      <div className="overflow-hidden border-y border-black/[0.06] py-7">
         <motion.div
           className="flex w-max"
           animate={reduce ? undefined : { x: ["0%", "-50%"] }}

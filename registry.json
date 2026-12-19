@@ -210,16 +210,64 @@
       ]
     },
     {
+      "name": "fintech-core",
+      "type": "registry:block",
+      "title": "Fintech Core",
+      "author": "@rudranboitei",
+      "description": "Shared Dunepay fintech typography, Lenis smooth scroll, curtain page transitions, SplitText headline reveals and CountUp numbers.",
+      "dependencies": [
+        "motion",
+        "lenis",
+        "@fontsource-variable/dm-sans",
+        "@fontsource-variable/newsreader"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/fintech-core/fintech.css",
+          "type": "registry:file",
+          "target": "components/fintech/fintech.css"
+        },
+        {
+          "path": "registry/odiaui/blocks/motion/smooth-scroll.tsx",
+          "type": "registry:component",
+          "target": "components/motion/smooth-scroll.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/motion/page-transition.tsx",
+          "type": "registry:component",
+          "target": "components/motion/page-transition.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/motion/split-text.tsx",
+          "type": "registry:component",
+          "target": "components/motion/split-text.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/motion/count-up.tsx",
+          "type": "registry:component",
+          "target": "components/motion/count-up.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero-fintech",
       "type": "registry:block",
       "title": "Hero Fintech",
       "author": "@rudranboitei",
       "dependencies": [
-        "motion"
+        "motion",
+        "lenis"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "https://odiaui.xyz/r/fintech-core.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/hero-fintech/index.ts",
@@ -230,11 +278,6 @@
           "path": "registry/odiaui/blocks/hero-fintech/hero.tsx",
           "type": "registry:component",
           "target": "components/hero-fintech/hero.tsx"
-        },
-        {
-          "path": "registry/odiaui/blocks/hero-fintech/hero-widgets.tsx",
-          "type": "registry:component",
-          "target": "components/hero-fintech/hero-widgets.tsx"
         },
         {
           "path": "registry/odiaui/blocks/hero-fintech/phone-mockup.tsx",
@@ -269,6 +312,28 @@
       ]
     },
     {
+      "name": "popular-fintech",
+      "type": "registry:block",
+      "title": "Popular Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/popular-fintech/popular.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/popular.tsx"
+        }
+      ]
+    },
+    {
       "name": "features-fintech",
       "type": "registry:block",
       "title": "Features Fintech",
@@ -277,13 +342,99 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
         "https://odiaui.xyz/r/hero-fintech.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/features-fintech/features.tsx",
           "type": "registry:component",
-          "target": "components/features-fintech/features.tsx"
+          "target": "components/fintech/features.tsx"
+        }
+      ]
+    },
+    {
+      "name": "how-it-works-fintech",
+      "type": "registry:block",
+      "title": "How It Works Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/how-it-works-fintech/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/how-it-works.tsx"
+        }
+      ]
+    },
+    {
+      "name": "developers-fintech",
+      "type": "registry:block",
+      "title": "Developers Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
+        "https://odiaui.xyz/r/hero-fintech.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/developers-fintech/developers.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/developers.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/developers-fintech/integrations.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/integrations.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/developers-fintech/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/ui/code-block.tsx"
+        },
+        {
+          "path": "registry/odiaui/blocks/developers-fintech/snippets.ts",
+          "type": "registry:lib",
+          "target": "lib/snippets.ts"
+        }
+      ]
+    },
+    {
+      "name": "testimonials-fintech",
+      "type": "registry:block",
+      "title": "Testimonials Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/testimonials-fintech/testimonials.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/testimonials.tsx"
         }
       ]
     },
@@ -296,13 +447,17 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
         "https://odiaui.xyz/r/hero-fintech.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/pricing-fintech/pricing.tsx",
           "type": "registry:component",
-          "target": "components/pricing-fintech/pricing.tsx"
+          "target": "components/fintech/pricing.tsx"
         }
       ]
     },
@@ -314,11 +469,17 @@
       "dependencies": [
         "motion"
       ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/faq-fintech/faq.tsx",
           "type": "registry:component",
-          "target": "components/faq-fintech/faq.tsx"
+          "target": "components/fintech/faq.tsx"
         }
       ]
     },
@@ -331,13 +492,17 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
         "https://odiaui.xyz/r/hero-fintech.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/cta-fintech/cta.tsx",
           "type": "registry:component",
-          "target": "components/cta-fintech/cta.tsx"
+          "target": "components/fintech/cta.tsx"
         }
       ]
     },
@@ -350,13 +515,61 @@
         "motion"
       ],
       "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
         "https://odiaui.xyz/r/hero-fintech.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
       "files": [
         {
           "path": "registry/odiaui/blocks/footer-fintech/footer.tsx",
           "type": "registry:component",
-          "target": "components/footer-fintech/footer.tsx"
+          "target": "components/fintech/footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contact-fintech",
+      "type": "registry:block",
+      "title": "Contact Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/contact-fintech/contact-form.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/contact-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-carousel-fintech",
+      "type": "registry:block",
+      "title": "Team Carousel Fintech",
+      "author": "@rudranboitei",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json"
+      ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/team-carousel-fintech/team-carousel.tsx",
+          "type": "registry:component",
+          "target": "components/fintech/team-carousel.tsx"
         }
       ]
     },
@@ -365,17 +578,30 @@
       "type": "registry:block",
       "title": "Fintech Landing",
       "author": "@rudranboitei",
+      "description": "Complete Dunepay fintech landing template with Lenis smooth scroll, curtain page transitions, SplitText headline reveals, interactive hero, features bento, orbit phone showcase, API code block, testimonials carousel, layered pricing, FAQ and footer.",
       "dependencies": [
-        "motion"
+        "motion",
+        "lenis",
+        "@fontsource-variable/dm-sans",
+        "@fontsource-variable/newsreader"
       ],
       "registryDependencies": [
+        "https://odiaui.xyz/r/fintech-core.json",
         "https://odiaui.xyz/r/hero-fintech.json",
+        "https://odiaui.xyz/r/popular-fintech.json",
         "https://odiaui.xyz/r/features-fintech.json",
+        "https://odiaui.xyz/r/how-it-works-fintech.json",
+        "https://odiaui.xyz/r/developers-fintech.json",
+        "https://odiaui.xyz/r/testimonials-fintech.json",
         "https://odiaui.xyz/r/pricing-fintech.json",
         "https://odiaui.xyz/r/faq-fintech.json",
         "https://odiaui.xyz/r/cta-fintech.json",
         "https://odiaui.xyz/r/footer-fintech.json"
       ],
+      "css": {
+        "@import \"../components/fintech/fintech.css\"": {}
+      },
+      "docs": "Includes Lenis smooth scroll, PageTransitionProvider curtain, SplitText reveals, DM Sans + Newsreader fonts, and all Dunepay sections. Wrap your layout or use FintechLandingTemplate directly.",
       "files": [
         {
           "path": "registry/odiaui/templates/fintech-landing/page.tsx",

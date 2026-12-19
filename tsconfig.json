@@ -20,6 +20,57 @@
       }
     ],
     "paths": {
+      "@/components/motion/*": [
+        "./registry/odiaui/blocks/motion/*"
+      ],
+      "@/components/hero-fintech": [
+        "./registry/odiaui/blocks/hero-fintech/index.ts"
+      ],
+      "@/components/hero-fintech/*": [
+        "./registry/odiaui/blocks/hero-fintech/*"
+      ],
+      "@/components/fintech/popular": [
+        "./registry/odiaui/blocks/popular-fintech/popular.tsx"
+      ],
+      "@/components/fintech/features": [
+        "./registry/odiaui/blocks/features-fintech/features.tsx"
+      ],
+      "@/components/fintech/how-it-works": [
+        "./registry/odiaui/blocks/how-it-works-fintech/how-it-works.tsx"
+      ],
+      "@/components/fintech/developers": [
+        "./registry/odiaui/blocks/developers-fintech/developers.tsx"
+      ],
+      "@/components/fintech/integrations": [
+        "./registry/odiaui/blocks/developers-fintech/integrations.tsx"
+      ],
+      "@/components/fintech/testimonials": [
+        "./registry/odiaui/blocks/testimonials-fintech/testimonials.tsx"
+      ],
+      "@/components/fintech/pricing": [
+        "./registry/odiaui/blocks/pricing-fintech/pricing.tsx"
+      ],
+      "@/components/fintech/faq": [
+        "./registry/odiaui/blocks/faq-fintech/faq.tsx"
+      ],
+      "@/components/fintech/cta": [
+        "./registry/odiaui/blocks/cta-fintech/cta.tsx"
+      ],
+      "@/components/fintech/footer": [
+        "./registry/odiaui/blocks/footer-fintech/footer.tsx"
+      ],
+      "@/components/fintech/contact-form": [
+        "./registry/odiaui/blocks/contact-fintech/contact-form.tsx"
+      ],
+      "@/components/fintech/team-carousel": [
+        "./registry/odiaui/blocks/team-carousel-fintech/team-carousel.tsx"
+      ],
+      "@/components/ui/code-block": [
+        "./registry/odiaui/blocks/developers-fintech/code-block.tsx"
+      ],
+      "@/lib/snippets": [
+        "./registry/odiaui/blocks/developers-fintech/snippets.ts"
+      ],
       "@/*": [
         "./*"
       ]

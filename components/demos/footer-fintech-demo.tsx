@@ -6,7 +6,9 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function FooterFintechDemo() {
   return (
     <ScaledStagePreview>
-      <Footer />
+      <div className="fintech-surface bg-[#0f1a0b]">
+        <Footer />
+      </div>
     </ScaledStagePreview>
   );
 }

@@ -36,9 +36,9 @@ function OverviewScreen({ holder, brand }: { holder: string; brand: string }) {
         <span className={circle}><svg aria-hidden viewBox="0 0 24 24" className="size-5 fill-neutral-950"><circle cx="12" cy="5" r="1.8" /><circle cx="12" cy="12" r="1.8" /><circle cx="12" cy="19" r="1.8" /></svg></span>
       </div>
 
-      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-[radial-gradient(120%_90%_at_85%_0,#b4cc82_0,transparent_55%),linear-gradient(135deg,#27401f,#4f7036_60%,#7d9a4f)] p-[18px] text-white shadow-[0_14px_28px_rgb(47_74_42/0.35)]">
+      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-[#3d5a2a] p-[18px] text-white shadow-[0_14px_28px_rgb(47_74_42/0.35)]">
         <div className="text-2xl font-semibold tracking-tight">{brand}</div>
-        <div className="absolute right-[18px] top-[18px] h-[26px] w-9 rounded-md bg-linear-to-br from-[#f3d9a4] to-[#c9a15c]" />
+        <div className="absolute right-[18px] top-[18px] h-[26px] w-9 rounded-md bg-[#dcc08a]" />
         <div className="mt-9 text-[15px] tracking-[0.14em]">•••• •••• •••• 4821</div>
         <div className="absolute bottom-4 left-[18px] text-[9px] tracking-[0.12em] text-white/85">
           CARD HOLDER<b className="mt-0.5 block text-[13px] font-semibold text-white">{holder}</b>
@@ -83,7 +83,7 @@ function PayrollScreen({ brand }: { brand: string }) {
         <span className={circle}><Svg><path d="M12 5v14M5 12h14" /></Svg></span>
       </div>
 
-      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-[linear-gradient(145deg,#171717,#262626)] p-[18px] text-white shadow-[0_14px_28px_rgb(0_0_0/0.25)]">
+      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-neutral-900 p-[18px] text-white shadow-[0_14px_28px_rgb(0_0_0/0.25)]">
         <div className="flex items-center justify-between text-xs text-white/60">
           <span>{brand} Payroll · Run #24</span>
           <span className="rounded-full bg-[#4f7036] px-2 py-0.5 text-[10px] font-medium text-white">Ready</span>
@@ -163,7 +163,7 @@ function FeatureScreen({ data }: { data: PhoneFeatureScreen }) {
         <span className={circle}><Svg><path d="M12 5v14M5 12h14" /></Svg></span>
       </div>
 
-      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-[linear-gradient(145deg,#171717,#262626)] p-[18px] text-white shadow-[0_14px_28px_rgb(0_0_0/0.25)]">
+      <div className="relative h-[196px] overflow-hidden rounded-[22px] bg-neutral-900 p-[18px] text-white shadow-[0_14px_28px_rgb(0_0_0/0.25)]">
         <div className="flex items-center justify-between text-xs text-white/60">
           <span>{data.tag}</span>
           <span className="rounded-full bg-[#4f7036] px-2 py-0.5 text-[10px] font-medium text-white">Active</span>

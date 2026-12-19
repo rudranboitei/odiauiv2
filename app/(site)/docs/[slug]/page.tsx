@@ -196,28 +196,15 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       </nav>
 
       {/* Header */}
-      <header className="space-y-3 px-1">
+      <header className="space-y-2.5 px-1">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[30px]">{item.title}</h1>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {item.tags.map((t) => (
-              <span
-                key={t}
-                className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[10.5px] text-muted"
-              >
-                {t.toLowerCase()}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="max-w-[660px] text-[15px] leading-relaxed text-muted">{item.text}</p>
-        <div className="flex flex-wrap items-center gap-3 pt-1">
           <Copy
-            label="Copy CLI"
+            label="copy cli"
             text={`npx shadcn@latest add https://odiaui.xyz/r/${slug}.json`}
           />
-          {item.fullPreview && <FullPreviewActions slug={item.slug} title={item.title} />}
         </div>
+        <p className="max-w-[660px] text-[15px] leading-relaxed text-muted">{item.text}</p>
       </header>
 
       {/* Preview & Code Card */}

@@ -13,21 +13,29 @@ export const Stage = ({ children }: { children: React.ReactNode }) => (
 export function Preview({ item }: { item: Item }) {
   return (
     <Card href={`/docs/${item.slug}`}>
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
         <h2 className="text-[15.5px] font-semibold tracking-[-0.015em] text-fg">
           <Link href={`/docs/${item.slug}`} className="transition-colors hover:underline">
             {item.title}
           </Link>
         </h2>
-        <div className="flex flex-wrap items-center gap-1.5">
-          {item.tags.map((t) => (
-            <span
-              key={t}
-              className="rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-[10.5px] text-muted"
-            >
-              {t.toLowerCase()}
-            </span>
-          ))}
+
+        <div className="flex flex-wrap items-center gap-2">
+          {item.fullPreview && <FullPreviewActions slug={item.slug} title={item.title} />}
+          <Link
+            href={`/docs/${item.slug}`}
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-surface"
+          >
+            <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current opacity-75" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+              <path d="M9.5 2H4.5A1.5 1.5 0 0 0 3 3.5v9A1.5 1.5 0 0 0 4.5 14h7a1.5 1.5 0 0 0 1.5-1.5V5.5L9.5 2z" />
+              <path d="M9.5 2v3.5H13" />
+            </svg>
+            <span>docs</span>
+          </Link>
+          <Copy
+            label="copy cli"
+            text={`npx shadcn@latest add https://odiaui.xyz/r/${item.slug}.json`}
+          />
         </div>
       </div>
 
@@ -35,24 +43,6 @@ export function Preview({ item }: { item: Item }) {
 
       <div className="mt-4">
         <Stage>{item.preview}</Stage>
-      </div>
-
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line/70 pt-3.5 text-xs">
-        <div className="flex flex-wrap items-center gap-3 text-muted">
-          <Link
-            href={`/docs/${item.slug}`}
-            className="inline-flex items-center gap-1.5 rounded-md border border-line bg-panel px-2.5 py-1 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-surface"
-          >
-            <span>docs</span>
-            <span aria-hidden>↗</span>
-          </Link>
-          {item.fullPreview && <FullPreviewActions slug={item.slug} title={item.title} />}
-        </div>
-
-        <Copy
-          label="Copy CLI"
-          text={`npx shadcn@latest add https://odiaui.xyz/r/${item.slug}.json`}
-        />
       </div>
     </Card>
   );

@@ -29,6 +29,9 @@ function MobileStatusBar() {
   );
 }
 
+const actionBtn =
+  "inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-panel/60 px-2.5 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg";
+
 /** Provides full-screen modal preview (desktop/mobile) and open-in-new-tab actions for block items. */
 export function FullPreviewActions({ slug, title }: { slug: string; title: string }) {
   const [open, setOpen] = useState(false);
@@ -51,12 +54,16 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
 
   return (
     <>
-      <span className="inline-flex items-center gap-3 text-xs text-muted">
-        <button type="button" onClick={() => setOpen(true)} className="hover:text-fg">
-          Full preview
+      <span className="inline-flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => setOpen(true)} className={actionBtn}>
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current opacity-75" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+            <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4" />
+          </svg>
+          <span>preview</span>
         </button>
-        <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-          New tab ↗
+        <a href={href} target="_blank" rel="noopener noreferrer" className={actionBtn}>
+          <span>new tab</span>
+          <span aria-hidden>↗</span>
         </a>
       </span>
 
@@ -69,8 +76,8 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
             onClick={(e) => e.stopPropagation()}
             className="fixed inset-0 z-[100] flex flex-col bg-bg text-fg"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-bg px-4 py-2.5 text-xs">
-              <span className="font-medium">{title}</span>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-surface px-4 py-2.5 text-xs">
+              <span className="font-mono font-medium">{title}</span>
               <div className="flex items-center gap-1 rounded-md border border-line bg-panel p-0.5">
                 {(["desktop", "mobile"] as const).map((mode) => (
                   <button
@@ -78,20 +85,23 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
                     type="button"
                     aria-pressed={viewport === mode}
                     onClick={() => setViewport(mode)}
-                    className={`rounded px-2.5 py-1 capitalize transition-colors ${
-                      viewport === mode ? "bg-bg font-medium text-fg shadow-xs" : "text-muted hover:text-fg"
+                    className={`rounded px-2.5 py-1 font-mono text-[11px] transition-colors ${
+                      viewport === mode
+                        ? "border border-line bg-surface font-medium text-fg"
+                        : "border border-transparent text-muted hover:text-fg"
                     }`}
                   >
                     {mode}
                   </button>
                 ))}
               </div>
-              <div className="flex items-center gap-4 text-muted">
-                <a href={href} target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-                  Open in new tab ↗
+              <div className="flex items-center gap-2">
+                <a href={href} target="_blank" rel="noopener noreferrer" className={actionBtn}>
+                  <span>new tab</span>
+                  <span aria-hidden>↗</span>
                 </a>
-                <button type="button" onClick={() => setOpen(false)} className="hover:text-fg">
-                  Close
+                <button type="button" onClick={() => setOpen(false)} className={actionBtn}>
+                  <span>close</span>
                 </button>
               </div>
             </div>
@@ -100,7 +110,7 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
               {viewport === "desktop" ? (
                 <iframe src={href} title={`${title} desktop preview`} className="size-full border-0 bg-bg" />
               ) : (
-                <div className="flex h-full max-h-[820px] w-[390px] max-w-full flex-col overflow-hidden rounded-[36px] border border-line bg-bg shadow-2xl">
+                <div className="flex h-full max-h-[820px] w-[390px] max-w-full flex-col overflow-hidden rounded-[28px] border border-line bg-bg shadow-2xl">
                   <MobileStatusBar />
                   <iframe src={href} title={`${title} mobile preview`} className="w-full flex-1 border-0 bg-bg" />
                 </div>

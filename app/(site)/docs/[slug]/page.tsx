@@ -32,9 +32,17 @@ async function readSource(source: string) {
   if (info.isFile()) {
     return [{ name: path.basename(fullPath), code: await readFile(fullPath, "utf8") }];
   }
-  const names = (await readdir(fullPath)).filter((f) => f.endsWith(".ts") || f.endsWith(".tsx"));
+  const names = (await readdir(fullPath)).filter(
+    (f) => f.endsWith(".ts") || f.endsWith(".tsx") || f.endsWith(".css"),
+  );
   const ordered = names.sort((a, b) => (a === "index.ts" ? -1 : b === "index.ts" ? 1 : a.localeCompare(b)));
   return Promise.all(ordered.map(async (name) => ({ name, code: await readFile(path.join(fullPath, name), "utf8") })));
+}
+
+function fileLang(name: string) {
+  if (name.endsWith(".css")) return "css";
+  if (name.endsWith(".ts")) return "ts";
+  return "tsx";
 }
 
 export default async function Doc({ params }: { params: Promise<{ slug: string }> }) {
@@ -42,15 +50,16 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   const item = items.find((i) => i.slug === slug);
   if (!item) notFound();
   const files = await readSource(item.source);
+  const cssFile = files.find((f) => f.name.endsWith(".css"));
   const codeBlock =
     files.length === 1
-      ? <Code code={files[0].code} />
+      ? <Code code={files[0].code} lang={fileLang(files[0].name)} />
       : (
         <CodeFiles
           files={files.map((f) => ({
             name: f.name,
             code: f.code,
-            node: <Code code={f.code} embedded />,
+            node: <Code code={f.code} lang={fileLang(f.name)} embedded />,
           }))}
         />
       );
@@ -60,6 +69,9 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       <Code lang="bash" code={`npm install ${item.deps}`} />
       <p>2. Add <code>lib/utils.ts</code> (see <a className="underline" href="/docs/installation">Installation</a>).{slug === "signature" && <> Also add the <a className="underline" href="/docs/button">Button</a> component.</>}</p>
       <p>3. Copy {files.length === 1 ? <>this into <code>{item.target}</code>.</> : <>these files into <code>{item.target}</code>.</>}</p>
+      {cssFile && (
+        <p>4. Import <code>{item.target}{cssFile.name}</code> in <code>app/globals.css</code> after <code>@import &quot;tailwindcss&quot;;</code>.</p>
+      )}
       {codeBlock}
     </div>
   );

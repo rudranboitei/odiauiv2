@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../registry/odiaui/splitly/splitly.css";
+@import "../registry/odiaui/components/inky/inky.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root { --bg:#fff; --fg:#171717; --muted:#737373; --panel:#f4f4f4; --line:#ececec; color-scheme:light; }

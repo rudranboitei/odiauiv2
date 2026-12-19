@@ -21,6 +21,7 @@ import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
+import { InkyChatDemo } from "@/components/demos/inky-chat-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
@@ -259,6 +260,58 @@ const [value, setValue] = useState(42)
       { name: "label", type: "string", default: '"Progress"', desc: "Accessible label for the progressbar." },
       { name: "onValueChange", type: "(value: number) => void", default: "—", desc: "When provided, enables dragging the bar to change value." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "inky-chat",
+    title: "Inky Chat",
+    category: "component",
+    source: "components/inky",
+    tags: ["Component", "AI", "Chat"],
+    text: "An AI chat where a glossy black-ink character runs along the streaming text with a liquid tail attached to its back.",
+    deps: "motion",
+    target: "components/inky/",
+    usage: `import { InkyChat } from "@/components/inky"
+
+export function Chat() {
+  return (
+    <div className="h-[720px] max-w-[760px]">
+      <InkyChat
+        onSend={async (message, { signal, history }) => {
+          const res = await fetch("/api/chat", {
+            method: "POST",
+            body: JSON.stringify({
+              messages: [...history, { role: "user", content: message }],
+            }),
+            signal,
+          })
+          if (!res.ok || !res.body) throw new Error(\`Request failed (\${res.status})\`)
+          return res.body
+        }}
+      />
+    </div>
+  )
+}`,
+    preview: <InkyChatDemo />,
+    fullPreview: (
+      <div className="grid min-h-dvh place-items-center bg-bg p-4 text-fg sm:p-6">
+        <InkyChatDemo full />
+      </div>
+    ),
+    props: [
+      { name: "onSend", type: "InkyOnSend", default: "—", desc: "Called on send; return a ReadableStream, Response.body, or AsyncIterable<string>." },
+      { name: "initialMessages", type: "InkyMessage[]", default: "[]", desc: "Initial conversation messages." },
+      { name: "suggestions", type: "InkySuggestion[]", default: "4 examples", desc: "Prompt suggestion cards shown in the empty state." },
+      { name: "character", type: '"knife" | "scoot" | "auto"', default: '"auto"', desc: 'Ink character variant ("auto" alternates per reply).' },
+      { name: "characterSize", type: "number", default: "40", desc: "Sprite size in px; tail, drops, and speed scale with it." },
+      { name: "renderMessage", type: "(content, message) => ReactNode", default: "InkyMarkdown", desc: "Custom renderer. Keep data-ink-word on the last element for tracking." },
+      { name: "title", type: "string", default: '"Inky"', desc: "Header title." },
+      { name: "placeholder", type: "string", default: '"Ask Inky anything…"', desc: "Composer textarea placeholder." },
+      { name: "emptyTitle", type: "string", default: '"How can I help today?"', desc: "Empty state heading." },
+      { name: "emptyDescription", type: "string", default: '"Ask anything. Inky will write it out for you."', desc: "Empty state supporting text." },
+      { name: "footer", type: "ReactNode", default: "—", desc: "Optional note rendered below the composer." },
+      { name: "disabled", type: "boolean", default: "false", desc: "Disables suggestions, input, and sending." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root container." },
     ],
   },
   {

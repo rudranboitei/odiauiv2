@@ -149,6 +149,67 @@
       ]
     },
     {
+      "name": "inky-chat",
+      "type": "registry:block",
+      "title": "Inky Chat",
+      "author": "@rudranboitei",
+      "description": "An AI chat where a glossy black-ink character runs along the streaming text with a liquid tail attached to its back.",
+      "dependencies": [
+        "motion"
+      ],
+      "css": {
+        "@import \"../components/inky/inky.css\"": {}
+      },
+      "docs": "Import components/inky/inky.css in your global CSS after @import \"tailwindcss\".",
+      "files": [
+        {
+          "path": "registry/odiaui/components/inky/ink-physics.ts",
+          "type": "registry:lib",
+          "target": "components/inky/ink-physics.ts"
+        },
+        {
+          "path": "registry/odiaui/components/inky/ink-character.tsx",
+          "type": "registry:component",
+          "target": "components/inky/ink-character.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/inky/ink-runner.tsx",
+          "type": "registry:component",
+          "target": "components/inky/ink-runner.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/inky/inky-markdown.tsx",
+          "type": "registry:component",
+          "target": "components/inky/inky-markdown.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/inky/use-inky-chat.ts",
+          "type": "registry:hook",
+          "target": "components/inky/use-inky-chat.ts"
+        },
+        {
+          "path": "registry/odiaui/components/inky/use-stick-to-bottom.ts",
+          "type": "registry:hook",
+          "target": "components/inky/use-stick-to-bottom.ts"
+        },
+        {
+          "path": "registry/odiaui/components/inky/inky-chat.tsx",
+          "type": "registry:component",
+          "target": "components/inky/inky-chat.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/inky/index.ts",
+          "type": "registry:component",
+          "target": "components/inky/index.ts"
+        },
+        {
+          "path": "registry/odiaui/components/inky/inky.css",
+          "type": "registry:file",
+          "target": "components/inky/inky.css"
+        }
+      ]
+    },
+    {
       "name": "hero-fintech",
       "type": "registry:block",
       "title": "Hero Fintech",

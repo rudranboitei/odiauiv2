@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/blocks`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/templates`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/docs/installation`, lastModified, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${SITE_URL}/legal`, lastModified, changeFrequency: "yearly", priority: 0.4 },
   ];
 
   const docRoutes: MetadataRoute.Sitemap = items.map((item) => ({

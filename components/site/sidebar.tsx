@@ -146,6 +146,7 @@ function Menu({ onOpenSearch, idPrefix }: { onOpenSearch: () => void; idPrefix: 
         <div className="space-y-0.5">
           <NavItem href="/" label="Overview" />
           <NavItem href="/docs/installation" label="Installation" />
+          <NavItem href="/legal" label="Legal & License" />
         </div>
 
         {nav.map((group) => {

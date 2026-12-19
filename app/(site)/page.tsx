@@ -155,6 +155,9 @@ export default function Home() {
           <Link href="/components" className="text-muted hover:text-fg hover:underline">
             browse components
           </Link>
+          <Link href="/legal" className="text-muted hover:text-fg hover:underline">
+            MIT license &amp; legal
+          </Link>
         </div>
       </div>
     </Card>

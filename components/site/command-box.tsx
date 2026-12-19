@@ -82,6 +82,16 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     badge: "catalog",
     href: "/templates",
   },
+  {
+    id: "page-legal",
+    title: "Legal & License",
+    subtitle: "MIT open-source license, brand rules, and zero-tracking privacy",
+    group: "Pages",
+    kind: "page",
+    keywords: "legal license mit privacy terms copyright",
+    badge: "mit",
+    href: "/legal",
+  },
 ];
 
 function EntryIcon({ entry }: { entry: CommandEntry }) {

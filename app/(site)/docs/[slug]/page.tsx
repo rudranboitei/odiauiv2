@@ -162,6 +162,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         name: item.title,
         description: item.text,
         codeRepository: REPO_URL,
+        license: "https://opensource.org/licenses/MIT",
         programmingLanguage: ["TypeScript", "TSX"],
         runtimePlatform: "React",
         keywords: item.tags.join(", "),

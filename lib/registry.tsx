@@ -22,6 +22,10 @@ import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { InkyChatDemo } from "@/components/demos/inky-chat-demo";
+import { AiChatInputDemo } from "@/components/demos/ai-chat-input-demo";
+import { AnnouncementBadgeDemo } from "@/components/demos/announcement-badge-demo";
+import { SpinnerDemo } from "@/components/demos/spinner-demo";
+import { MessageDemo } from "@/components/demos/message-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
@@ -312,6 +316,144 @@ export function Chat() {
       { name: "footer", type: "ReactNode", default: "—", desc: "Optional note rendered below the composer." },
       { name: "disabled", type: "boolean", default: "false", desc: "Disables suggestions, input, and sending." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root container." },
+    ],
+  },
+  {
+    slug: "ai-chat-input",
+    title: "AI Chat Input",
+    category: "component",
+    source: "components/ai-chat-input.tsx",
+    tags: ["Component", "AI", "Chat", "Input"],
+    text: "Auto-growing chat composer with model and effort pickers, web-search toggle, and drag-and-drop file attachments.",
+    deps: "@base-ui/react clsx tailwind-merge",
+    target: "components/ui/ai-chat-input.tsx",
+    usage: `import { AIChatInput } from "@/components/ui/ai-chat-input"
+
+<AIChatInput
+  models={["GPT-5", "Claude Sonnet"]}
+  efforts={["Low", "Medium", "High"]}
+  onSubmit={({ text, model, effort, webSearch, files }) => {
+    console.log({ text, model, effort, webSearch, files })
+  }}
+/>`,
+    preview: <AiChatInputDemo />,
+    props: [
+      { name: "models", type: "string[]", default: '["GPT-5", "Claude Sonnet", "Gemini Pro"]', desc: "Options shown in the model picker." },
+      { name: "efforts", type: "string[]", default: '["Low", "Medium", "High"]', desc: "Options shown in the effort picker." },
+      { name: "defaultModel", type: "string", default: "models[0]", desc: "Initially selected model." },
+      { name: "defaultEffort", type: "string", default: '"Medium"', desc: "Initially selected effort." },
+      { name: "placeholder", type: "string", default: '"Ask anything..."', desc: "Textarea placeholder and accessible label." },
+      { name: "accept", type: "string", default: "—", desc: "Accepted file types for the attachment picker." },
+      { name: "maxFiles", type: "number", default: "10", desc: "Maximum number of attached files." },
+      { name: "onSubmit", type: "(data: ChatSubmit) => void", default: "—", desc: "Called with text, model, effort, webSearch, and files when the user sends." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the composer root." },
+    ],
+  },
+  {
+    slug: "announcement-badge",
+    title: "Announcement Badge",
+    category: "component",
+    source: "components/announcement-badge.tsx",
+    tags: ["Component", "Badge", "Banner"],
+    text: "Pill banners for launches, status, social proof and hiring, with composable icon, tag and dot slots.",
+    deps: "clsx tailwind-merge",
+    target: "components/ui/announcement-badge.tsx",
+    usage: `import {
+  AnnouncementBadge,
+  AnnouncementIcon,
+  AnnouncementTag,
+} from "@/components/ui/announcement-badge"
+
+<AnnouncementBadge
+  href="#"
+  leading={<AnnouncementIcon className="bg-foreground">★</AnnouncementIcon>}
+  trailing="arrow"
+>
+  Faster builds and a fresh dashboard
+</AnnouncementBadge>
+
+<AnnouncementBadge leading={<AnnouncementTag>v3.0</AnnouncementTag>}>
+  New release
+</AnnouncementBadge>`,
+    preview: <AnnouncementBadgeDemo />,
+    props: [
+      { name: "leading", type: "ReactNode", default: "—", desc: "Content before the text: AnnouncementIcon, AnnouncementTag, AnnouncementDot, stars, or any node." },
+      { name: "trailing", type: '"chevron" | "arrow" | "none" | ReactNode', default: '"chevron"', desc: "Chevron, arrow, a short label, or nothing." },
+      { name: "muted", type: "boolean", default: "false", desc: "Greys out the badge text." },
+      { name: "href", type: "string", default: "—", desc: "Renders the badge as a link when provided." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the badge root." },
+    ],
+  },
+  {
+    slug: "spinner",
+    title: "Spinner",
+    category: "component",
+    source: "components/spinner.tsx",
+    tags: ["Component", "Loader", "Feedback"],
+    text: "Eight SVG loading spinners with built-in animation, no CSS required, and colour inherited from currentColor.",
+    deps: "clsx tailwind-merge",
+    target: "components/ui/spinner.tsx",
+    usage: `import { Spinner } from "@/components/ui/spinner"
+
+<Spinner variant="pinwheel" size={24} />`,
+    preview: <SpinnerDemo />,
+    props: [
+      { name: "variant", type: '"default" | "circle" | "pinwheel" | "circle-filled" | "ellipsis" | "ring" | "bars" | "infinite"', default: '"default"', desc: "Spinner shape." },
+      { name: "size", type: "number", default: "24", desc: "Width and height in px." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the SVG element." },
+    ],
+  },
+  {
+    slug: "message",
+    title: "Message",
+    category: "component",
+    source: "components/message.tsx",
+    tags: ["Component", "Chat", "Message"],
+    text: "Chat message primitives: grouped bubbles, avatars, reactions, replies, media attachments, delivery statuses, and typing indicators.",
+    deps: "@base-ui/react clsx tailwind-merge",
+    target: "components/ui/message.tsx",
+    usage: `import {
+  ChatThread,
+  MessageGroup,
+  Message,
+  MessageAvatar,
+} from "@/components/ui/message"
+
+<ChatThread>
+  <MessageGroup
+    name="Oliver Reed"
+    time="4:58 PM"
+    avatar={<MessageAvatar name="Oliver Reed" src="/oliver.png" />}
+  >
+    <Message>Staging looks clean.</Message>
+    <Message reactions={[{ emoji: "🔥", count: 3 }]}>Ship it?</Message>
+  </MessageGroup>
+  <MessageGroup
+    side="end"
+    status="read"
+    avatar={<MessageAvatar name="Rudra" />}
+  >
+    <Message reply={{ name: "Oliver Reed", text: "Staging looks clean." }} edited>
+      Merged. Rolling out.
+    </Message>
+  </MessageGroup>
+</ChatThread>`,
+    preview: <MessageDemo />,
+    props: [
+      { name: "MessageGroup.side", type: '"start" | "end"', default: '"start"', desc: "Which side of the thread the group aligns to." },
+      { name: "MessageGroup.avatar", type: "ReactNode", default: "—", desc: "A MessageAvatar; omit for no avatar column." },
+      { name: "MessageGroup.avatarAt", type: '"first" | "last"', default: '"last"', desc: "Which bubble in a group shows the avatar." },
+      { name: "MessageGroup.name", type: "string", default: "—", desc: "Sender name shown above the group." },
+      { name: "MessageGroup.time", type: "string", default: "—", desc: "Timestamp shown above the group." },
+      { name: "MessageGroup.status", type: '"sending" | "sent" | "delivered" | "read" | "failed"', default: "—", desc: "Delivery status rendered under the group." },
+      { name: "MessageGroup.onRetry", type: "() => void", default: "—", desc: "Retry action shown when status is failed." },
+      { name: "Message.variant", type: '"default" | "media" | "emoji" | "deleted"', default: '"default"', desc: 'Bubble style: default, media (no padding), emoji (large, no bubble), or deleted.' },
+      { name: "Message.reply", type: "{ name: string; text: string }", default: "—", desc: "Quoted reply rendered above the message." },
+      { name: "Message.reactions", type: "Reaction[]", default: "—", desc: "Reaction pills with optional count and active state." },
+      { name: "Message.onReact", type: "(emoji: string) => void", default: "—", desc: "Called when a reaction pill is clicked." },
+      { name: "Message.edited", type: "boolean", default: "false", desc: "Shows an edited label after the content." },
+      { name: "Message.time", type: "string", default: "—", desc: "Per-message timestamp shown on row hover." },
+      { name: "MessageStatus.status", type: '"sending" | "sent" | "delivered" | "read" | "failed"', default: "—", desc: "Renders the status icon and label; failed can show Retry." },
     ],
   },
   {
@@ -676,9 +818,9 @@ export default function Page() {
     category: "template",
     source: "templates/fintech-landing",
     tags: ["Template", "Fintech"],
-    text: "Complete Dunepay landing page combining header, hero, logo slider, bento features, orbit showcase, layered pricing, FAQ, CTA, and footer.",
-    deps: "motion clsx tailwind-merge",
-    target: "app/page.tsx",
+    text: "Complete multi-page Dunepay fintech template (/, /about, /pricing, /developers, /contact) with Lenis smooth scroll, curtain page transitions, SplitText & CountUp animations, interactive hero, features bento, orbit showcase, API docs, testimonials, layered pricing, FAQ, CTA, contact form, and footer.",
+    deps: "motion lenis @fontsource-variable/dm-sans @fontsource-variable/newsreader",
+    target: "app/ & components/",
     usage: `import { FintechLandingTemplate } from "@/components/templates/fintech-landing/page"
 
 export default function Page() {
@@ -693,9 +835,9 @@ export default function Page() {
     category: "template",
     source: "templates/splitly-landing",
     tags: ["Template", "Splitly"],
-    text: "Splitly landing page with Lenis smooth scroll, masked word-by-word reveals, clipped panel entrances, page transition curtain, sticky hide-on-scroll navbar, interactive app showcase, features grid, FAQ accordion, and dark footer.",
+    text: "Complete multi-page Splitly template (/, /about) with root layout, Instrument Sans, Lenis smooth scroll, scroll progress bar, masked word-by-word reveals, clipped panel entrances, page transition curtain, sticky hide-on-scroll navbar, interactive app showcase, features grid, FAQ accordion, and dark footer.",
     deps: "lenis motion react-icons",
-    target: "components/templates/splitly-landing/page.tsx",
+    target: "app/ & components/",
     usage: `import { SplitlyLandingTemplate } from "@/components/templates/splitly-landing/page"
 
 export default function Page() {

@@ -335,7 +335,7 @@ export function CommandBox({
             <div className="relative z-[1] overflow-hidden rounded-[10px] border border-line bg-surface shadow-2xl">
               {/* Dot-grid search input header */}
               <div className="bg-dot-grid flex items-center gap-2.5 border-b border-line px-3.5 py-3">
-                <SearchIcon className="size-4 shrink-0 text-muted" />
+                <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
                 <input
                   ref={inputRef}
                   value={query}
@@ -343,7 +343,7 @@ export function CommandBox({
                   onKeyDown={onInputKeyDown}
                   placeholder="search components, blocks, docs..."
                   aria-label="Search command box"
-                  className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-fg outline-none placeholder:text-muted/80"
+                  className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-fg outline-none placeholder:text-muted-foreground/80"
                 />
                 {query && (
                   <button
@@ -353,7 +353,7 @@ export function CommandBox({
                       setQuery("");
                       inputRef.current?.focus();
                     }}
-                    className="grid size-5 place-items-center rounded border border-line bg-surface font-mono text-xs text-muted transition-colors hover:text-fg"
+                    className="grid size-5 place-items-center rounded border border-line bg-surface font-mono text-xs text-muted-foreground transition-colors hover:text-fg"
                   >
                     ×
                   </button>
@@ -362,7 +362,7 @@ export function CommandBox({
                   type="button"
                   onClick={() => onOpenChange(false)}
                   aria-label="Close command box"
-                  className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted transition-colors hover:text-fg"
+                  className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-fg"
                 >
                   esc
                 </button>
@@ -384,7 +384,7 @@ export function CommandBox({
                       className={`shrink-0 rounded-[5px] border px-2 py-0.5 font-mono text-[11px] transition-colors ${
                         selected
                           ? "border-line bg-surface font-medium text-fg shadow-[0_1px_0_rgba(0,0,0,0.03)]"
-                          : "border-transparent text-muted hover:text-fg"
+                          : "border-transparent text-muted-foreground hover:text-fg"
                       }`}
                     >
                       {f.label}
@@ -400,7 +400,7 @@ export function CommandBox({
                     <span className="font-mono text-xs text-fg">
                       no results for &ldquo;{query.trim()}&rdquo;
                     </span>
-                    <span className="font-mono text-[11px] text-muted">
+                    <span className="font-mono text-[11px] text-muted-foreground">
                       try another keyword or switch category filter
                     </span>
                   </div>
@@ -409,10 +409,10 @@ export function CommandBox({
                     {grouped.map((section) => (
                       <div key={section.group} className="space-y-1">
                         <div className="flex items-center justify-between px-2 py-0.5">
-                          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-muted">
+                          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
                             {section.group}
                           </span>
-                          <span className="font-mono text-[10px] text-muted">
+                          <span className="font-mono text-[10px] text-muted-foreground">
                             {section.items.length}
                           </span>
                         </div>
@@ -430,7 +430,7 @@ export function CommandBox({
                                 className={`flex w-full items-center justify-between gap-3 rounded-md border px-2.5 py-2 text-left transition-colors ${
                                   isActive
                                     ? "border-line bg-panel/85 text-fg"
-                                    : "border-transparent text-muted hover:bg-panel/50 hover:text-fg"
+                                    : "border-transparent text-muted-foreground hover:bg-panel/50 hover:text-fg"
                                 }`}
                               >
                                 <div className="flex min-w-0 items-center gap-2.5">
@@ -438,7 +438,7 @@ export function CommandBox({
                                     className={`grid size-6 shrink-0 place-items-center rounded-[5px] border ${
                                       isActive
                                         ? "border-line bg-surface text-fg"
-                                        : "border-line/70 bg-panel/60 text-muted"
+                                        : "border-line/70 bg-panel/60 text-muted-foreground"
                                     }`}
                                   >
                                     <EntryIcon entry={entry} />
@@ -447,7 +447,7 @@ export function CommandBox({
                                     <div className="truncate text-[12.5px] font-medium text-fg">
                                       {entry.title}
                                     </div>
-                                    <div className="truncate text-[11px] text-muted">
+                                    <div className="truncate text-[11px] text-muted-foreground">
                                       {entry.subtitle}
                                     </div>
                                   </div>
@@ -455,7 +455,7 @@ export function CommandBox({
 
                                 <div className="flex shrink-0 items-center gap-1.5">
                                   {entry.badge && (
-                                    <span className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted sm:inline-block">
+                                    <span className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
                                       {entry.badge}
                                     </span>
                                   )}
@@ -476,7 +476,7 @@ export function CommandBox({
               </div>
 
               {/* Architectural footer bar */}
-              <div className="flex items-center justify-between gap-3 border-t border-line bg-panel/50 px-3.5 py-2 font-mono text-[10.5px] text-muted">
+              <div className="flex items-center justify-between gap-3 border-t border-line bg-panel/50 px-3.5 py-2 font-mono text-[10.5px] text-muted-foreground">
                 <div className="flex flex-wrap items-center gap-3">
                   <span className="inline-flex items-center gap-1">
                     <kbd className="rounded border border-line bg-surface px-1 py-0.5 text-[10px] text-fg">

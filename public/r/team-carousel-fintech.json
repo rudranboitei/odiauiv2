@@ -1,0 +1,24 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "team-carousel-fintech",
+  "title": "Team Carousel Fintech",
+  "author": "@rudranboitei",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://odiaui.xyz/r/fintech-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/blocks/team-carousel-fintech/team-carousel.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\n\nconst TONES = [\"bg-[#27401f] text-white\", \"bg-[#3d5a2a] text-white\", \"bg-[#a3bc82] text-[#1c2e14]\", \"bg-[#d6e2bf] text-[#1c2e14]\"];\n\nconst DEFAULT_TEAM: [string, string][] = [\n  [\"Priyanka Behera\", \"Co-founder and CEO\"],\n  [\"Soumya Panda\", \"Co-founder and CTO\"],\n  [\"Debasis Jena\", \"Head of compliance\"],\n  [\"Riya Mohanty\", \"Design lead\"],\n  [\"Arjun Das\", \"Engineering\"],\n  [\"Kiran Patra\", \"Payments infrastructure\"],\n  [\"Ananya Mishra\", \"Customer support\"],\n  [\"Tanmay Sahu\", \"Developer experience\"],\n];\n\nexport function TeamCarousel({ people = DEFAULT_TEAM }: { people?: [string, string][] }) {\n  const ref = useRef<HTMLUListElement>(null);\n  const scroll = (dir: 1 | -1) => ref.current?.scrollBy({ left: dir * 320, behavior: \"smooth\" });\n  const btn = \"grid size-11 place-items-center rounded-xl bg-neutral-950 text-white transition-colors hover:bg-[#27401f]\";\n  return (\n    <div className=\"grid gap-8 bg-white px-5 py-16 text-neutral-950 lg:grid-cols-[280px_1fr] lg:gap-10\">\n      <div className=\"flex flex-col justify-between gap-8\">\n        <div>\n          <h2 className=\"text-[36px] leading-[1.08] sm:text-[44px]\">The people who drive our success</h2>\n          <p className=\"mt-4 max-w-[30ch] text-[15px] leading-relaxed text-neutral-600\">\n            Engineers, bankers and designers who have all run payroll the hard way.\n          </p>\n        </div>\n        <div className=\"flex gap-2\">\n          <button type=\"button\" aria-label=\"Previous\" onClick={() => scroll(-1)} className={btn}>\n            <svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-5 fill-none stroke-current\" strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\">\n              <path d=\"M19 12H5M11 6l-6 6 6 6\" />\n            </svg>\n          </button>\n          <button type=\"button\" aria-label=\"Next\" onClick={() => scroll(1)} className={btn}>\n            <svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-5 fill-none stroke-current\" strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\">\n              <path d=\"M5 12h14M13 6l6 6-6 6\" />\n            </svg>\n          </button>\n        </div>\n      </div>\n      <ul\n        ref={ref}\n        className=\"-mr-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 pr-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden\"\n        data-lenis-prevent\n      >\n        {people.map(([n, r], i) => (\n          <li\n            key={n}\n            className={`relative flex aspect-[3/4] w-[240px] shrink-0 snap-start flex-col justify-between rounded-3xl p-5 sm:w-[270px] ${TONES[i % 4]}`}\n          >\n            <span className=\"grid size-9 place-self-end place-items-center rounded-lg bg-neutral-950 text-[#a3bc82]\">\n              <svg aria-hidden viewBox=\"0 0 24 24\" className=\"size-4 fill-none stroke-current\" strokeWidth={2} strokeLinecap=\"round\" strokeLinejoin=\"round\">\n                <path d=\"M7 17L17 7M8 7h9v9\" />\n              </svg>\n            </span>\n            <p className=\"font-display text-[88px] font-[350] leading-none tracking-[-0.02em] opacity-90\">\n              {n\n                .split(\" \")\n                .map((w) => w[0])\n                .join(\"\")}\n            </p>\n            <div>\n              <p className=\"text-sm opacity-70\">{r}</p>\n              <p className=\"font-display text-2xl font-[350]\">{n}</p>\n            </div>\n          </li>\n        ))}\n      </ul>\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/fintech/team-carousel.tsx"
+    }
+  ],
+  "css": {
+    "@import \"../components/fintech/fintech.css\"": {}
+  },
+  "type": "registry:block"
+}

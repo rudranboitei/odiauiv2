@@ -26,7 +26,7 @@ export default function TemplatesPage() {
         path="/templates"
         items={templateItems}
       />
-      <Card className="bg-dot-grid px-5 py-6 text-center font-mono text-xs text-muted">
+      <Card className="bg-dot-grid px-5 py-6 text-center font-mono text-xs text-muted-foreground">
         more templates coming soon
       </Card>
     </div>

@@ -19,7 +19,7 @@ export function PreviewFloatingBar({ docsHref, title }: { docsHref: string; titl
 
   return (
     <div className="fixed bottom-4 right-4 z-[60] flex items-center gap-3 rounded-lg border border-line bg-surface/95 px-3.5 py-1.5 font-mono text-xs text-fg shadow-lg backdrop-blur">
-      <span className="text-muted">{title}</span>
+      <span className="text-muted-foreground">{title}</span>
       <Link href={docsHref} className="font-medium hover:underline">
         Back to docs
       </Link>

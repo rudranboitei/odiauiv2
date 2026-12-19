@@ -41,7 +41,7 @@ export function LazyStage({
       aria-busy="true"
       className="bg-dot-grid relative isolate grid min-h-[280px] w-full place-items-center overflow-hidden rounded-lg border border-line p-5 sm:min-h-[380px] sm:p-8"
     >
-      <span className="rounded border border-line bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-muted">
+      <span className="rounded border border-line bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
         loading preview...
       </span>
     </div>

@@ -75,11 +75,15 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 ## Registry Catalog
 
-### Components (`9`)
+### Components (`13`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
 | **Inky Chat** | Streaming AI chat workspace with thinking trace, tool steps, and follow-ups | [Docs](https://odiaui.xyz/docs/inky-chat) |
+| **AI Chat Input** | Auto-growing chat composer with model/effort pickers, web search toggle, and file drop | [Docs](https://odiaui.xyz/docs/ai-chat-input) |
+| **Announcement Badge** | Pill banners for launches, status, social proof, and hiring | [Docs](https://odiaui.xyz/docs/announcement-badge) |
+| **Spinner** | Eight animated SVG loading spinners with no CSS needed | [Docs](https://odiaui.xyz/docs/spinner) |
+| **Message** | Chat message primitives: grouped bubbles, reactions, replies, media, statuses, and typing indicators | [Docs](https://odiaui.xyz/docs/message) |
 | **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
 | **Hold to Delete** | Press-and-hold destructive action button with radial/progress confirmation | [Docs](https://odiaui.xyz/docs/hold-to-delete) |
 | **Segment Dock** | Floating reading-progress pill and table-of-contents section dock | [Docs](https://odiaui.xyz/docs/segment-dock) |

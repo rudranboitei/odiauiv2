@@ -44,7 +44,7 @@ export async function Code({
           <div className="flex min-w-0 items-center gap-3">
             <MacDots />
             <span className="h-3 w-px bg-line" aria-hidden />
-            <span className="truncate font-mono text-[11px] text-muted">{title ?? lang}</span>
+            <span className="truncate font-mono text-[11px] text-muted-foreground">{title ?? lang}</span>
           </div>
           <Copy text={code} />
         </div>

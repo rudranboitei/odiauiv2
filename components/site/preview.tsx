@@ -44,7 +44,7 @@ export function Preview({ item, eager = true }: { item: Item; eager?: boolean })
         </div>
       </div>
 
-      <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted">{item.text}</p>
+      <p className="mt-1.5 text-[13.5px] leading-relaxed text-muted-foreground">{item.text}</p>
 
       <div className="mt-4">
         <LazyStage eager={eager}>

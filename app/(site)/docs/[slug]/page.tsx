@@ -30,15 +30,27 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   });
 }
 
+async function collectFiles(dir: string, prefix = ""): Promise<string[]> {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const results: string[] = [];
+  for (const entry of entries) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    if (entry.isDirectory()) {
+      results.push(...(await collectFiles(path.join(dir, entry.name), rel)));
+    } else if (entry.name.endsWith(".ts") || entry.name.endsWith(".tsx") || entry.name.endsWith(".css")) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
+
 async function readSource(source: string) {
   const fullPath = path.join(process.cwd(), "registry", "odiaui", source);
   const info = await stat(fullPath);
   if (info.isFile()) {
     return [{ name: path.basename(fullPath), code: await readFile(fullPath, "utf8") }];
   }
-  const names = (await readdir(fullPath)).filter(
-    (f) => f.endsWith(".ts") || f.endsWith(".tsx") || f.endsWith(".css"),
-  );
+  const names = await collectFiles(fullPath);
   const ordered = names.sort((a, b) => (a === "index.ts" ? -1 : b === "index.ts" ? 1 : a.localeCompare(b)));
   return Promise.all(ordered.map(async (name) => ({ name, code: await readFile(path.join(fullPath, name), "utf8") })));
 }
@@ -83,7 +95,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
     manualSteps.push({
       title: "Add required helpers",
       body: (
-        <p className="text-sm leading-relaxed text-muted">
+        <p className="text-sm leading-relaxed text-muted-foreground">
           {usesUtils && (
             <>
               Add <code className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">lib/utils.ts</code> (see{" "}
@@ -186,7 +198,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Monospace breadcrumb & quick pager */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted-foreground">
         <div className="flex min-w-0 items-center gap-1.5 truncate">
           <Link href="/" className="shrink-0 hover:text-fg">home</Link>
           <span aria-hidden>/</span>
@@ -210,7 +222,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
             text={`npx shadcn@latest add https://odiaui.xyz/r/${slug}.json`}
           />
         </div>
-        <p className="max-w-[660px] text-[15px] leading-relaxed text-muted">{item.text}</p>
+        <p className="max-w-[660px] text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
       </header>
 
       {/* Preview & Code Card */}
@@ -228,7 +240,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       <Card>
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Installation</h2>
-          <span className="rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] text-muted">
+          <span className="rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
             {item.target}
           </span>
         </div>
@@ -251,12 +263,12 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         <Card>
           <div className="mb-4 flex items-baseline justify-between gap-2">
             <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Props</h2>
-            <span className="font-mono text-xs text-muted">{item.props.length} props</span>
+            <span className="font-mono text-xs text-muted-foreground">{item.props.length} props</span>
           </div>
 
           <div className="hidden overflow-x-auto rounded-lg border border-line sm:block">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-line bg-panel font-mono text-[11px] text-muted">
+              <thead className="border-b border-line bg-panel font-mono text-[11px] text-muted-foreground">
                 <tr>
                   <th className="px-4 py-2.5 font-medium">prop</th>
                   <th className="px-4 py-2.5 font-medium">type</th>
@@ -270,11 +282,11 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
                     <td className="px-4 py-3 font-mono text-[12.5px] font-medium text-fg whitespace-nowrap">
                       {p.name}
                     </td>
-                    <td className="px-4 py-3 font-mono text-[12px] text-muted">
+                    <td className="px-4 py-3 font-mono text-[12px] text-muted-foreground">
                       <span className="inline-block rounded border border-line bg-panel px-1.5 py-0.5">{p.type}</span>
                     </td>
-                    <td className="px-4 py-3 font-mono text-[12px] text-muted whitespace-nowrap">{p.default}</td>
-                    <td className="px-4 py-3 text-[13.5px] leading-relaxed text-muted">{p.desc}</td>
+                    <td className="px-4 py-3 font-mono text-[12px] text-muted-foreground whitespace-nowrap">{p.default}</td>
+                    <td className="px-4 py-3 text-[13.5px] leading-relaxed text-muted-foreground">{p.desc}</td>
                   </tr>
                 ))}
               </tbody>
@@ -286,12 +298,12 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
               <div key={p.name} className="space-y-1.5 p-3.5 text-sm">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-mono text-[13px] font-semibold text-fg">{p.name}</span>
-                  <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-muted">
+                  <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
                     {p.default !== "—" ? `default: ${p.default}` : "required"}
                   </span>
                 </div>
-                <p className="font-mono text-[12px] text-muted break-words">{p.type}</p>
-                <p className="text-[13px] text-muted">{p.desc}</p>
+                <p className="font-mono text-[12px] text-muted-foreground break-words">{p.type}</p>
+                <p className="text-[13px] text-muted-foreground">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -309,7 +321,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
             href={`/docs/${prevItem.slug}`}
             className="group relative z-[1] block rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
           >
-            <span className="font-mono text-[11px] text-muted">← previous</span>
+            <span className="font-mono text-[11px] text-muted-foreground">← previous</span>
             <span className="mt-1 block text-sm font-semibold text-fg group-hover:underline">{prevItem.title}</span>
           </Link>
         </div>
@@ -322,7 +334,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
             href={`/docs/${nextItem.slug}`}
             className="group relative z-[1] block rounded-[10px] border border-line bg-surface p-4 text-right transition-colors hover:border-fg/35"
           >
-            <span className="font-mono text-[11px] text-muted">next →</span>
+            <span className="font-mono text-[11px] text-muted-foreground">next →</span>
             <span className="mt-1 block text-sm font-semibold text-fg group-hover:underline">{nextItem.title}</span>
           </Link>
         </div>
@@ -332,10 +344,10 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
       {moreInCategory.length > 0 && (
         <section className="space-y-3 pt-1">
           <div className="flex items-center justify-between px-1">
-            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted">
+            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
               More in {categoryName}
             </h2>
-            <Link href={categoryHref} className="font-mono text-xs text-muted hover:text-fg hover:underline">
+            <Link href={categoryHref} className="font-mono text-xs text-muted-foreground hover:text-fg hover:underline">
               browse all →
             </Link>
           </div>
@@ -351,7 +363,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
                   className="group relative z-[1] block h-full rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
                 >
                   <h3 className="text-sm font-semibold text-fg group-hover:underline">{rel.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted">{rel.text}</p>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{rel.text}</p>
                 </Link>
               </div>
             ))}

@@ -16,13 +16,13 @@ export function SegmentDockDemo() {
   return (
     <div className="relative isolate h-[340px] w-full max-w-[440px] overflow-hidden rounded-lg border border-line bg-surface sm:h-[380px]">
       <div ref={scroller} className="h-full overflow-y-auto px-5 pt-4 pb-24">
-        <p className="text-[10px] uppercase tracking-wide text-muted">Scroll to read</p>
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Scroll to read</p>
         <h1 className="mt-1 text-base font-bold">The quiet craft of interface motion</h1>
         {sections.map((s) => (
           <section key={s.id}>
             <h2 id={s.id} className="mt-6 mb-1.5 text-[13px] font-semibold">{s.title}</h2>
             {[1, 2, 3].map((n) => (
-              <p key={n} className="mb-2 text-xs leading-relaxed text-muted">
+              <p key={n} className="mb-2 text-xs leading-relaxed text-muted-foreground">
                 Good motion explains what changed. It points at the thing that moved and leaves
                 the reader knowing where they are.
               </p>

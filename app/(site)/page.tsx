@@ -72,7 +72,7 @@ export default function Home() {
     {
       href: "/components",
       title: "Components",
-      description: "Interactive React components: AI chat, thermal invoice printer, segment docks, hold-to-delete, and more.",
+      description: "Interactive React components: AI chat and chat input, chat message primitives, thermal invoice printer, announcement badges, spinners, segment docks, hold-to-delete, and more.",
       items: componentItems,
     },
     {
@@ -100,8 +100,8 @@ export default function Home() {
       {/* Category directory */}
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted">Browse catalog</h2>
-          <span className="font-mono text-xs text-muted">{items.length} items</span>
+          <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">Browse catalog</h2>
+          <span className="font-mono text-xs text-muted-foreground">{items.length} items</span>
         </div>
         <div className="grid gap-5 sm:grid-cols-3">
           {sections.map((section) => (
@@ -117,14 +117,14 @@ export default function Home() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <CategoryIcon category={section.title} className="size-3.5 shrink-0 text-muted" />
+                      <CategoryIcon category={section.title} className="size-3.5 shrink-0 text-muted-foreground" />
                       <h3 className="text-sm font-semibold text-fg">{section.title}</h3>
                     </div>
-                    <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                    <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                       {section.items.length}
                     </span>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted">{section.description}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{section.description}</p>
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-fg group-hover:underline">
                   <span>explore</span>
@@ -143,7 +143,7 @@ export default function Home() {
       <div className="space-y-4">
         <div className="space-y-1.5">
           <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Built to copy, paste, and own</h2>
-          <p className="text-sm leading-relaxed text-muted">
+          <p className="text-sm leading-relaxed text-muted-foreground">
             odiaui is an open-source React component and UI block library built on the shadcn registry. Every item installs directly into your codebase so you can edit markup, motion, and tokens freely.
           </p>
         </div>
@@ -152,10 +152,10 @@ export default function Home() {
           <Link href="/docs/installation" className="font-medium text-fg underline">
             installation guide →
           </Link>
-          <Link href="/components" className="text-muted hover:text-fg hover:underline">
+          <Link href="/components" className="text-muted-foreground hover:text-fg hover:underline">
             browse components
           </Link>
-          <Link href="/legal" className="text-muted hover:text-fg hover:underline">
+          <Link href="/legal" className="text-muted-foreground hover:text-fg hover:underline">
             MIT license &amp; legal
           </Link>
         </div>
@@ -180,7 +180,7 @@ export default function Home() {
                 height={28}
                 className="size-7 rounded-md border border-line object-cover"
               />
-              <span className="font-mono text-xs text-muted">
+              <span className="font-mono text-xs text-muted-foreground">
                 odiaui.xyz <span className="mx-1 text-line">/</span>{" "}
                 <a
                   href="https://github.com/rudranboitei"
@@ -205,15 +205,15 @@ export default function Home() {
             />
             <div className="bg-dot-grid relative z-[1] flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-1.5 font-mono text-xs">
               <Link href="/components" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <ComponentIcon className="size-3.5 shrink-0 text-muted" />
+                <ComponentIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 <span>components</span>
               </Link>
               <Link href="/blocks" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <BlocksIcon className="size-3.5 shrink-0 text-muted" />
+                <BlocksIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 <span>blocks</span>
               </Link>
               <Link href="/templates" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <TemplatesIcon className="size-3.5 shrink-0 text-muted" />
+                <TemplatesIcon className="size-3.5 shrink-0 text-muted-foreground" />
                 <span>templates</span>
               </Link>
             </div>
@@ -227,12 +227,12 @@ export default function Home() {
               <h1 className="text-2xl font-semibold leading-[1.2] tracking-[-0.025em] text-fg sm:text-[30px]">
                 Crafted React components &amp; UI blocks.
               </h1>
-              <p className="mt-1.5 max-w-[600px] text-sm leading-relaxed text-muted">
+              <p className="mt-1.5 max-w-[600px] text-sm leading-relaxed text-muted-foreground">
                 Built on the shadcn registry with Tailwind CSS v4 and Motion. Inspect live previews below, install with one CLI command, or grab the source directly.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 font-mono text-xs text-muted">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 font-mono text-xs text-muted-foreground">
               <Link href="/components" className="inline-flex items-center gap-1.5 hover:text-fg">
                 <span className="text-fg">{componentItems.length}</span> components
               </Link>
@@ -248,7 +248,7 @@ export default function Home() {
         </Card>
 
         {/* Bottom callout ticks */}
-        <div className="hidden grid-cols-2 px-6 font-mono text-[11px] text-muted sm:grid">
+        <div className="hidden grid-cols-2 px-6 font-mono text-[11px] text-muted-foreground sm:grid">
           <div className="flex flex-col items-start">
             <span className="ml-6 h-3 w-px bg-line" aria-hidden />
             <span className="-mt-px ml-3 h-px w-6 bg-line" aria-hidden />
@@ -267,7 +267,7 @@ export default function Home() {
 
       <Tabs
         right={
-          <Link href="/components" className="font-mono text-xs text-muted hover:text-fg hover:underline">
+          <Link href="/components" className="font-mono text-xs text-muted-foreground hover:text-fg hover:underline">
             all {items.length} items →
           </Link>
         }

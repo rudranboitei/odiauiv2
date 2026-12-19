@@ -71,6 +71,12 @@
       "@/lib/snippets": [
         "./registry/odiaui/blocks/developers-fintech/snippets.ts"
       ],
+      "@/components/splitly": [
+        "./registry/odiaui/splitly/index.ts"
+      ],
+      "@/components/splitly/*": [
+        "./registry/odiaui/splitly/*"
+      ],
       "@/*": [
         "./*"
       ]

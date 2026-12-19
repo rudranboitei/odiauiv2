@@ -210,6 +210,76 @@
       ]
     },
     {
+      "name": "ai-chat-input",
+      "type": "registry:ui",
+      "title": "AI Chat Input",
+      "author": "@rudranboitei",
+      "description": "Chat composer with model and effort pickers, web search toggle, and drag-and-drop file attachments.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/ai-chat-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "announcement-badge",
+      "type": "registry:ui",
+      "title": "Announcement Badge",
+      "author": "@rudranboitei",
+      "description": "Pill banners for launches, status, social proof and hiring.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/announcement-badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "author": "@rudranboitei",
+      "description": "Eight SVG loading spinners with no CSS needed.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/spinner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "author": "@rudranboitei",
+      "description": "Chat messages: groups, reactions, replies, media, status, typing.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "fintech-core",
       "type": "registry:block",
       "title": "Fintech Core",
@@ -578,7 +648,7 @@
       "type": "registry:block",
       "title": "Fintech Landing",
       "author": "@rudranboitei",
-      "description": "Complete Dunepay fintech landing template with Lenis smooth scroll, curtain page transitions, SplitText headline reveals, interactive hero, features bento, orbit phone showcase, API code block, testimonials carousel, layered pricing, FAQ and footer.",
+      "description": "Complete multi-page Dunepay fintech template (/, /about, /pricing, /developers, /contact) with Lenis smooth scroll, curtain page transitions, SplitText headline reveals, CountUp stats, interactive hero, features bento, orbit phone showcase, API code block, testimonials carousel, layered pricing, FAQ, contact form and footer.",
       "dependencies": [
         "motion",
         "lenis",
@@ -596,13 +666,45 @@
         "https://odiaui.xyz/r/pricing-fintech.json",
         "https://odiaui.xyz/r/faq-fintech.json",
         "https://odiaui.xyz/r/cta-fintech.json",
-        "https://odiaui.xyz/r/footer-fintech.json"
+        "https://odiaui.xyz/r/footer-fintech.json",
+        "https://odiaui.xyz/r/contact-fintech.json",
+        "https://odiaui.xyz/r/team-carousel-fintech.json"
       ],
       "css": {
         "@import \"../components/fintech/fintech.css\"": {}
       },
-      "docs": "Includes Lenis smooth scroll, PageTransitionProvider curtain, SplitText reveals, DM Sans + Newsreader fonts, and all Dunepay sections. Wrap your layout or use FintechLandingTemplate directly.",
+      "docs": "Installs all Dunepay Next.js App Router pages (app/layout.tsx, app/page.tsx, app/about/page.tsx, app/pricing/page.tsx, app/developers/page.tsx, app/contact/page.tsx), Lenis smooth scroll, PageTransitionProvider curtain, SplitText & CountUp animations, DM Sans + Newsreader fonts, and FintechLandingTemplate.",
       "files": [
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/about/page.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/pricing/page.tsx",
+          "type": "registry:page",
+          "target": "app/pricing/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/developers/page.tsx",
+          "type": "registry:page",
+          "target": "app/developers/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/fintech-landing/app/contact/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact/page.tsx"
+        },
         {
           "path": "registry/odiaui/templates/fintech-landing/page.tsx",
           "type": "registry:component",
@@ -794,7 +896,7 @@
       "type": "registry:block",
       "title": "Splitly Landing",
       "author": "@rudranboitei",
-      "description": "Splitly landing template with Lenis smooth scroll, motion reveals, page transitions and shared section blocks.",
+      "description": "Complete multi-page Splitly template (/, /about) with Instrument Sans, Lenis smooth scroll, scroll progress bar, masked motion reveals, curtain page transitions and shared section blocks.",
       "dependencies": [
         "lenis",
         "motion",
@@ -811,8 +913,23 @@
       "css": {
         "@import \"../components/splitly/splitly.css\"": {}
       },
-      "docs": "Optional: load Instrument Sans with next/font/google (variable: --font-instrument) in app/layout.tsx for the intended typeface. The template includes Lenis smooth scroll, page transition curtain and scroll progress.",
+      "docs": "Installs the Splitly Next.js App Router pages (app/layout.tsx, app/page.tsx, app/about/page.tsx), Instrument Sans font setup, Lenis smooth scroll, page transition curtain, scroll progress bar, and SplitlyLandingTemplate.",
       "files": [
+        {
+          "path": "registry/odiaui/templates/splitly-landing/app/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/splitly-landing/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/splitly-landing/app/about/page.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
         {
           "path": "registry/odiaui/templates/splitly-landing/page.tsx",
           "type": "registry:component",

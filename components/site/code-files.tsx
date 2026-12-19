@@ -48,7 +48,7 @@ export function CodeFiles({ files }: { files: CodeFileEntry[] }) {
               <svg
                 aria-hidden
                 viewBox="0 0 16 16"
-                className="pointer-events-none absolute right-2 size-3.5 fill-none stroke-muted"
+                className="pointer-events-none absolute right-2 size-3.5 fill-none stroke-muted-foreground"
                 strokeWidth={1.75}
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -59,7 +59,7 @@ export function CodeFiles({ files }: { files: CodeFileEntry[] }) {
 
             <div className="hidden min-w-0 items-center gap-2 sm:flex">
               <span className="truncate font-mono text-[11.5px] font-medium text-fg">{current.name}</span>
-              <span className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              <span className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                 {active + 1} / {files.length}
               </span>
             </div>
@@ -85,7 +85,7 @@ export function CodeFiles({ files }: { files: CodeFileEntry[] }) {
                   className={`flex items-center gap-2 rounded-md border px-2.5 py-1.5 text-left font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
                     selected
                       ? "border-line bg-surface font-medium text-fg"
-                      : "border-transparent text-muted hover:bg-surface/60 hover:text-fg"
+                      : "border-transparent text-muted-foreground hover:bg-surface/60 hover:text-fg"
                   }`}
                 >
                   <svg

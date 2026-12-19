@@ -24,7 +24,7 @@ export function Tabs({
               className={`whitespace-nowrap rounded-md px-3 py-1 font-mono text-xs transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
                 i === active
                   ? "border border-line bg-surface font-medium text-fg shadow-[0_1px_0_rgba(0,0,0,0.03)]"
-                  : "border border-transparent text-muted hover:text-fg"
+                  : "border border-transparent text-muted-foreground hover:text-fg"
               }`}
             >
               {t.label}

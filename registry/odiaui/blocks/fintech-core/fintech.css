@@ -25,6 +25,10 @@
   font-family: var(--font-display);
 }
 
+.fintech-surface .font-sans {
+  font-family: var(--font-fintech-sans);
+}
+
 .fintech-surface {
   font-family: var(--font-fintech-sans);
   font-size: 15px;

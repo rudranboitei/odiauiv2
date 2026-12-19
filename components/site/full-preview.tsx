@@ -30,7 +30,7 @@ function MobileStatusBar() {
 }
 
 const actionBtn =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-muted transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5";
+  "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5";
 
 /** Provides full-screen modal preview (desktop/mobile) and open-in-new-tab actions for block items. */
 export function FullPreviewActions({ slug, title }: { slug: string; title: string }) {
@@ -123,7 +123,7 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
                     className={`rounded px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
                       viewport === mode
                         ? "border border-line bg-surface font-medium text-fg"
-                        : "border border-transparent text-muted hover:text-fg"
+                        : "border border-transparent text-muted-foreground hover:text-fg"
                     }`}
                   >
                     {mode}
@@ -137,7 +137,7 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
                 </a>
                 <button ref={closeBtnRef} type="button" onClick={() => setOpen(false)} className={actionBtn}>
                   <span>close</span>
-                  <kbd className="hidden rounded border border-line bg-surface px-1 text-[9.5px] text-muted sm:inline">esc</kbd>
+                  <kbd className="hidden rounded border border-line bg-surface px-1 text-[9.5px] text-muted-foreground sm:inline">esc</kbd>
                 </button>
               </div>
             </div>

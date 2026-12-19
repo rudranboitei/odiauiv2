@@ -16,7 +16,7 @@ export function HoldToDeleteDemo() {
           setKey((k) => k + 1);
         }}
       />
-      <p className="text-xs text-muted">Press and hold to delete</p>
+      <p className="text-xs text-muted-foreground">Press and hold to delete</p>
     </div>
   );
 }

@@ -14,6 +14,7 @@
   --line: rgba(17, 17, 19, 0.14);
   --dot: rgba(17, 17, 19, 0.11);
   --hatch: rgba(17, 17, 19, 0.12);
+  --destructive: #dc2626;
   color-scheme: light;
 }
 .dark {
@@ -26,6 +27,7 @@
   --line: rgba(255, 255, 255, 0.15);
   --dot: rgba(255, 255, 255, 0.1);
   --hatch: rgba(255, 255, 255, 0.11);
+  --destructive: #f87171;
   color-scheme: dark;
 }
 @theme inline {
@@ -34,11 +36,26 @@
   --color-panel: var(--panel);
   --color-stage: var(--stage);
   --color-fg: var(--fg);
-  --color-muted: var(--muted);
   --color-line: var(--line);
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-serif: var(--font-serif), Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* shadcn/ui token aliases used by registry components */
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--surface);
+  --color-card-foreground: var(--fg);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--fg);
+  --color-muted: var(--panel);
+  --color-muted-foreground: var(--muted);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-ring: var(--fg);
+  --color-destructive: var(--destructive);
 }
 body { background: var(--bg); color: var(--fg); }
 .shiki span { color: var(--shiki-light); }

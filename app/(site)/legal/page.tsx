@@ -91,7 +91,7 @@ export default function LegalPage() {
     <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 px-1 font-mono text-xs text-muted">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 px-1 font-mono text-xs text-muted-foreground">
         <Link href="/" className="hover:text-fg">home</Link>
         <span aria-hidden>/</span>
         <span className="font-medium text-fg">legal</span>
@@ -99,7 +99,7 @@ export default function LegalPage() {
 
       <header className="space-y-2 px-1">
         <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[30px]">Legal &amp; License</h1>
-        <p className="max-w-[620px] text-[15px] leading-relaxed text-muted">
+        <p className="max-w-[620px] text-[15px] leading-relaxed text-muted-foreground">
           Clear licensing, brand boundaries, and privacy commitments for using odiaui in personal and commercial projects.
         </p>
       </header>
@@ -116,11 +116,11 @@ export default function LegalPage() {
               </span>
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-sm font-semibold text-fg">{section.title}</h2>
-                <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
                   {section.tag}
                 </span>
               </div>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{section.body}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{section.body}</p>
             </li>
           ))}
         </ol>
@@ -130,7 +130,7 @@ export default function LegalPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
           <div>
             <p className="font-semibold text-fg">Questions or attribution requests?</p>
-            <p className="text-xs text-muted">
+            <p className="text-xs text-muted-foreground">
               Maintained by{" "}
               <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="text-fg hover:underline">
                 {AUTHOR_NAME} (@rudranboitei)
@@ -149,7 +149,7 @@ export default function LegalPage() {
             </a>
             <Link
               href="/docs/installation"
-              className="rounded-md border border-line bg-surface px-3 py-1.5 text-muted hover:border-fg/35 hover:text-fg"
+              className="rounded-md border border-line bg-surface px-3 py-1.5 text-muted-foreground hover:border-fg/35 hover:text-fg"
             >
               installation →
             </Link>

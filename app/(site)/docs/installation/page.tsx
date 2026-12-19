@@ -76,7 +76,7 @@ export default async function Installation() {
   return (
     <div className="space-y-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 px-1 font-mono text-xs text-muted">
+      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 px-1 font-mono text-xs text-muted-foreground">
         <Link href="/" className="hover:text-fg">home</Link>
         <span aria-hidden>/</span>
         <span className="font-medium text-fg">installation</span>
@@ -84,7 +84,7 @@ export default async function Installation() {
 
       <header className="space-y-2 px-1">
         <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[30px]">Installation</h1>
-        <p className="max-w-[620px] text-[15px] leading-relaxed text-muted">
+        <p className="max-w-[620px] text-[15px] leading-relaxed text-muted-foreground">
           Every component in odiaui works with React, Tailwind CSS v4, and the shadcn CLI. Install with one command or copy the source manually.
         </p>
       </header>
@@ -100,7 +100,7 @@ export default async function Installation() {
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <h2 className="text-sm font-semibold text-fg">{step.title}</h2>
-              <p className="mb-3 mt-1 text-sm text-muted">{step.description}</p>
+              <p className="mb-3 mt-1 text-sm text-muted-foreground">{step.description}</p>
               <div className="min-w-0">{step.node}</div>
             </li>
           ))}
@@ -111,7 +111,7 @@ export default async function Installation() {
         <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
           <div>
             <p className="font-semibold text-fg">Ready to explore?</p>
-            <p className="text-xs text-muted">Jump into components, full-section blocks, or complete templates.</p>
+            <p className="text-xs text-muted-foreground">Jump into components, full-section blocks, or complete templates.</p>
           </div>
           <div className="flex flex-wrap gap-3 font-mono text-xs font-medium">
             <Link href="/components" className="rounded-md border border-line bg-panel px-3 py-1.5 text-fg hover:bg-bg">

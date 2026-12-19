@@ -2,7 +2,7 @@
 
 /**
  * Dunepay hero: black panel, centered serif headline, phone cropped by a white curve,
- * floating cards. The panel shrinks into a rounded card as you scroll.
+ * floating cards.
  *
  * No nav inside: it sits under your own fixed header (top padding clears it).
  * Needs: motion, Tailwind v4, the `font-display` theme font, and the TLink /
@@ -70,14 +70,10 @@ export function Hero({
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
 
-  // Panel shrinks from edge to edge into an inset, rounded card.
   const R = [0, 480];
   const k = reduce || variant === "simple" ? 0 : 1;
-  const mx = useTransform(scrollY, R, [0, 22 * k]);
-  const mt = useTransform(scrollY, R, [0, 12 * k]);
-  const radius = useTransform(scrollY, R, [0, 44 * k]);
 
-  // Scene eases with it.
+  // Scene eases as you scroll.
   const phoneY = useTransform(scrollY, R, [0, -70 * k]);
   const phoneScale = useTransform(scrollY, R, [1, 1 + 0.06 * k]);
   const c1x = useTransform(scrollY, R, [0, -70 * k]);
@@ -101,13 +97,11 @@ export function Hero({
   const words = title.split(" ");
 
   return (
-    <motion.header
-      style={{ marginLeft: mx, marginRight: mx, marginTop: mt, borderRadius: radius }}
-      className={`relative isolate overflow-hidden bg-[#0a0a0a] text-white ${
-        variant === "simple"
+    <header
+      className={`relative isolate overflow-hidden bg-[#0a0a0a] text-white ${variant === "simple"
           ? "pb-24"
           : "min-h-[980px] min-[900px]:min-h-[940px]"
-      }`}
+        }`}
     >
       {/* fingerprint rings */}
       {variant !== "simple" &&
@@ -116,9 +110,8 @@ export function Hero({
             key={side}
             aria-hidden
             viewBox="0 0 340 520"
-            className={`pointer-events-none absolute top-[150px] z-[5] hidden h-[520px] w-[340px] fill-none stroke-white/20 min-[900px]:block ${
-              side === "left" ? "-left-[70px]" : "-right-[70px]"
-            }`}
+            className={`pointer-events-none absolute top-[150px] z-[5] hidden h-[520px] w-[340px] fill-none stroke-white/20 min-[900px]:block ${side === "left" ? "-left-[70px]" : "-right-[70px]"
+              }`}
             strokeWidth={1.2}
           >
             {Array.from({ length: RING_COUNT }).map((_, i) => (
@@ -307,6 +300,6 @@ export function Hero({
           </svg>
         </div>
       )}
-    </motion.header>
+    </header>
   );
 }

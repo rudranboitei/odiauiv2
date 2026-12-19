@@ -55,12 +55,12 @@ export function CatalogPage({
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
             <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[28px]">{title}</h1>
-            <span className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-muted">
+            <span className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
               {items.length} {items.length === 1 ? "item" : "items"}
             </span>
           </div>
         </div>
-        <p className="text-[14.5px] text-muted">{description}</p>
+        <p className="text-[14.5px] text-muted-foreground">{description}</p>
       </header>
 
       <div className="space-y-7">

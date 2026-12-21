@@ -84,7 +84,7 @@ export default function Home() {
     {
       href: "/templates",
       title: "Templates",
-      description: "Multi-section landing pages assembled from odiaui blocks, including Fintech and Splitly.",
+      description: "Multi-section landing pages assembled from odiaui blocks, including Fintech, Splitly, and Axon Agents.",
       items: templateItems,
     },
   ];

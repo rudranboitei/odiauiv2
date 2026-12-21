@@ -77,6 +77,12 @@
       "@/components/splitly/*": [
         "./registry/odiaui/splitly/*"
       ],
+      "@/components/axon": [
+        "./registry/odiaui/axon/index.ts"
+      ],
+      "@/components/axon/*": [
+        "./registry/odiaui/axon/*"
+      ],
       "@/*": [
         "./*"
       ]

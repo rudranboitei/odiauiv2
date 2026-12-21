@@ -100,12 +100,13 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
 | **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
 
-### Templates (`2`)
+### Templates (`3`)
 
 | Template | Description | Docs |
 | :--- | :--- | :--- |
 | **Fintech Landing** | Complete multi-section Dunepay fintech landing page | [Docs](https://odiaui.xyz/docs/fintech-landing) |
 | **Splitly Landing** | Animated Motion + Lenis multi-section product landing page | [Docs](https://odiaui.xyz/docs/splitly-landing) |
+| **Axon Agents** | Single-page AI agent platform template with drafting seams, feature tabs, isometric art, testimonials marquee, pricing, and FAQ | [Docs](https://odiaui.xyz/docs/axon-agents) |
 
 ---
 

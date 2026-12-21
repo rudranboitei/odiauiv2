@@ -1,0 +1,87 @@
+@import "@fontsource/open-sauce-sans/400.css";
+@import "@fontsource/open-sauce-sans/500.css";
+@import "@fontsource/open-sauce-sans/600.css";
+@import "@fontsource/open-sauce-sans/700.css";
+
+/*
+  Axon Agents template tokens and utilities.
+  Import once from app/globals.css (after `@import "tailwindcss"`).
+*/
+
+.axon-surface,
+.axon-surface .font-sans {
+  font-family: var(--font-open, "Open Sauce Sans"), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+}
+
+.axon-surface {
+  color-scheme: dark;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@utility draft-hatch {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, currentColor 5px 6px);
+}
+
+@utility draft-guide {
+  background-image: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 3px);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.axon-surface .marquee-left {
+  animation: marquee-left 48s linear infinite;
+}
+
+.axon-surface .marquee-right {
+  animation: marquee-right 48s linear infinite;
+}
+
+.axon-surface .marquee-row:hover .marquee-left,
+.axon-surface .marquee-row:hover .marquee-right {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .axon-surface .marquee-left,
+  .axon-surface .marquee-right {
+    animation: none;
+  }
+}
+
+/* Lenis smooth-scroll required rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

@@ -974,6 +974,59 @@
           "target": "components/splitly/index.ts"
         }
       ]
+    },
+    {
+      "name": "axon-agents",
+      "type": "registry:block",
+      "title": "Axon Agents",
+      "author": "@rudranboitei",
+      "description": "Complete single-page Axon Agents AI platform template with Lenis smooth scroll, drafting-seam sections, interactive feature tabs, mission-control metrics, isometric agent mesh artwork, pricing tiers, dual-row testimonial marquee, FAQ accordion, CTA and oversized gradient footer wordmark.",
+      "dependencies": [
+        "lenis",
+        "motion",
+        "@fontsource/open-sauce-sans"
+      ],
+      "css": {
+        "@import \"../components/axon/axon.css\"": {}
+      },
+      "docs": "Installs the Axon Agents Next.js App Router pages (app/layout.tsx, app/page.tsx), AxonAgentsTemplate and shared UI primitives under components/axon/, Open Sauce Sans font imports, and axon.css utilities.",
+      "files": [
+        {
+          "path": "registry/odiaui/templates/axon-agents/app/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/axon-agents/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/axon-agents/page.tsx",
+          "type": "registry:component",
+          "target": "components/templates/axon-agents/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/axon/axon-agents.tsx",
+          "type": "registry:component",
+          "target": "components/axon/axon-agents.tsx"
+        },
+        {
+          "path": "registry/odiaui/axon/ui.tsx",
+          "type": "registry:component",
+          "target": "components/axon/ui.tsx"
+        },
+        {
+          "path": "registry/odiaui/axon/index.ts",
+          "type": "registry:component",
+          "target": "components/axon/index.ts"
+        },
+        {
+          "path": "registry/odiaui/axon/axon.css",
+          "type": "registry:file",
+          "target": "components/axon/axon.css"
+        }
+      ]
     }
   ]
 }

@@ -17,6 +17,7 @@ import { Cta } from "@/registry/odiaui/blocks/cta-fintech/cta";
 import { Footer } from "@/registry/odiaui/blocks/footer-fintech/footer";
 import { FintechLandingTemplate } from "@/registry/odiaui/templates/fintech-landing/page";
 import { SplitlyLandingTemplate } from "@/registry/odiaui/templates/splitly-landing/page";
+import { AxonAgentsTemplate } from "@/registry/odiaui/templates/axon-agents/page";
 import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
@@ -38,6 +39,7 @@ import { SplitlyFaqDemo } from "@/components/demos/splitly-faq-demo";
 import { SplitlyFeaturesDemo } from "@/components/demos/splitly-features-demo";
 import { SplitlyFooterDemo } from "@/components/demos/splitly-footer-demo";
 import { SplitlyTemplateDemo } from "@/components/demos/splitly-template-demo";
+import { AxonTemplateDemo } from "@/components/demos/axon-template-demo";
 import { FeaturesFintechDemo } from "@/components/demos/features-fintech-demo";
 import { PricingFintechDemo } from "@/components/demos/pricing-fintech-demo";
 import { FaqFintechDemo } from "@/components/demos/faq-fintech-demo";
@@ -935,6 +937,30 @@ export default function Page() {
     props: [
       { name: "brand", type: "string", default: '"Splitly"', desc: "Brand name shown across the hero, app section, FAQ, footer and transition curtain." },
       { name: "interactive", type: "boolean", default: "true", desc: "Includes Lenis smooth scroll, page transition provider, scroll progress and intro curtain. Set false for embedded previews." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the template root." },
+    ],
+  },
+  {
+    slug: "axon-agents",
+    title: "Axon Agents",
+    category: "template",
+    source: "axon",
+    tags: ["Template", "AI", "Agents"],
+    text: "Complete single-page Axon Agents AI platform template with sticky nav, drafting-seam sections, interactive feature tabs, mission-control metrics, isometric agent mesh artwork, pricing tiers, dual-row testimonial marquee, FAQ accordion, CTA, and an oversized gradient footer wordmark.",
+    deps: "lenis motion @fontsource/open-sauce-sans",
+    target: "app/ & components/axon/",
+    usage: `import { AxonAgentsTemplate } from "@/components/templates/axon-agents/page"
+
+export default function Page() {
+  return <AxonAgentsTemplate />
+}
+
+// Embedded preview without Lenis smooth scroll:
+// <AxonAgentsTemplate interactive={false} />`,
+    preview: <AxonTemplateDemo />,
+    fullPreview: <AxonAgentsTemplate />,
+    props: [
+      { name: "interactive", type: "boolean", default: "true", desc: "Enables Lenis smooth scroll with anchor handling. Set false for embedded previews." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the template root." },
     ],
   },

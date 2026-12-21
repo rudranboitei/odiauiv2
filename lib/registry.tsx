@@ -28,6 +28,8 @@ import { SpinnerDemo } from "@/components/demos/spinner-demo";
 import { MessageDemo } from "@/components/demos/message-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
+import { LanyardIdCardDemo } from "@/components/demos/lanyard-id-card-demo";
+import { EraserWrapDemo } from "@/components/demos/eraser-wrap-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
 import { SplitlyHeroDemo } from "@/components/demos/splitly-hero-demo";
 import { SplitlyHowItWorksDemo } from "@/components/demos/splitly-how-it-works-demo";
@@ -207,6 +209,88 @@ const ref = useRef<InvoicePrinterHandle>(null)
     preview: <InvoicePrinterDemo />,
     props: [
       { name: "ref", type: "Ref<InvoicePrinterHandle>", default: "—", desc: "Optional handle exposing print() to print an invoice and tear() to tear the paper off." },
+    ],
+  },
+  {
+    slug: "lanyard-id-card",
+    title: "Lanyard ID Card",
+    category: "component",
+    source: "components/lanyard-id-card.tsx",
+    tags: ["Component", "3D", "Card"],
+    text: "A draggable 3D ID card hanging from a physics-simulated lanyard, with a buckle, metal clasp, and spinning badge that reacts to momentum.",
+    deps: "motion three",
+    target: "components/ui/lanyard-id-card.tsx",
+    usage: `import { LanyardIdCard } from "@/components/ui/lanyard-id-card"
+
+<LanyardIdCard
+  name="Marcus Harrington"
+  role="Protocol & Growth Architect"
+  company="Acme Labs"
+  logo="/logo.svg"
+  photo="/avatar.png"
+  strapColor="#1f63ee"
+  cardColor="#f47322"
+/>`,
+    preview: <LanyardIdCardDemo />,
+    props: [
+      { name: "name", type: "string", default: '"Marcus Harrington"', desc: "Name printed on the card." },
+      { name: "role", type: "string", default: '"Protocol & Growth Architect"', desc: "Role printed below the name." },
+      { name: "company", type: "string", default: '"Your Company"', desc: "Company printed on the card, back, and strap." },
+      { name: "logo", type: "string", default: '""', desc: "Optional logo URL; falls back to a built-in emblem." },
+      { name: "photo", type: "string", default: "—", desc: "Optional portrait URL shown on the card." },
+      { name: "strapColor", type: "string", default: '"#1f63ee"', desc: "Color of the lanyard strap and buckle." },
+      { name: "cardColor", type: "string", default: '"#f47322"', desc: "Accent color on the card face and back." },
+      { name: "backdrop", type: '"linen" | "studio"', default: "—", desc: "Optional built-in backdrop. Omit for a transparent background so the lanyard sits on your own background." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root element." },
+    ],
+  },
+  {
+    slug: "eraser-wrap",
+    title: "Eraser Wrap",
+    category: "component",
+    source: "components/eraser-wrap.tsx",
+    tags: ["Component", "Eraser", "Motion"],
+    text: "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, ghost marks, and a paper-rubbing sound. Includes an auto-erase sweep, custom eraser renderer, and scroll-safe touch handling.",
+    deps: "motion",
+    target: "components/ui/eraser-wrap.tsx",
+    usage: `import { useRef } from "react"
+import { EraserWrap, type EraserWrapHandle } from "@/components/ui/eraser-wrap"
+
+export default function Demo() {
+  const eraser = useRef<EraserWrapHandle>(null)
+  return (
+    <>
+      <EraserWrap
+        ref={eraser}
+        className="p-8"
+        onErase={(progress) => console.log(progress)}
+        onComplete={() => console.log("erased")}
+      >
+        <h1 className="text-5xl font-bold">Make a mistake.</h1>
+        <p className="mt-3">Then rub it out.</p>
+      </EraserWrap>
+      <button onClick={() => eraser.current?.reset()}>Rewrite</button>
+      <button onClick={() => eraser.current?.erase()}>Erase all</button>
+      <button onClick={() => eraser.current?.blowCrumbs()}>Blow crumbs</button>
+    </>
+  )
+}`,
+    preview: <EraserWrapDemo />,
+    props: [
+      { name: "children", type: "ReactNode", default: "—", desc: "Content whose text can be erased." },
+      { name: "ref", type: "Ref<EraserWrapHandle>", default: "—", desc: "Handle exposing reset() to repaint the text, erase() to run an automatic sweep, and blowCrumbs() to scatter the crumbs." },
+      { name: "strength", type: "number", default: "0.45", desc: "Lift per pass, from 0.05 to 1." },
+      { name: "size", type: "number", default: "80", desc: "Eraser width in px." },
+      { name: "sound", type: "boolean", default: "true", desc: "Play the paper-rubbing sound while erasing." },
+      { name: "soundSrc", type: "string", default: "—", desc: "URL of a looping rubber-on-paper recording. Synthetic noise if omitted." },
+      { name: "crumbs", type: "boolean", default: "true", desc: "Drop rubber crumbs as you erase." },
+      { name: "ghost", type: "boolean", default: "true", desc: "Leaves a faint ghost of erased words in the paper." },
+      { name: "disabled", type: "boolean", default: "false", desc: "Turns erasing off and hides the eraser." },
+      { name: "lockScroll", type: "boolean", default: "false", desc: "true: every touch drag erases. false: vertical swipes still scroll." },
+      { name: "renderEraser", type: "(size: number) => ReactNode", default: "—", desc: "Custom renderer for the eraser visual." },
+      { name: "onErase", type: "(progress: number) => void", default: "—", desc: "Called after each stroke with the erased share, from 0 to 1." },
+      { name: "onComplete", type: "() => void", default: "—", desc: "Called once when more than 90% of the text has been erased." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root wrapper." },
     ],
   },
   {

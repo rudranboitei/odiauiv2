@@ -18,6 +18,16 @@ const components = [
     marker: "export function Spinner",
   },
   {
+    name: "eraser-wrap",
+    file: "registry/odiaui/components/eraser-wrap.tsx",
+    marker: "export function EraserWrap",
+  },
+  {
+    name: "lanyard-id-card",
+    file: "registry/odiaui/components/lanyard-id-card.tsx",
+    marker: "export function LanyardIdCard",
+  },
+  {
     name: "message",
     file: "registry/odiaui/components/message.tsx",
     marker: "export function ChatThread",

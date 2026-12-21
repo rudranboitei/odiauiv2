@@ -113,6 +113,39 @@
       ]
     },
     {
+      "name": "lanyard-id-card",
+      "type": "registry:ui",
+      "title": "Lanyard ID Card",
+      "author": "@rudranboitei",
+      "description": "A draggable 3D ID card hanging from a physics-simulated lanyard with a buckle, clasp, and spinning badge.",
+      "dependencies": [
+        "motion",
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/lanyard-id-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eraser-wrap",
+      "type": "registry:ui",
+      "title": "Eraser Wrap",
+      "author": "@rudranboitei",
+      "description": "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, ghost marks, and a paper-rubbing sound.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/eraser-wrap.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "rounded-carousel",
       "type": "registry:block",
       "title": "Rounded Carousel",

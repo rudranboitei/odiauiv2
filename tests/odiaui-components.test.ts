@@ -8,11 +8,6 @@ const components = [
     marker: "export function AIChatInput",
   },
   {
-    name: "announcement-badge",
-    file: "registry/odiaui/components/announcement-badge.tsx",
-    marker: "export function AnnouncementBadge",
-  },
-  {
     name: "spinner",
     file: "registry/odiaui/components/spinner.tsx",
     marker: "export function Spinner",
@@ -41,7 +36,7 @@ test("odiaui component source files exist and export their components", () => {
   }
 });
 
-test("registry includes ai-chat-input, announcement-badge and spinner", () => {
+test("registry includes ai-chat-input and spinner", () => {
   const reg = JSON.parse(fs.readFileSync("registry.json", "utf8"));
   for (const component of components) {
     const item = reg.items.find((i: any) => i.name === component.name);

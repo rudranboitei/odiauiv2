@@ -258,22 +258,6 @@
       ]
     },
     {
-      "name": "announcement-badge",
-      "type": "registry:ui",
-      "title": "Announcement Badge",
-      "author": "@rudranboitei",
-      "description": "Pill banners for launches, status, social proof and hiring.",
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/components/announcement-badge.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "spinner",
       "type": "registry:ui",
       "title": "Spinner",

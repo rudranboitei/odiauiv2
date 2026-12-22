@@ -24,7 +24,6 @@ import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { InkyChatDemo } from "@/components/demos/inky-chat-demo";
 import { AiChatInputDemo } from "@/components/demos/ai-chat-input-demo";
-import { AnnouncementBadgeDemo } from "@/components/demos/announcement-badge-demo";
 import { SpinnerDemo } from "@/components/demos/spinner-demo";
 import { MessageDemo } from "@/components/demos/message-demo";
 import { BubbleDemo } from "@/components/demos/bubble-demo";
@@ -494,41 +493,6 @@ export function Chat() {
       { name: "maxFiles", type: "number", default: "10", desc: "Maximum number of attached files." },
       { name: "onSubmit", type: "(data: ChatSubmit) => void", default: "—", desc: "Called with text, model, effort, webSearch, and files when the user sends." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the composer root." },
-    ],
-  },
-  {
-    slug: "announcement-badge",
-    title: "Announcement Badge",
-    category: "component",
-    source: "components/announcement-badge.tsx",
-    tags: ["Component", "Badge", "Banner"],
-    text: "Pill banners for launches, status, social proof and hiring, with composable icon, tag and dot slots.",
-    deps: "clsx tailwind-merge",
-    target: "components/ui/announcement-badge.tsx",
-    usage: `import {
-  AnnouncementBadge,
-  AnnouncementIcon,
-  AnnouncementTag,
-} from "@/components/ui/announcement-badge"
-
-<AnnouncementBadge
-  href="#"
-  leading={<AnnouncementIcon className="bg-foreground">★</AnnouncementIcon>}
-  trailing="arrow"
->
-  Faster builds and a fresh dashboard
-</AnnouncementBadge>
-
-<AnnouncementBadge leading={<AnnouncementTag>v3.0</AnnouncementTag>}>
-  New release
-</AnnouncementBadge>`,
-    preview: <AnnouncementBadgeDemo />,
-    props: [
-      { name: "leading", type: "ReactNode", default: "—", desc: "Content before the text: AnnouncementIcon, AnnouncementTag, AnnouncementDot, stars, or any node." },
-      { name: "trailing", type: '"chevron" | "arrow" | "none" | ReactNode', default: '"chevron"', desc: "Chevron, arrow, a short label, or nothing." },
-      { name: "muted", type: "boolean", default: "false", desc: "Greys out the badge text." },
-      { name: "href", type: "string", default: "—", desc: "Renders the badge as a link when provided." },
-      { name: "className", type: "string", default: "—", desc: "Extra classes for the badge root." },
     ],
   },
   {

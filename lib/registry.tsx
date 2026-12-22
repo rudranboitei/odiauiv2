@@ -121,16 +121,32 @@ export const items: Item[] = [
     deps: "motion opentype.js",
     target: "components/signature.tsx",
     note: (
-      <>
-        Font files are not bundled. Download{" "}
-        <strong className="font-medium text-fg">Birmingham Signature</strong> and{" "}
-        <strong className="font-medium text-fg">Rutinitas</strong>, then paste them into{" "}
-        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">public/fonts/</code>{" "}
-        as{" "}
-        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">birmingham-signature.ttf</code>{" "}
-        and{" "}
-        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">rutinitas.woff</code>.
-      </>
+      <div className="space-y-2">
+        <p>
+          Font files are not bundled. Download both fonts and paste them into{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">public/fonts/</code>{" "}
+          as{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">birmingham-signature.ttf</code>{" "}
+          and{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">rutinitas.woff</code>.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href="https://odiaui.xyz/fonts/birmingham-signature.ttf"
+            download="birmingham-signature.ttf"
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+          >
+            Download Birmingham Signature
+          </a>
+          <a
+            href="https://odiaui.xyz/fonts/rutinitas.woff"
+            download="rutinitas.woff"
+            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+          >
+            Download Rutinitas
+          </a>
+        </div>
+      </div>
     ),
     usage: `import { Signature } from "@/components/signature"\n\n<Signature text="Rudra" className="text-fg" />`,
     preview: (
@@ -147,7 +163,6 @@ export const items: Item[] = [
       { name: "color", type: "string", default: '"currentColor"', desc: "Signature stroke color." },
       { name: "duration", type: "number", default: "auto", desc: "Writing time in seconds. Defaults to a pace based on text length." },
       { name: "delay", type: "number", default: "0", desc: "Delay before the signature starts drawing." },
-      { name: "flourish", type: "boolean", default: "true", desc: "Draw the underline flourish after the signature." },
       { name: "trigger", type: '"view" | "mount"', default: '"view"', desc: "Start when scrolled into view or on mount." },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
       { name: "style", type: "CSSProperties", default: "—", desc: "Inline styles for the root." },

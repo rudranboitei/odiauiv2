@@ -237,7 +237,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
           >
             i
           </span>
-          <p className="min-w-0">{item.note}</p>
+          <div className="min-w-0">{item.note}</div>
         </div>
       )}
 

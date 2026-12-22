@@ -19,7 +19,6 @@ export interface SignatureProps {
   /** Writing time in seconds. Defaults to a pace based on text length. */
   duration?: number;
   delay?: number;
-  flourish?: boolean;
   trigger?: "view" | "mount";
   className?: string;
   style?: CSSProperties;
@@ -55,7 +54,7 @@ function layout(font: opentype.Font, text: string, size: number) {
 }
 
 export function Signature({ text, variant = "signature", fontSrc, size = 72, color = "currentColor", duration, delay = 0,
-  flourish = true, trigger = "view", className, style, onComplete }: SignatureProps) {
+  trigger = "view", className, style, onComplete }: SignatureProps) {
   const src = fontSrc ?? SIGNATURE_FONTS[variant];
   const [art, setArt] = useState<ReturnType<typeof layout>>(null);
   const [failed, setFailed] = useState(false);
@@ -82,7 +81,6 @@ export function Signature({ text, variant = "signature", fontSrc, size = 72, col
     const { left, top, right, bottom, total } = art;
     const w = right - left, base = Math.max(bottom, size * 0.1);
     const vw = w + pad * 2, vh = base - top + pad * 2;
-    const swoosh = `M ${left + w * 0.06} ${base + size * 0.14} C ${left + w * 0.3} ${base + size * 0.02}, ${left + w * 0.62} ${base + size * 0.26}, ${right + size * 0.12} ${base - size * 0.02}`;
     svg = (
       <svg aria-hidden="true" width={vw} height={vh} viewBox={`${left - pad} ${top - pad} ${vw} ${vh}`} style={{ maxWidth: "100%", height: "auto", overflow: "visible" }}>
         {art.glyphs.map((g, i) => {
@@ -92,17 +90,11 @@ export function Signature({ text, variant = "signature", fontSrc, size = 72, col
               <motion.rect x={g.x - lean} y={g.y - 4} height={g.h + 8} style={{ skewX: -14, originX: 0.5, originY: 0.5 }}
                 initial={{ width: 0 }} animate={{ width: play ? g.w + lean * 2 : 0 }}
                 transition={{ duration: (g.span / total) * time, delay: wait + (g.at / total) * time, ease: [0.35, 0.1, 0.55, 0.95] }}
-                onAnimationComplete={() => { if (play && !flourish && g.at + g.span === total) onComplete?.(); }} />
+                onAnimationComplete={() => { if (play && g.at + g.span === total) onComplete?.(); }} />
             </clipPath>
             <path d={g.d} clipPath={`url(#${uid}-${i})`} fill={color} stroke={color} strokeWidth={size * 0.006} strokeLinejoin="round" />
           </g>);
         })}
-        {flourish && (
-          <motion.path d={swoosh} fill="none" stroke={color} strokeWidth={size * 0.022} strokeLinecap="round"
-            initial={{ pathLength: 0, opacity: 0 }} animate={play ? { pathLength: 1, opacity: 1 } : {}}
-            transition={{ pathLength: { delay: wait + time + (reduce ? 0 : 0.15), duration: reduce ? 0 : 0.55, ease: [0.7, 0, 0.15, 1] }, opacity: { delay: wait + time + (reduce ? 0 : 0.15), duration: 0.01 } }}
-            onAnimationComplete={() => { if (play) onComplete?.(); }} />
-        )}
       </svg>
     );
   }

@@ -9,7 +9,6 @@
       "title": "Button",
       "author": "@rudranboitei",
       "dependencies": [
-        "@radix-ui/react-slot",
         "class-variance-authority"
       ],
       "registryDependencies": [

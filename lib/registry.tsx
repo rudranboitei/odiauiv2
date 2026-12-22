@@ -104,7 +104,7 @@ export const items: Item[] = [
     source: "components/button.tsx",
     tags: ["Component", "shadcn"],
     text: "Pill-shaped buttons with four variants and four sizes, ready for light and dark.",
-    deps: "@radix-ui/react-slot class-variance-authority clsx tailwind-merge",
+    deps: "class-variance-authority clsx tailwind-merge",
     target: "components/ui/button.tsx",
     usage: `import { Button } from "@/components/ui/button"\n\n<Button variant="secondary">Connect</Button>`,
     preview: (
@@ -118,7 +118,6 @@ export const items: Item[] = [
     props: [
       { name: "variant", type: '"default" | "secondary" | "ghost" | "destructive"', default: '"default"', desc: "Visual style." },
       { name: "size", type: '"sm" | "default" | "lg" | "icon"', default: '"default"', desc: "Button size." },
-      { name: "asChild", type: "boolean", default: "false", desc: "Render as the child element using Radix Slot." },
     ],
   },
   {
@@ -233,7 +232,7 @@ export const items: Item[] = [
     source: "components/confetti-button.tsx",
     tags: ["Component", "Button"],
     text: "A button with four confetti effects: fullscreen, burst, cannons and rain. Confetti is drawn on a temporary canvas and respects reduced-motion preferences.",
-    deps: "@radix-ui/react-slot class-variance-authority clsx tailwind-merge",
+    deps: "class-variance-authority clsx tailwind-merge",
     target: "components/ui/confetti-button.tsx",
     usage: `import { ConfettiButton } from "@/components/ui/confetti-button"
 
@@ -647,7 +646,7 @@ export function Chat() {
     source: "components/suggestion.tsx",
     tags: ["Component", "Chat", "AI"],
     text: "A wrapping row of prompt suggestions that send on click.",
-    deps: "@radix-ui/react-slot class-variance-authority motion clsx tailwind-merge",
+    deps: "class-variance-authority motion clsx tailwind-merge",
     target: "components/ui/suggestion.tsx",
     usage: "import { Suggestions } from \"@/components/ui/suggestion\"\n\n<Suggestions items={[\"Write a test\"]} onSelect={(value) => send(value)} />",
     preview: <SuggestionDemo />,

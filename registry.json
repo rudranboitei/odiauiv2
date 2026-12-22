@@ -423,6 +423,106 @@
       ]
     },
     {
+      "name": "message-scroller",
+      "type": "registry:ui",
+      "title": "Message Scroller",
+      "author": "@rudranboitei",
+      "description": "A chat scroller: new questions settle near the top, replies are followed, history loads in place.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/message-scroller.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "marker",
+      "type": "registry:ui",
+      "title": "Marker",
+      "author": "@rudranboitei",
+      "description": "One-line system notes for a chat transcript, in three variants.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/marker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "reasoning",
+      "type": "registry:ui",
+      "title": "Reasoning",
+      "author": "@rudranboitei",
+      "description": "A model's thinking, open while it streams and folded once the answer starts.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/reasoning.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool",
+      "type": "registry:ui",
+      "title": "Tool",
+      "author": "@rudranboitei",
+      "description": "One line per tool call: running, ran, failed or denied, opening onto input and output.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/tool.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat",
+      "type": "registry:block",
+      "title": "Chat",
+      "author": "@rudranboitei",
+      "description": "A complete AI chat thread with reasoning, tool calls, suggestions and a composer.",
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/bubble.json",
+        "https://odiaui.xyz/r/chat-message.json",
+        "https://odiaui.xyz/r/marker.json",
+        "https://odiaui.xyz/r/message-scroller.json",
+        "https://odiaui.xyz/r/prompt-input.json",
+        "https://odiaui.xyz/r/reasoning.json",
+        "https://odiaui.xyz/r/suggestion.json",
+        "https://odiaui.xyz/r/tool.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/chat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "fintech-core",
       "type": "registry:block",
       "title": "Fintech Core",

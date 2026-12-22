@@ -75,7 +75,7 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 ## Registry Catalog
 
-### Components (`30`)
+### Components (`34`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -90,6 +90,10 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Prompt Input** | Auto-growing chat composer with attachments, IME-safe Enter and a stop button | [Docs](https://odiaui.xyz/docs/prompt-input) |
 | **Suggestion** | A wrapping row of prompt suggestions that send on click | [Docs](https://odiaui.xyz/docs/suggestion) |
 | **Code Block** | Code with a title, copy button, optional line numbers and horizontal scroll | [Docs](https://odiaui.xyz/docs/code-block) |
+| **Message Scroller** | Chat scroller that anchors new questions, follows replies, and preserves history position | [Docs](https://odiaui.xyz/docs/message-scroller) |
+| **Marker** | One-line system notes for a chat transcript in inline, divider, and card variants | [Docs](https://odiaui.xyz/docs/marker) |
+| **Reasoning** | Model thinking panel that stays open while streaming and folds once answered | [Docs](https://odiaui.xyz/docs/reasoning) |
+| **Tool** | Tool-call row showing running, success, error, or denied states with input/output | [Docs](https://odiaui.xyz/docs/tool) |
 | **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
 | **Lanyard ID Card** | Draggable 3D ID card hanging from a physics-simulated lanyard | [Docs](https://odiaui.xyz/docs/lanyard-id-card) |
 | **Eraser Wrap** | Rub any content's text away with a springy 3D eraser, crumbs and sound | [Docs](https://odiaui.xyz/docs/eraser-wrap) |
@@ -110,12 +114,13 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Perspective Flip** | Staggered 3D letter flips on viewport entry, hover or tap | [Docs](https://odiaui.xyz/docs/perspective-flip) |
 | **Pixel Dissolve** | Rasterizes text to canvas and scatters it into drifting pixels | [Docs](https://odiaui.xyz/docs/pixel-dissolve) |
 
-### Blocks (`12`)
+### Blocks (`13`)
 
 | Collection | Included Blocks | Docs |
 | :--- | :--- | :--- |
 | **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
 | **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
+| **Chat** | Complete AI chat thread with reasoning, tool calls, suggestions and composer | [Docs](https://odiaui.xyz/docs/chat) |
 
 ### Templates (`3`)
 

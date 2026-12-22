@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "marker",
+  "title": "Marker",
+  "author": "@rudranboitei",
+  "description": "One-line system notes for a chat transcript, in three variants.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/marker.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { motion, useReducedMotion } from \"motion/react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type MarkerProps = React.ComponentProps<\"div\"> & {\n  variant?: \"inline\" | \"divider\" | \"card\"\n  /** Shows a spinner for work in progress. */\n  loading?: boolean\n}\n\nexport function Marker({ variant = \"inline\", loading = false, className, children, ...props }: MarkerProps) {\n  const reduce = useReducedMotion()\n\n  return (\n    <div\n      role={loading ? \"status\" : undefined}\n      className={cn(\n        \"flex w-full items-center gap-2 text-xs text-muted-foreground\",\n        variant === \"divider\" && \"gap-3 before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border\",\n        variant === \"card\" && \"rounded-lg border border-border bg-card px-3 py-2\",\n        className,\n      )}\n      {...props}\n    >\n      {loading && (\n        <motion.span\n          aria-hidden\n          className=\"size-3 shrink-0 rounded-full border-2 border-current border-t-transparent\"\n          animate={reduce ? undefined : { rotate: 360 }}\n          transition={{ duration: 0.8, ease: \"linear\", repeat: Infinity }}\n        />\n      )}\n      <span className=\"min-w-0 [overflow-wrap:anywhere]\">{children}</span>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

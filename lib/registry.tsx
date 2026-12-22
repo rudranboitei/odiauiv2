@@ -33,6 +33,11 @@ import { AttachmentDemo } from "@/components/demos/attachment-demo";
 import { PromptInputDemo } from "@/components/demos/prompt-input-demo";
 import { SuggestionDemo } from "@/components/demos/suggestion-demo";
 import { CodeBlockDemo } from "@/components/demos/code-block-demo";
+import { MessageScrollerDemo } from "@/components/demos/message-scroller-demo";
+import { MarkerDemo } from "@/components/demos/marker-demo";
+import { ReasoningDemo } from "@/components/demos/reasoning-demo";
+import { ToolDemo } from "@/components/demos/tool-demo";
+import { ChatDemo } from "@/components/demos/chat-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { LanyardIdCardDemo } from "@/components/demos/lanyard-id-card-demo";
@@ -709,6 +714,93 @@ export function Chat() {
       { name: "code", type: "string", default: "—", desc: "Text to show and copy." },
       { name: "title", type: "string", default: "\"Code\"", desc: "Header label." },
       { name: "showLineNumbers", type: "boolean", default: "false", desc: "Adds a sticky number column." },
+    ],
+  },
+  {
+    slug: "message-scroller",
+    title: "Message Scroller",
+    category: "component",
+    source: "components/message-scroller.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "A chat scroller: new questions settle near the top, replies are followed, history loads in place.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/message-scroller.tsx",
+    usage: "import { MessageScroller, MessageScrollerItem } from \"@/components/ui/message-scroller\"\n\n<MessageScroller className=\"h-96\">\n  <MessageScrollerItem anchor>Question</MessageScrollerItem>\n  <MessageScrollerItem>Reply</MessageScrollerItem>\n</MessageScroller>",
+    preview: <MessageScrollerDemo />,
+    props: [
+      { name: "MessageScrollerItem.anchor", type: "boolean", default: "false", desc: "Settles the item near the top when it is added." },
+      { name: "contentClassName", type: "string", default: "—", desc: "Classes for the message list." },
+    ],
+  },
+  {
+    slug: "marker",
+    title: "Marker",
+    category: "component",
+    source: "components/marker.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "One-line system notes for a chat transcript, in three variants.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/marker.tsx",
+    usage: "import { Marker } from \"@/components/ui/marker\"\n\n<Marker variant=\"divider\">Today</Marker>",
+    preview: <MarkerDemo />,
+    props: [
+      { name: "variant", type: "\"inline\" | \"divider\" | \"card\"", default: "\"inline\"", desc: "Look of the note." },
+      { name: "loading", type: "boolean", default: "false", desc: "Shows a spinner." },
+    ],
+  },
+  {
+    slug: "reasoning",
+    title: "Reasoning",
+    category: "component",
+    source: "components/reasoning.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "A model's thinking, open while it streams and folded once the answer starts.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/reasoning.tsx",
+    usage: "import { Reasoning } from \"@/components/ui/reasoning\"\n\n<Reasoning streaming={isThinking} duration={3}>{thinking}</Reasoning>",
+    preview: <ReasoningDemo />,
+    props: [
+      { name: "streaming", type: "boolean", default: "false", desc: "Keeps it open while true." },
+      { name: "duration", type: "number", default: "—", desc: "Seconds spent thinking." },
+      { name: "open / onOpenChange", type: "boolean / (open) => void", default: "—", desc: "Controlled state." },
+    ],
+  },
+  {
+    slug: "tool",
+    title: "Tool",
+    category: "component",
+    source: "components/tool.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "One line per tool call: running, ran, failed or denied, opening onto input and output.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/tool.tsx",
+    usage: "import { Tool } from \"@/components/ui/tool\"\n\n<Tool name=\"search_files\" status=\"success\" output=\"app/layout.tsx\" />",
+    preview: <ToolDemo />,
+    props: [
+      { name: "name", type: "string", default: "—", desc: "Tool name." },
+      { name: "status", type: "\"running\" | \"success\" | \"error\" | \"denied\"", default: "\"success\"", desc: "State of the call." },
+      { name: "input", type: "string", default: "—", desc: "Shown when opened." },
+      { name: "output", type: "string", default: "—", desc: "Shown when opened." },
+      { name: "defaultOpen", type: "boolean", default: "false", desc: "Starts open." },
+    ],
+  },
+  {
+    slug: "chat",
+    title: "Chat",
+    category: "block",
+    source: "components/chat.tsx",
+    tags: ["Block", "Chat", "AI"],
+    text: "A complete AI chat thread with reasoning, tool calls, suggestions and a composer.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/chat.tsx",
+    usage: "import { Chat } from \"@/components/ui/chat\"\n\n<Chat messages={messages} onSend={send} streaming={streaming} onStop={stop} />",
+    preview: <ChatDemo />,
+    props: [
+      { name: "messages", type: "ChatTurn[]", default: "—", desc: "Turns to show." },
+      { name: "onSend", type: "(text: string) => void", default: "—", desc: "Called with the new message." },
+      { name: "streaming", type: "boolean", default: "false", desc: "The last reply is being written." },
+      { name: "onStop", type: "() => void", default: "—", desc: "Stops the reply." },
+      { name: "suggestions", type: "string[]", default: "—", desc: "Shown while the thread is empty." },
     ],
   },
   {

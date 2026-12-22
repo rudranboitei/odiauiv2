@@ -1163,6 +1163,7 @@ export default function Page() {
       { name: "description", type: "string", default: '"Split expenses with friends, trips and roommates..."', desc: "Short brand description under the footer logo." },
       { name: "email", type: "string", default: '"support@splitly.app"', desc: "Support email displayed and linked with mailto." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the footer root." },
+      { name: "year", type: "number", default: "current year (client)", desc: "Copyright year. Pass it explicitly for static or server-rendered pages." },
     ],
   },
   {

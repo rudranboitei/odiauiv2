@@ -114,13 +114,12 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Perspective Flip** | Staggered 3D letter flips on viewport entry, hover or tap | [Docs](https://odiaui.xyz/docs/perspective-flip) |
 | **Pixel Dissolve** | Rasterizes text to canvas and scatters it into drifting pixels | [Docs](https://odiaui.xyz/docs/pixel-dissolve) |
 
-### Blocks (`13`)
+### Blocks (`12`)
 
 | Collection | Included Blocks | Docs |
 | :--- | :--- | :--- |
 | **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
 | **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
-| **Chat** | Complete AI chat thread with markdown replies, reasoning, tool calls, suggestions and composer | [Docs](https://odiaui.xyz/docs/chat) |
 
 ### Templates (`3`)
 

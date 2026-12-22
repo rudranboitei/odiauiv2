@@ -8,6 +8,11 @@ const components = [
     marker: "export function AIChatInput",
   },
   {
+    name: "chat-message",
+    file: "registry/odiaui/components/chat-message.tsx",
+    marker: "export function ChatMessage",
+  },
+  {
     name: "spinner",
     file: "registry/odiaui/components/spinner.tsx",
     marker: "export function Spinner",
@@ -57,4 +62,19 @@ test("built registry json exists for new components", () => {
     expect(built.name).toBe(component.name);
     expect(built.files[0].content.length).toBeGreaterThan(0);
   }
+});
+
+test("chat-message has no dependency on the removed chat component", () => {
+  const reg = JSON.parse(fs.readFileSync("registry.json", "utf8"));
+  expect(reg.items.find((i: any) => i.name === "chat")).toBeUndefined();
+
+  const item = reg.items.find((i: any) => i.name === "chat-message");
+  expect(item).toBeTruthy();
+  expect(item.registryDependencies).toContain("https://odiaui.xyz/r/bubble.json");
+  expect(item.registryDependencies.some((dep: string) => dep.endsWith("/chat.json"))).toBe(false);
+
+  const source = fs.readFileSync("registry/odiaui/components/chat-message.tsx", "utf8");
+  expect(source).toContain('from "@/components/ui/bubble"');
+  expect(source).not.toMatch(/components\/ui\/chat["']/);
+  expect(source).not.toMatch(/from ["']\.\/chat["']/);
 });

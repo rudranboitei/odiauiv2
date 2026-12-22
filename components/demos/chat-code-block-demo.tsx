@@ -1,6 +1,6 @@
 "use client";
 
-import { CodeBlock } from "@/registry/odiaui/components/code-block";
+import { CodeBlock } from "@/registry/odiaui/components/chat-code-block";
 
 const code = `export function greet(name: string) {
   return \`Namaskar, \${name}\`

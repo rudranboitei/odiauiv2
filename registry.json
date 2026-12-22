@@ -404,7 +404,7 @@
       ]
     },
     {
-      "name": "code-block",
+      "name": "chat-code-block",
       "type": "registry:ui",
       "title": "Code Block",
       "author": "@rudranboitei",
@@ -417,7 +417,7 @@
       ],
       "files": [
         {
-          "path": "registry/odiaui/components/code-block.tsx",
+          "path": "registry/odiaui/components/chat-code-block.tsx",
           "type": "registry:ui"
         }
       ]
@@ -508,6 +508,7 @@
         "utils",
         "https://odiaui.xyz/r/bubble.json",
         "https://odiaui.xyz/r/chat-message.json",
+        "https://odiaui.xyz/r/markdown.json",
         "https://odiaui.xyz/r/marker.json",
         "https://odiaui.xyz/r/message-scroller.json",
         "https://odiaui.xyz/r/prompt-input.json",
@@ -518,6 +519,23 @@
       "files": [
         {
           "path": "registry/odiaui/components/chat.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "markdown",
+      "type": "registry:ui",
+      "title": "Markdown",
+      "author": "@rudranboitei",
+      "description": "A small, streaming-safe Markdown renderer for chat replies.",
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/chat-code-block.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/markdown.tsx",
           "type": "registry:ui"
         }
       ]

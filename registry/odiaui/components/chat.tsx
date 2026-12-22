@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Bubble } from "@/components/ui/bubble"
 import { ChatMessage, ChatMessageContent } from "@/components/ui/chat-message"
+import { Markdown } from "@/components/ui/markdown"
 import { Marker } from "@/components/ui/marker"
 import { MessageScroller, MessageScrollerItem } from "@/components/ui/message-scroller"
 import { PromptInput } from "@/components/ui/prompt-input"
@@ -62,8 +63,8 @@ export function Chat({
                   )}
                   {turn.tools?.map(({ id, ...tool }) => <Tool key={id} {...tool} />)}
                   {turn.content && (
-                    <Bubble variant={user ? "solid" : "ghost"} className="whitespace-pre-wrap">
-                      {turn.content}
+                    <Bubble variant={user ? "solid" : "ghost"} className={user ? "whitespace-pre-wrap" : "w-full"}>
+                      {user ? turn.content : <Markdown content={turn.content} />}
                     </Bubble>
                   )}
                   {live && !turn.content && !turn.reasoning && <Marker loading>Working…</Marker>}

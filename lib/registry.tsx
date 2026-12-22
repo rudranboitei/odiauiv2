@@ -32,12 +32,13 @@ import { ChatMessageDemo } from "@/components/demos/chat-message-demo";
 import { AttachmentDemo } from "@/components/demos/attachment-demo";
 import { PromptInputDemo } from "@/components/demos/prompt-input-demo";
 import { SuggestionDemo } from "@/components/demos/suggestion-demo";
-import { CodeBlockDemo } from "@/components/demos/code-block-demo";
+import { CodeBlockDemo } from "@/components/demos/chat-code-block-demo";
 import { MessageScrollerDemo } from "@/components/demos/message-scroller-demo";
 import { MarkerDemo } from "@/components/demos/marker-demo";
 import { ReasoningDemo } from "@/components/demos/reasoning-demo";
 import { ToolDemo } from "@/components/demos/tool-demo";
 import { ChatDemo } from "@/components/demos/chat-demo";
+import { MarkdownDemo } from "@/components/demos/markdown-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { LanyardIdCardDemo } from "@/components/demos/lanyard-id-card-demo";
@@ -700,15 +701,15 @@ export function Chat() {
     ],
   },
   {
-    slug: "code-block",
+    slug: "chat-code-block",
     title: "Code Block",
     category: "component",
-    source: "components/code-block.tsx",
+    source: "components/chat-code-block.tsx",
     tags: ["Component", "Chat", "AI"],
     text: "Code with a title, copy button, optional line numbers and horizontal scroll.",
     deps: "motion clsx tailwind-merge",
-    target: "components/ui/code-block.tsx",
-    usage: "import { CodeBlock } from \"@/components/ui/code-block\"\n\n<CodeBlock title=\"greet.ts\" code={code} showLineNumbers />",
+    target: "components/ui/chat-code-block.tsx",
+    usage: "import { CodeBlock } from \"@/components/ui/chat-code-block\"\n\n<CodeBlock title=\"greet.ts\" code={code} showLineNumbers />",
     preview: <CodeBlockDemo />,
     props: [
       { name: "code", type: "string", default: "—", desc: "Text to show and copy." },
@@ -801,6 +802,21 @@ export function Chat() {
       { name: "streaming", type: "boolean", default: "false", desc: "The last reply is being written." },
       { name: "onStop", type: "() => void", default: "—", desc: "Stops the reply." },
       { name: "suggestions", type: "string[]", default: "—", desc: "Shown while the thread is empty." },
+    ],
+  },
+  {
+    slug: "markdown",
+    title: "Markdown",
+    category: "component",
+    source: "components/markdown.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "A small, streaming-safe Markdown renderer for chat replies.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/markdown.tsx",
+    usage: 'import { Markdown } from "@/components/ui/markdown"\n\n<Markdown content={reply} />',
+    preview: <MarkdownDemo />,
+    props: [
+      { name: "content", type: "string", default: "—", desc: "Markdown text. Tables and images are not supported." },
     ],
   },
   {

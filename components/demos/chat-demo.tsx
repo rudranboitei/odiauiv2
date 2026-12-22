@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Chat, type ChatTurn } from "@/registry/odiaui/components/chat";
 
-const reply = "I checked the project. The build stops while fetching a font, so your code is fine. Run it again with network access.";
+const reply = "I checked the project. The build stops while **fetching a font**, so your code is fine.\n\n1. Check your network\n2. Run it again\n\n```bash\nbun run build\n```";
 
 export function ChatDemo() {
   const [messages, setMessages] = React.useState<ChatTurn[]>([]);
@@ -19,7 +19,7 @@ export function ChatDemo() {
 
   const send = (text: string) => {
     const id = crypto.randomUUID();
-    const words = reply.split(" ");
+    const words = reply.split(/(?<= )/);
     let step = 0;
     setMessages((list) => [
       ...list,
@@ -29,7 +29,7 @@ export function ChatDemo() {
     setStreaming(true);
     timer.current = window.setInterval(() => {
       step += 1;
-      const content = words.slice(0, Math.max(0, step - 8)).join(" ");
+      const content = words.slice(0, Math.max(0, step - 8)).join("");
       setMessages((list) => list.map((m) => (m.id === id ? { ...m, content } : m)));
       if (step - 8 >= words.length) stop();
     }, 120);

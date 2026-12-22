@@ -111,3 +111,5 @@ export function Attachment({
     </motion.div>
   )
 }
+
+export default Attachment;

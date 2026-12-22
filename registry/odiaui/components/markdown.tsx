@@ -95,3 +95,5 @@ export function Markdown({ content, className, ...props }: MarkdownProps) {
     </div>
   )
 }
+
+export default Markdown;

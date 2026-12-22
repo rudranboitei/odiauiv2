@@ -36,3 +36,5 @@ export function Marker({ variant = "inline", loading = false, className, childre
     </div>
   )
 }
+
+export default Marker;

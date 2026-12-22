@@ -170,3 +170,5 @@ export function InkCharacter({ uid, variant, pose }: InkCharacterProps): ReactEl
     </svg>
   );
 }
+
+export default InkCharacter;

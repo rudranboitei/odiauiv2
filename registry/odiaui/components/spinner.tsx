@@ -102,3 +102,5 @@ export function Spinner({ variant = "default", size = 24, className, ...props }:
     </svg>
   )
 }
+
+export default Spinner;

@@ -132,3 +132,5 @@ export type MessageScrollerItemProps = React.ComponentProps<"div"> & {
 export function MessageScrollerItem({ anchor = false, className, ...props }: MessageScrollerItemProps) {
   return <div data-scroll-anchor={anchor || undefined} className={cn("w-full min-w-0 shrink-0", className)} {...props} />
 }
+
+export default MessageScroller;

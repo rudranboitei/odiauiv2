@@ -173,3 +173,5 @@ export function ConfettiButton({
     </Button>
   );
 }
+
+export default ConfettiButton;

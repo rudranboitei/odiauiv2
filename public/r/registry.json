@@ -32,6 +32,9 @@
         "motion",
         "opentype.js"
       ],
+      "devDependencies": [
+        "@types/opentype.js"
+      ],
       "files": [
         {
           "path": "registry/odiaui/components/signature.tsx",
@@ -118,10 +121,14 @@
         "motion",
         "three"
       ],
+      "devDependencies": [
+        "@types/three"
+      ],
       "files": [
         {
           "path": "registry/odiaui/components/lanyard-id-card.tsx",
-          "type": "registry:ui"
+          "type": "registry:file",
+          "target": "components/ui/lanyard-id-card.tsx"
         }
       ]
     },

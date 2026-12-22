@@ -93,3 +93,5 @@ export function MagneticLetters({
     </span>
   );
 }
+
+export default MagneticLetters;

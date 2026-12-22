@@ -58,3 +58,5 @@ export function Reasoning({ streaming = false, duration, open, onOpenChange, cla
     </div>
   )
 }
+
+export default Reasoning;

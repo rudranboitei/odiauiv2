@@ -190,3 +190,5 @@ function Slat({ i, pos, tilt }: SlatProps) {
 
 const slatState = (i: number, lit: number) =>
   i === lit - 1 ? "edge" : i < lit ? "on" : "off"
+
+export default VelocityTiltProgress;

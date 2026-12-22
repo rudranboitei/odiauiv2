@@ -53,3 +53,5 @@ export function Chars({
     </>
   );
 }
+
+export default Chars;

@@ -64,3 +64,5 @@ export function Bubble({ side, variant = "solid", className, ...props }: BubbleP
     />
   )
 }
+
+export default Bubble;

@@ -105,3 +105,5 @@ export function Signature({ text, variant = "signature", fontSrc, size = 72, col
     </span>
   );
 }
+
+export default Signature;

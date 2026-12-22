@@ -83,3 +83,5 @@ export function PerspectiveFlip({
     </motion.span>
   );
 }
+
+export default PerspectiveFlip;

@@ -81,3 +81,5 @@ export function GlyphShuffle({
     </span>
   );
 }
+
+export default GlyphShuffle;

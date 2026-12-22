@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "code-block",
+  "title": "Code Block",
+  "author": "@rudranboitei",
+  "description": "Code with a title, copy button, optional line numbers and horizontal scroll.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/code-block.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\"\nimport { cn } from \"@/lib/utils\"\n\nexport type CodeBlockProps = Omit<React.ComponentProps<\"div\">, \"children\" | \"title\"> & {\n  code: string\n  title?: string\n  showLineNumbers?: boolean\n}\n\ntype CopyState = \"idle\" | \"copied\" | \"failed\"\n\nconst labels: Record<CopyState, string> = { idle: \"Copy\", copied: \"Copied\", failed: \"Failed\" }\n\nexport function CodeBlock({ code, title = \"Code\", showLineNumbers = false, className, ...props }: CodeBlockProps) {\n  const [state, setState] = React.useState<CopyState>(\"idle\")\n  const timer = React.useRef<number | undefined>(undefined)\n  const reduce = useReducedMotion()\n  const source = code.replace(/\\n$/, \"\")\n\n  React.useEffect(() => () => window.clearTimeout(timer.current), [])\n\n  const copy = async () => {\n    window.clearTimeout(timer.current)\n    try {\n      await navigator.clipboard.writeText(source)\n      setState(\"copied\")\n    } catch {\n      setState(\"failed\")\n    }\n    timer.current = window.setTimeout(() => setState(\"idle\"), 1500)\n  }\n\n  return (\n    <div className={cn(\"w-full min-w-0 overflow-hidden rounded-xl border border-border bg-card text-left text-card-foreground\", className)} {...props}>\n      <div className=\"flex items-center justify-between gap-3 border-b border-border py-1 pl-3.5 pr-1.5\">\n        <span className=\"min-w-0 truncate font-mono text-xs text-muted-foreground\">{title}</span>\n        <button\n          type=\"button\"\n          onClick={copy}\n          aria-label=\"Copy code\"\n          className=\"h-7 w-16 shrink-0 overflow-hidden rounded-md text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\"\n        >\n          <AnimatePresence mode=\"wait\" initial={false}>\n            <motion.span\n              key={state}\n              className=\"block\"\n              initial={reduce ? false : { opacity: 0, y: 6 }}\n              animate={{ opacity: 1, y: 0 }}\n              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}\n              transition={{ duration: 0.1 }}\n            >\n              {labels[state]}\n            </motion.span>\n          </AnimatePresence>\n        </button>\n        <span className=\"sr-only\" aria-live=\"polite\">{state === \"idle\" ? \"\" : labels[state]}</span>\n      </div>\n      <div\n        tabIndex={0}\n        role=\"region\"\n        aria-label={title}\n        className=\"flex overflow-x-auto font-mono text-[13px] leading-6 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring\"\n      >\n        {showLineNumbers && (\n          <pre aria-hidden className=\"sticky left-0 shrink-0 select-none bg-card py-3 pl-3.5 pr-1 text-right text-muted-foreground\">\n            {source.split(\"\\n\").map((_, index) => index + 1).join(\"\\n\")}\n          </pre>\n        )}\n        <pre className=\"flex-1 px-3.5 py-3\">\n          <code>{source}</code>\n        </pre>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

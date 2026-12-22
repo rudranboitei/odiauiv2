@@ -27,6 +27,12 @@ import { AiChatInputDemo } from "@/components/demos/ai-chat-input-demo";
 import { AnnouncementBadgeDemo } from "@/components/demos/announcement-badge-demo";
 import { SpinnerDemo } from "@/components/demos/spinner-demo";
 import { MessageDemo } from "@/components/demos/message-demo";
+import { BubbleDemo } from "@/components/demos/bubble-demo";
+import { ChatMessageDemo } from "@/components/demos/chat-message-demo";
+import { AttachmentDemo } from "@/components/demos/attachment-demo";
+import { PromptInputDemo } from "@/components/demos/prompt-input-demo";
+import { SuggestionDemo } from "@/components/demos/suggestion-demo";
+import { CodeBlockDemo } from "@/components/demos/code-block-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { LanyardIdCardDemo } from "@/components/demos/lanyard-id-card-demo";
@@ -595,6 +601,114 @@ export function Chat() {
       { name: "Message.edited", type: "boolean", default: "false", desc: "Shows an edited label after the content." },
       { name: "Message.time", type: "string", default: "—", desc: "Per-message timestamp shown on row hover." },
       { name: "MessageStatus.status", type: '"sending" | "sent" | "delivered" | "read" | "failed"', default: "—", desc: "Renders the status icon and label; failed can show Retry." },
+    ],
+  },
+  {
+    slug: "bubble",
+    title: "Bubble",
+    category: "component",
+    source: "components/bubble.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "Chat bubbles with two sides, solid and ghost variants, and grouping.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/bubble.tsx",
+    usage: "import { Bubble, BubbleGroup } from \"@/components/ui/bubble\"\n\n<BubbleGroup side=\"end\">\n  <Bubble>Can you check the build?</Bubble>\n</BubbleGroup>",
+    preview: <BubbleDemo />,
+    props: [
+      { name: "side", type: "\"start\" | \"end\"", default: "\"start\"", desc: "Which side the bubble sits on. Inherited from BubbleGroup." },
+      { name: "variant", type: "\"solid\" | \"ghost\"", default: "\"solid\"", desc: "Filled bubble or frameless text." },
+    ],
+  },
+  {
+    slug: "chat-message",
+    title: "Chat Message",
+    category: "component",
+    source: "components/chat-message.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "Composable chat message: avatar, bubbles, name, time and actions.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/chat-message.tsx",
+    usage: "import { Bubble } from \"@/components/ui/bubble\"\nimport { ChatMessage, ChatMessageAvatar, ChatMessageContent } from \"@/components/ui/chat-message\"\n\n<ChatMessage>\n  <ChatMessageAvatar name=\"Assistant\" />\n  <ChatMessageContent>\n    <Bubble>Hello</Bubble>\n  </ChatMessageContent>\n</ChatMessage>",
+    preview: <ChatMessageDemo />,
+    props: [
+      { name: "ChatMessage.side", type: "\"start\" | \"end\"", default: "\"start\"", desc: "Sender side." },
+      { name: "ChatMessageAvatar.name", type: "string", default: "—", desc: "Used for initials and the accessible label." },
+      { name: "ChatMessageHeader", type: "name?, time?", default: "—", desc: "Line above the bubbles." },
+      { name: "ChatMessageAction.label", type: "string", default: "—", desc: "Accessible name and tooltip." },
+    ],
+  },
+  {
+    slug: "attachment",
+    title: "Attachment",
+    category: "component",
+    source: "components/attachment.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "File chip with thumbnail, size, upload progress, error state and remove.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/attachment.tsx",
+    usage: "import { Attachment } from \"@/components/ui/attachment\"\n\n<Attachment name=\"notes.pdf\" size={254000} />",
+    preview: <AttachmentDemo />,
+    props: [
+      { name: "name", type: "string", default: "—", desc: "File name." },
+      { name: "size", type: "number", default: "—", desc: "Size in bytes." },
+      { name: "src", type: "string", default: "—", desc: "Thumbnail URL." },
+      { name: "status", type: "\"uploading\" | \"done\" | \"error\"", default: "\"done\"", desc: "Upload state." },
+      { name: "progress", type: "number", default: "—", desc: "0 to 100 while uploading." },
+      { name: "onRemove", type: "() => void", default: "—", desc: "Shows a remove button." },
+    ],
+  },
+  {
+    slug: "prompt-input",
+    title: "Prompt Input",
+    category: "component",
+    source: "components/prompt-input.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "Auto-growing chat composer with attachments, IME-safe Enter and a stop button.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/prompt-input.tsx",
+    usage: "import { PromptInput } from \"@/components/ui/prompt-input\"\n\n<PromptInput onSend={(text) => console.log(text)} />",
+    preview: <PromptInputDemo />,
+    props: [
+      { name: "onSend", type: "(text: string) => void", default: "—", desc: "Called on Enter or the send button." },
+      { name: "streaming", type: "boolean", default: "false", desc: "Turns send into stop." },
+      { name: "onStop", type: "() => void", default: "—", desc: "Called by the stop button." },
+      { name: "attachments", type: "PromptAttachment[]", default: "[]", desc: "Files shown above the textarea." },
+      { name: "onAddFiles", type: "(files: File[]) => void", default: "—", desc: "Shows the attach button and accepts pasted files." },
+      { name: "value / onValueChange", type: "string / (value) => void", default: "—", desc: "Controlled text." },
+    ],
+  },
+  {
+    slug: "suggestion",
+    title: "Suggestion",
+    category: "component",
+    source: "components/suggestion.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "A wrapping row of prompt suggestions that send on click.",
+    deps: "@radix-ui/react-slot class-variance-authority motion clsx tailwind-merge",
+    target: "components/ui/suggestion.tsx",
+    usage: "import { Suggestions } from \"@/components/ui/suggestion\"\n\n<Suggestions items={[\"Write a test\"]} onSelect={(value) => send(value)} />",
+    preview: <SuggestionDemo />,
+    props: [
+      { name: "items", type: "string[]", default: "—", desc: "Unique suggestion labels." },
+      { name: "onSelect", type: "(value: string) => void", default: "—", desc: "Receives the clicked label." },
+      { name: "disabled", type: "boolean", default: "false", desc: "Disables every suggestion." },
+    ],
+  },
+  {
+    slug: "code-block",
+    title: "Code Block",
+    category: "component",
+    source: "components/code-block.tsx",
+    tags: ["Component", "Chat", "AI"],
+    text: "Code with a title, copy button, optional line numbers and horizontal scroll.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/code-block.tsx",
+    usage: "import { CodeBlock } from \"@/components/ui/code-block\"\n\n<CodeBlock title=\"greet.ts\" code={code} showLineNumbers />",
+    preview: <CodeBlockDemo />,
+    props: [
+      { name: "code", type: "string", default: "—", desc: "Text to show and copy." },
+      { name: "title", type: "string", default: "\"Code\"", desc: "Header label." },
+      { name: "showLineNumbers", type: "boolean", default: "false", desc: "Adds a sticky number column." },
     ],
   },
   {

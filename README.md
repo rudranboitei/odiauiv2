@@ -75,7 +75,7 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 ## Registry Catalog
 
-### Components (`24`)
+### Components (`30`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -84,6 +84,12 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Announcement Badge** | Pill banners for launches, status, social proof, and hiring | [Docs](https://odiaui.xyz/docs/announcement-badge) |
 | **Spinner** | Eight animated SVG loading spinners with no CSS needed | [Docs](https://odiaui.xyz/docs/spinner) |
 | **Message** | Chat message primitives: grouped bubbles, reactions, replies, media, statuses, and typing indicators | [Docs](https://odiaui.xyz/docs/message) |
+| **Bubble** | Chat bubbles with two sides, solid and ghost variants, and grouping | [Docs](https://odiaui.xyz/docs/bubble) |
+| **Chat Message** | Composable chat message: avatar, bubbles, name, time and actions | [Docs](https://odiaui.xyz/docs/chat-message) |
+| **Attachment** | File chip with thumbnail, size, upload progress, error state and remove | [Docs](https://odiaui.xyz/docs/attachment) |
+| **Prompt Input** | Auto-growing chat composer with attachments, IME-safe Enter and a stop button | [Docs](https://odiaui.xyz/docs/prompt-input) |
+| **Suggestion** | A wrapping row of prompt suggestions that send on click | [Docs](https://odiaui.xyz/docs/suggestion) |
+| **Code Block** | Code with a title, copy button, optional line numbers and horizontal scroll | [Docs](https://odiaui.xyz/docs/code-block) |
 | **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
 | **Lanyard ID Card** | Draggable 3D ID card hanging from a physics-simulated lanyard | [Docs](https://odiaui.xyz/docs/lanyard-id-card) |
 | **Eraser Wrap** | Rub any content's text away with a springy 3D eraser, crumbs and sound | [Docs](https://odiaui.xyz/docs/eraser-wrap) |

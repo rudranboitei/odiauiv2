@@ -309,6 +309,120 @@
       ]
     },
     {
+      "name": "bubble",
+      "type": "registry:ui",
+      "title": "Bubble",
+      "author": "@rudranboitei",
+      "description": "Chat bubbles with two sides, solid and ghost variants, and grouping.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:ui",
+      "title": "Chat Message",
+      "author": "@rudranboitei",
+      "description": "Composable chat message: avatar, bubbles, name, time and actions.",
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/bubble.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/chat-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "author": "@rudranboitei",
+      "description": "File chip with thumbnail, size, upload progress, error state and remove.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-input",
+      "type": "registry:ui",
+      "title": "Prompt Input",
+      "author": "@rudranboitei",
+      "description": "Auto-growing chat composer with attachments, IME-safe Enter and a stop button.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/attachment.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/prompt-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "suggestion",
+      "type": "registry:ui",
+      "title": "Suggestion",
+      "author": "@rudranboitei",
+      "description": "A wrapping row of prompt suggestions that send on click.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/suggestion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code Block",
+      "author": "@rudranboitei",
+      "description": "Code with a title, copy button, optional line numbers and horizontal scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/code-block.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "fintech-core",
       "type": "registry:block",
       "title": "Fintech Core",

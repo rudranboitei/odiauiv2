@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-message",
+  "title": "Chat Message",
+  "author": "@rudranboitei",
+  "description": "Composable chat message: avatar, bubbles, name, time and actions.",
+  "registryDependencies": [
+    "utils",
+    "https://odiaui.xyz/r/bubble.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/chat-message.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { BubbleGroup, type BubbleSide } from \"@/components/ui/bubble\"\nimport { cn } from \"@/lib/utils\"\n\nconst SideContext = React.createContext<BubbleSide>(\"start\")\n\nexport type ChatMessageProps = React.ComponentProps<\"div\"> & { side?: BubbleSide }\n\nexport function ChatMessage({ side = \"start\", className, ...props }: ChatMessageProps) {\n  return (\n    <SideContext.Provider value={side}>\n      <div\n        data-slot=\"chat-message\"\n        data-side={side}\n        className={cn(\"group/message flex w-full items-start gap-2.5\", side === \"end\" && \"flex-row-reverse\", className)}\n        {...props}\n      />\n    </SideContext.Provider>\n  )\n}\n\nexport type ChatMessageAvatarProps = Omit<React.ComponentProps<\"span\">, \"children\"> & {\n  name: string\n  src?: string\n}\n\n/** Shows initials, with the image laid over them once it loads. */\nexport function ChatMessageAvatar({ name, src, className, ...props }: ChatMessageAvatarProps) {\n  const initials = name.trim().split(/\\s+/).slice(0, 2).map((part) => Array.from(part)[0]).join(\"\").toUpperCase()\n\n  return (\n    <span\n      role=\"img\"\n      aria-label={name}\n      className={cn(\n        \"relative grid size-8 shrink-0 select-none place-items-center overflow-hidden rounded-full bg-muted text-[11px] font-semibold text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    >\n      {initials}\n      {src && <img src={src} alt=\"\" className=\"absolute inset-0 size-full object-cover\" />}\n    </span>\n  )\n}\n\nexport function ChatMessageContent({ className, ...props }: React.ComponentProps<\"div\">) {\n  const side = React.useContext(SideContext)\n  return <BubbleGroup side={side} className={cn(\"flex-1 gap-1\", className)} {...props} />\n}\n\nexport type ChatMessageHeaderProps = React.ComponentProps<\"div\"> & {\n  name?: string\n  time?: string\n}\n\nexport function ChatMessageHeader({ name, time, className, children, ...props }: ChatMessageHeaderProps) {\n  return (\n    <div className={cn(\"flex items-baseline gap-2 text-xs text-muted-foreground\", className)} {...props}>\n      {name && <span className=\"font-medium text-foreground\">{name}</span>}\n      {time && <span>{time}</span>}\n      {children}\n    </div>\n  )\n}\n\n/** Hidden until hover or keyboard focus on devices that can hover, always visible on touch. */\nexport function ChatMessageActions({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      className={cn(\n        \"flex items-center gap-0.5 transition-opacity duration-150 motion-reduce:transition-none [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover/message:opacity-100 [@media(hover:hover)]:group-focus-within/message:opacity-100\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nexport type ChatMessageActionProps = React.ComponentProps<\"button\"> & { label: string }\n\nexport function ChatMessageAction({ label, className, ...props }: ChatMessageActionProps) {\n  return (\n    <button\n      type=\"button\"\n      aria-label={label}\n      title={label}\n      className={cn(\n        \"grid size-7 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

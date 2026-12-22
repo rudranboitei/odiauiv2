@@ -16,6 +16,8 @@ export type SplitlyFooterProps = {
   description?: string;
   email?: string;
   className?: string;
+  /** Copyright year. Defaults to the current year, read on the client. */
+  year?: number;
 };
 
 export type FooterProps = SplitlyFooterProps;
@@ -284,8 +286,16 @@ export function SplitlyFooter({
   description = DEFAULT_DESCRIPTION,
   email = "support@splitly.app",
   className = "",
+  year,
 }: SplitlyFooterProps) {
   const lenis = useLenis();
+  const [clientYear, setClientYear] = useState<number | null>(null);
+
+  useEffect(() => {
+    setClientYear(new Date().getFullYear());
+  }, []);
+
+  const copyrightYear = year ?? clientYear;
 
   const toTop = () => {
     if (lenis) lenis.scrollTo(0, { duration: 1.8 });
@@ -375,7 +385,7 @@ export function SplitlyFooter({
           {/* Legal */}
           <div className="mt-8 flex flex-col gap-4 border-t border-white/10 py-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="type-small">
-              © {new Date().getFullYear()} {brand}. All rights reserved.
+              © {copyrightYear ? `${copyrightYear} ` : ""}{brand}. All rights reserved.
             </p>
             <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
               {LEGAL.map((l) => (

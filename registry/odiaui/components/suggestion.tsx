@@ -39,3 +39,5 @@ export function Suggestions({ items, onSelect, disabled, className, ...props }: 
     </div>
   )
 }
+
+export default Suggestions;

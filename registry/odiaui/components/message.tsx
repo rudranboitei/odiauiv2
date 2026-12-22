@@ -184,3 +184,5 @@ export function MessageDivider({ className, children }: React.ComponentProps<"di
     </div>
   )
 }
+
+export default Message;

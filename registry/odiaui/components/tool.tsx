@@ -81,3 +81,5 @@ export function Tool({ name, status = "success", input, output, defaultOpen = fa
     </div>
   )
 }
+
+export default Tool;

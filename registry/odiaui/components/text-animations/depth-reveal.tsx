@@ -106,3 +106,5 @@ export function DepthReveal({
     </motion.span>
   );
 }
+
+export default DepthReveal;

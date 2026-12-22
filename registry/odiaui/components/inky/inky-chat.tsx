@@ -395,3 +395,5 @@ export function InkyChat({
     </section>
   );
 }
+
+export default InkyChat;

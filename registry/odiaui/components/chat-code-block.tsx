@@ -76,3 +76,5 @@ export function CodeBlock({ code, title = "Code", showLineNumbers = false, class
     </div>
   )
 }
+
+export default CodeBlock;

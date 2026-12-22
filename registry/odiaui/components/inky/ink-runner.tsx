@@ -145,3 +145,5 @@ export function InkRunner({
     </div>
   );
 }
+
+export default InkRunner;

@@ -120,3 +120,5 @@ export function PixelDissolve({
     </span>
   );
 }
+
+export default PixelDissolve;

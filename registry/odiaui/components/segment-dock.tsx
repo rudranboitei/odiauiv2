@@ -335,3 +335,5 @@ export function SegmentDock({
     </motion.nav>
   )
 }
+
+export default SegmentDock;

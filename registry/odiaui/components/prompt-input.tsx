@@ -172,3 +172,5 @@ export function PromptInput({
     </form>
   )
 }
+
+export default PromptInput;

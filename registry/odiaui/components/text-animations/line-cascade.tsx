@@ -92,3 +92,5 @@ export function LineCascade({
     </span>
   );
 }
+
+export default LineCascade;

@@ -95,3 +95,5 @@ export function ChatMessageAction({ label, className, ...props }: ChatMessageAct
     />
   )
 }
+
+export default ChatMessage;

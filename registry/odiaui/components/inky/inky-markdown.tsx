@@ -147,3 +147,5 @@ export function InkyMarkdown({ content }: { content: string }): ReactNode {
     </>
   );
 }
+
+export default InkyMarkdown;

@@ -267,3 +267,5 @@ function Card({ slide, i, count, pos, intro, active }: CardProps) {
     </motion.div>
   )
 }
+
+export default RoundedCarousel;

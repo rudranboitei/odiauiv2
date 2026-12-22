@@ -536,4 +536,5 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
   );
 });
 
+export { InvoicePrinter };
 export default InvoicePrinter;

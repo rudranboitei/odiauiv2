@@ -89,3 +89,5 @@ export function KineticType({
     </span>
   );
 }
+
+export default KineticType;

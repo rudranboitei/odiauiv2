@@ -223,3 +223,5 @@ export function LanyardIdCard({
     />
   );
 }
+
+export default LanyardIdCard;

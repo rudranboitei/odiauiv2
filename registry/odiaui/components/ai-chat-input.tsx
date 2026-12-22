@@ -164,3 +164,5 @@ export function AIChatInput({
     </div>
   )
 }
+
+export default AIChatInput;

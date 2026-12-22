@@ -114,3 +114,5 @@ export function LiquidMorph({
     </span>
   );
 }
+
+export default LiquidMorph;

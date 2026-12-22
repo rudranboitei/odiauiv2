@@ -53,3 +53,5 @@ export function GlyphCascade({
     </span>
   );
 }
+
+export default GlyphCascade;

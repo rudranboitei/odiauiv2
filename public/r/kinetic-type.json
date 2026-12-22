@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "kinetic-type",
+  "title": "Kinetic Type",
+  "author": "@rudranboitei",
+  "description": "Infinite three-row kinetic marquee whose speed and skew react to pointer drags.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://odiaui.xyz/r/text-animations-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/text-animations/kinetic-type.tsx",
+      "content": "\"use client\";\n\nimport { useRef } from \"react\";\nimport { useAnimationFrame, useInView, useReducedMotion } from \"motion/react\";\nimport { srOnly, type BaseProps } from \"./chars\";\n\nexport interface KineticTypeProps extends BaseProps {\n  speed?: number;\n  intensity?: number;\n  direction?: \"left\" | \"right\";\n}\n\nexport function KineticType({\n  text,\n  className,\n  speed = 70,\n  intensity = 1,\n  direction = \"left\",\n}: KineticTypeProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const seen = useInView(root);\n  const reduce = useReducedMotion();\n  const m = useRef({ x: 0, v: 0, lean: 0, last: null as number | null });\n\n  useAnimationFrame((_, delta) => {\n    if (!seen || reduce || !root.current) return;\n    const s = m.current;\n    const dt = Math.min(delta, 50) / 1000;\n    s.v *= Math.pow(0.04, dt);\n    s.x += (direction === \"left\" ? -speed : speed) * dt + s.v * dt;\n    s.lean += (Math.max(-22, Math.min(22, -s.v / 40)) * intensity - s.lean) * 0.12;\n    root.current.querySelectorAll<HTMLElement>(\"[data-row]\").forEach((row, r) => {\n      const w = (row.firstElementChild as HTMLElement).offsetWidth || 1;\n      const x = r % 2 ? -s.x : s.x;\n      row.style.transform = `translateX(${(((x % w) + w) % w) - w}px) skewX(${r % 2 ? -s.lean : s.lean}deg)`;\n    });\n  });\n\n  const release = () => {\n    m.current.last = null;\n  };\n\n  return (\n    <span\n      ref={root}\n      className={className}\n      style={{\n        display: \"block\",\n        overflow: \"hidden\",\n        touchAction: \"pan-y\",\n        cursor: \"grab\",\n        userSelect: \"none\",\n      }}\n      onPointerDown={(e) => {\n        m.current.last = e.clientX;\n        e.currentTarget.setPointerCapture(e.pointerId);\n      }}\n      onPointerMove={(e) => {\n        const s = m.current;\n        if (s.last === null) return;\n        const dx = e.clientX - s.last;\n        s.x += dx;\n        s.v = dx * 40;\n        s.last = e.clientX;\n      }}\n      onPointerUp={release}\n      onPointerCancel={release}\n    >\n      <span style={srOnly}>{text}</span>\n      {[0, 1, 2].map((r) => (\n        <span\n          key={r}\n          data-row\n          aria-hidden=\"true\"\n          style={{\n            display: \"flex\",\n            width: \"max-content\",\n            whiteSpace: \"nowrap\",\n            opacity: r === 1 ? 1 : 0.28,\n          }}\n        >\n          {Array.from({ length: 8 }, (_, i) => (\n            <span key={i} style={{ paddingRight: \"0.4em\" }}>\n              {text}\n            </span>\n          ))}\n        </span>\n      ))}\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/text-animations/kinetic-type.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

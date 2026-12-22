@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "glyph-shuffle",
+  "title": "Glyph Shuffle",
+  "author": "@rudranboitei",
+  "description": "Decodes text with a rapid glyph scramble before each real character locks into place.",
+  "registryDependencies": [
+    "https://odiaui.xyz/r/text-animations-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/text-animations/glyph-shuffle.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef } from \"react\";\nimport { Chars, type BaseProps } from \"./chars\";\n\nexport interface GlyphShuffleProps extends BaseProps {\n  duration?: number;\n  stagger?: number;\n  charset?: string;\n  onAnimationComplete?: () => void;\n}\n\nexport function GlyphShuffle({\n  text,\n  className,\n  duration = 0.6,\n  stagger = 0.05,\n  charset = \"ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&*+=<>/\",\n  onAnimationComplete,\n}: GlyphShuffleProps) {\n  const root = useRef<HTMLSpanElement>(null);\n  const done = useRef(onAnimationComplete);\n  done.current = onAnimationComplete;\n\n  useEffect(() => {\n    const el = root.current;\n    if (!el || matchMedia(\"(prefers-reduced-motion: reduce)\").matches) return;\n    const real = Array.from(el.querySelectorAll<HTMLElement>(\"[data-real]\"));\n    const pool = charset || \"ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&*+=<>/\";\n    let raf = 0;\n    let start = 0;\n    let lastSwap = 0;\n\n    const set = (r: HTMLElement, g: string) => {\n      (r.nextSibling as HTMLElement).textContent = g;\n      r.style.opacity = g ? \"0\" : \"1\";\n    };\n\n    const tick = (t: number) => {\n      start ||= t;\n      const s = (t - start) / 1000;\n      const swap = t - lastSwap > 45;\n      if (swap) lastSwap = t;\n      let pending = 0;\n      real.forEach((r, i) => {\n        if (s >= duration + i * stagger) return set(r, \"\");\n        pending++;\n        if (swap) set(r, pool[(Math.random() * pool.length) | 0]);\n      });\n      if (pending) raf = requestAnimationFrame(tick);\n      else done.current?.();\n    };\n\n    raf = requestAnimationFrame(tick);\n    return () => {\n      cancelAnimationFrame(raf);\n      real.forEach((r) => set(r, \"\"));\n    };\n  }, [text, duration, stagger, charset]);\n\n  return (\n    <span ref={root} className={className} style={{ display: \"block\" }}>\n      <Chars\n        text={text}\n        render={(c) => (\n          <span style={{ position: \"relative\", display: \"inline-block\" }}>\n            <span data-real>{c}</span>\n            <span\n              style={{\n                position: \"absolute\",\n                left: \"50%\",\n                top: 0,\n                transform: \"translateX(-50%)\",\n                opacity: 0.55,\n                userSelect: \"none\",\n              }}\n            />\n          </span>\n        )}\n      />\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/text-animations/glyph-shuffle.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

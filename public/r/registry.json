@@ -24,23 +24,19 @@
     },
     {
       "name": "signature",
-      "type": "registry:block",
+      "type": "registry:ui",
       "title": "Signature",
       "author": "@rudranboitei",
+      "description": "An animated handwritten signature that draws itself stroke-by-stroke from font glyph outlines.",
       "dependencies": [
         "motion",
-        "@hugeicons/react",
-        "@hugeicons/core-free-icons"
+        "opentype.js"
       ],
       "files": [
         {
           "path": "registry/odiaui/components/signature.tsx",
           "type": "registry:component"
         }
-      ],
-      "registryDependencies": [
-        "utils",
-        "https://odiaui.xyz/r/button.json"
       ]
     },
     {
@@ -1025,6 +1021,188 @@
           "path": "registry/odiaui/axon/axon.css",
           "type": "registry:file",
           "target": "components/axon/axon.css"
+        }
+      ]
+    },
+    {
+      "name": "text-animations-core",
+      "type": "registry:block",
+      "title": "Text Animations Core",
+      "author": "@rudranboitei",
+      "description": "Shared character-splitting helpers used by the odiaui text animations.",
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/chars.tsx",
+          "type": "registry:lib",
+          "target": "components/text-animations/chars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "depth-reveal",
+      "type": "registry:ui",
+      "title": "Depth Reveal",
+      "author": "@rudranboitei",
+      "description": "3D depth-reveal headline that flies in letter by letter, stacks layered shadows behind it, and tilts toward the pointer.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/depth-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/depth-reveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-cascade",
+      "type": "registry:ui",
+      "title": "Glyph Cascade",
+      "author": "@rudranboitei",
+      "description": "Letters spring up from below with a 3D rotate, blur and bounce cascade as the headline scrolls into view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/glyph-cascade.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/glyph-cascade.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-shuffle",
+      "type": "registry:ui",
+      "title": "Glyph Shuffle",
+      "author": "@rudranboitei",
+      "description": "Decodes text with a rapid glyph scramble before each real character locks into place.",
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/glyph-shuffle.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/glyph-shuffle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kinetic-type",
+      "type": "registry:ui",
+      "title": "Kinetic Type",
+      "author": "@rudranboitei",
+      "description": "Infinite three-row kinetic marquee whose speed and skew react to pointer drags.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/kinetic-type.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/kinetic-type.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-cascade",
+      "type": "registry:ui",
+      "title": "Line Cascade",
+      "author": "@rudranboitei",
+      "description": "Measures wrapped lines at any width and reveals each one with a masked rise and slight rotation.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/line-cascade.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/line-cascade.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-morph",
+      "type": "registry:ui",
+      "title": "Liquid Morph",
+      "author": "@rudranboitei",
+      "description": "Cycles through words with a gooey SVG blur and displacement morph, like liquid changing shape.",
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/liquid-morph.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/liquid-morph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-letters",
+      "type": "registry:ui",
+      "title": "Magnetic Letters",
+      "author": "@rudranboitei",
+      "description": "Letters lean, drift and rotate toward the pointer with springy magnetic physics, then settle back.",
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/magnetic-letters.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/magnetic-letters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "perspective-flip",
+      "type": "registry:ui",
+      "title": "Perspective Flip",
+      "author": "@rudranboitei",
+      "description": "Flips each character in 3D perspective on viewport entry, hover or tap, staggering letters across the word.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/perspective-flip.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/perspective-flip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-dissolve",
+      "type": "registry:ui",
+      "title": "Pixel Dissolve",
+      "author": "@rudranboitei",
+      "description": "Rasterizes text into a canvas and dissolves it into drifting pixels before reassembling it.",
+      "registryDependencies": [
+        "https://odiaui.xyz/r/text-animations-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-animations/pixel-dissolve.tsx",
+          "type": "registry:component",
+          "target": "components/text-animations/pixel-dissolve.tsx"
         }
       ]
     }

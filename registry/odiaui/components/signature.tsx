@@ -1,187 +1,115 @@
 "use client";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import * as opentype from "opentype.js";
 
-import * as React from "react";
-import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { SignatureIcon } from "@hugeicons/core-free-icons";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
-
-type Saved = { w: number; s: string[] };
-const KEY = "sigs";
-const ink = "fill-none stroke-current [stroke-linecap:round] [stroke-linejoin:round]";
-const Sig = () => <HugeiconsIcon icon={SignatureIcon} size={16} strokeWidth={1.7} />;
-
-export type SignatureCardProps = {
-  onSign?: (strokes: string[]) => void;
-  /** "default" shows saved-signature controls. "simple" hides them. */
-  variant?: "default" | "simple";
+/** Font files are NOT bundled. Put your licensed copies in /public/fonts. */
+export const SIGNATURE_FONTS = {
+  signature: "/fonts/birmingham-signature.ttf",
+  autograph: "/fonts/rutinitas.woff",
 };
 
-export default function SignatureCard({ onSign, variant = "default" }: SignatureCardProps) {
-  const dialog = React.useRef<HTMLDialogElement>(null);
-  const pointer = React.useRef<number | null>(null);
-  const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
-  const [pad, animate] = useAnimate<HTMLDivElement>();
+export interface SignatureProps {
+  text: string;
+  variant?: keyof typeof SIGNATURE_FONTS;
+  /** Any .ttf, .otf or .woff URL. Overrides variant. */
+  fontSrc?: string;
+  size?: number;
+  color?: string;
+  /** Writing time in seconds. Defaults to a pace based on text length. */
+  duration?: number;
+  delay?: number;
+  flourish?: boolean;
+  trigger?: "view" | "mount";
+  className?: string;
+  style?: CSSProperties;
+  onComplete?: () => void;
+}
+
+const cache = new Map<string, Promise<opentype.Font>>();
+function loadFont(src: string) {
+  let font = cache.get(src);
+  if (!font) {
+    font = fetch(src).then(r => { if (!r.ok) throw new Error(`${r.status} for ${src}`); return r.arrayBuffer(); }).then(b => opentype.parse(b));
+    font.catch(() => cache.delete(src));
+    cache.set(src, font);
+  }
+  return font;
+}
+
+function layout(font: opentype.Font, text: string, size: number) {
+  let clock = 0;
+  let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+  const glyphs: { d: string; x: number; y: number; w: number; h: number; at: number; span: number }[] = [];
+  for (const path of font.getPaths(text, 0, 0, size)) {
+    const b = path.getBoundingBox();
+    if (b.x2 - b.x1 <= 0) { clock += size * 0.45; continue; } // a space: the pen lifts
+    left = Math.min(left, b.x1); top = Math.min(top, b.y1); right = Math.max(right, b.x2); bottom = Math.max(bottom, b.y2);
+    const span = Math.max(b.x2 - b.x1, size * 0.2);
+    glyphs.push({ d: path.toPathData(2), x: b.x1, y: b.y1, w: b.x2 - b.x1, h: b.y2 - b.y1, at: clock, span });
+    clock += span * 0.82; // slight overlap keeps the hand moving
+  }
+  if (!glyphs.length) return null;
+  const total = Math.max(...glyphs.map(g => g.at + g.span));
+  return { glyphs, total, left, top, right, bottom };
+}
+
+export function Signature({ text, variant = "signature", fontSrc, size = 72, color = "currentColor", duration, delay = 0,
+  flourish = true, trigger = "view", className, style, onComplete }: SignatureProps) {
+  const src = fontSrc ?? SIGNATURE_FONTS[variant];
+  const [art, setArt] = useState<ReturnType<typeof layout>>(null);
+  const [failed, setFailed] = useState(false);
+  const root = useRef<HTMLSpanElement>(null);
+  const seen = useInView(root, { once: true, amount: 0.6 });
   const reduce = useReducedMotion();
-  const [shown, setShown] = React.useState(false);
-  const [strokes, setStrokes] = React.useState<string[]>([]);
-  const [saved, setSaved] = React.useState<Saved[]>([]);
-  const [manage, setManage] = React.useState(false);
-  const [agree, setAgree] = React.useState(false);
-  const [error, setError] = React.useState("");
-  const [done, setDone] = React.useState(false);
-  const [signed, setSigned] = React.useState(false);
+  const uid = "sig" + useId().replace(/:/g, "");
 
-  React.useEffect(() => {
-    try { setSaved(JSON.parse(localStorage.getItem(KEY) ?? "[]")); } catch {}
-    return () => clearTimeout(timer.current);
-  }, []);
+  useEffect(() => {
+    let live = true;
+    setFailed(false); setArt(null);
+    loadFont(src).then(f => { if (live) setArt(layout(f, text, size)); })
+      .catch(e => { console.warn("Signature: font failed to load.", e); if (live) setFailed(true); });
+    return () => { live = false; };
+  }, [src, text, size]);
 
-  function store(list: Saved[]) {
-    setSaved(list);
-    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {}
+  const play = !!art && (trigger === "mount" || seen);
+  const time = reduce ? 0 : duration ?? Math.min(4.5, 0.8 + text.length * 0.12);
+  const wait = reduce ? 0 : delay;
+  const pad = size * 0.35;
+
+  let svg = null;
+  if (art) {
+    const { left, top, right, bottom, total } = art;
+    const w = right - left, base = Math.max(bottom, size * 0.1);
+    const vw = w + pad * 2, vh = base - top + pad * 2;
+    const swoosh = `M ${left + w * 0.06} ${base + size * 0.14} C ${left + w * 0.3} ${base + size * 0.02}, ${left + w * 0.62} ${base + size * 0.26}, ${right + size * 0.12} ${base - size * 0.02}`;
+    svg = (
+      <svg aria-hidden="true" width={vw} height={vh} viewBox={`${left - pad} ${top - pad} ${vw} ${vh}`} style={{ maxWidth: "100%", height: "auto", overflow: "visible" }}>
+        {art.glyphs.map((g, i) => {
+          const lean = g.h * 0.3;
+          return (<g key={i}>
+            <clipPath id={`${uid}-${i}`}>
+              <motion.rect x={g.x - lean} y={g.y - 4} height={g.h + 8} style={{ skewX: -14, originX: 0.5, originY: 0.5 }}
+                initial={{ width: 0 }} animate={{ width: play ? g.w + lean * 2 : 0 }}
+                transition={{ duration: (g.span / total) * time, delay: wait + (g.at / total) * time, ease: [0.35, 0.1, 0.55, 0.95] }}
+                onAnimationComplete={() => { if (play && !flourish && g.at + g.span === total) onComplete?.(); }} />
+            </clipPath>
+            <path d={g.d} clipPath={`url(#${uid}-${i})`} fill={color} stroke={color} strokeWidth={size * 0.006} strokeLinejoin="round" />
+          </g>);
+        })}
+        {flourish && (
+          <motion.path d={swoosh} fill="none" stroke={color} strokeWidth={size * 0.022} strokeLinecap="round"
+            initial={{ pathLength: 0, opacity: 0 }} animate={play ? { pathLength: 1, opacity: 1 } : {}}
+            transition={{ pathLength: { delay: wait + time + (reduce ? 0 : 0.15), duration: reduce ? 0 : 0.55, ease: [0.7, 0, 0.15, 1] }, opacity: { delay: wait + time + (reduce ? 0 : 0.15), duration: 0.01 } }}
+            onAnimationComplete={() => { if (play) onComplete?.(); }} />
+        )}
+      </svg>
+    );
   }
-
-  function open() {
-    setDone(false);
-    setError("");
-    setShown(true);
-    dialog.current?.showModal();
-  }
-
-  function close() {
-    clearTimeout(timer.current);
-    setShown(false);
-  }
-
-  function point(e: React.PointerEvent<SVGSVGElement>) {
-    const r = e.currentTarget.getBoundingClientRect();
-    return `${(e.clientX - r.left).toFixed(1)} ${(e.clientY - r.top).toFixed(1)}`;
-  }
-
-  function down(e: React.PointerEvent<SVGSVGElement>) {
-    if (pointer.current !== null) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    pointer.current = e.pointerId;
-    const p = point(e);
-    setStrokes((s) => [...s, `M${p} L${p}`]);
-    setError("");
-  }
-
-  function move(e: React.PointerEvent<SVGSVGElement>) {
-    if (pointer.current !== e.pointerId) return;
-    const p = point(e);
-    setStrokes((s) => [...s.slice(0, -1), `${s[s.length - 1]} L${p}`]);
-  }
-
-  function up(e: React.PointerEvent<SVGSVGElement>) {
-    if (pointer.current === e.pointerId) pointer.current = null;
-  }
-
-  function sign() {
-    const message = !strokes.length ? "Please draw your signature first" : !agree ? "Please accept the terms before signing" : "";
-    if (message) {
-      setError(message);
-      if (!reduce) animate(pad.current, { x: [0, -6, 5, -3, 0] }, { duration: 0.28 });
-      return;
-    }
-    setDone(true);
-    setSigned(true);
-    onSign?.(strokes);
-    timer.current = setTimeout(close, 1600);
-  }
-
-  const empty = !strokes.length;
 
   return (
-    <>
-      <Button size="lg" onClick={open}><Sig />{signed ? "View signature" : "Sign contract"}</Button>
-      <dialog
-        ref={dialog}
-        aria-label="Sign the contract"
-        onCancel={(e) => { e.preventDefault(); close(); }}
-        className="m-auto w-[min(440px,calc(100%-20px))] overflow-visible bg-transparent p-0 backdrop:bg-black/50 backdrop:backdrop-blur-sm"
-      >
-        <AnimatePresence onExitComplete={() => dialog.current?.close()}>
-          {shown && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }}
-              transition={{ duration: 0.18 }}
-              className="relative max-h-[90dvh] space-y-3 overflow-y-auto rounded-3xl border border-neutral-200 bg-white p-3 text-sm text-neutral-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-neutral-100"
-            >
-              <div className="flex items-center justify-between pl-2">
-                <p className="text-base font-semibold">Sign the contract</p>
-                <Button variant="ghost" size="sm" onClick={close}>Close</Button>
-              </div>
-
-              <div ref={pad} className="rounded-2xl bg-neutral-100 p-2 dark:bg-neutral-900">
-                <svg aria-label="Signature drawing area" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-                  className={cn("h-40 w-full cursor-crosshair touch-none stroke-[2.4]", ink)}>
-                  {empty
-                    ? <text x="50%" y="55%" textAnchor="middle" className="fill-neutral-500 stroke-none text-[13px]">Draw your signature here</text>
-                    : strokes.map((d, i) => <path key={i} d={d} />)}
-                </svg>
-                <div className="flex justify-between">
-                  <div>
-                    <Button variant="ghost" size="sm" disabled={empty} onClick={() => setStrokes((s) => s.slice(0, -1))}>Undo</Button>
-                    <Button variant="ghost" size="sm" disabled={empty} onClick={() => setStrokes([])}>Clear</Button>
-                  </div>
-                  {variant !== "simple" && (
-                    <Button variant="ghost" size="sm" disabled={empty}
-                      onClick={() => { store([{ w: pad.current.clientWidth - 16, s: strokes }, ...saved].slice(0, 3)); setManage(true); }}>
-                      Save signature
-                    </Button>
-                  )}
-                </div>
-              </div>
-
-              {manage && (
-                <div className="flex flex-wrap items-center gap-2">
-                  {saved.map((item, i) => (
-                    <Button key={i} variant="secondary" aria-label={`Use signature ${i + 1}`} onClick={() => setStrokes(item.s)}>
-                      <svg viewBox={`0 0 ${item.w} 160`} className={cn("!h-7 !w-16 stroke-[8]", ink)}>
-                        {item.s.map((d, j) => <path key={j} d={d} />)}
-                      </svg>
-                    </Button>
-                  ))}
-                  {saved.length
-                    ? <Button variant="ghost" size="sm" onClick={() => store([])}>Delete all</Button>
-                    : <p className="text-neutral-500">No saved signatures yet.</p>}
-                </div>
-              )}
-
-              <label className="flex cursor-pointer gap-3 rounded-2xl border border-neutral-200 p-3 text-[13px] dark:border-neutral-800">
-                <input type="checkbox" checked={agree} onChange={(e) => { setAgree(e.target.checked); setError(""); }} className="mt-0.5 size-4 shrink-0 accent-neutral-900 dark:accent-white" />
-                By signing, I confirm that I have read and agree to all contractual terms, which become legally binding.
-              </label>
-              {error && <p role="alert" className="px-2 text-red-600 dark:text-red-400">{error}</p>}
-
-              <div className="flex justify-between gap-2">
-                {variant !== "simple" ? (
-                  <Button variant="ghost" aria-expanded={manage} onClick={() => setManage((v) => !v)}><Sig />Saved</Button>
-                ) : <span />}
-                <div className="flex gap-2">
-                  <Button variant="secondary" onClick={close}>Cancel</Button>
-                  <Button disabled={done} onClick={sign}><Sig />Sign</Button>
-                </div>
-              </div>
-
-              <AnimatePresence>
-                {done && (
-                  <motion.div role="status" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-                    className="absolute inset-0 !m-0 grid place-content-center justify-items-center gap-3 rounded-3xl bg-white dark:bg-neutral-950">
-                    <svg viewBox="0 0 24 24" className={cn("size-16 stroke-[1.7]", ink)}>
-                      <motion.path d="M4 12.5l5 5L20 6.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.1, duration: 0.4 }} />
-                    </svg>
-                    <b>Contract signed</b>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </dialog>
-    </>
+    <span ref={root} role="img" aria-label={text} className={className} style={{ display: "inline-block", maxWidth: "100%", minHeight: size * 1.6, minWidth: size, ...style }}>
+      {failed ? <span style={{ fontFamily: "cursive", fontSize: size * 0.7 }}>{text}</span> : svg}
+    </span>
   );
 }

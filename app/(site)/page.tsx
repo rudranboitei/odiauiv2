@@ -72,7 +72,7 @@ export default function Home() {
     {
       href: "/components",
       title: "Components",
-      description: "Interactive React components: AI chat and chat input, chat message primitives, thermal invoice printer, announcement badges, spinners, segment docks, hold-to-delete, and more.",
+      description: "Interactive React components: AI chat and chat input, chat message primitives, thermal invoice printer, announcement badges, spinners, text animations, segment docks, hold-to-delete, and more.",
       items: componentItems,
     },
     {

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button } from "@/registry/odiaui/components/button";
-import SignatureCard from "@/registry/odiaui/components/signature";
+import { Signature } from "@/registry/odiaui/components/signature";
 import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
 import { SplitlyHero } from "@/registry/odiaui/splitly/splitly-hero";
 import { SplitlyHowItWorks } from "@/registry/odiaui/splitly/splitly-how-it-works";
@@ -46,6 +46,15 @@ import { FaqFintechDemo } from "@/components/demos/faq-fintech-demo";
 import { CtaFintechDemo } from "@/components/demos/cta-fintech-demo";
 import { FooterFintechDemo } from "@/components/demos/footer-fintech-demo";
 import { FintechTemplateDemo } from "@/components/demos/fintech-template-demo";
+import { DepthRevealDemo } from "@/components/demos/depth-reveal-demo";
+import { GlyphCascadeDemo } from "@/components/demos/glyph-cascade-demo";
+import { GlyphShuffleDemo } from "@/components/demos/glyph-shuffle-demo";
+import { KineticTypeDemo } from "@/components/demos/kinetic-type-demo";
+import { LineCascadeDemo } from "@/components/demos/line-cascade-demo";
+import { LiquidMorphDemo } from "@/components/demos/liquid-morph-demo";
+import { MagneticLettersDemo } from "@/components/demos/magnetic-letters-demo";
+import { PerspectiveFlipDemo } from "@/components/demos/perspective-flip-demo";
+import { PixelDissolveDemo } from "@/components/demos/pixel-dissolve-demo";
 
 export type RegistryCategory = "component" | "block" | "template";
 
@@ -62,6 +71,10 @@ export type Item = {
   category: RegistryCategory;
   /** Path relative to `registry/odiaui/` (either a `.tsx` file or a directory). */
   source: string;
+  /** Additional source paths relative to `registry/odiaui/` shown with the item's code. */
+  extraSources?: string[];
+  /** Optional callout shown near the top of the docs page. */
+  note?: ReactNode;
   tags: string[];
   text: string;
   deps: string;
@@ -103,15 +116,42 @@ export const items: Item[] = [
     title: "Signature",
     category: "component",
     source: "components/signature.tsx",
-    tags: ["Component", "Contract"],
-    text: "Sign a contract in a popup: draw, undo, save signatures and accept the terms.",
-    deps: "motion @hugeicons/react @hugeicons/core-free-icons @radix-ui/react-slot class-variance-authority clsx tailwind-merge",
+    tags: ["Component", "Text", "SVG"],
+    text: "An animated handwritten signature that draws itself stroke-by-stroke from font glyph outlines.",
+    deps: "motion opentype.js",
     target: "components/signature.tsx",
-    usage: `import SignatureCard from "@/components/signature"\n\n<SignatureCard onSign={(strokes) => console.log(strokes)} />`,
-    preview: <SignatureCard />,
+    note: (
+      <>
+        Font files are not bundled. Download{" "}
+        <strong className="font-medium text-fg">Birmingham Signature</strong> and{" "}
+        <strong className="font-medium text-fg">Rutinitas</strong>, then paste them into{" "}
+        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">public/fonts/</code>{" "}
+        as{" "}
+        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">birmingham-signature.ttf</code>{" "}
+        and{" "}
+        <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">rutinitas.woff</code>.
+      </>
+    ),
+    usage: `import { Signature } from "@/components/signature"\n\n<Signature text="Rudra" className="text-fg" />`,
+    preview: (
+      <div className="flex flex-col items-center gap-4">
+        <Signature text="Rudra" className="text-fg" />
+        <Signature text="Rudra" variant="autograph" className="text-fg" />
+      </div>
+    ),
     props: [
-      { name: "onSign", type: "(strokes: string[]) => void", default: "—", desc: "Called when the signature is confirmed." },
-      { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows saved-signature controls; "simple" hides them.' },
+      { name: "text", type: "string", default: "—", desc: "Text to render as a handwritten signature." },
+      { name: "variant", type: '"signature" | "autograph"', default: '"signature"', desc: "Which bundled font path to use." },
+      { name: "fontSrc", type: "string", default: "—", desc: "Any .ttf, .otf or .woff URL. Overrides variant." },
+      { name: "size", type: "number", default: "72", desc: "Base font size in pixels." },
+      { name: "color", type: "string", default: '"currentColor"', desc: "Signature stroke color." },
+      { name: "duration", type: "number", default: "auto", desc: "Writing time in seconds. Defaults to a pace based on text length." },
+      { name: "delay", type: "number", default: "0", desc: "Delay before the signature starts drawing." },
+      { name: "flourish", type: "boolean", default: "true", desc: "Draw the underline flourish after the signature." },
+      { name: "trigger", type: '"view" | "mount"', default: '"view"', desc: "Start when scrolled into view or on mount." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "style", type: "CSSProperties", default: "—", desc: "Inline styles for the root." },
+      { name: "onComplete", type: "() => void", default: "—", desc: "Called when the drawing animation finishes." },
     ],
   },
   {
@@ -540,6 +580,208 @@ export function Chat() {
       { name: "Message.edited", type: "boolean", default: "false", desc: "Shows an edited label after the content." },
       { name: "Message.time", type: "string", default: "—", desc: "Per-message timestamp shown on row hover." },
       { name: "MessageStatus.status", type: '"sending" | "sent" | "delivered" | "read" | "failed"', default: "—", desc: "Renders the status icon and label; failed can show Retry." },
+    ],
+  },
+  {
+    slug: "depth-reveal",
+    title: "Depth Reveal",
+    category: "component",
+    source: "components/text-animations/depth-reveal.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Motion"],
+    text: "3D depth-reveal headline that flies in letter by letter, stacks layered shadows behind it, and tilts toward the pointer.",
+    deps: "motion",
+    target: "components/text-animations/",
+    usage: `import { DepthReveal } from "@/components/text-animations/depth-reveal"
+
+<DepthReveal text="Depth you can feel" className="text-5xl font-semibold" />`,
+    preview: <DepthRevealDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to reveal. Words stay unbroken and screen readers get the plain string." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "duration", type: "number", default: "1.3", desc: "Per-letter reveal duration in seconds." },
+      { name: "stagger", type: "number", default: "0.04", desc: "Delay between letters in seconds." },
+      { name: "intensity", type: "number", default: "1", desc: "Depth strength for the Z travel and pointer tilt." },
+      { name: "once", type: "boolean", default: "true", desc: "Animate only the first time it enters the viewport." },
+    ],
+  },
+  {
+    slug: "glyph-cascade",
+    title: "Glyph Cascade",
+    category: "component",
+    source: "components/text-animations/glyph-cascade.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Motion"],
+    text: "Letters spring up from below with a 3D rotate, blur and bounce cascade as the headline scrolls into view.",
+    deps: "motion",
+    target: "components/text-animations/",
+    usage: `import { GlyphCascade } from "@/components/text-animations/glyph-cascade"
+
+<GlyphCascade text="Cascade into view" className="text-5xl font-semibold" />`,
+    preview: <GlyphCascadeDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to reveal. Words stay unbroken and screen readers get the plain string." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "stagger", type: "number", default: "0.035", desc: "Delay between letters in seconds." },
+      { name: "delay", type: "number", default: "0", desc: "Delay before the first letter starts, in seconds." },
+      { name: "duration", type: "number", default: "0.9", desc: "Spring duration for each letter." },
+      { name: "once", type: "boolean", default: "true", desc: "Animate only the first time it enters the viewport." },
+      { name: "onAnimationComplete", type: "() => void", default: "—", desc: "Called when the last letter finishes landing." },
+    ],
+  },
+  {
+    slug: "glyph-shuffle",
+    title: "Glyph Shuffle",
+    category: "component",
+    source: "components/text-animations/glyph-shuffle.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Scramble"],
+    text: "Decodes text with a rapid glyph scramble before each real character locks into place.",
+    deps: "react",
+    target: "components/text-animations/",
+    usage: `import { GlyphShuffle } from "@/components/text-animations/glyph-shuffle"
+
+<GlyphShuffle text="SIGNAL ACQUIRED" className="font-mono text-4xl font-semibold" />`,
+    preview: <GlyphShuffleDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to decode. Words stay unbroken and screen readers get the plain string." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "duration", type: "number", default: "0.6", desc: "Time in seconds for a character to settle." },
+      { name: "stagger", type: "number", default: "0.05", desc: "Delay between characters in seconds." },
+      { name: "charset", type: "string", default: '"ABCDEFGHJKLMNPRSTUVXYZ0123456789#%&*+=<>/"', desc: "Pool of glyphs used for the scramble." },
+      { name: "onAnimationComplete", type: "() => void", default: "—", desc: "Called when every character has settled." },
+    ],
+  },
+  {
+    slug: "kinetic-type",
+    title: "Kinetic Type",
+    category: "component",
+    source: "components/text-animations/kinetic-type.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Marquee"],
+    text: "Infinite three-row kinetic marquee whose speed and skew react to pointer drags.",
+    deps: "motion",
+    target: "components/text-animations/",
+    usage: `import { KineticType } from "@/components/text-animations/kinetic-type"
+
+<KineticType text="KINETIC TYPE" className="text-5xl font-semibold uppercase" />`,
+    preview: <KineticTypeDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Phrase repeated across the three rows." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "speed", type: "number", default: "70", desc: "Base horizontal speed in px per second." },
+      { name: "intensity", type: "number", default: "1", desc: "Skew strength while flung." },
+      { name: "direction", type: '"left" | "right"', default: '"left"', desc: "Scroll direction of the rows." },
+    ],
+  },
+  {
+    slug: "line-cascade",
+    title: "Line Cascade",
+    category: "component",
+    source: "components/text-animations/line-cascade.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Motion"],
+    text: "Measures wrapped lines at any width and reveals each one with a masked rise and slight rotation.",
+    deps: "motion",
+    target: "components/text-animations/",
+    usage: `import { LineCascade } from "@/components/text-animations/line-cascade"
+
+<LineCascade text="Every line rises into place." className="text-4xl font-semibold" />`,
+    preview: <LineCascadeDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to wrap and reveal line by line." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "duration", type: "number", default: "1", desc: "Per-line reveal duration in seconds." },
+      { name: "stagger", type: "number", default: "0.12", desc: "Delay between lines in seconds." },
+      { name: "once", type: "boolean", default: "true", desc: "Animate only the first time it enters the viewport." },
+    ],
+  },
+  {
+    slug: "liquid-morph",
+    title: "Liquid Morph",
+    category: "component",
+    source: "components/text-animations/liquid-morph.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Morph"],
+    text: "Cycles through words with a gooey SVG blur and displacement morph, like liquid changing shape.",
+    deps: "react",
+    target: "components/text-animations/",
+    usage: `import { LiquidMorph } from "@/components/text-animations/liquid-morph"
+
+<LiquidMorph words={["Fluid", "Liquid", "Motion", "Form"]} className="text-6xl font-semibold" />`,
+    preview: <LiquidMorphDemo />,
+    props: [
+      { name: "words", type: "string[]", default: "—", desc: "Words to cycle through. Pass two or more to animate." },
+      { name: "duration", type: "number", default: "1.6", desc: "Transition duration in seconds." },
+      { name: "hold", type: "number", default: "1", desc: "Seconds to hold each word before morphing." },
+      { name: "intensity", type: "number", default: "1", desc: "Displacement strength of the liquid effect." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "magnetic-letters",
+    title: "Magnetic Letters",
+    category: "component",
+    source: "components/text-animations/magnetic-letters.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Pointer"],
+    text: "Letters lean, drift and rotate toward the pointer with springy magnetic physics, then settle back.",
+    deps: "react",
+    target: "components/text-animations/",
+    usage: `import { MagneticLetters } from "@/components/text-animations/magnetic-letters"
+
+<MagneticLetters text="Come closer" radius={160} className="text-6xl font-semibold" />`,
+    preview: <MagneticLettersDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text whose letters react to the pointer." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "radius", type: "number", default: "120", desc: "Pointer influence radius in px." },
+      { name: "intensity", type: "number", default: "0.45", desc: "Pull strength toward the pointer." },
+    ],
+  },
+  {
+    slug: "perspective-flip",
+    title: "Perspective Flip",
+    category: "component",
+    source: "components/text-animations/perspective-flip.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "3D"],
+    text: "Flips each character in 3D perspective on viewport entry, hover or tap, staggering letters across the word.",
+    deps: "motion",
+    target: "components/text-animations/",
+    usage: `import { PerspectiveFlip } from "@/components/text-animations/perspective-flip"
+
+<PerspectiveFlip text="Flip the script" className="text-5xl font-semibold" />`,
+    preview: <PerspectiveFlipDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to flip. Words stay unbroken and screen readers get the plain string." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+      { name: "duration", type: "number", default: "0.75", desc: "Flip duration per letter in seconds." },
+      { name: "stagger", type: "number", default: "0.035", desc: "Delay between letters in seconds." },
+      { name: "direction", type: '"up" | "down"', default: '"up"', desc: "Direction each letter turns from." },
+    ],
+  },
+  {
+    slug: "pixel-dissolve",
+    title: "Pixel Dissolve",
+    category: "component",
+    source: "components/text-animations/pixel-dissolve.tsx",
+    extraSources: ["components/text-animations/chars.tsx"],
+    tags: ["Component", "Text", "Canvas"],
+    text: "Rasterizes text into a canvas and dissolves it into drifting pixels before reassembling it.",
+    deps: "react",
+    target: "components/text-animations/",
+    usage: `import { PixelDissolve } from "@/components/text-animations/pixel-dissolve"
+
+<PixelDissolve text="Dissolve" className="font-mono text-6xl font-bold" />`,
+    preview: <PixelDissolveDemo />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: "Text to dissolve and reassemble." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root; font styles are read from it." },
+      { name: "duration", type: "number", default: "1.8", desc: "Dissolve duration in seconds." },
+      { name: "pixelSize", type: "number", default: "3", desc: "Pixel block size in CSS px." },
+      { name: "intensity", type: "number", default: "1", desc: "Scatter distance multiplier." },
+      { name: "onAnimationComplete", type: "() => void", default: "—", desc: "Called when the text has fully reassembled." },
     ],
   },
   {

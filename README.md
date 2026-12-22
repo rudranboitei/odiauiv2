@@ -75,7 +75,7 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 ## Registry Catalog
 
-### Components (`13`)
+### Components (`24`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -85,13 +85,24 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Spinner** | Eight animated SVG loading spinners with no CSS needed | [Docs](https://odiaui.xyz/docs/spinner) |
 | **Message** | Chat message primitives: grouped bubbles, reactions, replies, media, statuses, and typing indicators | [Docs](https://odiaui.xyz/docs/message) |
 | **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
+| **Lanyard ID Card** | Draggable 3D ID card hanging from a physics-simulated lanyard | [Docs](https://odiaui.xyz/docs/lanyard-id-card) |
+| **Eraser Wrap** | Rub any content's text away with a springy 3D eraser, crumbs and sound | [Docs](https://odiaui.xyz/docs/eraser-wrap) |
 | **Hold to Delete** | Press-and-hold destructive action button with radial/progress confirmation | [Docs](https://odiaui.xyz/docs/hold-to-delete) |
 | **Segment Dock** | Floating reading-progress pill and table-of-contents section dock | [Docs](https://odiaui.xyz/docs/segment-dock) |
-| **Signature** | Interactive contract signing modal with stroke draw, undo, and save | [Docs](https://odiaui.xyz/docs/signature) |
+| **Signature** | Animated handwritten signature that draws itself from font glyph outlines | [Docs](https://odiaui.xyz/docs/signature) |
 | **Confetti Button** | Tactile trigger with burst confetti celebration | [Docs](https://odiaui.xyz/docs/confetti-button) |
 | **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
 | **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |
 | **Button** | Foundational button primitive with variant and size tokens | [Docs](https://odiaui.xyz/docs/button) |
+| **Depth Reveal** | 3D depth-reveal headline with layered shadows and pointer tilt | [Docs](https://odiaui.xyz/docs/depth-reveal) |
+| **Glyph Cascade** | Letters spring in with a 3D rotate, blur and bounce cascade | [Docs](https://odiaui.xyz/docs/glyph-cascade) |
+| **Glyph Shuffle** | Decodes text with a rapid glyph scramble before settling | [Docs](https://odiaui.xyz/docs/glyph-shuffle) |
+| **Kinetic Type** | Infinite three-row marquee with draggable skew and momentum | [Docs](https://odiaui.xyz/docs/kinetic-type) |
+| **Line Cascade** | Masked line-by-line reveal that measures wrapped lines automatically | [Docs](https://odiaui.xyz/docs/line-cascade) |
+| **Liquid Morph** | Cycles words with a gooey SVG blur and displacement morph | [Docs](https://odiaui.xyz/docs/liquid-morph) |
+| **Magnetic Letters** | Letters lean and drift toward the pointer with springy physics | [Docs](https://odiaui.xyz/docs/magnetic-letters) |
+| **Perspective Flip** | Staggered 3D letter flips on viewport entry, hover or tap | [Docs](https://odiaui.xyz/docs/perspective-flip) |
+| **Pixel Dissolve** | Rasterizes text to canvas and scatters it into drifting pixels | [Docs](https://odiaui.xyz/docs/pixel-dissolve) |
 
 ### Blocks (`12`)
 

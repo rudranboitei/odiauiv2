@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "perspective-flip",
+  "title": "Perspective Flip",
+  "author": "@rudranboitei",
+  "description": "Flips each character in 3D perspective on viewport entry, hover or tap, staggering letters across the word.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://odiaui.xyz/r/text-animations-core.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/text-animations/perspective-flip.tsx",
+      "content": "\"use client\";\n\nimport { useEffect, useRef, useState } from \"react\";\nimport { motion, useReducedMotion } from \"motion/react\";\nimport { Chars, type BaseProps } from \"./chars\";\n\nexport interface PerspectiveFlipProps extends BaseProps {\n  duration?: number;\n  stagger?: number;\n  direction?: \"up\" | \"down\";\n}\n\nexport function PerspectiveFlip({\n  text,\n  className,\n  duration = 0.75,\n  stagger = 0.035,\n  direction = \"up\",\n}: PerspectiveFlipProps) {\n  const [turn, setTurn] = useState(0);\n  const reduce = useReducedMotion();\n  const d = direction === \"up\" ? 1 : -1;\n  const face = {\n    display: \"inline-block\",\n    transformOrigin: \"50% 50% -0.5em\",\n    transformPerspective: 600,\n    backfaceVisibility: \"hidden\",\n  } as const;\n  const timer = useRef(0);\n\n  useEffect(() => () => clearTimeout(timer.current), []);\n\n  // ignore retriggers until the last letter has landed, so nothing snaps back mid-turn\n  const flip = () => {\n    if (reduce || timer.current) return;\n    const total = duration + stagger * Array.from(text).length;\n    timer.current = window.setTimeout(() => {\n      timer.current = 0;\n    }, total * 1000);\n    setTurn((t) => t + 1);\n  };\n\n  return (\n    <motion.span\n      className={className}\n      style={{ display: \"block\", cursor: \"pointer\" }}\n      onViewportEnter={flip}\n      onHoverStart={flip}\n      onTap={flip}\n    >\n      <Chars\n        text={text}\n        render={(c, i) => {\n          const t = {\n            duration: reduce ? 0 : duration,\n            delay: i * stagger,\n            ease: [0.7, 0, 0.2, 1] as const,\n          };\n          return (\n            <span style={{ position: \"relative\", display: \"inline-block\" }}>\n              <motion.span\n                key={\"a\" + turn}\n                style={face}\n                initial={{ rotateX: 0, opacity: 1 }}\n                animate={turn ? { rotateX: 90 * d, opacity: 0 } : {}}\n                transition={t}\n              >\n                {c}\n              </motion.span>\n              <motion.span\n                key={\"b\" + turn}\n                style={{ ...face, position: \"absolute\", left: 0, top: 0, userSelect: \"none\" }}\n                initial={{ rotateX: -90 * d, opacity: 0 }}\n                animate={turn ? { rotateX: 0, opacity: 1 } : {}}\n                transition={t}\n              >\n                {c}\n              </motion.span>\n            </span>\n          );\n        }}\n      />\n    </motion.span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "components/text-animations/perspective-flip.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

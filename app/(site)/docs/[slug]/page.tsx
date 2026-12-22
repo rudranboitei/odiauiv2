@@ -66,7 +66,11 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   const item = items.find((i) => i.slug === slug);
   if (!item) notFound();
 
-  const files = await readSource(item.source);
+  const files = (
+    await Promise.all(
+      [item.source, ...(item.extraSources ?? [])].map((source) => readSource(source)),
+    )
+  ).flat();
   const cssFile = files.find((f) => f.name.endsWith(".css"));
   const usesUtils = files.some((f) => f.code.includes("@/lib/utils"));
   const usesButton = files.some((f) => f.code.includes("@/components/ui/button"));
@@ -224,6 +228,18 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         </div>
         <p className="max-w-[660px] text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
       </header>
+
+      {item.note && (
+        <div className="flex gap-3 rounded-[10px] border border-line bg-panel/60 px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
+          <span
+            aria-hidden
+            className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-[11px] font-semibold text-fg"
+          >
+            i
+          </span>
+          <p className="min-w-0">{item.note}</p>
+        </div>
+      )}
 
       {/* Preview & Code Card */}
       <Card>

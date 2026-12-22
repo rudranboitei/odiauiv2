@@ -130,7 +130,7 @@
       "type": "registry:ui",
       "title": "Eraser Wrap",
       "author": "@rudranboitei",
-      "description": "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, ghost marks, and a paper-rubbing sound.",
+      "description": "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, and a paper-rubbing sound.",
       "dependencies": [
         "motion"
       ],

@@ -319,7 +319,7 @@ const ref = useRef<InvoicePrinterHandle>(null)
     category: "component",
     source: "components/eraser-wrap.tsx",
     tags: ["Component", "Eraser", "Motion"],
-    text: "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, ghost marks, and a paper-rubbing sound. Includes an auto-erase sweep, custom eraser renderer, and scroll-safe touch handling.",
+    text: "Wrap any content and rub its text away with a springy 3D eraser, rubber crumbs, and a paper-rubbing sound.",
     deps: "motion",
     target: "components/ui/eraser-wrap.tsx",
     usage: `import { useRef } from "react"
@@ -333,13 +333,11 @@ export default function Demo() {
         ref={eraser}
         className="p-8"
         onErase={(progress) => console.log(progress)}
-        onComplete={() => console.log("erased")}
       >
         <h1 className="text-5xl font-bold">Make a mistake.</h1>
         <p className="mt-3">Then rub it out.</p>
       </EraserWrap>
       <button onClick={() => eraser.current?.reset()}>Rewrite</button>
-      <button onClick={() => eraser.current?.erase()}>Erase all</button>
       <button onClick={() => eraser.current?.blowCrumbs()}>Blow crumbs</button>
     </>
   )
@@ -347,18 +345,14 @@ export default function Demo() {
     preview: <EraserWrapDemo />,
     props: [
       { name: "children", type: "ReactNode", default: "—", desc: "Content whose text can be erased." },
-      { name: "ref", type: "Ref<EraserWrapHandle>", default: "—", desc: "Handle exposing reset() to repaint the text, erase() to run an automatic sweep, and blowCrumbs() to scatter the crumbs." },
-      { name: "strength", type: "number", default: "0.45", desc: "Lift per pass, from 0.05 to 1." },
-      { name: "size", type: "number", default: "80", desc: "Eraser width in px." },
+      { name: "ref", type: "Ref<EraserWrapHandle>", default: "—", desc: "Handle exposing reset() to repaint the text and blowCrumbs() to scatter the crumbs." },
+      { name: "strength", type: "number", default: "0.4", desc: "Lift per pass, from 0.05 to 1." },
+      { name: "size", type: "number", default: "76", desc: "Eraser width in px." },
       { name: "sound", type: "boolean", default: "true", desc: "Play the paper-rubbing sound while erasing." },
-      { name: "soundSrc", type: "string", default: "—", desc: "URL of a looping rubber-on-paper recording. Synthetic noise if omitted." },
       { name: "crumbs", type: "boolean", default: "true", desc: "Drop rubber crumbs as you erase." },
-      { name: "ghost", type: "boolean", default: "true", desc: "Leaves a faint ghost of erased words in the paper." },
       { name: "disabled", type: "boolean", default: "false", desc: "Turns erasing off and hides the eraser." },
-      { name: "lockScroll", type: "boolean", default: "false", desc: "true: every touch drag erases. false: vertical swipes still scroll." },
-      { name: "renderEraser", type: "(size: number) => ReactNode", default: "—", desc: "Custom renderer for the eraser visual." },
+      { name: "label", type: "string", default: '"Eraser"', desc: "Text printed on the eraser sleeve." },
       { name: "onErase", type: "(progress: number) => void", default: "—", desc: "Called after each stroke with the erased share, from 0 to 1." },
-      { name: "onComplete", type: "() => void", default: "—", desc: "Called once when more than 90% of the text has been erased." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root wrapper." },
     ],
   },

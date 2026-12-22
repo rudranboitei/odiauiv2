@@ -75,13 +75,12 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 ## Registry Catalog
 
-### Components (`35`)
+### Components (`34`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
 | **Inky Chat** | Streaming AI chat workspace with thinking trace, tool steps, and follow-ups | [Docs](https://odiaui.xyz/docs/inky-chat) |
 | **AI Chat Input** | Auto-growing chat composer with model/effort pickers, web search toggle, and file drop | [Docs](https://odiaui.xyz/docs/ai-chat-input) |
-| **Announcement Badge** | Pill banners for launches, status, social proof, and hiring | [Docs](https://odiaui.xyz/docs/announcement-badge) |
 | **Spinner** | Eight animated SVG loading spinners with no CSS needed | [Docs](https://odiaui.xyz/docs/spinner) |
 | **Message** | Chat message primitives: grouped bubbles, reactions, replies, media, statuses, and typing indicators | [Docs](https://odiaui.xyz/docs/message) |
 | **Bubble** | Chat bubbles with two sides, solid and ghost variants, and grouping | [Docs](https://odiaui.xyz/docs/bubble) |

@@ -483,31 +483,6 @@
       ]
     },
     {
-      "name": "chat",
-      "type": "registry:block",
-      "title": "Chat",
-      "author": "@rudranboitei",
-      "description": "A complete AI chat thread with reasoning, tool calls, suggestions and a composer.",
-      "registryDependencies": [
-        "utils",
-        "https://odiaui.xyz/r/bubble.json",
-        "https://odiaui.xyz/r/chat-message.json",
-        "https://odiaui.xyz/r/markdown.json",
-        "https://odiaui.xyz/r/marker.json",
-        "https://odiaui.xyz/r/message-scroller.json",
-        "https://odiaui.xyz/r/prompt-input.json",
-        "https://odiaui.xyz/r/reasoning.json",
-        "https://odiaui.xyz/r/suggestion.json",
-        "https://odiaui.xyz/r/tool.json"
-      ],
-      "files": [
-        {
-          "path": "registry/odiaui/components/chat.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "markdown",
       "type": "registry:ui",
       "title": "Markdown",

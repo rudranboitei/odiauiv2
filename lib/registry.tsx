@@ -36,7 +36,6 @@ import { MessageScrollerDemo } from "@/components/demos/message-scroller-demo";
 import { MarkerDemo } from "@/components/demos/marker-demo";
 import { ReasoningDemo } from "@/components/demos/reasoning-demo";
 import { ToolDemo } from "@/components/demos/tool-demo";
-import { ChatDemo } from "@/components/demos/chat-demo";
 import { MarkdownDemo } from "@/components/demos/markdown-demo";
 import { ConfettiButtonDemo } from "@/components/demos/confetti-button-demo";
 import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
@@ -741,25 +740,6 @@ export function Chat() {
       { name: "input", type: "string", default: "—", desc: "Shown when opened." },
       { name: "output", type: "string", default: "—", desc: "Shown when opened." },
       { name: "defaultOpen", type: "boolean", default: "false", desc: "Starts open." },
-    ],
-  },
-  {
-    slug: "chat",
-    title: "Chat",
-    category: "block",
-    source: "components/chat.tsx",
-    tags: ["Block", "Chat", "AI"],
-    text: "A complete AI chat thread with reasoning, tool calls, suggestions and a composer.",
-    deps: "motion clsx tailwind-merge",
-    target: "components/ui/chat.tsx",
-    usage: "import { Chat } from \"@/components/ui/chat\"\n\n<Chat messages={messages} onSend={send} streaming={streaming} onStop={stop} />",
-    preview: <ChatDemo />,
-    props: [
-      { name: "messages", type: "ChatTurn[]", default: "—", desc: "Turns to show." },
-      { name: "onSend", type: "(text: string) => void", default: "—", desc: "Called with the new message." },
-      { name: "streaming", type: "boolean", default: "false", desc: "The last reply is being written." },
-      { name: "onStop", type: "() => void", default: "—", desc: "Stops the reply." },
-      { name: "suggestions", type: "string[]", default: "—", desc: "Shown while the thread is empty." },
     ],
   },
   {

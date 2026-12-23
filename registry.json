@@ -1222,6 +1222,203 @@
       ]
     },
     {
+      "name": "ganesh-glass-house",
+      "type": "registry:block",
+      "title": "Ganesh Glass House",
+      "author": "@rudranboitei",
+      "description": "Complete multi-page Ganesh Glass House glass and building materials store template (/, /about, /products, /gallery, /contact, /privacy) with light and dark themes, scroll-reveal animations, service tabs, product and gallery filters, commercial/residential switcher, FAQ accordion, quote form that opens WhatsApp, Google reviews, embedded map and generated Open Graph, Twitter and app icon metadata, and template images served through the centralized getAsset() helper.",
+      "css": {
+        "@import \"../components/ganesh-glass-house/ganesh-glass-house.css\"": {}
+      },
+      "docs": "Installs the Ganesh Glass House Next.js App Router pages (app/layout.tsx, app/page.tsx, app/about, app/products, app/gallery, app/contact, app/privacy), generated opengraph-image/twitter-image/apple-icon metadata routes and icon.svg, GaneshGlassHouseTemplate, lib/assets.ts with getAsset(), section components under components/ganesh-glass-house/ with ganesh-glass-house.css, and .env.example with NEXT_PUBLIC_ASSET_BASE_URL. Template images are served from the hosted ImageKit CDN through getAsset() instead of local asset copies.",
+      "files": [
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/layout.tsx",
+          "type": "registry:page",
+          "target": "app/layout.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/about/page.tsx",
+          "type": "registry:page",
+          "target": "app/about/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/products/page.tsx",
+          "type": "registry:page",
+          "target": "app/products/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/gallery/page.tsx",
+          "type": "registry:page",
+          "target": "app/gallery/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/contact/page.tsx",
+          "type": "registry:page",
+          "target": "app/contact/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/privacy/page.tsx",
+          "type": "registry:page",
+          "target": "app/privacy/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/opengraph-image.tsx",
+          "type": "registry:page",
+          "target": "app/opengraph-image.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/twitter-image.tsx",
+          "type": "registry:page",
+          "target": "app/twitter-image.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/apple-icon.tsx",
+          "type": "registry:page",
+          "target": "app/apple-icon.tsx"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/app/icon.svg",
+          "type": "registry:file",
+          "target": "app/icon.svg"
+        },
+        {
+          "path": "lib/assets.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/page.tsx",
+          "type": "registry:component",
+          "target": "components/templates/ganesh-glass-house/page.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/styles.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/styles.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Symbols.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Symbols.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Header.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Header.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Footer.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Footer.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Interactions.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Interactions.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Hero.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Hero.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Stats.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Stats.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/About.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/About.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Owner.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Owner.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Services.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Services.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Products.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Products.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Why.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Why.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/HowItWorks.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/HowItWorks.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Serve.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Serve.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Work.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Work.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Instagram.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Instagram.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Reviews.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Reviews.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Faq.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Faq.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/Enquiry.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/Enquiry.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/ContactCta.tsx",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/ContactCta.tsx"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/index.ts",
+          "type": "registry:component",
+          "target": "components/ganesh-glass-house/index.ts"
+        },
+        {
+          "path": "registry/odiaui/ganesh-glass-house/ganesh-glass-house.css",
+          "type": "registry:file",
+          "target": "components/ganesh-glass-house/ganesh-glass-house.css"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/public/icon-512.svg",
+          "type": "registry:file",
+          "target": "~/public/icon-512.svg"
+        },
+        {
+          "path": "registry/odiaui/templates/ganesh-glass-house/.env.example",
+          "type": "registry:file",
+          "target": "~/.env.example"
+        }
+      ]
+    },
+    {
       "name": "text-animations-core",
       "type": "registry:block",
       "title": "Text Animations Core",

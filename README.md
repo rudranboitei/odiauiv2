@@ -71,6 +71,10 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 
 > First time setting up Tailwind v4 or `lib/utils.ts`? Follow the [Installation Guide](https://odiaui.xyz/docs/installation).
 
+### Template & Block Assets
+
+Template and block images are hosted on ImageKit and loaded through `getAsset()` from `lib/assets.ts`, configured with `NEXT_PUBLIC_ASSET_BASE_URL`. No template/block image copies are stored in the repo. Stage new files under `.asset-staging/` (gitignored) and run `bun run assets:upload`; see [docs/asset-management.md](./docs/asset-management.md) for the folder structure, upload examples, `.env.example` credentials, and the Cloudflare R2 migration checklist.
+
 ---
 
 ## Registry Catalog
@@ -121,13 +125,14 @@ bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
 | **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
 | **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
 
-### Templates (`3`)
+### Templates (`4`)
 
 | Template | Description | Docs |
 | :--- | :--- | :--- |
 | **Fintech Landing** | Complete multi-section Dunepay fintech landing page | [Docs](https://odiaui.xyz/docs/fintech-landing) |
 | **Splitly Landing** | Animated Motion + Lenis multi-section product landing page | [Docs](https://odiaui.xyz/docs/splitly-landing) |
 | **Axon Agents** | Single-page AI agent platform template with drafting seams, feature tabs, isometric art, testimonials marquee, pricing, and FAQ | [Docs](https://odiaui.xyz/docs/axon-agents) |
+| **Ganesh Glass House** | Multi-page glass and building materials store template with products, gallery, reviews, FAQ, quote form, and generated metadata routes | [Docs](https://odiaui.xyz/docs/ganesh-glass-house) |
 
 ---
 
@@ -157,12 +162,15 @@ bun run build
 │   ├── demos/               # Live demo wrappers for catalog & doc stages
 │   └── site/                # Docs chrome (sidebar, command box, code viewer, preview modal)
 ├── lib/
+│   ├── assets.ts            # getAsset() URL builder for template/block assets
 │   ├── registry.tsx         # Single source of truth for docs, demos, props, and navigation
 │   └── seo.ts               # Open Graph, Twitter cards, canonical URLs, and metadata helpers
+├── docs/
+│   └── asset-management.md  # ImageKit / Cloudflare R2 asset guide
 ├── public/
 │   ├── brand/               # Official light/dark SVG & PNG brand marks
 │   └── r/                   # Compiled shadcn registry JSON artifacts
-├── registry/odiaui/         # Source files for components, blocks, splitly, and templates
+├── registry/odiaui/         # Source files for components, blocks, splitly, axon, ganesh-glass-house, and templates
 └── registry.json            # shadcn CLI registry manifest
 ```
 

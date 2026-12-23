@@ -3,6 +3,7 @@
 @import "../registry/odiaui/blocks/fintech-core/fintech.css";
 @import "../registry/odiaui/components/inky/inky.css";
 @import "../registry/odiaui/axon/axon.css";
+@import "../registry/odiaui/ganesh-glass-house/ganesh-glass-house.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {

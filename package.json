@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "shadcn build && next dev",
     "build": "shadcn build && next build",
-    "start": "next start"
+    "start": "next start",
+    "assets:upload": "bun scripts/upload-assets.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

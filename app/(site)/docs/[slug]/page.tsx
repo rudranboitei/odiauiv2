@@ -130,7 +130,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   });
 
   if (cssFile) {
-    const cssImportPath = `../${item.target.replace(/\/$/, "")}/${cssFile.name}`;
+    const cssImportPath = item.cssImport ?? `../${item.target.replace(/\/$/, "")}/${cssFile.name}`;
     manualSteps.push({
       title: `Import ${cssFile.name} in app/globals.css`,
       body: (

@@ -83,6 +83,12 @@
       "@/components/axon/*": [
         "./registry/odiaui/axon/*"
       ],
+      "@/components/ganesh-glass-house": [
+        "./registry/odiaui/ganesh-glass-house/index.ts"
+      ],
+      "@/components/ganesh-glass-house/*": [
+        "./registry/odiaui/ganesh-glass-house/*"
+      ],
       "@/*": [
         "./*"
       ]

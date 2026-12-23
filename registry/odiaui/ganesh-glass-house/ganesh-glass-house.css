@@ -1,0 +1,108 @@
+/*
+  Ganesh Glass House template tokens, keyframes and light/dark theme overrides.
+  Import once from app/globals.css (after `@import "tailwindcss"`).
+  All tokens are namespaced with `gh-` and scoped to `.gh-surface` so they do not
+  clash with the host application's Tailwind theme.
+*/
+
+@theme static {
+  --color-gh-page: #fafafa;
+  --color-gh-ink: #161616;
+  --color-gh-mut: #6f6f6f;
+  --color-gh-line: #e7e7e7;
+  --color-gh-card: #ffffff;
+  --color-gh-btn: #171717;
+  --color-gh-onbtn: #ffffff;
+  --color-gh-seg: #f0f0f0;
+  --color-gh-brand: #2a0fd0;
+  --color-gh-alert: #fde3e5;
+  --color-gh-alert-border: #f0b9bf;
+  --color-gh-alert-text: #6b2a31;
+  --color-gh-danger: #e03a2f;
+
+  --font-gh-sans: var(--font-inter, Inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Animations */
+  --animate-gh-up-1: gh-up .9s cubic-bezier(.2,.7,.2,1) .3s forwards;
+  --animate-gh-up-2: gh-up .55s ease both;
+  --animate-gh-pulse2-1: gh-pulse2 2.4s ease-out infinite;
+  --animate-gh-up-3: gh-up .9s cubic-bezier(.2,.7,.2,1) .6s forwards;
+  --animate-gh-drop-1: gh-drop .7s ease both;
+  --animate-gh-kb-1: gh-kb 18s ease-in-out infinite alternate;
+  --animate-gh-up-4: gh-up .9s cubic-bezier(.2,.7,.2,1) .15s forwards;
+  --animate-gh-up-5: gh-up .9s cubic-bezier(.2,.7,.2,1) .45s forwards;
+  --animate-gh-up-6: gh-up .9s cubic-bezier(.2,.7,.2,1) .75s forwards;
+  --animate-gh-flt-1: gh-flt 3.2s ease-in-out infinite;
+  --animate-gh-kb-2: gh-kb 20s ease-in-out infinite alternate;
+  --animate-gh-mq-1: gh-mq 40s linear infinite;
+  --animate-gh-pulse-1: gh-pulse 2.4s ease-out infinite;
+  --animate-gh-shine-1: gh-shine 4.5s ease-in-out 1.4s infinite;
+}
+
+@keyframes gh-mq {to{transform:translateX(-50%)}}
+@keyframes gh-kb {from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.2%,-.8%)}}
+@keyframes gh-up {from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes gh-drop {from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes gh-shine {0%{transform:translateX(-120%) skewX(-20deg)}60%,100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes gh-pulse {0%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 6px 18px rgba(0,0,0,.25),0 0 0 16px rgba(37,211,102,0)}}
+@keyframes gh-flt {0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes gh-pulse2 {0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--color-gh-brand) 55%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
+
+/* Light tokens (also defined on .gh-surface so they stay scoped to the template) */
+.gh-surface {
+  --color-gh-page: #fafafa;
+  --color-gh-ink: #161616;
+  --color-gh-mut: #6f6f6f;
+  --color-gh-line: #e7e7e7;
+  --color-gh-card: #ffffff;
+  --color-gh-btn: #171717;
+  --color-gh-onbtn: #ffffff;
+  --color-gh-seg: #f0f0f0;
+  --color-gh-brand: #2a0fd0;
+  --color-gh-alert: #fde3e5;
+  --color-gh-alert-border: #f0b9bf;
+  --color-gh-alert-text: #6b2a31;
+  --color-gh-danger: #e03a2f;
+  color-scheme: light;
+  font-family: var(--font-gh-sans);
+}
+
+/* Dark tokens: explicit .dark class or [data-theme="dark"], or the OS setting unless forced light */
+:root.dark:not([data-theme="light"]) .gh-surface,
+:root[data-theme="dark"] .gh-surface {
+  --color-gh-page: #0f0f10;
+  --color-gh-ink: #f2f2f2;
+  --color-gh-mut: #9d9d9d;
+  --color-gh-line: #232325;
+  --color-gh-card: #171718;
+  --color-gh-btn: #f2f2f2;
+  --color-gh-onbtn: #111111;
+  --color-gh-seg: #1c1c1e;
+  --color-gh-brand: #7b78ff;
+  --color-gh-alert: #2c1a1d;
+  --color-gh-alert-border: #5a2f35;
+  --color-gh-alert-text: #f0cfd3;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light):not([data-theme="light"]) .gh-surface {
+    --color-gh-page: #0f0f10;
+    --color-gh-ink: #f2f2f2;
+    --color-gh-mut: #9d9d9d;
+    --color-gh-line: #232325;
+    --color-gh-card: #171718;
+    --color-gh-btn: #f2f2f2;
+    --color-gh-onbtn: #111111;
+    --color-gh-seg: #1c1c1e;
+    --color-gh-brand: #7b78ff;
+    --color-gh-alert: #2c1a1d;
+    --color-gh-alert-border: #5a2f35;
+    --color-gh-alert-text: #f0cfd3;
+    color-scheme: dark;
+  }
+}
+
+.gh-check::before {
+  mask: var(--gh-check-icon) center / contain no-repeat;
+}

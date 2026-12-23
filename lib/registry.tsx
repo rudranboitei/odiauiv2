@@ -18,6 +18,7 @@ import { Footer } from "@/registry/odiaui/blocks/footer-fintech/footer";
 import { FintechLandingTemplate } from "@/registry/odiaui/templates/fintech-landing/page";
 import { SplitlyLandingTemplate } from "@/registry/odiaui/templates/splitly-landing/page";
 import { AxonAgentsTemplate } from "@/registry/odiaui/templates/axon-agents/page";
+import { GaneshGlassHouseTemplate } from "@/registry/odiaui/templates/ganesh-glass-house/page";
 import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
@@ -50,6 +51,7 @@ import { SplitlyFeaturesDemo } from "@/components/demos/splitly-features-demo";
 import { SplitlyFooterDemo } from "@/components/demos/splitly-footer-demo";
 import { SplitlyTemplateDemo } from "@/components/demos/splitly-template-demo";
 import { AxonTemplateDemo } from "@/components/demos/axon-template-demo";
+import { GaneshGlassHouseTemplateDemo } from "@/components/demos/ganesh-glass-house-template-demo";
 import { FeaturesFintechDemo } from "@/components/demos/features-fintech-demo";
 import { PricingFintechDemo } from "@/components/demos/pricing-fintech-demo";
 import { FaqFintechDemo } from "@/components/demos/faq-fintech-demo";
@@ -89,6 +91,8 @@ export type Item = {
   text: string;
   deps: string;
   target: string;
+  /** Optional override for the CSS `@import` path shown in manual install steps. */
+  cssImport?: string;
   usage: string;
   preview: ReactNode;
   /** Optional full-viewport preview used by `/preview/[slug]` (defaults to `preview`). */
@@ -1378,6 +1382,32 @@ export default function Page() {
     fullPreview: <AxonAgentsTemplate />,
     props: [
       { name: "interactive", type: "boolean", default: "true", desc: "Enables Lenis smooth scroll with anchor handling. Set false for embedded previews." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the template root." },
+    ],
+  },
+  {
+    slug: "ganesh-glass-house",
+    title: "Ganesh Glass House",
+    category: "template",
+    source: "templates/ganesh-glass-house",
+    extraSources: ["ganesh-glass-house"],
+    tags: ["Template", "Glass", "Local Business"],
+    text: "Complete multi-page Ganesh Glass House glass and building materials store template (/, /about, /products, /gallery, /contact, /privacy) with light and dark themes, scroll-reveal animations, service tabs, product and gallery filters, commercial/residential switcher, FAQ accordion, quote form that opens WhatsApp, Google reviews, embedded map and generated Open Graph, Twitter and app icon metadata.",
+    deps: "next",
+    target: "app/ & components/ganesh-glass-house/ & public/",
+    cssImport: "../components/ganesh-glass-house/ganesh-glass-house.css",
+    usage: `import { GaneshGlassHouseTemplate } from "@/components/templates/ganesh-glass-house/page"
+
+export default function Page() {
+  return <GaneshGlassHouseTemplate />
+}
+
+// Embedded preview without JS-driven interactions:
+// <GaneshGlassHouseTemplate interactive={false} />`,
+    preview: <GaneshGlassHouseTemplateDemo />,
+    fullPreview: <GaneshGlassHouseTemplate />,
+    props: [
+      { name: "interactive", type: "boolean", default: "true", desc: "Enables JS-driven interactions, scroll reveals and the scroll progress bar. Set false for embedded previews." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the template root." },
     ],
   },

@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Templates",
   description:
-    "Complete Next.js and React landing page templates from odiaui, including the Dunepay Fintech Landing, Splitly Landing, and Axon Agents templates.",
+    "Complete Next.js and React landing page templates from odiaui, including the Dunepay Fintech Landing, Splitly Landing, Axon Agents, and Ganesh Glass House templates.",
   path: "/templates",
   keywords: [
     "React templates",
@@ -15,6 +15,8 @@ export const metadata = createMetadata({
     "Splitly template",
     "Axon Agents template",
     "AI agent landing page",
+    "Ganesh Glass House template",
+    "Glass store website template",
     "odiaui templates",
   ],
 });

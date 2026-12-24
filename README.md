@@ -79,7 +79,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`34`)
+### Components (`35`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -106,6 +106,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Signature** | Animated handwritten signature that draws itself from font glyph outlines | [Docs](https://odiaui.xyz/docs/signature) |
 | **Confetti Button** | Tactile trigger with burst confetti celebration | [Docs](https://odiaui.xyz/docs/confetti-button) |
 | **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
+| **Curved Carousel** | Swipeable WebGL strip that flares, streaks and splits colour at the edges | [Docs](https://odiaui.xyz/docs/curved-carousel) |
 | **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |
 | **Button** | Foundational button primitive with variant and size tokens | [Docs](https://odiaui.xyz/docs/button) |
 | **Depth Reveal** | 3D depth-reveal headline with layered shadows and pointer tilt | [Docs](https://odiaui.xyz/docs/depth-reveal) |
@@ -118,10 +119,11 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Perspective Flip** | Staggered 3D letter flips on viewport entry, hover or tap | [Docs](https://odiaui.xyz/docs/perspective-flip) |
 | **Pixel Dissolve** | Rasterizes text to canvas and scatters it into drifting pixels | [Docs](https://odiaui.xyz/docs/pixel-dissolve) |
 
-### Blocks (`12`)
+### Blocks (`15`)
 
 | Collection | Included Blocks | Docs |
 | :--- | :--- | :--- |
+| **Hero** | Portfolio Hero, Expanding Hero, Shrinking Hero | [Portfolio Hero](https://odiaui.xyz/docs/portfolio-hero) |
 | **Fintech** | Hero, Features, Pricing, FAQ, CTA, Footer | [Browse Blocks](https://odiaui.xyz/blocks) |
 | **Splitly** | Hero, How It Works, Inside App, Features, FAQ, Footer | [Splitly Hero](https://odiaui.xyz/docs/splitly-hero) |
 

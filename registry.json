@@ -166,6 +166,26 @@
       ]
     },
     {
+      "name": "curved-carousel",
+      "type": "registry:ui",
+      "title": "Curved Carousel",
+      "author": "@rudranboitei",
+      "description": "Swipeable WebGL strip that flares, streaks and splits colour at the edges.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/curved-carousel.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "lib/assets.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
       "name": "velocity-tilt-progress",
       "type": "registry:ui",
       "title": "Velocity Tilt Progress",
@@ -605,6 +625,65 @@
           "type": "registry:component",
           "target": "components/hero-fintech/logo.tsx"
         }
+      ]
+    },
+    {
+      "name": "portfolio-hero",
+      "type": "registry:block",
+      "title": "Portfolio Hero",
+      "author": "@rudranboitei",
+      "description": "Portfolio hero with a headline, two actions and project screenshots on a curved carousel.",
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/curved-carousel.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/portfolio-hero/portfolio-hero.tsx",
+          "type": "registry:component",
+          "target": "components/portfolio-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "expanding-hero",
+      "type": "registry:block",
+      "title": "Expanding Hero",
+      "author": "@rudranboitei",
+      "description": "Logo intro that opens into a full-screen hero, then brings in headline and cards.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/expanding-hero/expanding-hero.tsx",
+          "type": "registry:component",
+          "target": "components/expanding-hero.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shrinking-hero",
+      "type": "registry:block",
+      "title": "Shrinking Hero",
+      "author": "@rudranboitei",
+      "description": "Full-screen hero that shrinks into a rounded card on scroll.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/blocks/shrinking-hero/shrinking-hero.tsx",
+          "type": "registry:component",
+          "target": "components/shrinking-hero.tsx"
+        },
+        {
+          "path": "lib/assets.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "utils"
       ]
     },
     {

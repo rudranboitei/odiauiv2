@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "portfolio-hero",
+  "title": "Portfolio Hero",
+  "author": "@rudranboitei",
+  "description": "Portfolio hero with a headline, two actions and project screenshots on a curved carousel.",
+  "registryDependencies": [
+    "utils",
+    "https://odiaui.xyz/r/curved-carousel.json"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/blocks/portfolio-hero/portfolio-hero.tsx",
+      "content": "\"use client\";\n\nimport type { ReactNode } from \"react\";\nimport { cn } from \"@/lib/utils\";\nimport { CurvedCarousel, type CurvedSlide } from \"@/components/ui/curved-carousel\";\n\nexport type PortfolioHeroProps = {\n  name?: string;\n  title?: ReactNode;\n  description?: ReactNode;\n  /** Project screenshots. */\n  projects?: CurvedSlide[];\n  primaryAction?: { label: string; href: string };\n  secondaryAction?: { label: string; href: string };\n  className?: string;\n};\n\nexport function PortfolioHero({\n  name = \"Your Name\",\n  title = \"I design and build for the web\",\n  description = \"A few of the projects I have shipped. Swipe through, or open one to see more.\",\n  projects,\n  primaryAction = { label: \"View work\", href: \"#work\" },\n  secondaryAction = { label: \"Contact me\", href: \"#contact\" },\n  className,\n}: PortfolioHeroProps) {\n  return (\n    <section\n      className={cn(\"flex min-h-svh w-full flex-col items-center justify-center bg-white py-16 text-center text-neutral-950 dark:bg-black dark:text-white\", className)}\n    >\n      <p className=\"px-5 text-sm font-medium opacity-60\">{name}</p>\n      <h1 className=\"mt-3 max-w-3xl px-5 text-[clamp(2rem,8vw,3.75rem)] font-medium leading-[1.08] tracking-tight text-balance\">{title}</h1>\n      <p className=\"mt-4 max-w-md px-5 opacity-70 text-pretty\">{description}</p>\n      <div className=\"mt-7 flex flex-wrap justify-center gap-3 px-5\">\n        <a href={primaryAction.href} className=\"rounded-full bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white dark:bg-white dark:text-black\">\n          {primaryAction.label}\n        </a>\n        <a href={secondaryAction.href} className=\"rounded-full border border-current/20 px-5 py-2.5 text-sm font-medium\">\n          {secondaryAction.label}\n        </a>\n      </div>\n      <CurvedCarousel slides={projects} nextLabel={null} className=\"mt-12\" />\n    </section>\n  );\n}\n\nexport default PortfolioHero;\n",
+      "type": "registry:component",
+      "target": "components/portfolio-hero.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

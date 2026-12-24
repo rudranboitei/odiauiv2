@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { Button } from "@/registry/odiaui/components/button";
 import { Signature } from "@/registry/odiaui/components/signature";
+import { CurvedCarousel } from "@/registry/odiaui/components/curved-carousel";
 import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
+import { PortfolioHero } from "@/registry/odiaui/blocks/portfolio-hero/portfolio-hero";
+import { ExpandingHero } from "@/registry/odiaui/blocks/expanding-hero/expanding-hero";
+import { ShrinkingHero } from "@/registry/odiaui/blocks/shrinking-hero/shrinking-hero";
 import { SplitlyHero } from "@/registry/odiaui/splitly/splitly-hero";
 import { SplitlyHowItWorks } from "@/registry/odiaui/splitly/splitly-how-it-works";
 import { SplitlyInsideApp } from "@/registry/odiaui/splitly/splitly-inside-app";
@@ -22,6 +26,7 @@ import { GaneshGlassHouseTemplate } from "@/registry/odiaui/templates/ganesh-gla
 import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
+import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { InkyChatDemo } from "@/components/demos/inky-chat-demo";
 import { AiChatInputDemo } from "@/components/demos/ai-chat-input-demo";
@@ -43,6 +48,9 @@ import { InvoicePrinterDemo } from "@/components/demos/invoice-printer-demo";
 import { LanyardIdCardDemo } from "@/components/demos/lanyard-id-card-demo";
 import { EraserWrapDemo } from "@/components/demos/eraser-wrap-demo";
 import { HeroFintechDemo } from "@/components/demos/hero-fintech-demo";
+import { PortfolioHeroDemo } from "@/components/demos/portfolio-hero-demo";
+import { ExpandingHeroDemo } from "@/components/demos/expanding-hero-demo";
+import { ShrinkingHeroDemo } from "@/components/demos/shrinking-hero-demo";
 import { SplitlyHeroDemo } from "@/components/demos/splitly-hero-demo";
 import { SplitlyHowItWorksDemo } from "@/components/demos/splitly-how-it-works-demo";
 import { SplitlyInsideAppDemo } from "@/components/demos/splitly-inside-app-demo";
@@ -389,6 +397,45 @@ export default function Demo() {
       { name: "label", type: "string", default: '"Featured"', desc: "Accessible carousel label." },
       { name: "variant", type: '"default" | "minimal"', default: '"default"', desc: '"default" shows the next button; "minimal" hides it (drag/keyboard still work).' },
       { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "curved-carousel",
+    title: "Curved Carousel",
+    category: "component",
+    source: "components/curved-carousel.tsx",
+    tags: ["Component", "Carousel", "WebGL"],
+    text: "A swipeable WebGL strip of media cards that flares, streaks and splits colour at its edges.",
+    deps: "clsx tailwind-merge",
+    target: "components/ui/curved-carousel.tsx",
+    usage: `import { CurvedCarousel } from "@/components/ui/curved-carousel"
+
+export default function Page() {
+  return (
+    <CurvedCarousel
+      slides={[
+        { src: "/shots/one.png", alt: "Project one", href: "/work/one" },
+        { src: "/shots/two.png", alt: "Project two" },
+      ]}
+    />
+  )
+}`,
+    preview: <CurvedCarouselDemo />,
+    fullPreview: <CurvedCarousel />,
+    props: [
+      { name: "slides", type: "CurvedSlide[]", default: "SAMPLE_SLIDES", desc: "Cards on the strip with src, alt and optional href. Remote images must allow CORS." },
+      { name: "aspect", type: "number", default: "1.6", desc: "Card width divided by height." },
+      { name: "mobileAspect", type: "number", default: "0.8", desc: "Card width divided by height below 640px." },
+      { name: "autoPlay", type: "boolean", default: "true", desc: "Advance automatically after each card rests." },
+      { name: "interval", type: "number", default: "900", desc: "Rest time per card in ms." },
+      { name: "duration", type: "number", default: "650", desc: "Length of one slide transition in ms." },
+      { name: "pauseOnHover", type: "boolean", default: "false", desc: "Pause auto-play while hovered." },
+      { name: "flare", type: "number", default: "1", desc: "Edge flare strength. 0 turns it off." },
+      { name: "smear", type: "number", default: "1", desc: "Edge streak strength. 0 turns it off." },
+      { name: "chroma", type: "number", default: "1", desc: "Colour-split strength. 0 turns it off." },
+      { name: "nextLabel", type: "ReactNode | null", default: '"Swipe ›"', desc: "Label of the built-in next button. Pass null to hide it." },
+      { name: "onSlideChange", type: "(index: number) => void", default: "—", desc: "Called whenever the active card changes." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
     ],
   },
   {
@@ -997,6 +1044,93 @@ export default function Page() {
       { name: "title", type: "string", default: '"Run your business calmly, pay faster always"', desc: "Main headline." },
       { name: "description", type: "string", default: '"Send invoices, split payroll..."', desc: "Supporting paragraph." },
       { name: "variant", type: '"default" | "simple"', default: '"default"', desc: '"default" shows the full hero with phone stage; "simple" shows headline and CTA only.' },
+    ],
+  },
+  {
+    slug: "portfolio-hero",
+    title: "Portfolio Hero",
+    category: "block",
+    source: "blocks/portfolio-hero/portfolio-hero.tsx",
+    tags: ["Block", "Hero", "Portfolio"],
+    text: "Portfolio hero with a headline, two actions and project screenshots on a curved carousel.",
+    deps: "clsx tailwind-merge",
+    target: "components/portfolio-hero.tsx",
+    usage: `import { PortfolioHero } from "@/components/portfolio-hero"
+
+export default function Page() {
+  return (
+    <PortfolioHero
+      name="Your Name"
+      title="I design and build for the web"
+      projects={[
+        { src: "/shots/one.png", alt: "Project one", href: "/work/one" },
+        { src: "/shots/two.png", alt: "Project two" },
+      ]}
+    />
+  )
+}`,
+    preview: <PortfolioHeroDemo />,
+    fullPreview: <PortfolioHero />,
+    props: [
+      { name: "name", type: "string", default: '"Your Name"', desc: "Small label above the headline." },
+      { name: "title", type: "ReactNode", default: '"I design and build for the web"', desc: "Main headline." },
+      { name: "description", type: "ReactNode", default: '"A few of the projects I have shipped. Swipe through, or open one to see more."', desc: "Supporting paragraph under the headline." },
+      { name: "projects", type: "CurvedSlide[]", default: "SAMPLE_SLIDES", desc: "Project screenshots shown on the curved carousel, with src, alt and optional href." },
+      { name: "primaryAction", type: "{ label: string; href: string }", default: '{ label: "View work", href: "#work" }', desc: "Primary action link." },
+      { name: "secondaryAction", type: "{ label: string; href: string }", default: '{ label: "Contact me", href: "#contact" }', desc: "Secondary action link." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
+    ],
+  },
+  {
+    slug: "expanding-hero",
+    title: "Expanding Hero",
+    category: "block",
+    source: "blocks/expanding-hero/expanding-hero.tsx",
+    tags: ["Block", "Hero"],
+    text: "Logo intro that opens into a full-screen hero, then brings in headline and cards.",
+    deps: "motion",
+    target: "components/expanding-hero.tsx",
+    usage: `import { ExpandingHero } from "@/components/expanding-hero"
+
+export default function Page() {
+  return <ExpandingHero />
+}`,
+    preview: <ExpandingHeroDemo />,
+    fullPreview: <ExpandingHero />,
+    props: [
+      { name: "brand", type: "string", default: '"ODIAUI"', desc: "Brand name shown in the intro mark, header and expanded intro." },
+      { name: "title", type: "ReactNode", default: '"Your trusted partner in building bold interfaces"', desc: "Headline revealed with the frame." },
+      { name: "media", type: "ReactNode", default: "gradient backdrop", desc: "Background element (an <img>, <video>, or any element) that fills the frame." },
+      { name: "cards", type: "ReactNode[]", default: '["Components", "Blocks"]', desc: "Small cards shown bottom-right after the reveal." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
+    ],
+  },
+  {
+    slug: "shrinking-hero",
+    title: "Shrinking Hero",
+    category: "block",
+    source: "blocks/shrinking-hero/shrinking-hero.tsx",
+    tags: ["Block", "Hero", "Scroll", "Video"],
+    text: "Full-screen video hero that shrinks into a rounded card on scroll, with a work gallery below.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/shrinking-hero.tsx",
+    usage: `import { ShrinkingHero } from "@/components/shrinking-hero"
+
+export default function Page() {
+  return <ShrinkingHero />
+}`,
+    preview: <ShrinkingHeroDemo />,
+    fullPreview: <ShrinkingHero />,
+    props: [
+      { name: "title", type: "ReactNode", default: `"You bring the idea."`, desc: "First line of the centered headline." },
+      { name: "accent", type: "ReactNode", default: `"I build it."`, desc: "Italic second line of the headline." },
+      { name: "videoSrc", type: "string", default: "VIDEO", desc: "Background video URL. Muted, looping and plays inline." },
+      { name: "poster", type: "string", default: "POSTER", desc: "Image shown while the video loads and for reduced motion." },
+      { name: "action", type: "{ label: string; href: string }", default: '{ label: "Get started", href: "#work" }', desc: "Call-to-action link rendered under the headline." },
+      { name: "sectionTitle", type: "ReactNode", default: `"From first sketch to live site"`, desc: "Heading of the work gallery section below the hero." },
+      { name: "images", type: "ShrinkingHeroImage[]", default: "IMAGES", desc: "Gallery photos with src, alt and optional caption." },
+      { name: "progress", type: "MotionValue<number>", default: "page scroll", desc: "Drive the shrink yourself (0 to 1) instead of page scroll, e.g. in previews." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
     ],
   },
   {

@@ -33,6 +33,7 @@ blocks/
     images/<image-name>.<ext>
     illustrations/<illustration-name>.<ext>
     patterns/<pattern-name>.<ext>
+    videos/<video-name>.<ext>
 ```
 
 For example, Ganesh Glass House assets use:

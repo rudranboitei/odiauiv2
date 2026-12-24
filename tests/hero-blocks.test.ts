@@ -16,7 +16,8 @@ const heroes = [
     source: "registry/odiaui/blocks/expanding-hero/expanding-hero.tsx",
     target: "components/expanding-hero.tsx",
     deps: ["motion"],
-    registryDependencies: undefined,
+    registryDependencies: ["https://odiaui.xyz/r/logo-intro.json"],
+    assets: true,
   },
   {
     name: "shrinking-hero",
@@ -102,6 +103,33 @@ test("built registry json exists for all hero blocks", () => {
 test("blocks catalog metadata mentions the hero blocks", () => {
   const page = fs.readFileSync("app/(site)/blocks/page.tsx", "utf8");
   for (const hero of heroes) expect(page).toContain(hero.component.replace(/([a-z])([A-Z])/g, "$1 $2"));
+});
+
+test("expanding-hero imports logo-intro and hosts its media", () => {
+  const source = fs.readFileSync("registry/odiaui/blocks/expanding-hero/expanding-hero.tsx", "utf8");
+  for (const token of [
+    'from "@/components/ui/logo-intro"',
+    "LogoBox",
+    "LogoIntro",
+    'from "@/lib/assets"',
+    "applyLink?:",
+    "exploreLink?:",
+    "videoSrc?:",
+    "poster?:",
+    'getAsset("blocks/expanding-hero/videos/hero-720.mp4")',
+    'getAsset("blocks/expanding-hero/videos/hero-360.mp4")',
+    'getAsset("blocks/expanding-hero/images/poster.jpg")',
+  ]) {
+    expect(source).toContain(token);
+  }
+  expect(source).not.toContain("assets.mixkit.co");
+  expect(source).not.toContain("burst.shopifycdn.com");
+
+  const registry = fs.readFileSync("lib/registry.tsx", "utf8");
+  expect(registry).toContain('slug: "expanding-hero"');
+  for (const prop of ["videoSrc", "poster", "links", "applyLink", "exploreLink"]) {
+    expect(registry).toContain(`name: "${prop}"`);
+  }
 });
 
 test("shrinking-hero exposes video, action, and gallery props", () => {

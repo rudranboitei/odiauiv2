@@ -27,6 +27,7 @@ import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
+import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { InkyChatDemo } from "@/components/demos/inky-chat-demo";
 import { AiChatInputDemo } from "@/components/demos/ai-chat-input-demo";
@@ -436,6 +437,38 @@ export default function Page() {
       { name: "nextLabel", type: "ReactNode | null", default: '"Swipe ›"', desc: "Label of the built-in next button. Pass null to hide it." },
       { name: "onSlideChange", type: "(index: number) => void", default: "—", desc: "Called whenever the active card changes." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "logo-intro",
+    title: "Logo Intro",
+    category: "component",
+    source: "components/logo-intro.tsx",
+    tags: ["Component", "Intro", "Logo", "Animation"],
+    text: "Logo reveal that unmasks the mark, slides out the wordmark and opens the frame into your page.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/logo-intro.tsx",
+    usage: `import { LogoIntro } from "@/components/ui/logo-intro"
+
+export default function Page() {
+  return (
+    <LogoIntro wordmark="OdiaUI" background={<div className="size-full bg-neutral-900" />}>
+      {() => (
+        <main className="flex min-h-svh items-center justify-center">
+          <h1 className="text-5xl font-semibold">Your page</h1>
+        </main>
+      )}
+    </LogoIntro>
+  )
+}`,
+    preview: <LogoIntroDemo />,
+    fullPreview: <LogoIntroFullPreview />,
+    props: [
+      { name: "mark", type: "ReactNode", default: "MARK", desc: "Logo mark shown first. Any SVG or <img> works and keeps its own proportions." },
+      { name: "wordmark", type: "string", default: '"logoipsum"', desc: 'Name that slides out beside the mark. Pass "" if the logo already contains the name.' },
+      { name: "background", type: "ReactNode", default: "—", desc: "Element that fills the frame and settles from a slight zoom as it opens." },
+      { name: "children", type: "(open: boolean) => ReactNode", default: "—", desc: "Page content. `open` turns true when the frame starts to expand." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
     ],
   },
   {
@@ -1086,8 +1119,8 @@ export default function Page() {
     title: "Expanding Hero",
     category: "block",
     source: "blocks/expanding-hero/expanding-hero.tsx",
-    tags: ["Block", "Hero"],
-    text: "Logo intro that opens into a full-screen hero, then brings in headline and cards.",
+    tags: ["Block", "Hero", "Intro", "Video", "Campus"],
+    text: "Animated logo intro that opens into a full-screen video hero with headline, navigation, and apply and explore actions.",
     deps: "motion",
     target: "components/expanding-hero.tsx",
     usage: `import { ExpandingHero } from "@/components/expanding-hero"
@@ -1098,11 +1131,16 @@ export default function Page() {
     preview: <ExpandingHeroDemo />,
     fullPreview: <ExpandingHero />,
     props: [
-      { name: "brand", type: "string", default: '"ODIAUI"', desc: "Brand name shown in the intro mark, header and expanded intro." },
-      { name: "title", type: "ReactNode", default: '"Your trusted partner in building bold interfaces"', desc: "Headline revealed with the frame." },
-      { name: "media", type: "ReactNode", default: "gradient backdrop", desc: "Background element (an <img>, <video>, or any element) that fills the frame." },
-      { name: "cards", type: "ReactNode[]", default: '["Components", "Blocks"]', desc: "Small cards shown bottom-right after the reveal." },
-      { name: "className", type: "string", default: '""', desc: "Extra classes for the section root." },
+      { name: "mark", type: "ReactNode", default: "—", desc: "Logo mark shown in the intro and header. Any SVG or <img> works." },
+      { name: "wordmark", type: "string", default: '"logoipsum"', desc: 'Name that slides out beside the mark. Pass "" if the logo already contains the name.' },
+      { name: "title", type: "string", default: '"Learn it by doing"', desc: "Headline revealed after the intro opens, split into balanced stepped lines." },
+      { name: "description", type: "string", default: '"Admissions for 2027 are open. Small classes, working labs and projects from the first term."', desc: "Supporting paragraph under the headline." },
+      { name: "videoSrc", type: "string | string[]", default: "VIDEO", desc: "Background video URL or ordered list of sources." },
+      { name: "poster", type: "string", default: "POSTER", desc: "Poster image shown until the video loads." },
+      { name: "links", type: "{ label: string; href: string }[]", default: "LINKS", desc: "Navigation links in the hero header and mobile menu." },
+      { name: "applyLink", type: "{ label: string; href: string }", default: '{ label: "Apply now", href: "#apply" }', desc: "Primary action shown in the header and hero content." },
+      { name: "exploreLink", type: "{ label: string; href: string }", default: '{ label: "Explore courses", href: "#courses" }', desc: "Secondary action link beside the primary action." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the hero content wrapper." },
     ],
   },
   {

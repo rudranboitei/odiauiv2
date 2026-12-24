@@ -186,6 +186,25 @@
       ]
     },
     {
+      "name": "logo-intro",
+      "type": "registry:ui",
+      "title": "Logo Intro",
+      "author": "@rudranboitei",
+      "description": "Animated logo reveal that unmasks the mark, slides out the wordmark and opens the frame into your page.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/logo-intro.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "velocity-tilt-progress",
       "type": "registry:ui",
       "title": "Velocity Tilt Progress",
@@ -650,7 +669,7 @@
       "type": "registry:block",
       "title": "Expanding Hero",
       "author": "@rudranboitei",
-      "description": "Logo intro that opens into a full-screen hero, then brings in headline and cards.",
+      "description": "Animated logo intro that opens into a full-screen video hero with headline, navigation, and apply and explore actions.",
       "dependencies": [
         "motion"
       ],
@@ -659,7 +678,14 @@
           "path": "registry/odiaui/blocks/expanding-hero/expanding-hero.tsx",
           "type": "registry:component",
           "target": "components/expanding-hero.tsx"
+        },
+        {
+          "path": "lib/assets.ts",
+          "type": "registry:lib"
         }
+      ],
+      "registryDependencies": [
+        "https://odiaui.xyz/r/logo-intro.json"
       ]
     },
     {

@@ -79,7 +79,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`35`)
+### Components (`36`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -107,6 +107,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Confetti Button** | Tactile trigger with burst confetti celebration | [Docs](https://odiaui.xyz/docs/confetti-button) |
 | **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
 | **Curved Carousel** | Swipeable WebGL strip that flares, streaks and splits colour at the edges | [Docs](https://odiaui.xyz/docs/curved-carousel) |
+| **Logo Intro** | Animated logo reveal that unmasks the mark and opens the frame into your page | [Docs](https://odiaui.xyz/docs/logo-intro) |
 | **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |
 | **Button** | Foundational button primitive with variant and size tokens | [Docs](https://odiaui.xyz/docs/button) |
 | **Depth Reveal** | 3D depth-reveal headline with layered shadows and pointer tilt | [Docs](https://odiaui.xyz/docs/depth-reveal) |

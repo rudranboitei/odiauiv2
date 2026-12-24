@@ -12,7 +12,7 @@ export function ExpandingHeroDemo() {
   }, []);
   return (
     <ScaledStagePreview>
-      <ExpandingHero key={run} className="!h-[720px]" />
+      <ExpandingHero key={run} className="!h-[720px] !min-h-0" />
     </ScaledStagePreview>
   );
 }

@@ -76,6 +76,22 @@ import { LiquidMorphDemo } from "@/components/demos/liquid-morph-demo";
 import { MagneticLettersDemo } from "@/components/demos/magnetic-letters-demo";
 import { PerspectiveFlipDemo } from "@/components/demos/perspective-flip-demo";
 import { PixelDissolveDemo } from "@/components/demos/pixel-dissolve-demo";
+import { BadgeDemo } from "@/components/demos/badge-demo";
+import { TabsDemo } from "@/components/demos/tabs-demo";
+import { DialogDemo } from "@/components/demos/dialog-demo";
+import { ToastDemo } from "@/components/demos/toast-demo";
+import { PopularFintechDemo } from "@/components/demos/popular-fintech-demo";
+import { HowItWorksFintechDemo } from "@/components/demos/how-it-works-fintech-demo";
+import { DevelopersFintechDemo } from "@/components/demos/developers-fintech-demo";
+import { TestimonialsFintechDemo } from "@/components/demos/testimonials-fintech-demo";
+import { ContactFintechDemo } from "@/components/demos/contact-fintech-demo";
+import { TeamCarouselFintechDemo } from "@/components/demos/team-carousel-fintech-demo";
+import { Popular } from "@/registry/odiaui/blocks/popular-fintech/popular";
+import { HowItWorks } from "@/registry/odiaui/blocks/how-it-works-fintech/how-it-works";
+import { Developers } from "@/registry/odiaui/blocks/developers-fintech/developers";
+import { Testimonials } from "@/registry/odiaui/blocks/testimonials-fintech/testimonials";
+import { ContactForm } from "@/registry/odiaui/blocks/contact-fintech/contact-form";
+import { TeamCarousel } from "@/registry/odiaui/blocks/team-carousel-fintech/team-carousel";
 
 export type RegistryCategory = "component" | "block" | "template";
 
@@ -131,6 +147,76 @@ export const items: Item[] = [
     props: [
       { name: "variant", type: '"default" | "secondary" | "ghost" | "destructive"', default: '"default"', desc: "Visual style." },
       { name: "size", type: '"sm" | "default" | "lg" | "icon"', default: '"default"', desc: "Button size." },
+    ],
+  },
+  {
+    slug: "badge",
+    title: "Badge",
+    category: "component",
+    source: "components/badge.tsx",
+    tags: ["Component", "Feedback", "shadcn"],
+    text: "Status and semantic pill badges with six variants and an optional live dot indicator.",
+    deps: "class-variance-authority clsx tailwind-merge",
+    target: "components/ui/badge.tsx",
+    usage: `import { Badge } from "@/components/ui/badge"\n\n<Badge variant="success" dot>Delivered</Badge>`,
+    preview: <BadgeDemo />,
+    props: [
+      { name: "variant", type: '"default" | "secondary" | "outline" | "success" | "warning" | "destructive"', default: '"default"', desc: "Semantic color variant." },
+      { name: "dot", type: "boolean", default: "false", desc: "Renders a subtle status indicator dot." },
+    ],
+  },
+  {
+    slug: "tabs",
+    title: "Tabs",
+    category: "component",
+    source: "components/tabs.tsx",
+    tags: ["Component", "Navigation", "Motion"],
+    text: "Motion-animated segmented pill and underline tabs with keyboard-accessible tabpanels.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/tabs.tsx",
+    usage: `import { Tabs } from "@/components/ui/tabs"\n\n<Tabs\n  variant="pill"\n  items={[\n    { value: "overview", label: "Overview", content: <p>Overview</p> },\n    { value: "code", label: "Code", content: <p>Code</p> },\n  ]}\n/>`,
+    preview: <TabsDemo />,
+    props: [
+      { name: "items", type: "TabOption[]", default: "—", desc: "Array of { value, label, content, disabled }." },
+      { name: "variant", type: '"pill" | "underline"', default: '"pill"', desc: "Tab indicator style." },
+      { name: "defaultValue", type: "string", default: "items[0].value", desc: "Initial active tab value." },
+      { name: "value", type: "string", default: "—", desc: "Controlled active tab value." },
+      { name: "onValueChange", type: "(value: string) => void", default: "—", desc: "Called when the active tab changes." },
+    ],
+  },
+  {
+    slug: "dialog",
+    title: "Dialog",
+    category: "component",
+    source: "components/dialog.tsx",
+    tags: ["Component", "Overlay", "Motion"],
+    text: "Accessible modal dialog with Motion spring transitions, Escape handling, and backdrop blur.",
+    deps: "motion lucide-react clsx tailwind-merge",
+    target: "components/ui/dialog.tsx",
+    usage: `import { Dialog } from "@/components/ui/dialog"\n\n<Dialog open={open} onOpenChange={setOpen} title="Publish component">\n  <p>Ready to deploy.</p>\n</Dialog>`,
+    preview: <DialogDemo />,
+    props: [
+      { name: "open", type: "boolean", default: "—", desc: "Controls whether the dialog is open." },
+      { name: "onOpenChange", type: "(open: boolean) => void", default: "—", desc: "Called when the dialog requests closing." },
+      { name: "title", type: "ReactNode", default: "—", desc: "Modal header title." },
+      { name: "description", type: "ReactNode", default: "—", desc: "Optional subtitle below the title." },
+      { name: "variant", type: '"default" | "compact"', default: '"default"', desc: "Dialog max width preset." },
+    ],
+  },
+  {
+    slug: "toast",
+    title: "Toast",
+    category: "component",
+    source: "components/toast.tsx",
+    tags: ["Component", "Feedback", "Motion"],
+    text: "Stacked notification toasts with imperative toast() helper, auto-dismiss, and semantic variants.",
+    deps: "motion lucide-react clsx tailwind-merge",
+    target: "components/ui/toast.tsx",
+    usage: `import { Toaster, toast } from "@/components/ui/toast"\n\ntoast({ title: "Saved", variant: "success" })\n\n<Toaster />`,
+    preview: <ToastDemo />,
+    props: [
+      { name: "variant", type: '"default" | "success" | "warning" | "destructive"', default: '"default"', desc: "Default toast tone." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the toast viewport container." },
     ],
   },
   {
@@ -1490,6 +1576,112 @@ export default function Page() {
       { name: "columns", type: "FooterColumn[]", default: "DEFAULT_COLUMNS", desc: "Footer navigation columns." },
       { name: "legal", type: "{ label: string; href: string }[]", default: "3 links", desc: "Legal bar links." },
     ],
+  },
+  {
+    slug: "popular-fintech",
+    title: "Popular Fintech",
+    category: "block",
+    source: "blocks/popular-fintech",
+    tags: ["Block", "Showcase"],
+    text: "Most popular fintech product capabilities grid with motion reveal cards.",
+    deps: "motion",
+    target: "components/fintech/popular.tsx",
+    usage: `import { Popular } from "@/components/fintech/popular"\n\n<Popular />`,
+    preview: <PopularFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface min-h-dvh bg-white">
+        <Popular />
+      </div>
+    ),
+  },
+  {
+    slug: "how-it-works-fintech",
+    title: "How It Works Fintech",
+    category: "block",
+    source: "blocks/how-it-works-fintech",
+    tags: ["Block", "Steps"],
+    text: "Step-by-step fintech onboarding section with animated visual cards.",
+    deps: "motion",
+    target: "components/fintech/how-it-works.tsx",
+    usage: `import { HowItWorks } from "@/components/fintech/how-it-works"\n\n<HowItWorks />`,
+    preview: <HowItWorksFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface min-h-dvh bg-white">
+        <HowItWorks />
+      </div>
+    ),
+  },
+  {
+    slug: "developers-fintech",
+    title: "Developers Fintech",
+    category: "block",
+    source: "blocks/developers-fintech",
+    tags: ["Block", "Developers"],
+    text: "Developer API showcase block with multi-language code tabs and integration cards.",
+    deps: "motion",
+    target: "components/fintech/developers.tsx",
+    usage: `import { Developers } from "@/components/fintech/developers"\n\n<Developers />`,
+    preview: <DevelopersFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface min-h-dvh bg-white">
+        <Developers />
+      </div>
+    ),
+  },
+  {
+    slug: "testimonials-fintech",
+    title: "Testimonials Fintech",
+    category: "block",
+    source: "blocks/testimonials-fintech",
+    tags: ["Block", "Testimonials"],
+    text: "Customer quotes and social proof section for fintech products.",
+    deps: "motion",
+    target: "components/fintech/testimonials.tsx",
+    usage: `import { Testimonials } from "@/components/fintech/testimonials"\n\n<Testimonials />`,
+    preview: <TestimonialsFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface min-h-dvh bg-white">
+        <Testimonials />
+      </div>
+    ),
+  },
+  {
+    slug: "contact-fintech",
+    title: "Contact Fintech",
+    category: "block",
+    source: "blocks/contact-fintech",
+    tags: ["Block", "Form"],
+    text: "Clean fintech sales and support contact form block.",
+    deps: "motion",
+    target: "components/fintech/contact-form.tsx",
+    usage: `import { ContactForm } from "@/components/fintech/contact-form"\n\n<ContactForm />`,
+    preview: <ContactFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface grid min-h-dvh place-items-center bg-[#f4f4f4] p-8">
+        <div className="w-full max-w-[780px]">
+          <ContactForm />
+        </div>
+      </div>
+    ),
+  },
+  {
+    slug: "team-carousel-fintech",
+    title: "Team Carousel Fintech",
+    category: "block",
+    source: "blocks/team-carousel-fintech",
+    tags: ["Block", "Team"],
+    text: "Interactive team member carousel block for fintech about pages.",
+    deps: "motion",
+    target: "components/fintech/team-carousel.tsx",
+    usage: `import { TeamCarousel } from "@/components/fintech/team-carousel"\n\n<TeamCarousel />`,
+    preview: <TeamCarouselFintechDemo />,
+    fullPreview: (
+      <div className="fintech-surface min-h-dvh bg-white py-12">
+        <div className="mx-auto max-w-[1200px]">
+          <TeamCarousel />
+        </div>
+      </div>
+    ),
   },
   {
     slug: "fintech-landing",

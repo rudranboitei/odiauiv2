@@ -5,9 +5,11 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 /** Defers mounting heavy offscreen stage demos until they approach the viewport. */
 export function LazyStage({
   eager = false,
+  flush = false,
   children,
 }: {
   eager?: boolean;
+  flush?: boolean;
   children: ReactNode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -39,10 +41,12 @@ export function LazyStage({
     <div
       ref={hostRef}
       aria-busy="true"
-      className="bg-dot-grid relative isolate grid min-h-[280px] w-full place-items-center overflow-hidden rounded-lg border border-line p-5 sm:min-h-[380px] sm:p-8"
+      className={`bg-stage-canvas relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden p-5 sm:min-h-[400px] sm:p-10 ${
+        flush ? "" : "rounded-xl border border-line"
+      }`}
     >
-      <span className="rounded border border-line bg-surface/90 px-2.5 py-1 font-mono text-[11px] text-muted-foreground">
-        loading preview...
+      <span className="rounded-full border border-line bg-surface/90 px-3 py-1 text-xs text-muted-foreground">
+        Loading preview...
       </span>
     </div>
   );

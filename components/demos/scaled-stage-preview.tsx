@@ -31,7 +31,8 @@ export function ScaledStagePreview({ children }: { children: ReactNode }) {
   return (
     <div
       ref={wrap}
-      className="relative h-[240px] w-full overflow-hidden rounded-xl border border-line bg-white text-neutral-950 select-none sm:h-[460px]"
+      data-scaled-stage=""
+      className="relative h-[240px] w-full overflow-hidden bg-white text-neutral-950 select-none sm:h-[460px]"
     >
       <div
         ref={inner}

@@ -1,24 +1,29 @@
 import Link from "next/link";
-import { blockItems, componentItems, items, templateItems, type Item } from "@/lib/registry";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { componentItems, blockItems, items, templateItems, type Item } from "@/lib/registry";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
-import { Card } from "@/components/site/card";
-import { Code } from "@/components/site/code";
-import { BlocksIcon, CategoryIcon, ComponentIcon, TemplatesIcon } from "@/components/site/icons";
 import { Preview } from "@/components/site/preview";
-import { Tabs } from "@/components/site/tabs";
+import { ComponentIcon } from "@/components/site/icons";
+import {
+  ArchitectureBento,
+  HeroCardsPreview,
+  HeroSearchTrigger,
+  LivePlayground,
+} from "@/components/site/home-client";
 
 export const metadata = createMetadata({ path: "/" });
 
-const FEATURED_SLUGS = [
-  "inky-chat",
+const PLAYGROUND_SLUGS = [
   "invoice-printer",
-  "hold-to-delete",
-  "segment-dock",
+  "eraser-wrap",
+  "lanyard-id-card",
+  "curved-carousel",
+  "rounded-carousel",
   "splitly-hero",
 ] as const;
 
 export default function Home() {
-  const featured = FEATURED_SLUGS.map((slug) => items.find((item) => item.slug === slug)).filter(
+  const playground = PLAYGROUND_SLUGS.map((slug) => items.find((item) => item.slug === slug)).filter(
     (item): item is Item => Boolean(item),
   );
 
@@ -57,8 +62,8 @@ export default function Home() {
       {
         "@type": "ItemList",
         name: "Featured odiaui components & blocks",
-        numberOfItems: featured.length,
-        itemListElement: featured.map((item, idx) => ({
+        numberOfItems: playground.length,
+        itemListElement: playground.map((item, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
           name: item.title,
@@ -68,214 +73,135 @@ export default function Home() {
     ],
   };
 
-  const sections = [
-    {
-      href: "/components",
-      title: "Components",
-      description: "Interactive React components: AI chat and chat input, chat message primitives, thermal invoice printer, spinners, text animations, segment docks, hold-to-delete, and more.",
-      items: componentItems,
-    },
-    {
-      href: "/blocks",
-      title: "Blocks",
-      description: "Full-section page blocks ready to drop in: Hero, Features, Pricing, FAQ, CTA, and Footer.",
-      items: blockItems,
-    },
-    {
-      href: "/templates",
-      title: "Templates",
-      description: "Multi-section landing pages assembled from odiaui blocks, including Fintech, Splitly, Axon Agents, and Ganesh Glass House.",
-      items: templateItems,
-    },
-  ];
+  const playgroundItems = playground.map((item, idx) => ({
+    slug: item.slug,
+    title: item.title,
+    category: item.category,
+    node: <Preview item={item} eager={idx === 0} />,
+  }));
 
-  const overview = (
-    <div className="space-y-8">
-      <div className="space-y-7">
-        {featured.map((item, idx) => (
-          <Preview key={item.slug} item={item} eager={idx < 2} />
-        ))}
-      </div>
+  return (
+    <div className="pb-24">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Category directory */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between px-1">
-          <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">Browse catalog</h2>
-          <span className="font-mono text-xs text-muted-foreground">{items.length} items</span>
+      {/* Clean, focused Hero Section */}
+      <section className="pt-16 pb-16 sm:pt-24 sm:pb-20">
+        <div className="mx-auto max-w-[720px] px-4 text-center sm:px-6">
+          <h1 className="text-4xl font-semibold tracking-[-0.03em] text-fg sm:text-5xl md:text-[54px] md:leading-[1.08]">
+            React components built to copy and ship.
+          </h1>
+
+          <p className="mx-auto mt-5 max-w-[540px] text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
+            Interactive UI primitives, AI chat blocks, and motion typography built with Tailwind CSS and Motion. Copy the source or install via shadcn CLI.
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link href="/components" className="btn-primary h-10 px-6 text-sm">
+              <span>Browse components</span>
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/docs/installation"
+              className="btn-secondary h-10 px-6 text-sm"
+            >
+              <span>Installation</span>
+            </Link>
+          </div>
+
+          <div className="mt-7">
+            <HeroSearchTrigger />
+          </div>
         </div>
-        <div className="grid gap-5 sm:grid-cols-3">
-          {sections.map((section) => (
-            <div key={section.href} className="relative mb-1.5 ml-1">
-              <div
-                aria-hidden
-                className="bg-arch-hatch pointer-events-none absolute -bottom-[4px] -left-[4px] right-[4px] top-[4px] rounded-[10px] border border-line"
-              />
-              <Link
-                href={section.href}
-                className="group relative z-[1] flex h-full flex-col justify-between rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <CategoryIcon category={section.title} className="size-3.5 shrink-0 text-muted-foreground" />
-                      <h3 className="text-sm font-semibold text-fg">{section.title}</h3>
-                    </div>
-                    <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-                      {section.items.length}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{section.description}</p>
+
+        {/* Live interactive odiaui components */}
+        <HeroCardsPreview />
+      </section>
+
+      {/* Bento Showcase of live odiaui components */}
+      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto mb-10 max-w-[560px] text-center">
+          <h2 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+            Real components, live in the browser
+          </h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+            {componentItems.length} components, {blockItems.length} blocks, and {templateItems.length} templates ready to copy into your codebase.
+          </p>
+        </div>
+
+        <ArchitectureBento />
+      </section>
+
+      {/* Interactive Playground */}
+      <section className="mx-auto max-w-[980px] px-4 py-10 sm:px-6 lg:py-16">
+        <div className="mx-auto mb-8 max-w-[520px] text-center">
+          <h2 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            Interactive playground
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+            Test 3D, WebGL, canvas, and hero components live before installing.
+          </p>
+        </div>
+
+        <LivePlayground items={playgroundItems} />
+      </section>
+
+      {/* Production Templates Strip */}
+      <section className="mx-auto max-w-[1200px] px-4 py-8 sm:px-6 lg:px-8">
+        <div className="mb-5 flex items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight text-fg">Production templates</h2>
+            <p className="text-xs text-muted-foreground">Complete multi-section pages ready to ship.</p>
+          </div>
+          <Link href="/templates" className="inline-flex items-center gap-1 text-xs font-medium text-fg hover:text-accent">
+            <span>All templates</span>
+            <ArrowRight className="size-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {templateItems.map((tpl) => (
+            <Link
+              key={tpl.slug}
+              href={`/docs/${tpl.slug}`}
+              className="group flex flex-col justify-between rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-semibold text-fg group-hover:text-accent">{tpl.title}</span>
+                  <ArrowUpRight className="size-3.5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </div>
-                <span className="mt-4 inline-flex items-center gap-1 font-mono text-[11px] font-medium text-fg group-hover:underline">
-                  <span>explore</span>
-                  <span aria-hidden>→</span>
-                </span>
-              </Link>
-            </div>
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{tpl.text}</p>
+              </div>
+            </Link>
           ))}
         </div>
       </section>
-    </div>
-  );
 
-  const info = (
-    <Card>
-      <div className="space-y-4">
-        <div className="space-y-1.5">
-          <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Built to copy, paste, and own</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            odiaui is an open-source React component and UI block library built on the shadcn registry. Every item installs directly into your codebase so you can edit markup, motion, and tokens freely.
+      {/* Centered Card CTA styled like reference card */}
+      <section className="mx-auto mt-12 max-w-[460px] px-4 sm:px-6">
+        <div className="rounded-3xl border border-line bg-surface p-7 text-center shadow-[0_16px_44px_rgba(0,0,0,0.06)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+          <div className="mx-auto icon-tile size-11">
+            <ComponentIcon className="size-5" />
+          </div>
+          <h2 className="mt-4 text-xl font-semibold tracking-tight text-fg">
+            Start building with odiaui
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            MIT-licensed React components and blocks. Install directly into your codebase with zero lock-in.
           </p>
-        </div>
-        <Code lang="bash" title="quick-install" code="npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json" />
-        <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
-          <Link href="/docs/installation" className="font-medium text-fg underline">
-            installation guide →
-          </Link>
-          <Link href="/components" className="text-muted-foreground hover:text-fg hover:underline">
-            browse components
-          </Link>
-          <Link href="/legal" className="text-muted-foreground hover:text-fg hover:underline">
-            MIT license &amp; legal
-          </Link>
-        </div>
-      </div>
-    </Card>
-  );
-
-  return (
-    <div className="space-y-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-      {/* Architectural hero inspired by technical wireframe cards & monospace callouts */}
-      <header className="space-y-4 pt-1">
-        {/* Top callout row with T-leader lines */}
-        <div className="flex flex-wrap items-end justify-between gap-4 px-1">
-          <div className="flex flex-col items-start">
-            <div className="flex items-center gap-2.5">
-              <img
-                src="/profile.jpg"
-                alt="Rudran Boitei (@rudranboitei)"
-                width={28}
-                height={28}
-                className="size-7 rounded-md border border-line object-cover"
-              />
-              <span className="font-mono text-xs text-muted-foreground">
-                odiaui.xyz <span className="mx-1 text-line">/</span>{" "}
-                <a
-                  href="https://github.com/rudranboitei"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-fg hover:underline"
-                >
-                  @rudranboitei
-                </a>
-              </span>
-            </div>
-            <div className="ml-3.5 mt-1.5 flex items-center" aria-hidden>
-              <span className="h-3 w-px bg-line" />
-            </div>
-          </div>
-
-          {/* Mini branch bar */}
-          <div className="relative mb-1 ml-1">
-            <div
-              aria-hidden
-              className="bg-arch-hatch pointer-events-none absolute -bottom-[3px] -left-[3px] right-[3px] top-[3px] rounded-lg border border-line"
-            />
-            <div className="bg-dot-grid relative z-[1] flex flex-wrap items-center gap-3 rounded-lg border border-line px-3 py-1.5 font-mono text-xs">
-              <Link href="/components" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <ComponentIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                <span>components</span>
-              </Link>
-              <Link href="/blocks" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <BlocksIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                <span>blocks</span>
-              </Link>
-              <Link href="/templates" className="inline-flex items-center gap-1.5 text-fg hover:underline">
-                <TemplatesIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                <span>templates</span>
-              </Link>
-            </div>
+          <div className="mt-6 flex flex-col items-center gap-3">
+            <Link href="/components" className="btn-primary h-10 w-full px-6 text-sm">
+              Browse all {items.length} items
+            </Link>
+            <Link
+              href="/docs/installation"
+              className="text-xs font-medium text-muted-foreground transition-colors hover:text-fg"
+            >
+              Read installation guide
+            </Link>
           </div>
         </div>
-
-        {/* Main architectural hero card */}
-        <Card className="bg-dot-grid p-5 sm:p-6">
-          <div className="space-y-4">
-            <div>
-              <h1 className="text-2xl font-semibold leading-[1.2] tracking-[-0.025em] text-fg sm:text-[30px]">
-                Crafted React components &amp; UI blocks.
-              </h1>
-              <p className="mt-1.5 max-w-[600px] text-sm leading-relaxed text-muted-foreground">
-                Built on the shadcn registry with Tailwind CSS v4 and Motion. Inspect live previews below, install with one CLI command, or grab the source directly.
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-3 font-mono text-xs text-muted-foreground">
-              <Link href="/components" className="inline-flex items-center gap-1.5 hover:text-fg">
-                <span className="text-fg">{componentItems.length}</span> components
-              </Link>
-              <Link href="/blocks" className="inline-flex items-center gap-1.5 hover:text-fg">
-                <span className="text-fg">{blockItems.length}</span> blocks
-              </Link>
-              <Link href="/templates" className="inline-flex items-center gap-1.5 hover:text-fg">
-                <span className="text-fg">{templateItems.length}</span> templates
-              </Link>
-              <span className="sm:ml-auto">tailwind v4 · motion</span>
-            </div>
-          </div>
-        </Card>
-
-        {/* Bottom callout ticks */}
-        <div className="hidden grid-cols-2 px-6 font-mono text-[11px] text-muted-foreground sm:grid">
-          <div className="flex flex-col items-start">
-            <span className="ml-6 h-3 w-px bg-line" aria-hidden />
-            <span className="-mt-px ml-3 h-px w-6 bg-line" aria-hidden />
-            <span className="mt-1">live previews</span>
-          </div>
-          <div className="flex flex-col items-end">
-            <span className="mr-6 h-3 w-px bg-line" aria-hidden />
-            <span className="-mt-px mr-3 h-px w-6 bg-line" aria-hidden />
-            <span className="mt-1">shadcn registry cli</span>
-          </div>
-        </div>
-
-        {/* macOS-styled quick CLI block */}
-        <Code lang="bash" title="terminal — quick add" code="npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json" />
-      </header>
-
-      <Tabs
-        right={
-          <Link href="/components" className="font-mono text-xs text-muted-foreground hover:text-fg hover:underline">
-            all {items.length} items →
-          </Link>
-        }
-        tabs={[
-          { label: `featured (${featured.length})`, node: overview },
-          { label: "information", node: info },
-        ]}
-      />
+      </section>
     </div>
   );
 }

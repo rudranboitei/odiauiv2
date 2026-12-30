@@ -4,8 +4,8 @@ import { useEffect } from "react";
 import { useTheme } from "next-themes";
 
 const THEME_COLORS = {
-  light: "#fafafa",
-  dark: "#09090b",
+  light: "#ffffff",
+  dark: "#0f0f11",
 } as const;
 
 /** Keeps the mobile browser status bar (`meta[name="theme-color"]`) synced with the active theme. */

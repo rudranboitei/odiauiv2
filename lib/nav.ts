@@ -1,22 +1,84 @@
-import { blockItems, componentItems, templateItems } from "./registry";
+import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
-export const nav = [
+const AI_CHAT_SLUGS = new Set([
+  "inky-chat",
+  "ai-chat-input",
+  "message",
+  "bubble",
+  "chat-message",
+  "attachment",
+  "prompt-input",
+  "suggestion",
+  "chat-code-block",
+  "message-scroller",
+  "marker",
+  "reasoning",
+  "tool",
+  "markdown",
+]);
+
+const TEXT_ANIMATION_SLUGS = new Set([
+  "depth-reveal",
+  "glyph-cascade",
+  "glyph-shuffle",
+  "kinetic-type",
+  "line-cascade",
+  "liquid-morph",
+  "magnetic-letters",
+  "perspective-flip",
+  "pixel-dissolve",
+]);
+
+function toLinks(list: Item[]) {
+  return list.map((item) => ({
+    title: item.title,
+    href: `/docs/${item.slug}`,
+    slug: item.slug,
+  }));
+}
+
+const aiChatItems = componentItems.filter((item) => AI_CHAT_SLUGS.has(item.slug));
+const textAnimationItems = componentItems.filter((item) => TEXT_ANIMATION_SLUGS.has(item.slug));
+const coreComponentItems = componentItems.filter(
+  (item) => !AI_CHAT_SLUGS.has(item.slug) && !TEXT_ANIMATION_SLUGS.has(item.slug),
+);
+
+export type NavGroup = {
+  title: string;
+  href: string;
+  iconKey: "components" | "ai" | "text" | "blocks" | "templates";
+  links: { title: string; href: string; slug: string }[];
+};
+
+export const nav: NavGroup[] = [
   {
     title: "Components",
     href: "/components",
-    links: componentItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` })),
+    iconKey: "components",
+    links: toLinks(coreComponentItems),
+  },
+  {
+    title: "AI & Chat",
+    href: "/components?group=ai",
+    iconKey: "ai",
+    links: toLinks(aiChatItems),
+  },
+  {
+    title: "Text Animations",
+    href: "/components?group=text",
+    iconKey: "text",
+    links: toLinks(textAnimationItems),
   },
   {
     title: "Blocks",
     href: "/blocks",
-    links: blockItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` })),
+    iconKey: "blocks",
+    links: toLinks(blockItems),
   },
   {
     title: "Templates",
     href: "/templates",
-    links:
-      templateItems.length > 0
-        ? templateItems.map((item) => ({ title: item.title, href: `/docs/${item.slug}` }))
-        : [{ title: "Coming soon", href: "/templates" }],
+    iconKey: "templates",
+    links: toLinks(templateItems),
   },
 ];

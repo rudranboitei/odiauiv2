@@ -24,11 +24,11 @@ type CommandEntry = {
 };
 
 const FILTERS: { id: FilterKind; label: string }[] = [
-  { id: "all", label: "all" },
-  { id: "component", label: "components" },
-  { id: "block", label: "blocks" },
-  { id: "template", label: "templates" },
-  { id: "page", label: "docs" },
+  { id: "all", label: "All" },
+  { id: "component", label: "Components" },
+  { id: "block", label: "Blocks" },
+  { id: "template", label: "Templates" },
+  { id: "page", label: "Docs" },
 ];
 
 const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
@@ -39,7 +39,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "home index overview start",
-    badge: "/",
+    badge: "Home",
     href: "/",
   },
   {
@@ -49,7 +49,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "install setup cli tailwind shadcn docs",
-    badge: "docs",
+    badge: "Guide",
     href: "/docs/installation",
   },
   {
@@ -59,7 +59,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "components ui catalog primitives",
-    badge: "catalog",
+    badge: "Catalog",
     href: "/components",
   },
   {
@@ -69,7 +69,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "blocks sections landing marketing",
-    badge: "catalog",
+    badge: "Catalog",
     href: "/blocks",
   },
   {
@@ -79,7 +79,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "templates landing pages full",
-    badge: "catalog",
+    badge: "Catalog",
     href: "/templates",
   },
   {
@@ -89,7 +89,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
     group: "Pages",
     kind: "page",
     keywords: "legal license mit privacy terms copyright",
-    badge: "mit",
+    badge: "MIT",
     href: "/legal",
   },
 ];
@@ -131,7 +131,7 @@ function scoreMatch(entry: CommandEntry, q: string): number {
   return 20;
 }
 
-/** Architectural command palette for searching registry items, docs pages, and quick actions. */
+/** Command palette for searching registry items, docs pages, and quick actions. */
 export function CommandBox({
   open,
   onOpenChange,
@@ -190,7 +190,7 @@ export function CommandBox({
         group: "Actions",
         kind: "action",
         keywords: "theme dark light mode toggle appearance",
-        badge: "theme",
+        badge: "Theme",
         run: () => setTheme(isDark ? "light" : "dark"),
       },
       {
@@ -200,7 +200,7 @@ export function CommandBox({
         group: "Actions",
         kind: "action",
         keywords: "github repo code source rudranboitei",
-        badge: "external",
+        badge: "External",
         href: "https://github.com/rudranboitei",
         external: true,
       },
@@ -211,7 +211,7 @@ export function CommandBox({
         group: "Actions",
         kind: "action",
         keywords: "x twitter social follow rudranboitei",
-        badge: "external",
+        badge: "External",
         href: "https://x.com/rudranboitei",
         external: true,
       },
@@ -316,191 +316,183 @@ export function CommandBox({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 bg-black/45 backdrop-blur-[2px]"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
           />
 
           <motion.div
-            initial={{ opacity: 0, y: -8, scale: 0.985 }}
+            initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -6, scale: 0.985 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }}
-            className="relative z-[1] ml-1 w-full max-w-[560px]"
+            className="relative z-[1] w-full max-w-[580px] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
           >
-            {/* Signature architectural hatch offset layer */}
-            <div
-              aria-hidden
-              className="bg-arch-hatch pointer-events-none absolute -bottom-[5px] -left-[5px] right-[5px] top-[5px] rounded-[10px] border border-line"
-            />
-
-            <div className="relative z-[1] overflow-hidden rounded-[10px] border border-line bg-surface shadow-2xl">
-              {/* Dot-grid search input header */}
-              <div className="bg-dot-grid flex items-center gap-2.5 border-b border-line px-3.5 py-3">
-                <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
-                <input
-                  ref={inputRef}
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={onInputKeyDown}
-                  placeholder="search components, blocks, docs..."
-                  aria-label="Search command box"
-                  className="min-w-0 flex-1 bg-transparent font-mono text-[13px] text-fg outline-none placeholder:text-muted-foreground/80"
-                />
-                {query && (
-                  <button
-                    type="button"
-                    aria-label="Clear search"
-                    onClick={() => {
-                      setQuery("");
-                      inputRef.current?.focus();
-                    }}
-                    className="grid size-5 place-items-center rounded border border-line bg-surface font-mono text-xs text-muted-foreground transition-colors hover:text-fg"
-                  >
-                    ×
-                  </button>
-                )}
+            {/* Search input header */}
+            <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
+              <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
+              <input
+                ref={inputRef}
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                onKeyDown={onInputKeyDown}
+                placeholder="Search components, blocks, templates, docs..."
+                aria-label="Search command box"
+                className="min-w-0 flex-1 bg-transparent text-sm text-fg outline-none placeholder:text-muted-foreground"
+              />
+              {query && (
                 <button
                   type="button"
-                  onClick={() => onOpenChange(false)}
-                  aria-label="Close command box"
-                  className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:text-fg"
+                  aria-label="Clear search"
+                  onClick={() => {
+                    setQuery("");
+                    inputRef.current?.focus();
+                  }}
+                  className="grid size-6 place-items-center rounded-md border border-line bg-panel text-xs text-muted-foreground transition-colors hover:text-fg"
                 >
-                  esc
+                  ×
                 </button>
-              </div>
+              )}
+              <button
+                type="button"
+                onClick={() => onOpenChange(false)}
+                aria-label="Close command box"
+                className="rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-fg"
+              >
+                ESC
+              </button>
+            </div>
 
-              {/* Category filter strip */}
-              <div className="flex items-center gap-1 overflow-x-auto border-b border-line bg-panel/50 px-3 py-1.5">
-                {FILTERS.map((f) => {
-                  const selected = filter === f.id;
-                  return (
-                    <button
-                      key={f.id}
-                      type="button"
-                      aria-pressed={selected}
-                      onClick={() => {
-                        setFilter(f.id);
-                        inputRef.current?.focus();
-                      }}
-                      className={`shrink-0 rounded-[5px] border px-2 py-0.5 font-mono text-[11px] transition-colors ${
-                        selected
-                          ? "border-line bg-surface font-medium text-fg shadow-[0_1px_0_rgba(0,0,0,0.03)]"
-                          : "border-transparent text-muted-foreground hover:text-fg"
-                      }`}
-                    >
-                      {f.label}
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Category filter strip */}
+            <div className="flex items-center gap-1.5 overflow-x-auto border-b border-line bg-bg/50 px-3.5 py-2">
+              {FILTERS.map((f) => {
+                const selected = filter === f.id;
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    aria-pressed={selected}
+                    onClick={() => {
+                      setFilter(f.id);
+                      inputRef.current?.focus();
+                    }}
+                    className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                      selected
+                        ? "btn-primary"
+                        : "text-muted-foreground hover:bg-panel hover:text-fg"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
 
-              {/* Results list */}
-              <div ref={listRef} className="max-h-[min(56vh,380px)] overflow-y-auto p-2">
-                {grouped.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-10 text-center">
-                    <span className="font-mono text-xs text-fg">
-                      no results for &ldquo;{query.trim()}&rdquo;
-                    </span>
-                    <span className="font-mono text-[11px] text-muted-foreground">
-                      try another keyword or switch category filter
-                    </span>
-                  </div>
-                ) : (
-                  <div className="space-y-3">
-                    {grouped.map((section) => (
-                      <div key={section.group} className="space-y-1">
-                        <div className="flex items-center justify-between px-2 py-0.5">
-                          <span className="font-mono text-[10px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
-                            {section.group}
-                          </span>
-                          <span className="font-mono text-[10px] text-muted-foreground">
-                            {section.items.length}
-                          </span>
-                        </div>
-                        <div className="space-y-0.5">
-                          {section.items.map((entry) => {
-                            const idx = indexMap.get(entry.id) ?? 0;
-                            const isActive = idx === activeIndex;
-                            return (
-                              <button
-                                key={entry.id}
-                                type="button"
-                                data-cmd-id={entry.id}
-                                onMouseEnter={() => setActiveIndex(idx)}
-                                onClick={() => execute(entry)}
-                                className={`flex w-full items-center justify-between gap-3 rounded-md border px-2.5 py-2 text-left transition-colors ${
-                                  isActive
-                                    ? "border-line bg-panel/85 text-fg"
-                                    : "border-transparent text-muted-foreground hover:bg-panel/50 hover:text-fg"
-                                }`}
-                              >
-                                <div className="flex min-w-0 items-center gap-2.5">
-                                  <span
-                                    className={`grid size-6 shrink-0 place-items-center rounded-[5px] border ${
-                                      isActive
-                                        ? "border-line bg-surface text-fg"
-                                        : "border-line/70 bg-panel/60 text-muted-foreground"
-                                    }`}
-                                  >
-                                    <EntryIcon entry={entry} />
-                                  </span>
-                                  <div className="min-w-0">
-                                    <div className="truncate text-[12.5px] font-medium text-fg">
-                                      {entry.title}
-                                    </div>
-                                    <div className="truncate text-[11px] text-muted-foreground">
-                                      {entry.subtitle}
-                                    </div>
-                                  </div>
-                                </div>
-
-                                <div className="flex shrink-0 items-center gap-1.5">
-                                  {entry.badge && (
-                                    <span className="hidden rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground sm:inline-block">
-                                      {entry.badge}
-                                    </span>
-                                  )}
-                                  {isActive && (
-                                    <span className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
-                                      {entry.external ? "↗" : "↵"}
-                                    </span>
-                                  )}
-                                </div>
-                              </button>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Architectural footer bar */}
-              <div className="flex items-center justify-between gap-3 border-t border-line bg-panel/50 px-3.5 py-2 font-mono text-[10.5px] text-muted-foreground">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-1">
-                    <kbd className="rounded border border-line bg-surface px-1 py-0.5 text-[10px] text-fg">
-                      ↑↓
-                    </kbd>
-                    <span>navigate</span>
+            {/* Results list */}
+            <div ref={listRef} className="max-h-[min(56vh,390px)] overflow-y-auto p-2">
+              {grouped.length === 0 ? (
+                <div className="flex flex-col items-center justify-center gap-1.5 px-4 py-12 text-center">
+                  <span className="text-sm font-medium text-fg">
+                    No results for &ldquo;{query.trim()}&rdquo;
                   </span>
-                  <span className="inline-flex items-center gap-1">
-                    <kbd className="rounded border border-line bg-surface px-1 py-0.5 text-[10px] text-fg">
-                      ↵
-                    </kbd>
-                    <span>open</span>
-                  </span>
-                  <span className="hidden items-center gap-1 sm:inline-flex">
-                    <kbd className="rounded border border-line bg-surface px-1 py-0.5 text-[10px] text-fg">
-                      ⌘K
-                    </kbd>
-                    <span>toggle</span>
+                  <span className="text-xs text-muted-foreground">
+                    Try another keyword or clear the category filter
                   </span>
                 </div>
-                <span>
-                  {flatResults.length} {flatResults.length === 1 ? "result" : "results"}
+              ) : (
+                <div className="space-y-3">
+                  {grouped.map((section) => (
+                    <div key={section.group} className="space-y-1">
+                      <div className="flex items-center justify-between px-2.5 py-1">
+                        <span className="text-[11px] font-medium text-muted-foreground">
+                          {section.group}
+                        </span>
+                        <span className="font-mono text-[10px] text-muted-foreground/75">
+                          {section.items.length}
+                        </span>
+                      </div>
+                      <div className="space-y-0.5">
+                        {section.items.map((entry) => {
+                          const idx = indexMap.get(entry.id) ?? 0;
+                          const isActive = idx === activeIndex;
+                          return (
+                            <button
+                              key={entry.id}
+                              type="button"
+                              data-cmd-id={entry.id}
+                              onMouseEnter={() => setActiveIndex(idx)}
+                              onClick={() => execute(entry)}
+                              className={`flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
+                                isActive
+                                  ? "bg-panel text-fg"
+                                  : "text-muted-foreground hover:bg-panel/50 hover:text-fg"
+                              }`}
+                            >
+                              <div className="flex min-w-0 items-center gap-3">
+                                <span
+                                  className={`grid size-7 shrink-0 place-items-center rounded-lg border ${
+                                    isActive
+                                      ? "border-line-strong bg-surface text-fg"
+                                      : "border-line bg-bg/60 text-muted-foreground"
+                                  }`}
+                                >
+                                  <EntryIcon entry={entry} />
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="truncate text-[13px] font-medium text-fg">
+                                    {entry.title}
+                                  </div>
+                                  <div className="truncate text-xs text-muted-foreground">
+                                    {entry.subtitle}
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="flex shrink-0 items-center gap-2">
+                                {entry.badge && (
+                                  <span className="hidden rounded-md border border-line bg-bg/60 px-2 py-0.5 text-[11px] capitalize text-muted-foreground sm:inline-block">
+                                    {entry.badge}
+                                  </span>
+                                )}
+                                {isActive && (
+                                  <span className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                                    {entry.external ? "↗" : "↵"}
+                                  </span>
+                                )}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Footer */}
+            <div className="flex items-center justify-between gap-3 border-t border-line bg-bg/60 px-4 py-2.5 text-[11px] text-muted-foreground">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="inline-flex items-center gap-1.5">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                    ↑↓
+                  </kbd>
+                  <span>Navigate</span>
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                    ↵
+                  </kbd>
+                  <span>Open</span>
+                </span>
+                <span className="hidden items-center gap-1.5 sm:inline-flex">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                    ⌘K
+                  </kbd>
+                  <span>Toggle</span>
                 </span>
               </div>
+              <span className="font-mono text-[11px]">
+                {flatResults.length} {flatResults.length === 1 ? "result" : "results"}
+              </span>
             </div>
           </motion.div>
         </div>

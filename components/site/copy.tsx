@@ -1,18 +1,25 @@
 "use client";
+
 import { useEffect, useRef, useState } from "react";
+import { Check } from "lucide-react";
+import { CopyDuotoneIcon, TerminalDuotoneIcon } from "./icons";
 
 export function Copy({
   text,
   label = "Copy",
   title,
-  className = "inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5",
+  iconOnly = false,
+  variant = "default",
+  className,
 }: {
   text: string;
   label?: string;
   title?: string;
+  iconOnly?: boolean;
+  variant?: "default" | "ghost" | "cli";
   className?: string;
 }) {
-  const [state, setState] = useState<string>();
+  const [state, setState] = useState<"copied" | "failed" | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -25,7 +32,7 @@ export function Copy({
     if (timerRef.current) clearTimeout(timerRef.current);
     try {
       await navigator.clipboard.writeText(text);
-      setState("Copied");
+      setState("copied");
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -35,33 +42,41 @@ export function Copy({
       ta.select();
       try {
         document.execCommand("copy");
-        setState("Copied");
+        setState("copied");
       } catch {
-        setState("Failed");
+        setState("failed");
       }
       document.body.removeChild(ta);
     }
-    timerRef.current = setTimeout(() => setState(undefined), 1500);
+    timerRef.current = setTimeout(() => setState(null), 1600);
   }
+
+  const defaultClass = iconOnly
+    ? "inline-flex size-7 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+    : variant === "ghost" || variant === "cli"
+      ? "inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      : "inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-panel px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40";
+
+  const Icon = variant === "cli" ? TerminalDuotoneIcon : CopyDuotoneIcon;
+
   return (
     <button
       type="button"
       onClick={copy}
       title={title ?? text}
-      aria-label={state === "Copied" ? `${label} — copied to clipboard` : `${label}: ${text}`}
-      className={className}
+      aria-label={state === "copied" ? `${label} — copied to clipboard` : `${label}: ${text}`}
+      className={className ?? defaultClass}
     >
-      {state === "Copied" ? (
-        <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-emerald-600 dark:stroke-emerald-400" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
-          <path d="M3.5 8.5L6.5 11.5L12.5 4.5" />
-        </svg>
+      {state === "copied" ? (
+        <Check className="size-3.5 shrink-0 text-emerald-500" />
       ) : (
-        <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current opacity-75" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-          <rect x="5.5" y="5.5" width="7" height="7" rx="1.2" />
-          <path d="M3.5 10.5V4a1 1 0 0 1 1-1h6.5" />
-        </svg>
+        <Icon className="size-3.5 shrink-0" />
       )}
-      <span aria-live="polite">{state ?? label}</span>
+      {!iconOnly && (
+        <span aria-live="polite">
+          {state === "copied" ? "Copied" : state === "failed" ? "Failed" : label}
+        </span>
+      )}
     </button>
   );
 }

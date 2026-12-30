@@ -3,15 +3,16 @@ import path from "node:path";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, ChevronRight, Info } from "lucide-react";
 import { items } from "@/lib/registry";
-import { Card } from "@/components/site/card";
 import { Stage } from "@/components/site/preview";
 import { Code } from "@/components/site/code";
 import { CodeFiles } from "@/components/site/code-files";
-import { Copy } from "@/components/site/copy";
 import { Command } from "@/components/site/install";
-import { Tabs } from "@/components/site/tabs";
+import { ShowcasePanel, Tabs } from "@/components/site/tabs";
 import { FullPreviewActions } from "@/components/site/full-preview";
+import { CopyPageButton } from "@/components/site/copy-page";
+import { PageWithToc, type TocEntry } from "@/components/site/toc";
 import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
@@ -67,15 +68,27 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   if (!item) notFound();
 
   const files = (
-    await Promise.all(
-      [item.source, ...(item.extraSources ?? [])].map((source) => readSource(source)),
-    )
+    await Promise.all([item.source, ...(item.extraSources ?? [])].map((source) => readSource(source)))
   ).flat();
   const cssFile = files.find((f) => f.name.endsWith(".css"));
   const usesUtils = files.some((f) => f.code.includes("@/lib/utils"));
   const usesButton = files.some((f) => f.code.includes("@/components/ui/button"));
 
-  const codeBlock =
+  const embeddedCodeBlock =
+    files.length === 1 ? (
+      <Code code={files[0].code} lang={fileLang(files[0].name)} embedded />
+    ) : (
+      <CodeFiles
+        embedded
+        files={files.map((f) => ({
+          name: f.name,
+          code: f.code,
+          node: <Code code={f.code} lang={fileLang(f.name)} embedded />,
+        }))}
+      />
+    );
+
+  const manualCodeBlock =
     files.length === 1 ? (
       <Code code={files[0].code} lang={fileLang(files[0].name)} title={files[0].name} />
     ) : (
@@ -102,8 +115,12 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
         <p className="text-sm leading-relaxed text-muted-foreground">
           {usesUtils && (
             <>
-              Add <code className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">lib/utils.ts</code> (see{" "}
-              <Link className="font-medium text-fg underline" href="/docs/installation">
+              Add{" "}
+              <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">
+                lib/utils.ts
+              </code>{" "}
+              (see{" "}
+              <Link className="font-medium text-fg underline underline-offset-4" href="/docs/installation">
                 Installation
               </Link>
               ).
@@ -113,7 +130,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
           {usesButton && (
             <>
               Also add the{" "}
-              <Link className="font-medium text-fg underline" href="/docs/button">
+              <Link className="font-medium text-fg underline underline-offset-4" href="/docs/button">
                 Button
               </Link>{" "}
               component.
@@ -126,7 +143,7 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
 
   manualSteps.push({
     title: `Copy ${files.length === 1 ? "component file" : "component files"} into ${item.target}`,
-    body: codeBlock,
+    body: manualCodeBlock,
   });
 
   if (cssFile) {
@@ -144,14 +161,14 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   }
 
   const manual = (
-    <ol className="space-y-6">
+    <ol className="space-y-6 pt-1">
       {manualSteps.map((step, idx) => (
         <li key={step.title} className="relative pl-10">
           {idx < manualSteps.length - 1 && (
             <span aria-hidden className="absolute bottom-[-24px] left-[13px] top-7 w-px bg-line" />
           )}
-          <span className="absolute left-0 top-0 grid size-7 place-items-center rounded-md border border-line bg-panel font-mono text-[11px] font-semibold text-fg">
-            {String(idx + 1).padStart(2, "0")}
+          <span className="absolute left-0 top-0 grid size-7 place-items-center rounded-lg border border-line bg-panel font-mono text-[11px] font-semibold text-fg">
+            {idx + 1}
           </span>
           <h4 className="mb-2.5 text-sm font-medium text-fg">{step.title}</h4>
           <div className="min-w-0">{step.body}</div>
@@ -169,6 +186,56 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   const prevItem = items[(idx - 1 + items.length) % items.length];
   const nextItem = items[(idx + 1) % items.length];
   const moreInCategory = items.filter((i) => i.category === item.category && i.slug !== slug).slice(0, 3);
+
+  const cliCommand = `npx shadcn@latest add https://odiaui.xyz/r/${slug}.json`;
+  const markdownSummary = [
+    `# ${item.title}`,
+    "",
+    item.text,
+    "",
+    `## Installation`,
+    "```bash",
+    cliCommand,
+    "```",
+    "",
+    `## Usage`,
+    "```tsx",
+    item.usage,
+    "```",
+  ].join("\n");
+
+  const aiPrompt = [
+    `Install and integrate the "${item.title}" component from odiaui into my React / Next.js project.`,
+    "",
+    `Description: ${item.text}`,
+    `Install command: ${cliCommand}`,
+    `Dependencies: ${item.deps}`,
+    `Target path: ${item.target}`,
+    "",
+    "Usage example:",
+    "```tsx",
+    item.usage,
+    "```",
+    ...(item.props
+      ? [
+          "",
+          "Props:",
+          ...item.props.map((p) => `- ${p.name} (${p.type}, default: ${p.default}): ${p.desc}`),
+        ]
+      : []),
+  ].join("\n");
+
+  const depList = item.deps.split(/\s+/).filter(Boolean);
+
+  const toc: TocEntry[] = [
+    { id: "preview", label: "1. Preview & code" },
+    { id: "installation", label: "2. Installation" },
+    { id: "usage", label: "3. Usage" },
+    ...(item.props ? [{ id: "props", label: "4. Props" }] : []),
+    ...(moreInCategory.length > 0
+      ? [{ id: "related", label: `${item.props ? 5 : 4}. Related` }]
+      : []),
+  ];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -198,194 +265,223 @@ export default async function Doc({ params }: { params: Promise<{ slug: string }
   };
 
   return (
-    <div className="space-y-8">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <PageWithToc
+      toc={toc}
+      ctaTitle="Built for production"
+      ctaBody="Copy-paste source directly into your repo with zero runtime lock-in."
+      ctaHref={categoryHref}
+      ctaLabel={`Browse all ${categoryName.toLowerCase()}`}
+    >
+      <div className="space-y-8">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Monospace breadcrumb & quick pager */}
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-between gap-2 px-1 font-mono text-xs text-muted-foreground">
-        <div className="flex min-w-0 items-center gap-1.5 truncate">
-          <Link href="/" className="shrink-0 hover:text-fg">home</Link>
-          <span aria-hidden>/</span>
-          <Link href={categoryHref} className="shrink-0 hover:text-fg">{categoryName.toLowerCase()}</Link>
-          <span aria-hidden>/</span>
-          <span className="truncate font-medium text-fg">{item.slug}</span>
-        </div>
-        <div className="hidden items-center gap-3 sm:flex">
-          <Link href={`/docs/${prevItem.slug}`} className="hover:text-fg">← {prevItem.title}</Link>
-          <Link href={`/docs/${nextItem.slug}`} className="hover:text-fg">{nextItem.title} →</Link>
-        </div>
-      </nav>
+        {/* Breadcrumb */}
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <Link href="/" className="transition-colors hover:text-fg">
+            Docs
+          </Link>
+          <ChevronRight className="size-3.5 shrink-0 opacity-60" />
+          <Link href={categoryHref} className="transition-colors hover:text-fg">
+            {categoryName}
+          </Link>
+          <ChevronRight className="size-3.5 shrink-0 opacity-60" />
+          <span className="truncate font-medium text-fg">{item.title}</span>
+        </nav>
 
-      {/* Header */}
-      <header className="space-y-2.5 px-1">
-        <div className="flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
-          <h1 className="text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-[30px]">{item.title}</h1>
-          <Copy
-            label="copy cli"
-            title={`Copy npx command for ${item.title}`}
-            text={`npx shadcn@latest add https://odiaui.xyz/r/${slug}.json`}
-          />
-        </div>
-        <p className="max-w-[660px] text-[15px] leading-relaxed text-muted-foreground">{item.text}</p>
-      </header>
-
-      {item.note && (
-        <div className="flex gap-3 rounded-[10px] border border-line bg-panel/60 px-4 py-3 text-[13px] leading-relaxed text-muted-foreground">
-          <span
-            aria-hidden
-            className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full border border-line bg-surface font-mono text-[11px] font-semibold text-fg"
-          >
-            i
-          </span>
-          <div className="min-w-0">{item.note}</div>
-        </div>
-      )}
-
-      {/* Preview & Code Card */}
-      <Card>
-        <Tabs
-          tabs={[
-            { label: "preview", node: <Stage>{item.preview}</Stage> },
-            { label: `code (${files.length})`, node: codeBlock },
-          ]}
-          right={item.fullPreview ? <FullPreviewActions slug={item.slug} title={item.title} /> : undefined}
-        />
-      </Card>
-
-      {/* Installation Card */}
-      <Card>
-        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Installation</h2>
-          <span className="rounded border border-line bg-panel px-2 py-0.5 font-mono text-[11px] text-muted-foreground">
-            {item.target}
-          </span>
-        </div>
-        <Tabs
-          tabs={[
-            { label: "cli", node: <Command args={`add https://odiaui.xyz/r/${slug}.json`} /> },
-            { label: "manual", node: manual },
-          ]}
-        />
-      </Card>
-
-      {/* Usage Card */}
-      <Card>
-        <h2 className="mb-4 text-base font-semibold tracking-[-0.015em] text-fg">Usage</h2>
-        <Code title="example.tsx" code={item.usage} />
-      </Card>
-
-      {/* Props Reference Card */}
-      {item.props && (
-        <Card>
-          <div className="mb-4 flex items-baseline justify-between gap-2">
-            <h2 className="text-base font-semibold tracking-[-0.015em] text-fg">Props</h2>
-            <span className="font-mono text-xs text-muted-foreground">{item.props.length} props</span>
+        {/* Hero Header */}
+        <header className="space-y-4">
+          <div className="space-y-2.5">
+            <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{item.title}</h1>
+            <p className="max-w-[660px] text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
+              {item.text}
+            </p>
           </div>
 
-          <div className="hidden overflow-x-auto rounded-lg border border-line sm:block">
-            <table className="w-full text-left text-sm">
-              <thead className="border-b border-line bg-panel font-mono text-[11px] text-muted-foreground">
-                <tr>
-                  <th className="px-4 py-2.5 font-medium">prop</th>
-                  <th className="px-4 py-2.5 font-medium">type</th>
-                  <th className="px-4 py-2.5 font-medium">default</th>
-                  <th className="px-4 py-2.5 font-medium">description</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-line">
-                {item.props.map((p) => (
-                  <tr key={p.name} className="align-top transition-colors hover:bg-panel/40">
-                    <td className="px-4 py-3 font-mono text-[12.5px] font-medium text-fg whitespace-nowrap">
-                      {p.name}
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[12px] text-muted-foreground">
-                      <span className="inline-block rounded border border-line bg-panel px-1.5 py-0.5">{p.type}</span>
-                    </td>
-                    <td className="px-4 py-3 font-mono text-[12px] text-muted-foreground whitespace-nowrap">{p.default}</td>
-                    <td className="px-4 py-3 text-[13.5px] leading-relaxed text-muted-foreground">{p.desc}</td>
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              <span>{categoryName}</span>
+              <span aria-hidden>·</span>
+              <span>
+                {files.length} {files.length === 1 ? "file" : "files"}
+              </span>
+              {depList.length > 0 && (
+                <>
+                  <span aria-hidden>·</span>
+                  <span className="font-mono text-[11px]">{depList.slice(0, 3).join(", ")}</span>
+                </>
+              )}
+              <span aria-hidden>·</span>
+              <span>MIT</span>
+            </div>
+
+            <CopyPageButton
+              title={item.title}
+              description={item.text}
+              cliCommand={cliCommand}
+              markdown={markdownSummary}
+              aiPrompt={aiPrompt}
+              registryUrl={`/r/${slug}.json`}
+            />
+          </div>
+        </header>
+
+        {/* Quick CLI Bar (matches screenshot) */}
+        <Command
+          args={`add https://odiaui.xyz/r/${slug}.json`}
+          helperText="Target:"
+          helperHref="#installation"
+          helperLinkLabel={item.target}
+        />
+
+        {item.note && (
+          <div className="flex gap-3 rounded-xl border border-line bg-surface px-4 py-3.5 text-[13.5px] leading-relaxed text-muted-foreground">
+            <Info className="mt-0.5 size-4 shrink-0 text-accent" />
+            <div className="min-w-0">{item.note}</div>
+          </div>
+        )}
+
+        {/* Preview & Code Showcase */}
+        <section id="preview" className="scroll-mt-24">
+          <ShowcasePanel
+            preview={<Stage flush>{item.preview}</Stage>}
+            code={embeddedCodeBlock}
+            codeCount={files.length}
+            right={item.fullPreview ? <FullPreviewActions slug={item.slug} title={item.title} compact /> : undefined}
+          />
+        </section>
+
+        {/* Installation Section */}
+        <section id="installation" className="scroll-mt-24 space-y-4 pt-2">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xl font-semibold tracking-tight text-fg">Installation</h2>
+            <span className="rounded-md border border-line bg-surface px-2 py-0.5 font-mono text-xs text-muted-foreground">
+              {item.target}
+            </span>
+          </div>
+          <Tabs
+            tabs={[
+              { label: "CLI", node: <Command args={`add https://odiaui.xyz/r/${slug}.json`} /> },
+              { label: "Manual", node: manual },
+            ]}
+          />
+        </section>
+
+        {/* Usage Section */}
+        <section id="usage" className="scroll-mt-24 space-y-4 pt-2">
+          <h2 className="text-xl font-semibold tracking-tight text-fg">Usage</h2>
+          <Code title="example.tsx" code={item.usage} />
+        </section>
+
+        {/* Props Reference Section */}
+        {item.props && (
+          <section id="props" className="scroll-mt-24 space-y-4 pt-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold tracking-tight text-fg">Props</h2>
+              <span className="font-mono text-xs text-muted-foreground">{item.props.length} props</span>
+            </div>
+
+            <div className="hidden overflow-x-auto rounded-xl border border-line bg-surface sm:block">
+              <table className="w-full text-left text-sm">
+                <thead className="border-b border-line bg-panel/45 text-xs text-muted-foreground">
+                  <tr>
+                    <th className="px-4 py-3 font-medium">Prop</th>
+                    <th className="px-4 py-3 font-medium">Type</th>
+                    <th className="px-4 py-3 font-medium">Default</th>
+                    <th className="px-4 py-3 font-medium">Description</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {item.props.map((p) => (
+                    <tr key={p.name} className="align-top transition-colors hover:bg-panel/35">
+                      <td className="px-4 py-3 font-mono text-[12.5px] font-medium whitespace-nowrap text-fg">
+                        {p.name}
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs text-muted-foreground">
+                        <span className="inline-block rounded-md border border-line bg-panel/70 px-1.5 py-0.5 text-fg/85">
+                          {p.type}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs whitespace-nowrap text-muted-foreground">
+                        {p.default}
+                      </td>
+                      <td className="px-4 py-3 text-[13.5px] leading-relaxed text-muted-foreground">{p.desc}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
 
-          <div className="divide-y divide-line rounded-lg border border-line sm:hidden">
-            {item.props.map((p) => (
-              <div key={p.name} className="space-y-1.5 p-3.5 text-sm">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="font-mono text-[13px] font-semibold text-fg">{p.name}</span>
-                  <span className="rounded border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
-                    {p.default !== "—" ? `default: ${p.default}` : "required"}
-                  </span>
+            <div className="divide-y divide-line rounded-xl border border-line bg-surface sm:hidden">
+              {item.props.map((p) => (
+                <div key={p.name} className="space-y-1.5 p-4 text-sm">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-mono text-[13px] font-semibold text-fg">{p.name}</span>
+                    <span className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+                      {p.default !== "—" ? `default: ${p.default}` : "required"}
+                    </span>
+                  </div>
+                  <p className="break-words font-mono text-xs text-muted-foreground">{p.type}</p>
+                  <p className="text-[13px] text-muted-foreground">{p.desc}</p>
                 </div>
-                <p className="font-mono text-[12px] text-muted-foreground break-words">{p.type}</p>
-                <p className="text-[13px] text-muted-foreground">{p.desc}</p>
-              </div>
-            ))}
-          </div>
-        </Card>
-      )}
+              ))}
+            </div>
+          </section>
+        )}
 
-      {/* Prev / Next Cards */}
-      <nav className="grid gap-5 sm:grid-cols-2">
-        <div className="relative mb-1.5 ml-1">
-          <div
-            aria-hidden
-            className="bg-arch-hatch pointer-events-none absolute -bottom-[4px] -left-[4px] right-[4px] top-[4px] rounded-[10px] border border-line"
-          />
+        {/* Prev / Next Cards */}
+        <nav aria-label="Pagination" className="grid gap-4 border-t border-line pt-6 sm:grid-cols-2">
           <Link
             href={`/docs/${prevItem.slug}`}
-            className="group relative z-[1] block rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
+            className="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-panel/40"
           >
-            <span className="font-mono text-[11px] text-muted-foreground">← previous</span>
-            <span className="mt-1 block text-sm font-semibold text-fg group-hover:underline">{prevItem.title}</span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-0.5" />
+              <span>Previous</span>
+            </span>
+            <span className="mt-1.5 text-sm font-semibold text-fg">{prevItem.title}</span>
           </Link>
-        </div>
-        <div className="relative mb-1.5 ml-1">
-          <div
-            aria-hidden
-            className="bg-arch-hatch pointer-events-none absolute -bottom-[4px] -left-[4px] right-[4px] top-[4px] rounded-[10px] border border-line"
-          />
           <Link
             href={`/docs/${nextItem.slug}`}
-            className="group relative z-[1] block rounded-[10px] border border-line bg-surface p-4 text-right transition-colors hover:border-fg/35"
+            className="group flex flex-col items-end justify-between rounded-xl border border-line bg-surface p-4 text-right transition-colors hover:border-line-strong hover:bg-panel/40"
           >
-            <span className="font-mono text-[11px] text-muted-foreground">next →</span>
-            <span className="mt-1 block text-sm font-semibold text-fg group-hover:underline">{nextItem.title}</span>
+            <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+              <span>Next</span>
+              <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+            </span>
+            <span className="mt-1.5 text-sm font-semibold text-fg">{nextItem.title}</span>
           </Link>
-        </div>
-      </nav>
+        </nav>
 
-      {/* Compact related section */}
-      {moreInCategory.length > 0 && (
-        <section className="space-y-3 pt-1">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="font-mono text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              More in {categoryName}
-            </h2>
-            <Link href={categoryHref} className="font-mono text-xs text-muted-foreground hover:text-fg hover:underline">
-              browse all →
-            </Link>
-          </div>
-          <div className="grid gap-5 sm:grid-cols-3">
-            {moreInCategory.map((rel) => (
-              <div key={rel.slug} className="relative mb-1.5 ml-1">
-                <div
-                  aria-hidden
-                  className="bg-arch-hatch pointer-events-none absolute -bottom-[4px] -left-[4px] right-[4px] top-[4px] rounded-[10px] border border-line"
-                />
+        {/* Related Section */}
+        {moreInCategory.length > 0 && (
+          <section id="related" className="scroll-mt-24 space-y-3 pt-2">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-semibold text-fg">More in {categoryName}</h2>
+              <Link
+                href={categoryHref}
+                className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-fg"
+              >
+                <span>Browse all</span>
+                <ArrowRight className="size-3" />
+              </Link>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              {moreInCategory.map((rel) => (
                 <Link
+                  key={rel.slug}
                   href={`/docs/${rel.slug}`}
-                  className="group relative z-[1] block h-full rounded-[10px] border border-line bg-surface p-4 transition-colors hover:border-fg/35"
+                  className="group flex flex-col justify-between rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-strong hover:bg-panel/40"
                 >
-                  <h3 className="text-sm font-semibold text-fg group-hover:underline">{rel.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{rel.text}</p>
+                  <div>
+                    <h3 className="text-sm font-semibold text-fg group-hover:underline">{rel.title}</h3>
+                    <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">{rel.text}</p>
+                  </div>
                 </Link>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </PageWithToc>
   );
 }

@@ -7,31 +7,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --bg: #fafafa;
+  --bg: #ffffff;
   --surface: #ffffff;
   --panel: #f4f4f5;
-  --stage: #fcfcfd;
-  --fg: #111113;
-  --muted: #71717a;
-  --line: rgba(17, 17, 19, 0.14);
-  --dot: rgba(17, 17, 19, 0.11);
-  --hatch: rgba(17, 17, 19, 0.12);
+  --stage: #ffffff;
+  --fg: #09090b;
+  --muted: #52525b;
+  --muted-2: #71717a;
+  --line: rgba(9, 9, 11, 0.085);
+  --line-strong: rgba(9, 9, 11, 0.16);
+  --dot: rgba(9, 9, 11, 0.08);
+  --hatch: rgba(9, 9, 11, 0.06);
+  --accent: #2563eb;
+  --accent-light: #3b82f6;
   --destructive: #dc2626;
   color-scheme: light;
 }
+
 .dark {
-  --bg: #09090b;
-  --surface: #111113;
-  --panel: #18181b;
-  --stage: #0d0d10;
-  --fg: #f4f4f5;
-  --muted: #9898a2;
-  --line: rgba(255, 255, 255, 0.15);
-  --dot: rgba(255, 255, 255, 0.1);
-  --hatch: rgba(255, 255, 255, 0.11);
+  --bg: #0f0f11;
+  --surface: #18181b;
+  --panel: #222226;
+  --stage: #131316;
+  --fg: #ffffff;
+  --muted: #a1a1aa;
+  --muted-2: #71717a;
+  --line: rgba(255, 255, 255, 0.085);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --dot: rgba(255, 255, 255, 0.06);
+  --hatch: rgba(255, 255, 255, 0.06);
+  --accent: #3b82f6;
+  --accent-light: #60a5fa;
   --destructive: #f87171;
   color-scheme: dark;
 }
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -39,6 +49,8 @@
   --color-stage: var(--stage);
   --color-fg: var(--fg);
   --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-serif: var(--font-serif), Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -56,21 +68,96 @@
   --color-muted-foreground: var(--muted);
   --color-border: var(--line);
   --color-input: var(--line);
-  --color-ring: var(--fg);
+  --color-ring: var(--accent);
   --color-destructive: var(--destructive);
 }
-body { background: var(--bg); color: var(--fg); }
-.shiki span { color: var(--shiki-light); }
-.dark .shiki span { color: var(--shiki-dark); }
 
-/* Subtle dotted canvas inside architectural cards and stages */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Signature cobalt pill & graphite pill site buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  font-weight: 500;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 2px 10px rgba(37, 99, 235, 0.28);
+  transition: filter 150ms ease, transform 150ms ease;
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--fg);
+  font-weight: 500;
+  transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+.btn-secondary:hover {
+  border-color: var(--line-strong);
+  background: var(--panel);
+}
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.icon-tile {
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 2px 8px rgba(37, 99, 235, 0.26);
+}
+
+/* Shiki dual-theme token colors with seamless transparent background */
+.shiki,
+.shiki pre {
+  background-color: transparent !important;
+  margin: 0;
+}
+.shiki span {
+  color: var(--shiki-light);
+}
+.dark .shiki span {
+  color: var(--shiki-dark);
+}
+
+/* Subtle architectural stage canvas */
+.bg-stage-canvas {
+  background-color: var(--stage);
+  background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
 .bg-dot-grid {
   background-color: var(--stage);
   background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-  background-size: 14px 14px;
+  background-size: 16px 16px;
 }
 
-/* Diagonal hatch fill for architectural offset shadow strips */
 .bg-arch-hatch {
   background-color: var(--bg);
   background-image: repeating-linear-gradient(
@@ -82,10 +169,9 @@ body { background: var(--bg); color: var(--fg); }
   );
 }
 
-/* Subtle architectural scrollbars that stay discoverable without visual clutter */
 * {
   scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+  scrollbar-color: var(--line-strong) transparent;
 }
 *::-webkit-scrollbar {
   width: 6px;
@@ -99,7 +185,7 @@ body { background: var(--bg); color: var(--fg); }
   border-radius: 9999px;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+  background: var(--muted-2);
 }
 .no-scrollbar {
   scrollbar-width: none;
@@ -108,7 +194,10 @@ body { background: var(--bg); color: var(--fg); }
   display: none;
 }
 
-button:not(:disabled), summary { cursor: pointer; }
+button:not(:disabled),
+summary {
+  cursor: pointer;
+}
 
 /* Splitly previews always use its own typeface, even inside the site's Figtree shell */
 .splitly-surface,

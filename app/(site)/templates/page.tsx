@@ -30,8 +30,8 @@ export default function TemplatesPage() {
         path="/templates"
         items={templateItems}
       />
-      <Card className="bg-dot-grid px-5 py-6 text-center font-mono text-xs text-muted-foreground">
-        more templates coming soon
+      <Card className="px-5 py-6 text-center text-xs text-muted-foreground">
+        More production templates coming soon.
       </Card>
     </div>
   );

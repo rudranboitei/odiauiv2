@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { Monitor, Smartphone, X } from "lucide-react";
+import { ExpandIcon, ExternalIcon } from "./icons";
 
 function MobileStatusBar() {
   return (
@@ -29,11 +31,16 @@ function MobileStatusBar() {
   );
 }
 
-const actionBtn =
-  "inline-flex h-7 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-line bg-panel/60 px-2 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-fg/30 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:px-2.5";
-
 /** Provides full-screen modal preview (desktop/mobile) and open-in-new-tab actions for block items. */
-export function FullPreviewActions({ slug, title }: { slug: string; title: string }) {
+export function FullPreviewActions({
+  slug,
+  title,
+  compact = false,
+}: {
+  slug: string;
+  title: string;
+  compact?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -81,12 +88,20 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
 
   return (
     <>
-      <span className="inline-flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <button type="button" onClick={() => setOpen(true)} className={actionBtn}>
-          <svg aria-hidden viewBox="0 0 16 16" className="size-3 shrink-0 fill-none stroke-current opacity-75" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
-            <path d="M10 2.5h3.5V6M6 13.5H2.5V10M13.5 2.5L9.5 6.5M2.5 13.5l4-4" />
-          </svg>
-          <span>preview</span>
+      <span className="inline-flex items-center gap-0.5">
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          title={`Expand ${title} preview`}
+          aria-label={`Full screen preview of ${title}`}
+          className={
+            compact
+              ? "grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              : "inline-flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium text-muted-foreground transition-colors hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          }
+        >
+          <ExpandIcon className="size-3.5" />
+          {!compact && <span>Expand</span>}
         </button>
         <a
           href={href}
@@ -94,10 +109,9 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
           rel="noopener noreferrer"
           aria-label={`Open ${title} preview in new tab`}
           title="Open in new tab"
-          className={`${actionBtn} w-7 px-0 sm:w-auto sm:px-2.5`}
+          className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         >
-          <span className="hidden sm:inline">new tab</span>
-          <span aria-hidden>↗</span>
+          <ExternalIcon className="size-3.5" />
         </a>
       </span>
 
@@ -111,33 +125,52 @@ export function FullPreviewActions({ slug, title }: { slug: string; title: strin
             onClick={(e) => e.stopPropagation()}
             className="fixed inset-0 z-[100] flex flex-col bg-bg text-fg"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line bg-surface px-3 py-2.5 text-xs sm:gap-3 sm:px-4">
-              <span className="max-w-[140px] truncate font-mono font-medium sm:max-w-none">{title}</span>
-              <div className="flex items-center gap-1 rounded-md border border-line bg-panel p-0.5">
-                {(["desktop", "mobile"] as const).map((mode) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    aria-pressed={viewport === mode}
-                    onClick={() => setViewport(mode)}
-                    className={`rounded px-2.5 py-1 font-mono text-[11px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 ${
-                      viewport === mode
-                        ? "border border-line bg-surface font-medium text-fg"
-                        : "border border-transparent text-muted-foreground hover:text-fg"
-                    }`}
-                  >
-                    {mode}
-                  </button>
-                ))}
+            <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-line bg-surface px-3 py-2.5 text-xs sm:gap-3 sm:px-5">
+              <span className="max-w-[140px] truncate font-medium sm:max-w-none">{title}</span>
+
+              <div className="flex items-center gap-1 rounded-full border border-line bg-panel p-1">
+                <button
+                  type="button"
+                  aria-pressed={viewport === "desktop"}
+                  onClick={() => setViewport("desktop")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    viewport === "desktop" ? "bg-surface text-fg shadow-xs" : "text-muted-foreground hover:text-fg"
+                  }`}
+                >
+                  <Monitor className="size-3.5" />
+                  <span className="hidden sm:inline">Desktop</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={viewport === "mobile"}
+                  onClick={() => setViewport("mobile")}
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                    viewport === "mobile" ? "bg-surface text-fg shadow-xs" : "text-muted-foreground hover:text-fg"
+                  }`}
+                >
+                  <Smartphone className="size-3.5" />
+                  <span className="hidden sm:inline">Mobile</span>
+                </button>
               </div>
-              <div className="flex items-center gap-2">
-                <a href={href} target="_blank" rel="noopener noreferrer" className={actionBtn}>
-                  <span>new tab</span>
-                  <span aria-hidden>↗</span>
+
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-secondary h-7 px-3 text-xs"
+                >
+                  <span>New tab</span>
+                  <ExternalIcon className="size-3" />
                 </a>
-                <button ref={closeBtnRef} type="button" onClick={() => setOpen(false)} className={actionBtn}>
-                  <span>close</span>
-                  <kbd className="hidden rounded border border-line bg-surface px-1 text-[9.5px] text-muted-foreground sm:inline">esc</kbd>
+                <button
+                  ref={closeBtnRef}
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close preview"
+                  className="btn-secondary size-7 p-0"
+                >
+                  <X className="size-3.5" />
                 </button>
               </div>
             </div>

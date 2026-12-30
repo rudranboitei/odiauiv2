@@ -22,6 +22,84 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "author": "@rudranboitei",
+      "description": "Status and semantic pill badges with six variants and an optional live dot indicator.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "author": "@rudranboitei",
+      "description": "Motion-animated segmented pill and underline tabs with keyboard-accessible tabpanels.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "author": "@rudranboitei",
+      "description": "Accessible modal dialog with Motion spring transitions, Escape handling, and backdrop blur.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "author": "@rudranboitei",
+      "description": "Stacked notification toasts with imperative toast() helper, auto-dismiss, and semantic variants.",
+      "dependencies": [
+        "motion",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "signature",
       "type": "registry:ui",
       "title": "Signature",

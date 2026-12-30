@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "title": "Toast",
+  "author": "@rudranboitei",
+  "description": "Stacked notification toasts with imperative toast() helper, auto-dismiss, and semantic variants.",
+  "dependencies": [
+    "motion",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "utils"
+  ],
+  "files": [
+    {
+      "path": "registry/odiaui/components/toast.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion } from \"motion/react\";\nimport { AlertTriangle, CheckCircle2, Info, X, XCircle } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type ToastVariant = \"default\" | \"success\" | \"warning\" | \"destructive\";\n\nexport interface ToastItem {\n  id: string;\n  title: string;\n  description?: string;\n  variant?: ToastVariant;\n}\n\ntype Listener = (items: ToastItem[]) => void;\n\nlet queue: ToastItem[] = [];\nconst listeners = new Set<Listener>();\n\nfunction emit() {\n  for (const fn of listeners) fn([...queue]);\n}\n\nexport function toast(input: Omit<ToastItem, \"id\"> & { duration?: number }) {\n  const id = Math.random().toString(36).slice(2, 9);\n  const { duration = 3200, ...rest } = input;\n  queue = [...queue, { id, ...rest }].slice(-4);\n  emit();\n  if (duration > 0) {\n    setTimeout(() => dismissToast(id), duration);\n  }\n  return id;\n}\n\nexport function dismissToast(id: string) {\n  queue = queue.filter((t) => t.id !== id);\n  emit();\n}\n\nfunction VariantIcon({ variant = \"default\" }: { variant?: ToastVariant }) {\n  switch (variant) {\n    case \"success\":\n      return <CheckCircle2 className=\"size-4 shrink-0 text-emerald-500\" />;\n    case \"warning\":\n      return <AlertTriangle className=\"size-4 shrink-0 text-amber-500\" />;\n    case \"destructive\":\n      return <XCircle className=\"size-4 shrink-0 text-red-500\" />;\n    default:\n      return <Info className=\"size-4 shrink-0 text-muted-foreground\" />;\n  }\n}\n\nexport function Toaster({\n  variant = \"default\",\n  className,\n}: {\n  variant?: ToastVariant;\n  className?: string;\n}) {\n  const [items, setItems] = React.useState<ToastItem[]>([]);\n\n  React.useEffect(() => {\n    listeners.add(setItems);\n    setItems([...queue]);\n    return () => {\n      listeners.delete(setItems);\n    };\n  }, []);\n\n  return (\n    <div\n      aria-live=\"polite\"\n      className={cn(\n        \"pointer-events-none fixed bottom-4 right-4 z-[110] flex w-full max-w-sm flex-col gap-2 px-4 sm:px-0\",\n        className,\n      )}\n    >\n      <AnimatePresence initial={false}>\n        {items.map((item) => {\n          const tone = item.variant ?? variant;\n          return (\n            <motion.div\n              key={item.id}\n              layout\n              initial={{ opacity: 0, y: 12, scale: 0.96 }}\n              animate={{ opacity: 1, y: 0, scale: 1 }}\n              exit={{ opacity: 0, y: 8, scale: 0.96 }}\n              transition={{ type: \"spring\", stiffness: 420, damping: 32 }}\n              className=\"pointer-events-auto flex items-start gap-3 rounded-xl border border-line bg-surface px-4 py-3 shadow-xl\"\n            >\n              <div className=\"mt-0.5\">\n                <VariantIcon variant={tone} />\n              </div>\n              <div className=\"min-w-0 flex-1\">\n                <div className=\"text-xs font-semibold text-fg\">{item.title}</div>\n                {item.description && (\n                  <p className=\"mt-0.5 text-xs text-muted-foreground\">{item.description}</p>\n                )}\n              </div>\n              <button\n                type=\"button\"\n                aria-label=\"Dismiss notification\"\n                onClick={() => dismissToast(item.id)}\n                className=\"text-muted-foreground transition-colors hover:text-fg\"\n              >\n                <X className=\"size-3.5\" />\n              </button>\n            </motion.div>\n          );\n        })}\n      </AnimatePresence>\n    </div>\n  );\n}\n\nexport default Toaster;\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

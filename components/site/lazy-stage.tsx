@@ -41,11 +41,11 @@ export function LazyStage({
     <div
       ref={hostRef}
       aria-busy="true"
-      className={`bg-stage-canvas relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden p-5 sm:min-h-[400px] sm:p-10 ${
-        flush ? "" : "rounded-xl border border-line"
+      className={`relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-white p-5 sm:min-h-[400px] sm:p-10 dark:border-white/[0.05] dark:bg-[#121214] ${
+        flush ? "" : "border-line"
       }`}
     >
-      <span className="rounded-full border border-line bg-surface/90 px-3 py-1 text-xs text-muted-foreground">
+      <span className="rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted-foreground">
         Loading preview...
       </span>
     </div>

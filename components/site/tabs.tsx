@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Grid2x2 } from "lucide-react";
 import { CodeDuotoneIcon, EyeDuotoneIcon, ReplayIcon } from "./icons";
 
 export function Tabs({
@@ -43,7 +42,7 @@ export function Tabs({
   );
 }
 
-/** Unified Preview / Code showcase frame with live animation replay and canvas toggle. */
+/** Unified Preview / Code showcase frame matching the homepage flat box preview. */
 export function ShowcasePanel({
   preview,
   code,
@@ -57,10 +56,9 @@ export function ShowcasePanel({
 }) {
   const [mode, setMode] = useState<"preview" | "code">("preview");
   const [replayKey, setReplayKey] = useState(0);
-  const [plainStage, setPlainStage] = useState(false);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-surface">
+    <div className="overflow-hidden rounded-2xl border border-line bg-[#fafafa] dark:bg-surface">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
         <div className="inline-flex items-center gap-1">
           <button
@@ -96,29 +94,15 @@ export function ShowcasePanel({
 
         <div className="inline-flex items-center gap-1">
           {mode === "preview" && (
-            <>
-              <button
-                type="button"
-                onClick={() => setReplayKey((k) => k + 1)}
-                title="Replay preview"
-                aria-label="Replay preview"
-                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
-              >
-                <ReplayIcon className="size-3.5" />
-              </button>
-              <button
-                type="button"
-                aria-pressed={!plainStage}
-                onClick={() => setPlainStage((v) => !v)}
-                title={plainStage ? "Show dot grid" : "Plain canvas"}
-                aria-label={plainStage ? "Show dot grid" : "Use plain canvas"}
-                className={`grid size-7 place-items-center rounded-full transition-colors ${
-                  !plainStage ? "bg-panel text-fg" : "text-muted-foreground hover:bg-panel hover:text-fg"
-                }`}
-              >
-                <Grid2x2 className="size-3.5 opacity-80" />
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={() => setReplayKey((k) => k + 1)}
+              title="Replay preview"
+              aria-label="Replay preview"
+              className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
+            >
+              <ReplayIcon className="size-3.5" />
+            </button>
           )}
 
           {right && (
@@ -131,14 +115,11 @@ export function ShowcasePanel({
       </div>
 
       {mode === "preview" ? (
-        <div
-          key={replayKey}
-          className={plainStage ? "[&_.bg-stage-canvas]:!bg-none [&_.bg-stage-canvas]:!bg-stage" : ""}
-        >
+        <div key={replayKey} className="p-2">
           {preview}
         </div>
       ) : (
-        <div className="min-w-0">{code}</div>
+        <div className="min-w-0 bg-surface">{code}</div>
       )}
     </div>
   );

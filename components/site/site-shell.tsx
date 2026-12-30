@@ -8,9 +8,11 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
 import { CommandBox } from "./command-box";
 import { SidebarNav } from "./sidebar";
+import { SiteFooter } from "./site-footer";
 import {
   BlocksIcon,
   BookIcon,
+  BrandMark,
   ChatBubbleIcon,
   ComponentIcon,
   GitHubIcon,
@@ -19,19 +21,12 @@ import {
   TypeMotionIcon,
 } from "./icons";
 
+export { BrandMark };
+
 const SearchContext = createContext<() => void>(() => {});
 
 export function useOpenSearch() {
   return useContext(SearchContext);
-}
-
-export function BrandMark({ className = "size-4 shrink-0" }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none">
-      <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="3.2" />
-      <rect x="10.25" y="10.25" width="3.5" height="3.5" rx="1" fill="currentColor" opacity="0.65" />
-    </svg>
-  );
 }
 
 function ThemeToggleButton() {
@@ -109,8 +104,15 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
         setOpen(false);
       }
     };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
     window.addEventListener("mousedown", onPointerDown);
-    return () => window.removeEventListener("mousedown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("mousedown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [open]);
 
   const isDocsActive = currentPath.startsWith("/docs/") || currentPath === "/legal";
@@ -122,7 +124,9 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className={`inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
-          isDocsActive || open ? "font-medium text-fg" : "text-muted-foreground hover:text-fg"
+          isDocsActive || open
+            ? "bg-panel font-medium text-fg"
+            : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
         }`}
       >
         <span>Docs</span>
@@ -161,7 +165,7 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
             </div>
 
             <Link
-              href="/docs/inky-chat"
+              href="/docs/ai-chat-input"
               onClick={() => setOpen(false)}
               className="mt-2.5 flex items-center gap-3 rounded-xl border border-line bg-bg/70 p-2.5 transition-colors hover:border-line-strong hover:bg-panel/60"
             >
@@ -170,7 +174,7 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="text-[12.5px] font-medium text-fg">
-                  Inky Chat &amp; AI Suite
+                  AI Chat Input &amp; Suite
                 </div>
                 <div className="truncate text-[11.5px] text-muted-foreground">
                   Streaming chat primitives ready for shadcn CLI
@@ -219,13 +223,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const navLinkClass = (href: string) => {
     const active = path === href;
     return `rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
-      active ? "font-medium text-fg" : "text-muted-foreground hover:text-fg"
+      active
+        ? "bg-panel font-medium text-fg"
+        : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
     }`;
   };
 
   return (
     <SearchContext.Provider value={() => setCmdOpen(true)}>
-      <div className="min-h-dvh bg-bg text-fg">
+      <div className="flex min-h-dvh flex-col bg-bg text-fg">
         {/* Sticky Floating Pill Navbar */}
         <header className="sticky top-0 z-40 pt-3.5">
           <div className="mx-auto flex max-w-[1360px] items-center justify-center px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
@@ -274,6 +280,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               >
                 <SearchIcon className="size-3.5" />
               </button>
+              <ThemeToggleButton />
               <button
                 type="button"
                 aria-label="Open navigation menu"
@@ -314,61 +321,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {isHome ? (
-          <main className="min-w-0">{children}</main>
-        ) : (
-          <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
-            <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-10">
-              <aside className="hidden lg:block">
-                <div className="sticky top-20 h-[calc(100dvh-5.5rem)] pt-6 lg:pt-8">
-                  <SidebarNav onOpenSearch={() => setCmdOpen(true)} />
-                </div>
-              </aside>
+        <div className="flex-1">
+          {isHome ? (
+            <main className="min-w-0">{children}</main>
+          ) : (
+            <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+              <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-10">
+                <aside className="hidden lg:block">
+                  <div className="sticky top-20 h-[calc(100dvh-5.5rem)] pt-6 lg:pt-8">
+                    <SidebarNav onOpenSearch={() => setCmdOpen(true)} />
+                  </div>
+                </aside>
 
-              <main className="min-w-0 pb-20 pt-6 lg:pt-8">{children}</main>
+                <main className="min-w-0 pb-20 pt-6 lg:pt-8">{children}</main>
+              </div>
             </div>
-          </div>
-        )}
+          )}
+        </div>
 
-        {/* Minimal Footer */}
-        <footer className="border-t border-line bg-surface/40">
-          <div className="mx-auto flex max-w-[1360px] flex-col items-start justify-between gap-4 px-4 py-8 text-xs text-muted-foreground sm:flex-row sm:items-center sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2.5">
-              <BrandMark className="size-4 text-fg" />
-              <span>
-                <strong className="font-medium text-fg">odiaui</strong> · Built by{" "}
-                <a
-                  href="https://github.com/rudranboitei"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-fg hover:underline"
-                >
-                  @rudranboitei
-                </a>
-              </span>
-            </div>
-            <div className="flex flex-wrap items-center gap-5">
-              <Link href="/docs/installation" className="hover:text-fg">
-                Installation
-              </Link>
-              <Link href="/components" className="hover:text-fg">
-                Components
-              </Link>
-              <Link href="/blocks" className="hover:text-fg">
-                Blocks
-              </Link>
-              <Link href="/templates" className="hover:text-fg">
-                Templates
-              </Link>
-              <Link href="/legal" className="hover:text-fg">
-                MIT License
-              </Link>
-              <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="hover:text-fg">
-                llms.txt
-              </a>
-            </div>
-          </div>
-        </footer>
+        <SiteFooter />
 
         {/* Mobile Drawer */}
         <AnimatePresence>

@@ -13,8 +13,8 @@ export const Stage = ({
   flush?: boolean;
 }) => (
   <div
-    className={`bg-stage-canvas relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden p-5 sm:min-h-[400px] sm:p-10 [&:has([data-scaled-stage])]:min-h-0 [&:has([data-scaled-stage])]:p-0 ${
-      flush ? "" : "rounded-xl border border-line"
+    className={`relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden rounded-xl border bg-white p-5 sm:min-h-[400px] sm:p-10 dark:bg-[#121214] [&:has([data-scaled-stage])]:min-h-0 [&:has([data-scaled-stage])]:p-0 ${
+      flush ? "border-black/[0.05] dark:border-white/[0.05]" : "border-line"
     }`}
   >
     {children}
@@ -23,8 +23,8 @@ export const Stage = ({
 
 export function Preview({ item, eager = true }: { item: Item; eager?: boolean }) {
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-line-strong">
-      <div className="flex flex-col gap-3 border-b border-line px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-5">
+    <article className="overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 transition-colors hover:border-line-strong dark:bg-surface">
+      <div className="flex flex-col gap-3 px-2.5 pt-1.5 pb-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
           <h2 className="text-[15px] font-semibold tracking-tight text-fg">
             <Link

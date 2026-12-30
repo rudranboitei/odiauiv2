@@ -29,11 +29,6 @@ test("invoice-printer supports both default and named imports", () => {
   expect(source).toContain("export default InvoicePrinter;");
 });
 
-test("inky-chat barrel exposes the default export", () => {
-  const source = fs.readFileSync("registry/odiaui/components/inky/index.ts", "utf8");
-  expect(source).toContain('export { default } from "./inky-chat"');
-});
-
 test("registry declares type packages and preserves lanyard ts-nocheck on install", () => {
   const signature = registry.items.find((i: any) => i.name === "signature");
   expect(signature.devDependencies).toContain("@types/opentype.js");

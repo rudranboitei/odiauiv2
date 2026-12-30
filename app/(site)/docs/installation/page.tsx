@@ -32,7 +32,7 @@ export default async function Installation() {
       id: "add-components",
       title: "Add any odiaui component, block, or template",
       description: "Install directly via the registry URL—source files are copied straight into your codebase.",
-      node: <Command args="add https://odiaui.xyz/r/inky-chat.json" helperText="Zero lock-in" />,
+      node: <Command args="add https://odiaui.xyz/r/ai-chat-input.json" helperText="Zero lock-in" />,
     },
     {
       id: "utils",
@@ -73,7 +73,7 @@ export default async function Installation() {
     "",
     "```bash",
     "npx shadcn@latest init",
-    "npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json",
+    "npx shadcn@latest add https://odiaui.xyz/r/ai-chat-input.json",
     "```",
   ].join("\n");
 

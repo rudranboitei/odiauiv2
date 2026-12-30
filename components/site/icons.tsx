@@ -2,6 +2,15 @@ type IconProps = { className?: string };
 
 /** Crisp duotone icon library (subtle 18% interior fill + 1.6px clean stroke). */
 
+export function BrandMark({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="none">
+      <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="3.2" />
+      <rect x="10.25" y="10.25" width="3.5" height="3.5" rx="1" fill="currentColor" opacity="0.65" />
+    </svg>
+  );
+}
+
 export function ComponentIcon({ className = "size-4 shrink-0" }: IconProps) {
   return (
     <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">

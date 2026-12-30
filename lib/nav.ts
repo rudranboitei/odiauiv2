@@ -1,7 +1,6 @@
 import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
 const AI_CHAT_SLUGS = new Set([
-  "inky-chat",
   "ai-chat-input",
   "message",
   "bubble",

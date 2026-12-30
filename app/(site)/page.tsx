@@ -5,7 +5,7 @@ import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createM
 import { Preview } from "@/components/site/preview";
 import { Command } from "@/components/site/install";
 import { FullPreviewActions } from "@/components/site/full-preview";
-import { ComponentIcon } from "@/components/site/icons";
+import { BrandMark } from "@/components/site/icons";
 import {
   ArchitectureBento,
   HeroCardsPreview,
@@ -273,7 +273,7 @@ export default function Home() {
 
           <div className="rounded-2xl border border-line bg-white p-6 text-center shadow-[0_12px_36px_rgba(0,0,0,0.05)] sm:p-7 dark:bg-bg dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
             <div className="mx-auto icon-tile size-11">
-              <ComponentIcon className="size-5" />
+              <BrandMark className="size-5" />
             </div>
             <h3 className="mt-4 text-lg font-semibold tracking-tight text-fg">
               Start building with odiaui

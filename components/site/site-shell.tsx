@@ -251,7 +251,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 aria-label="odiaui home"
                 className="mx-1 inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 text-[13px] font-semibold tracking-tight text-bg shadow-xs transition-opacity hover:opacity-90"
               >
-                <BrandMark className="size-3.5" />
+                <BrandMark className="size-4" />
                 <span>odiaui</span>
               </Link>
               <Link href="/blocks" className={navLinkClass("/blocks")}>
@@ -269,7 +269,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 aria-label="odiaui home"
                 className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-[13px] font-semibold tracking-tight text-bg"
               >
-                <BrandMark className="size-3.5" />
+                <BrandMark className="size-4" />
                 <span>odiaui</span>
               </Link>
               <button
@@ -366,7 +366,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     onClick={() => setMobileOpen(false)}
                     className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3 py-1 text-xs font-semibold text-bg"
                   >
-                    <BrandMark className="size-3.5" />
+                    <BrandMark className="size-4" />
                     <span>odiaui</span>
                   </Link>
                   <div className="flex items-center gap-1.5">

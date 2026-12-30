@@ -58,7 +58,7 @@ export function SiteFooter() {
           <div className="max-w-sm space-y-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="inline-flex size-8 items-center justify-center rounded-lg bg-fg text-bg">
-                <BrandMark className="size-4" />
+                <BrandMark className="size-[18px]" />
               </span>
               <span className="text-lg font-semibold tracking-tight text-fg">odiaui</span>
               <span className="rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">

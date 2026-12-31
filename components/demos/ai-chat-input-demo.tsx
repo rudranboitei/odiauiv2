@@ -7,7 +7,7 @@ export function AiChatInputDemo() {
   const [last, setLast] = React.useState<ChatSubmit | null>(null);
 
   return (
-    <div className="flex w-full max-w-2xl flex-col items-center gap-3">
+    <div className="flex w-full max-w-2xl flex-col items-center gap-3 [[data-catalog-card]_&]:scale-[0.88]">
       <AIChatInput onSubmit={(data) => setLast(data)} />
       <p className="text-center text-xs text-muted-foreground">
         {last

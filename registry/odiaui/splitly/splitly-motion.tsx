@@ -7,7 +7,12 @@ import {
   type ElementType,
   type ReactNode,
 } from "react";
-import { motion, useInView, useScroll } from "motion/react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  useScroll,
+} from "motion/react";
 
 /* ------------------------------------------------------------------ */
 /* One motion language                                                  */
@@ -32,7 +37,8 @@ export function useReveal(margin = "-8% 0px") {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: margin as never });
   const ready = usePageReady();
-  return { ref, show: inView && ready };
+  const reduced = useReducedMotion();
+  return { ref, show: Boolean(reduced) || (inView && ready), reduced: Boolean(reduced) };
 }
 
 type TextTag = "h1" | "h2" | "h3" | "p" | "span";
@@ -54,7 +60,7 @@ export function RevealText({
   id?: string;
 }) {
   const Tag = as as ElementType;
-  const { ref, show } = useReveal();
+  const { ref, show, reduced } = useReveal();
   const words = children.split(" ");
 
   return (
@@ -64,11 +70,11 @@ export function RevealText({
           <span className="inline-block overflow-hidden pb-[0.14em] align-top -mb-[0.14em]">
             <motion.span
               className="rv-word inline-block will-change-transform"
-              initial={{ y: "115%" }}
+              initial={reduced ? false : { y: "115%" }}
               animate={{ y: show ? "0%" : "115%" }}
               transition={{
-                duration: 0.9,
-                delay: delay + i * stagger,
+                duration: reduced ? 0 : 0.9,
+                delay: reduced ? 0 : delay + i * stagger,
                 ease: EASE.out,
               }}
             >
@@ -92,16 +98,16 @@ export function Mask({
   className?: string;
   delay?: number;
 }) {
-  const { ref, show } = useReveal();
+  const { ref, show, reduced } = useReveal();
   return (
     <div ref={ref} className={className}>
       {/* the bleed keeps focus rings and shadows from being clipped */}
       <div className="-m-2 overflow-hidden p-2">
         <motion.div
           className="rv-word"
-          initial={{ y: "110%" }}
+          initial={reduced ? false : { y: "110%" }}
           animate={{ y: show ? "0%" : "110%" }}
-          transition={{ duration: 1, delay, ease: EASE.out }}
+          transition={{ duration: reduced ? 0 : 1, delay: reduced ? 0 : delay, ease: EASE.out }}
         >
           {children}
         </motion.div>
@@ -128,18 +134,18 @@ export function ClipIn({
 }) {
   // The observer sits on an unclipped wrapper: browsers treat an element's own
   // clip-path as "not visible", so it could never report itself as in view.
-  const { ref, show } = useReveal("-4% 0px");
+  const { ref, show, reduced } = useReveal("-4% 0px");
   return (
     <div ref={ref} className={wrapperClassName}>
       <motion.div
         className={`rv-clip ${className}`}
-        initial={{ clipPath: "inset(100% -10% -10% -10%)", y: 56 }}
+        initial={reduced ? false : { clipPath: "inset(100% -10% -10% -10%)", y: 56 }}
         animate={
           show
             ? { clipPath: "inset(-10% -10% -10% -10%)", y: 0 }
             : { clipPath: "inset(100% -10% -10% -10%)", y: 56 }
         }
-        transition={{ duration, delay, ease: EASE.out }}
+        transition={{ duration: reduced ? 0 : duration, delay: reduced ? 0 : delay, ease: EASE.out }}
       >
         {children}
       </motion.div>

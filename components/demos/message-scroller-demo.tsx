@@ -8,8 +8,8 @@ export function MessageScrollerDemo() {
   const [turns, setTurns] = React.useState([1, 2, 3]);
 
   return (
-    <div className="flex w-full max-w-md flex-col gap-2">
-      <MessageScroller className="h-80 rounded-xl border border-border">
+    <div className="flex w-full max-w-md flex-col gap-2 [[data-catalog-card]_&]:h-full">
+      <MessageScroller className="h-80 rounded-xl border border-border [[data-catalog-card]_&]:h-[195px]">
         {turns.map((n) => (
           <React.Fragment key={n}>
             <MessageScrollerItem anchor>

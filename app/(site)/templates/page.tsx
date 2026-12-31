@@ -1,4 +1,3 @@
-import { Card } from "@/components/site/card";
 import { CatalogPage } from "@/components/site/catalog-page";
 import { templateItems } from "@/lib/registry";
 import { createMetadata } from "@/lib/seo";
@@ -23,16 +22,11 @@ export const metadata = createMetadata({
 
 export default function TemplatesPage() {
   return (
-    <div className="space-y-7">
-      <CatalogPage
-        title="Templates"
-        description="Complete multi-section pages built from odiaui blocks and components."
-        path="/templates"
-        items={templateItems}
-      />
-      <Card className="px-5 py-6 text-center text-xs text-muted-foreground">
-        More production templates coming soon.
-      </Card>
-    </div>
+    <CatalogPage
+      title="Templates"
+      description="Complete multi-section pages built from odiaui blocks and components."
+      path="/templates"
+      items={templateItems}
+    />
   );
 }

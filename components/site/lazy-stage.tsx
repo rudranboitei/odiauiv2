@@ -6,10 +6,12 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 export function LazyStage({
   eager = false,
   flush = false,
+  compact = false,
   children,
 }: {
   eager?: boolean;
   flush?: boolean;
+  compact?: boolean;
   children: ReactNode;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -41,9 +43,9 @@ export function LazyStage({
     <div
       ref={hostRef}
       aria-busy="true"
-      className={`relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-stage p-5 sm:min-h-[400px] sm:p-10 dark:border-white/[0.06] ${
-        flush ? "" : "border-line"
-      }`}
+      className={`relative isolate grid w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-stage dark:border-white/[0.06] ${
+        compact ? "h-full min-h-0 p-4" : "min-h-[300px] p-5 sm:min-h-[400px] sm:p-10"
+      } ${flush ? "" : "border-line"}`}
     >
       <span className="rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted-foreground">
         Loading preview...

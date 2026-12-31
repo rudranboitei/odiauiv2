@@ -52,12 +52,12 @@ export function SiteFooter() {
 
   return (
     <footer className="relative overflow-hidden border-t border-line bg-panel/60">
-      <div className="mx-auto max-w-[1360px] px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
+      <div className="mx-auto max-w-[1560px] px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
           {/* Brand column */}
           <div className="max-w-sm space-y-5">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-fg text-bg">
+              <span className="icon-tile size-8 rounded-lg">
                 <BrandMark className="size-[18px]" />
               </span>
               <span className="text-lg font-semibold tracking-tight text-fg">odiaui</span>

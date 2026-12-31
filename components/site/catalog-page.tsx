@@ -1,12 +1,24 @@
-import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 import type { Item } from "@/lib/registry";
+import { NEW_SLUGS } from "@/lib/nav";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
-import { CatalogGrid } from "./catalog-filter";
-import { Preview } from "./preview";
-import { PageWithToc, type TocEntry } from "./toc";
+import { CatalogGrid, type CatalogEntry } from "./catalog-filter";
 
-/** Renders a section header, structured catalog JSON-LD, interactive filter, and preview cards. */
+export function resolveItemGroupLabel(item: Item): string {
+  if (item.category === "block") {
+    if (item.tags.includes("Splitly") || item.title.includes("Splitly")) return "Splitly Block";
+    if (item.tags.includes("Fintech") || item.title.includes("Fintech")) return "Fintech Block";
+    if (item.tags.includes("Hero")) return "Hero Block";
+    return "Block";
+  }
+  if (item.category === "template") {
+    return "Template";
+  }
+  if (item.tags.includes("AI")) return "AI & Chat";
+  if (item.tags.includes("Text")) return "Text Animation";
+  return "Component";
+}
+
+/** Renders a clean visual-first 3-column catalog with floating search, filter, and sort dock. */
 export function CatalogPage({
   title,
   description,
@@ -51,47 +63,20 @@ export function CatalogPage({
     ],
   };
 
-  const toc: TocEntry[] = items.slice(0, 12).map((item) => ({
-    id: item.slug,
-    label: item.title,
-  }));
-
-  const entries = items.map((item, idx) => ({
+  const entries: CatalogEntry[] = items.map((item) => ({
     slug: item.slug,
     title: item.title,
     text: item.text,
     tags: item.tags,
-    node: <Preview item={item} eager={idx < 2} />,
+    groupLabel: resolveItemGroupLabel(item),
+    isNew: NEW_SLUGS.has(item.slug),
+    node: item.preview,
   }));
 
   return (
-    <PageWithToc
-      toc={toc}
-      ctaTitle="Install via CLI"
-      ctaBody="Every item installs straight into your codebase with the shadcn CLI."
-      ctaHref="/docs/installation"
-      ctaLabel="Installation guide"
-    >
-      <div className="space-y-7">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href="/" className="transition-colors hover:text-fg">
-            Home
-          </Link>
-          <ChevronRight className="size-3.5 shrink-0 opacity-60" />
-          <span className="font-medium text-fg">{title}</span>
-        </nav>
-
-        <header className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{title}</h1>
-          <p className="max-w-[660px] text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
-            {description}
-          </p>
-        </header>
-
-        <CatalogGrid entries={entries} categoryTitle={title} />
-      </div>
-    </PageWithToc>
+    <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-28 sm:px-6 lg:px-8 lg:pt-12">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <CatalogGrid entries={entries} categoryTitle={title} description={description} />
+    </div>
   );
 }

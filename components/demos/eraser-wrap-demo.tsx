@@ -14,7 +14,7 @@ export function EraserWrapDemo() {
   const [done, setDone] = useState(false);
 
   return (
-    <div className="w-full max-w-[600px] text-fg">
+    <div className="w-full max-w-[600px] text-fg [[data-catalog-card]_&]:scale-[0.72] [[data-catalog-card]_&]:origin-center">
       <EraserWrap ref={eraser} onErase={(progress) => setDone(progress > 0.9)}>
         <p className="font-serif text-xl leading-none text-muted-foreground">
           A note to self

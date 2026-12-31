@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { ArrowUpRight, ChevronRight } from "lucide-react";
-import { Card } from "@/components/site/card";
-import { PageWithToc, type TocEntry } from "@/components/site/toc";
+import { ArrowUpRight } from "lucide-react";
+import { DocsShell } from "@/components/site/docs-shell";
+import { nav } from "@/lib/nav";
 import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
@@ -42,7 +42,7 @@ export default function LegalPage() {
       title: "Open-source component code",
       body: (
         <>
-          All UI components, blocks, and templates published in the{" "}
+          All components, blocks, and templates in the{" "}
           <a href={REPO_URL} target="_blank" rel="noopener noreferrer" className="font-medium text-fg underline underline-offset-4">
             odiaui repository
           </a>{" "}
@@ -55,19 +55,19 @@ export default function LegalPage() {
           >
             MIT License
           </a>{" "}
-          (Copyright © 2026 {AUTHOR_NAME}). You may copy, modify, publish, and ship them in personal or commercial projects without attribution requirements, provided the copyright and permission notice is kept in redistributed source copies.
+          (© 2026 {AUTHOR_NAME}). Copy, modify, and ship in personal or commercial apps freely.
         </>
       ),
     },
     {
       id: "brand-assets",
-      tag: "Brand & Trademark",
-      title: "Brand name, marks & documentation assets",
+      tag: "Brand",
+      title: "Brand name & marks",
       body: (
         <>
-          While the component source code is MIT-licensed, the <strong className="font-medium text-fg">odiaui</strong> name, wordmark, logo tiles, social banners, and brand kit files in{" "}
-          <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">public/brand/</code>{" "}
-          remain reserved. Please do not clone this documentation site or use the odiaui brand marks to imply official endorsement.
+          While component code is MIT-licensed, the <strong className="font-medium text-fg">odiaui</strong> name, wordmark, and brand assets in{" "}
+          <code className="rounded border border-line bg-panel px-1 py-0.5 font-mono text-[11px] text-fg">public/brand/</code>{" "}
+          remain reserved. Do not clone this docs site to imply official endorsement.
         </>
       ),
     },
@@ -77,102 +77,84 @@ export default function LegalPage() {
       title: "Zero tracking & no cookies",
       body: (
         <>
-          odiaui does not run third-party analytics, ad trackers, user accounts, or tracking cookies. The only browser storage used is a local theme preference key (<code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">theme</code> via <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">next-themes</code>) so light/dark mode stays consistent across visits.
+          No third-party analytics, ad trackers, user accounts, or tracking cookies. Browser storage only holds your local light/dark{" "}
+          <code className="rounded border border-line bg-panel px-1 py-0.5 font-mono text-[11px] text-fg">theme</code> preference.
         </>
       ),
     },
     {
       id: "terms",
       tag: "Terms",
-      title: "Provided as-is & third-party packages",
+      title: "Provided as-is",
       body: (
         <>
-          All code is provided &ldquo;as is&rdquo; without warranty of any kind. Components installed via the shadcn CLI may pull third-party open-source packages (such as <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">motion</code> or <code className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-xs text-fg">lucide-react</code>), each governed by its own respective open-source license.
+          Provided &ldquo;as is&rdquo; without warranty. Installed third-party dependencies (such as{" "}
+          <code className="rounded border border-line bg-panel px-1 py-0.5 font-mono text-[11px] text-fg">motion</code> or{" "}
+          <code className="rounded border border-line bg-panel px-1 py-0.5 font-mono text-[11px] text-fg">lucide-react</code>) follow their own licenses.
         </>
       ),
     },
   ];
 
-  const toc: TocEntry[] = [
-    { id: "mit-license", label: "1. MIT License" },
-    { id: "brand-assets", label: "2. Brand & Trademark" },
-    { id: "privacy", label: "3. Zero tracking" },
-    { id: "terms", label: "4. Terms of use" },
-  ];
-
   return (
-    <PageWithToc
-      toc={toc}
-      ctaTitle="MIT Licensed"
-      ctaBody="Free to use in personal and commercial production apps."
-      ctaHref={`${REPO_URL}/blob/main/LICENSE`}
-      ctaLabel="View LICENSE"
-      ctaExternal
-    >
-      <div className="space-y-8">
+    <DocsShell navGroups={nav} backHref="/components" backLabel="Components">
+      <div className="space-y-6 pt-2">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Link href="/" className="transition-colors hover:text-fg">
-            Docs
-          </Link>
-          <ChevronRight className="size-3.5 shrink-0 opacity-60" />
-          <span className="font-medium text-fg">Legal &amp; License</span>
-        </nav>
-
-        <header className="space-y-2.5">
-          <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">Legal &amp; License</h1>
-          <p className="max-w-[640px] text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
-            Clear licensing, brand boundaries, and privacy commitments for using odiaui in personal and commercial projects.
+        <header className="space-y-1.5 border-b border-line pb-5">
+          <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+            Legal &amp; License
+          </h1>
+          <p className="max-w-[540px] text-sm leading-relaxed text-muted-foreground">
+            Clear licensing, brand boundaries, and zero-tracking privacy commitments.
           </p>
         </header>
 
-        <Card className="divide-y divide-line p-0">
-          {sections.map((section, idx) => (
-            <section key={section.id} id={section.id} className="scroll-mt-24 p-5 sm:p-6">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className="grid size-6 place-items-center rounded-md border border-line bg-panel font-mono text-[11px] font-semibold text-fg">
-                  {idx + 1}
-                </span>
-                <h2 className="text-base font-semibold text-fg">{section.title}</h2>
-                <span className="rounded-full border border-line bg-panel px-2 py-0.5 text-[11px] text-muted-foreground">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {sections.map((section) => (
+            <section
+              key={section.id}
+              id={section.id}
+              className="space-y-2 rounded-2xl border border-line bg-surface p-4 sm:p-5"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-sm font-semibold text-fg">{section.title}</h2>
+                <span className="rounded-full border border-line bg-panel px-2 py-0.5 text-[10.5px] text-muted-foreground">
                   {section.tag}
                 </span>
               </div>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{section.body}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{section.body}</p>
             </section>
           ))}
-        </Card>
+        </div>
 
-        <Card className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4 text-sm">
-            <div>
-              <p className="font-semibold text-fg">Questions or attribution requests?</p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Maintained by{" "}
-                <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="text-fg hover:underline">
-                  {AUTHOR_NAME} (@rudranboitei)
-                </a>
-                .
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5 text-xs font-medium">
-              <a
-                href={`${REPO_URL}/blob/main/LICENSE`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary h-9 px-4 text-xs"
-              >
-                <span>View MIT License</span>
-                <ArrowUpRight className="size-3.5" />
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel/50 p-4 sm:p-5">
+          <div>
+            <p className="text-sm font-semibold text-fg">Maintained by {AUTHOR_NAME}</p>
+            <p className="mt-0.5 text-xs text-muted-foreground">
+              Open source on{" "}
+              <a href={AUTHOR_URL} target="_blank" rel="noopener noreferrer" className="text-fg underline underline-offset-4">
+                GitHub (@rudranboitei)
               </a>
-              <Link href="/docs/installation" className="btn-secondary h-9 px-4 text-xs">
-                Installation
-              </Link>
-            </div>
+              .
+            </p>
           </div>
-        </Card>
+          <div className="flex flex-wrap gap-2">
+            <a
+              href={`${REPO_URL}/blob/main/LICENSE`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary h-8 px-4 text-xs"
+            >
+              <span>View LICENSE</span>
+              <ArrowUpRight className="size-3.5" />
+            </a>
+            <Link href="/docs/installation" className="btn-secondary h-8 px-4 text-xs">
+              Installation
+            </Link>
+          </div>
+        </div>
       </div>
-    </PageWithToc>
+    </DocsShell>
   );
 }

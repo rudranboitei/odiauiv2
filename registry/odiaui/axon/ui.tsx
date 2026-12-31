@@ -1,13 +1,24 @@
 "use client";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 
 export const Btn = ({ children, blue, href = "#access", className = "" }: { children: React.ReactNode; blue?: boolean; href?: string; className?: string }) => (
   <a href={href} className={`inline-flex h-9 items-center gap-2 rounded-full px-4 text-[13px] font-medium transition hover:-translate-y-0.5 active:scale-95 ${blue ? "bg-blue-600 text-white hover:bg-blue-500" : "bg-neutral-100 text-neutral-950 hover:bg-white"} ${className}`}>{children}</a>
 );
 
-export const Reveal = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <motion.div className={className} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
-);
+export const Reveal = ({ children, className }: { children: React.ReactNode; className?: string }) => {
+  const reduced = useReducedMotion();
+  return (
+    <motion.div
+      className={className}
+      initial={reduced ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      {children}
+    </motion.div>
+  );
+};
 
 export const Label = ({ children }: { children: string }) => <h2 className="border-b border-white/10 pb-4 text-[13px] font-medium text-white">{children}</h2>;
 

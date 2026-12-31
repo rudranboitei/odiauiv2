@@ -1,5 +1,16 @@
 import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
+export const NEW_SLUGS = new Set([
+  "ai-chat-input",
+  "lanyard-id-card",
+  "invoice-printer",
+  "eraser-wrap",
+  "magnetic-letters",
+  "liquid-morph",
+  "axon-agents",
+  "ganesh-glass-house",
+]);
+
 const AI_CHAT_SLUGS = new Set([
   "ai-chat-input",
   "message",

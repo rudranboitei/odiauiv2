@@ -74,14 +74,9 @@ export function HeroCanvas() {
 
   return (
     <section className="relative overflow-hidden bg-bg">
-      <div className="relative mx-auto flex max-w-[1100px] flex-col items-center px-4 pt-20 pb-12 text-center sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
+      <div className="relative mx-auto flex max-w-[1100px] flex-col items-center px-4 pt-14 pb-10 text-center sm:px-6 sm:pt-20 sm:pb-12 lg:px-8">
         {/* Centerpiece inside Figma selection bounding box */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="relative inline-block border border-dashed border-fg/30 px-8 py-5 sm:px-16 sm:py-7"
-        >
+        <div className="relative inline-block border border-dashed border-fg/30 px-8 py-5 sm:px-14 sm:py-6">
           {/* 8 Selection Handles */}
           <span aria-hidden className="absolute -left-1 -top-1 size-2 border border-fg/50 bg-stage" />
           <span aria-hidden className="absolute left-1/2 -top-1 size-2 -translate-x-1/2 border border-fg/50 bg-stage" />
@@ -154,40 +149,27 @@ export function HeroCanvas() {
             reduced={reduced}
           />
 
-          <motion.h1
-            initial={reduced ? false : { opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.06, ease: EASE }}
-            className="select-none text-[clamp(4.5rem,15vw,10.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-fg"
-          >
+          <h1 className="select-none text-[clamp(4.5rem,15vw,10.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-fg">
             odiaui.
-          </motion.h1>
-        </motion.div>
+          </h1>
+        </div>
 
-        <motion.p
-          initial={reduced ? false : { opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
-          className="mx-auto mt-10 max-w-[600px] text-base leading-relaxed text-muted-foreground sm:text-[18.5px]"
-        >
-          React components, AI chat blocks, and kinetic text built to copy and ship with Tailwind CSS v4 and Motion.
-        </motion.p>
+        <p className="mx-auto mt-8 max-w-[540px] text-base leading-relaxed text-muted-foreground sm:text-[17px]">
+          Copy-paste React components, AI chat blocks, and kinetic text built with Tailwind CSS v4 and Motion.
+        </p>
 
-        {/* Single crisp hero CTA pill */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.24, ease: EASE }}
-          className="mt-8 flex items-center justify-center"
-        >
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
           <Link
             href="/components"
-            className="btn-primary group h-10 px-6 text-[13.5px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_28px_rgba(255,255,255,0.12)]"
+            className="btn-primary group h-9 px-5 text-[13px]"
           >
             <span>Browse components</span>
-            <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+            <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
-        </motion.div>
+          <Link href="/docs/installation" className="btn-secondary h-9 px-5 text-[13px]">
+            <span>Installation</span>
+          </Link>
+        </div>
       </div>
     </section>
   );

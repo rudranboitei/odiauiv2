@@ -32,7 +32,7 @@ const deployGraph =
 
 export function MessageDemo() {
   return (
-    <div className="max-h-[560px] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface p-5">
+    <div className="max-h-[560px] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface p-5 [[data-catalog-card]_&]:h-full [[data-catalog-card]_&]:max-h-none [[data-catalog-card]_&]:p-3">
       <ChatThread>
         <MessageDivider>Today</MessageDivider>
 

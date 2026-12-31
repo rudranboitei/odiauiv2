@@ -140,7 +140,7 @@ export function RoundedCarousel({
           e.preventDefault()
           go(target.current + (e.key === "ArrowRight" ? 1 : -1))
         }}
-        className="relative h-[calc(var(--w)*1.5+20px)] w-full cursor-grab touch-pan-y select-none overflow-hidden [--w:min(320px,64cqw,44svh)] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:cursor-grabbing"
+        className="relative h-[calc(var(--w)*1.5+20px)] w-full cursor-grab touch-pan-y select-none overflow-hidden [--w:min(320px,64cqw,44svh)] [[data-catalog-card]_&]:[--w:140px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring active:cursor-grabbing"
       >
         {slides.map((slide, i) => (
           <Card

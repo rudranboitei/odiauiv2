@@ -6,7 +6,7 @@ import { ScaledStagePreview } from "./scaled-stage-preview";
 export function PortfolioHeroDemo() {
   return (
     <ScaledStagePreview>
-      <PortfolioHero />
+      <PortfolioHero className="!min-h-[720px] !py-12" />
     </ScaledStagePreview>
   );
 }

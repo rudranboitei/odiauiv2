@@ -46,21 +46,31 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
 
 const WORDMARK_LETTERS = "odiaui".split("");
 
-/** Site-wide flat editorial footer with solid brand accents and oversized cropped wordmark. */
+/** Site-wide editorial footer with brand accents, link columns, and oversized cropped wordmark. */
 export function SiteFooter() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-panel">
-      <div className="relative mx-auto max-w-[1560px] px-4 pt-14 sm:px-6 lg:px-8 lg:pt-16">
+    <footer className="relative overflow-hidden border-t border-line bg-panel/50">
+      {/* Gradient hairline + soft brand glow */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent_0%,#4f8dff_28%,#2563eb_50%,#4f8dff_72%,transparent_100%)] opacity-75"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_0%,rgba(79,141,255,0.12),transparent_42%),radial-gradient(circle_at_8%_100%,rgba(37,99,235,0.08),transparent_40%)]"
+      />
+
+      <div className="relative mx-auto max-w-[1560px] px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
           {/* Brand column */}
           <div className="max-w-sm space-y-5">
             <Link href="/" aria-label="odiaui home" className="inline-flex items-center gap-2.5 text-fg">
               <OdiaUILogo className="h-6 w-auto" />
-              <span className="rounded-full border border-line px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
+              <span className="rounded-full border border-[#4f8dff]/30 bg-[linear-gradient(180deg,rgba(79,141,255,0.14)_0%,rgba(37,99,235,0.06)_100%)] px-2 py-0.5 font-mono text-[10px] font-medium text-fg/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.25)]">
                 MIT
               </span>
             </Link>
@@ -69,27 +79,30 @@ export function SiteFooter() {
               Crafted React components, tactile UI blocks, and kinetic text effects built with Tailwind CSS v4 and Motion.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link
                 href="/docs/installation"
-                className="inline-flex h-8 items-center rounded-full bg-[#2563eb] px-4 text-xs font-medium text-white transition-colors hover:bg-[#1d4ed8]"
+                className="btn-primary h-8 px-4 text-xs"
               >
                 Get started
               </Link>
-              <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-                <span aria-hidden className="size-1.5 rounded-full bg-accent" />
+              <span className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface/80 px-3 text-xs text-muted-foreground">
+                <span
+                  aria-hidden
+                  className="size-1.5 rounded-full bg-brand-gradient shadow-[0_0_8px_rgba(37,99,235,0.5)]"
+                />
                 Open source · MIT
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2.5 pt-1 text-xs font-medium text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-2 pt-1">
               <a
                 href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="odiaui on GitHub"
                 title="GitHub"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:bg-surface hover:text-fg"
               >
                 <GitHubIcon className="size-3.5" />
                 <span>GitHub</span>
@@ -100,7 +113,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 aria-label="Rudran Boitei on X"
                 title="X / Twitter"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:bg-surface hover:text-fg"
               >
                 <XIcon className="size-3.5" />
                 <span>@rudranboitei</span>
@@ -111,7 +124,7 @@ export function SiteFooter() {
                 rel="noopener noreferrer"
                 aria-label="Sponsor on GitHub"
                 title="Sponsor on GitHub"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-fg"
+                className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface/70 px-3 text-xs font-medium text-muted-foreground transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06] hover:text-fg"
               >
                 <Heart className="size-3.5 fill-rose-500/15 text-rose-500" />
                 <span>Sponsor</span>
@@ -126,7 +139,7 @@ export function SiteFooter() {
                 <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-fg">
                   <span
                     aria-hidden
-                    className="h-3 w-[2px] rounded-full bg-accent"
+                    className="h-3 w-[2px] rounded-full bg-brand-gradient"
                   />
                   {col.title}
                 </h3>
@@ -138,7 +151,7 @@ export function SiteFooter() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group inline-flex items-center gap-1 text-muted-foreground transition-colors hover:text-fg"
+                          className="link-gradient-underline group inline-flex items-center gap-1 pb-0.5 text-muted-foreground transition-colors hover:text-fg"
                         >
                           <span>{link.label}</span>
                           <ArrowUpRight className="size-3 -translate-x-0.5 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-70" />
@@ -146,7 +159,7 @@ export function SiteFooter() {
                       ) : (
                         <Link
                           href={link.href}
-                          className="inline-block text-muted-foreground transition-colors hover:text-fg"
+                          className="link-gradient-underline inline-block pb-0.5 text-muted-foreground transition-colors hover:text-fg"
                         >
                           {link.label}
                         </Link>
@@ -162,36 +175,38 @@ export function SiteFooter() {
         {/* Utility & legal bar */}
         <div className="flex flex-col gap-4 border-t border-line py-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © 2026 <strong className="font-semibold text-fg">odiaui</strong> · Built by{" "}
+            © 2026 <strong className="font-semibold text-brand-gradient">odiaui</strong> · Built by{" "}
             <a
               href={AUTHOR_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+              className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-[#4f8dff]"
             >
               Rudran Boitei
             </a>
           </p>
 
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-            <Link href="/legal" className="transition-colors hover:text-fg">
+            <Link href="/legal" className="link-gradient-underline pb-0.5 transition-colors hover:text-fg">
               MIT License
             </Link>
             <a
               href="/llms.txt"
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-fg"
+              className="link-gradient-underline pb-0.5 transition-colors hover:text-fg"
             >
               llms.txt
             </a>
             <button
               type="button"
               onClick={scrollToTop}
-              className="group inline-flex items-center gap-1 transition-colors hover:text-fg"
+              className="group inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface/80 py-1 pl-2 pr-3.5 text-xs font-medium text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:text-fg"
             >
+              <span className="grid size-5 place-items-center rounded-full bg-brand-gradient text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_2px_8px_rgba(37,99,235,0.35)]">
+                <ArrowUp className="size-3 transition-transform duration-200 group-hover:-translate-y-0.5" />
+              </span>
               <span>Back to top</span>
-              <ArrowUp className="size-3 transition-transform duration-200 group-hover:-translate-y-0.5" />
             </button>
           </div>
         </div>
@@ -213,7 +228,7 @@ export function SiteFooter() {
                   delay: idx * 0.045,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="inline-block text-accent/15"
+                className="inline-block bg-[linear-gradient(180deg,rgba(79,141,255,0.24)_0%,rgba(37,99,235,0.05)_100%)] bg-clip-text text-transparent"
               >
                 {char}
               </motion.span>

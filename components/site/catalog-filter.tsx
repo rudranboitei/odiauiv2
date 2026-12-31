@@ -84,7 +84,7 @@ export function CatalogGrid({
 
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [query, setQuery] = useState("");
-  const [sortAlpha, setSortAlpha] = useState(false);
+  const [sortAlpha, setSortAlpha] = useState(true);
   const [filterOpen, setFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
 
@@ -168,12 +168,12 @@ export function CatalogGrid({
                 : "Featured & latest"}
         </span>
 
-        {(query.trim() || activeFilter !== "all" || sortAlpha) && (
+        {(query.trim() || activeFilter !== "all") && (
           <button
             type="button"
             onClick={() => {
               setQuery("");
-              setSortAlpha(false);
+              setSortAlpha(true);
               selectFilter("all");
             }}
             className="text-xs font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-fg"

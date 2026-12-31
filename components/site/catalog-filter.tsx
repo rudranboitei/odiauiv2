@@ -30,9 +30,8 @@ function buildFilterOptions(categoryTitle: string, entries: CatalogEntry[]): Fil
       {
         id: "core",
         label: "Core UI",
-        match: (e) => !e.tags.includes("AI") && !e.tags.includes("Text"),
+        match: (e) => !e.tags.includes("Text"),
       },
-      { id: "ai", label: "AI & Chat", match: (e) => e.tags.includes("AI") },
       { id: "text", label: "Text Animations", match: (e) => e.tags.includes("Text") },
     ];
   }
@@ -66,7 +65,7 @@ function GroupParamReader({ onChange }: { onChange: (group: string) => void }) {
   return null;
 }
 
-/** Renders visual catalog grid, supporting `?group=ai`, `?group=text`, search, filter, and A-Z sort without layout shift. */
+/** Renders visual catalog grid, supporting `?group=text`, search, filter, and A-Z sort without layout shift. */
 export function CatalogGrid({
   entries,
   categoryTitle = "Components",
@@ -264,7 +263,7 @@ export function CatalogGrid({
             <SlidersHorizontal className="size-3.5" />
             <span>Filter</span>
             {activeFilter !== "all" && (
-              <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+              <span className="size-1.5 rounded-full bg-brand-gradient shadow-[0_0_7px_rgba(37,99,235,0.5)]" aria-hidden />
             )}
           </button>
 
@@ -300,12 +299,12 @@ export function CatalogGrid({
                     onClick={() => selectFilter(opt.id)}
                     className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-colors ${
                       selected
-                        ? "bg-panel font-medium text-fg"
+                        ? "bg-[linear-gradient(180deg,rgba(79,141,255,0.16)_0%,rgba(37,99,235,0.07)_100%)] font-medium text-fg"
                         : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
                     }`}
                   >
                     <span>{opt.label}</span>
-                    {selected && <Check className="size-3.5 text-fg" />}
+                    {selected && <Check className="size-3.5 text-accent" />}
                   </button>
                 );
               })}

@@ -11,7 +11,7 @@ import { Command } from "@/components/site/install";
 export const metadata = createMetadata({ path: "/" });
 
 const FEATURED_COMPONENT_SLUGS = [
-  "ai-chat-input",
+  "logo-intro",
   "magnetic-letters",
   "lanyard-id-card",
   "hold-to-delete",
@@ -85,7 +85,7 @@ export default function Home() {
   const sections = [
     {
       title: "Featured components",
-      subtitle: `${componentItems.length} interactive primitives, AI chat UI, and kinetic text effects.`,
+      subtitle: `${componentItems.length} interactive primitives and kinetic text effects.`,
       href: "/components",
       linkLabel: `All ${componentItems.length} components`,
       list: featuredComponents,
@@ -165,7 +165,7 @@ export default function Home() {
               </p>
             </div>
             <Command
-              args="add https://odiaui.xyz/r/ai-chat-input.json"
+              args="add https://odiaui.xyz/r/magnetic-letters.json"
               helperText="Setup guide:"
               helperHref="/docs/installation"
               helperLinkLabel="Installation"

@@ -3,16 +3,6 @@ import fs from "node:fs";
 
 const components = [
   {
-    name: "ai-chat-input",
-    file: "registry/odiaui/components/ai-chat-input.tsx",
-    marker: "export function AIChatInput",
-  },
-  {
-    name: "chat-message",
-    file: "registry/odiaui/components/chat-message.tsx",
-    marker: "export function ChatMessage",
-  },
-  {
     name: "spinner",
     file: "registry/odiaui/components/spinner.tsx",
     marker: "export function Spinner",
@@ -28,9 +18,9 @@ const components = [
     marker: "export function LanyardIdCard",
   },
   {
-    name: "message",
-    file: "registry/odiaui/components/message.tsx",
-    marker: "export function ChatThread",
+    name: "hold-to-delete",
+    file: "registry/odiaui/components/hold-to-delete.tsx",
+    marker: "export function HoldToDelete",
   },
 ];
 
@@ -41,7 +31,7 @@ test("odiaui component source files exist and export their components", () => {
   }
 });
 
-test("registry includes ai-chat-input and spinner", () => {
+test("registry includes the core odiaui components", () => {
   const reg = JSON.parse(fs.readFileSync("registry.json", "utf8"));
   for (const component of components) {
     const item = reg.items.find((i: any) => i.name === component.name);
@@ -49,14 +39,9 @@ test("registry includes ai-chat-input and spinner", () => {
     expect(item.type).toBe("registry:ui");
     expect(item.files[0].path).toBe(component.file);
   }
-
-  for (const name of ["ai-chat-input", "message"]) {
-    const item = reg.items.find((i: any) => i.name === name);
-    expect(item.dependencies).toContain("@base-ui/react");
-  }
 });
 
-test("built registry json exists for new components", () => {
+test("built registry json exists for core components", () => {
   for (const component of components) {
     const built = JSON.parse(fs.readFileSync(`public/r/${component.name}.json`, "utf8"));
     expect(built.name).toBe(component.name);
@@ -64,17 +49,27 @@ test("built registry json exists for new components", () => {
   }
 });
 
-test("chat-message has no dependency on the removed chat component", () => {
+test("removed AI, chat, and overlay components stay out of the registry", () => {
   const reg = JSON.parse(fs.readFileSync("registry.json", "utf8"));
-  expect(reg.items.find((i: any) => i.name === "chat")).toBeUndefined();
-
-  const item = reg.items.find((i: any) => i.name === "chat-message");
-  expect(item).toBeTruthy();
-  expect(item.registryDependencies).toContain("https://odiaui.xyz/r/bubble.json");
-  expect(item.registryDependencies.some((dep: string) => dep.endsWith("/chat.json"))).toBe(false);
-
-  const source = fs.readFileSync("registry/odiaui/components/chat-message.tsx", "utf8");
-  expect(source).toContain('from "@/components/ui/bubble"');
-  expect(source).not.toMatch(/components\/ui\/chat["']/);
-  expect(source).not.toMatch(/from ["']\.\/chat["']/);
+  for (const name of [
+    "ai-chat-input",
+    "message",
+    "bubble",
+    "chat-message",
+    "attachment",
+    "prompt-input",
+    "suggestion",
+    "chat-code-block",
+    "message-scroller",
+    "marker",
+    "reasoning",
+    "tool",
+    "markdown",
+    "badge",
+    "tabs",
+    "dialog",
+  ]) {
+    expect(reg.items.find((i: any) => i.name === name)).toBeUndefined();
+    expect(fs.existsSync(`public/r/${name}.json`)).toBe(false);
+  }
 });

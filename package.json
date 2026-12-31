@@ -9,7 +9,6 @@
     "assets:upload": "bun scripts/upload-assets.ts"
   },
   "dependencies": {
-    "@base-ui/react": "^1.10.0",
     "@fontsource-variable/dm-sans": "^5.3.1",
     "@fontsource-variable/newsreader": "^5.3.1",
     "@fontsource/open-sauce-sans": "^5.3.1",

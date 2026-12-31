@@ -13,7 +13,7 @@ test("every registered component source file has default and named exports", () 
     }
   }
 
-  expect(files.size).toBeGreaterThan(30);
+  expect(files.size).toBeGreaterThanOrEqual(23);
   for (const file of [...files].sort()) {
     const source = fs.readFileSync(file, "utf8");
     expect(source, `${file} is missing a default export`).toMatch(/export\s+default\b/);

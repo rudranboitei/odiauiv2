@@ -179,7 +179,7 @@ export function StudioSidebar({
             openSearch();
           }}
           aria-label="Open command search (⌘K)"
-          className="group flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-line bg-panel/45 px-3 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/25"
+          className="group flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-line bg-panel/45 px-3 text-[13px] text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/25"
         >
           <span className="flex min-w-0 items-center gap-2">
             <SearchIcon className="size-3.5 shrink-0" />
@@ -243,7 +243,7 @@ export function StudioSidebar({
                             aria-current={active ? "page" : undefined}
                             className={`relative flex h-8 items-center justify-between gap-2 rounded-lg px-2.5 text-[13px] transition-colors ${
                               active
-                                ? "bg-panel font-medium text-fg"
+                                ? "bg-[linear-gradient(180deg,rgba(79,141,255,0.15)_0%,rgba(37,99,235,0.08)_100%)] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(37,99,235,0.18),inset_0_1px_0_rgba(255,255,255,0.28)] dark:shadow-[inset_0_0_0_1px_rgba(79,141,255,0.24),inset_0_1px_0_rgba(255,255,255,0.06)]"
                                 : "text-muted-foreground hover:bg-panel/40 hover:text-fg"
                             }`}
                           >

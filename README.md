@@ -59,14 +59,14 @@
 Install any component, block, or template with one command:
 
 ```bash
-npx shadcn@latest add https://odiaui.xyz/r/inky-chat.json
+npx shadcn@latest add https://odiaui.xyz/r/button.json
 ```
 
 Or with your preferred package manager:
 
 ```bash
-pnpm dlx shadcn@latest add https://odiaui.xyz/r/inky-chat.json
-bunx --bun shadcn@latest add https://odiaui.xyz/r/inky-chat.json
+pnpm dlx shadcn@latest add https://odiaui.xyz/r/button.json
+bunx --bun shadcn@latest add https://odiaui.xyz/r/button.json
 ```
 
 > First time setting up Tailwind v4 or `lib/utils.ts`? Follow the [Installation Guide](https://odiaui.xyz/docs/installation).
@@ -79,25 +79,11 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`36`)
+### Components (`23`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
-| **Inky Chat** | Streaming AI chat workspace with thinking trace, tool steps, and follow-ups | [Docs](https://odiaui.xyz/docs/inky-chat) |
-| **AI Chat Input** | Auto-growing chat composer with model/effort pickers, web search toggle, and file drop | [Docs](https://odiaui.xyz/docs/ai-chat-input) |
 | **Spinner** | Eight animated SVG loading spinners with no CSS needed | [Docs](https://odiaui.xyz/docs/spinner) |
-| **Message** | Chat message primitives: grouped bubbles, reactions, replies, media, statuses, and typing indicators | [Docs](https://odiaui.xyz/docs/message) |
-| **Bubble** | Chat bubbles with two sides, solid and ghost variants, and grouping | [Docs](https://odiaui.xyz/docs/bubble) |
-| **Chat Message** | Composable chat message: avatar, bubbles, name, time and actions | [Docs](https://odiaui.xyz/docs/chat-message) |
-| **Attachment** | File chip with thumbnail, size, upload progress, error state and remove | [Docs](https://odiaui.xyz/docs/attachment) |
-| **Prompt Input** | Auto-growing chat composer with attachments, IME-safe Enter and a stop button | [Docs](https://odiaui.xyz/docs/prompt-input) |
-| **Suggestion** | A wrapping row of prompt suggestions that send on click | [Docs](https://odiaui.xyz/docs/suggestion) |
-| **Code Block** | Code with a title, copy button, optional line numbers and horizontal scroll | [Docs](https://odiaui.xyz/docs/chat-code-block) |
-| **Message Scroller** | Chat scroller that anchors new questions, follows replies, and preserves history position | [Docs](https://odiaui.xyz/docs/message-scroller) |
-| **Marker** | One-line system notes for a chat transcript in inline, divider, and card variants | [Docs](https://odiaui.xyz/docs/marker) |
-| **Reasoning** | Model thinking panel that stays open while streaming and folds once answered | [Docs](https://odiaui.xyz/docs/reasoning) |
-| **Tool** | Tool-call row showing running, success, error, or denied states with input/output | [Docs](https://odiaui.xyz/docs/tool) |
-| **Markdown** | Small streaming-safe Markdown renderer for chat replies with headings, lists, code and links | [Docs](https://odiaui.xyz/docs/markdown) |
 | **Invoice Printer** | Animated thermal receipt printer with sliding paper eject and tear transition | [Docs](https://odiaui.xyz/docs/invoice-printer) |
 | **Lanyard ID Card** | Draggable 3D ID card hanging from a physics-simulated lanyard | [Docs](https://odiaui.xyz/docs/lanyard-id-card) |
 | **Eraser Wrap** | Rub any content's text away with a springy 3D eraser, crumbs and sound | [Docs](https://odiaui.xyz/docs/eraser-wrap) |
@@ -120,7 +106,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Perspective Flip** | Staggered 3D letter flips on viewport entry, hover or tap | [Docs](https://odiaui.xyz/docs/perspective-flip) |
 | **Pixel Dissolve** | Rasterizes text to canvas and scatters it into drifting pixels | [Docs](https://odiaui.xyz/docs/pixel-dissolve) |
 
-### Blocks (`15`)
+### Blocks (`21`)
 
 | Collection | Included Blocks | Docs |
 | :--- | :--- | :--- |

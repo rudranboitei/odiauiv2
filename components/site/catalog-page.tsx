@@ -13,7 +13,6 @@ export function resolveItemGroupLabel(item: Item): string {
   if (item.category === "template") {
     return "Template";
   }
-  if (item.tags.includes("AI")) return "AI & Chat";
   if (item.tags.includes("Text")) return "Text Animation";
   return "Component";
 }

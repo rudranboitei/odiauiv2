@@ -444,7 +444,7 @@ export function CommandBox({
                                 <span
                                   className={`grid size-7 shrink-0 place-items-center rounded-lg border ${
                                     isActive
-                                      ? "border-line-strong bg-surface text-fg"
+                                      ? "border-[#4f8dff]/35 bg-[linear-gradient(180deg,rgba(79,141,255,0.16)_0%,rgba(37,99,235,0.07)_100%)] text-fg"
                                       : "border-line bg-bg/60 text-muted-foreground"
                                   }`}
                                 >

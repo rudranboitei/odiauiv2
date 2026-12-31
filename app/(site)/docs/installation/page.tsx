@@ -32,7 +32,7 @@ export default async function Installation() {
       id: "add-components",
       title: "Add any component, block, or template",
       description: "Install straight from the registry URL—source files land directly in your repo.",
-      node: <Command args="add https://odiaui.xyz/r/ai-chat-input.json" helperText="MIT Licensed" />,
+      node: <Command args="add https://odiaui.xyz/r/magnetic-letters.json" helperText="MIT Licensed" />,
     },
     {
       id: "utils",
@@ -66,7 +66,7 @@ export default async function Installation() {
     "",
     "```bash",
     "npx shadcn@latest init",
-    "npx shadcn@latest add https://odiaui.xyz/r/ai-chat-input.json",
+    "npx shadcn@latest add https://odiaui.xyz/r/magnetic-letters.json",
     "```",
   ].join("\n");
 
@@ -123,7 +123,7 @@ export default async function Installation() {
               className="space-y-3 rounded-2xl border border-line bg-surface p-4 sm:p-5"
             >
               <div className="flex items-center gap-2.5">
-                <span className="grid size-6 shrink-0 place-items-center rounded-md border border-line bg-panel font-mono text-[11px] font-semibold text-fg">
+                <span className="icon-tile size-6 shrink-0 rounded-md font-mono text-[11px] font-semibold">
                   {idx + 1}
                 </span>
                 <h2 className="text-sm font-semibold text-fg">{step.title}</h2>

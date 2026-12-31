@@ -139,7 +139,7 @@ export function HeroCanvas() {
             reduced={reduced}
           />
           <CursorTag
-            label="AI & Chat"
+            label="Open Source"
             color="#2563eb"
             pointerCorner="top-left"
             className="-bottom-7 right-2 sm:-right-12"
@@ -155,7 +155,7 @@ export function HeroCanvas() {
         </div>
 
         <p className="mx-auto mt-8 max-w-[540px] text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-          Copy-paste React components, AI chat blocks, and kinetic text built with Tailwind CSS v4 and Motion.
+          Copy-paste React components, interactive blocks, and kinetic text built with Tailwind CSS v4 and Motion.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">

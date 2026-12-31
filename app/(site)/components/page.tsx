@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Components",
   description:
-    "Crafted React components built on the shadcn registry: AI Chat Input, Message, Bubble, Chat Message, Attachment, Prompt Input, Suggestion, Code Block, Message Scroller, Marker, Reasoning, Tool, Markdown, Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Spinner, Rounded Carousel, Curved Carousel, Logo Intro, Velocity Tilt Progress, Signature, Button, and nine text animations including Depth Reveal, Glyph Cascade, Glyph Shuffle, Kinetic Type, Line Cascade, Liquid Morph, Magnetic Letters, Perspective Flip, and Pixel Dissolve.",
+    "Crafted React components built on the shadcn registry: Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Spinner, Rounded Carousel, Curved Carousel, Logo Intro, Velocity Tilt Progress, Signature, Button, Toast, and nine text animations including Depth Reveal, Glyph Cascade, Glyph Shuffle, Kinetic Type, Line Cascade, Liquid Morph, Magnetic Letters, Perspective Flip, and Pixel Dissolve.",
   path: "/components",
   keywords: [
     "React components",
@@ -16,8 +16,6 @@ export const metadata = createMetadata({
     "WebGL carousel",
     "Logo intro",
     "Logo reveal animation",
-    "AI chat input",
-    "Chat message component",
     "Invoice printer React",
     "Hold to delete button",
     "Segment dock",

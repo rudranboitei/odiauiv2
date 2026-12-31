@@ -46,7 +46,7 @@ function ThemeToggleButton() {
       aria-label="Toggle color theme"
       title="Toggle theme"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+      className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
     >
       <Sun className="hidden size-3.5 dark:block" />
       <Moon className="size-3.5 dark:hidden" />
@@ -65,6 +65,7 @@ const NAV_LINKS = [
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const isStudio = path.startsWith("/docs/") || path === "/legal";
+  const isHome = path === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [studioSidebarOpen, setStudioSidebarOpen] = useState(true);
   const [cmdOpen, setCmdOpen] = useState(false);
@@ -142,19 +143,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                           <Link
                             key={item.href}
                             href={item.href}
-                            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                            className={`relative inline-flex items-center px-3 py-1.5 text-[13px] transition-colors ${
                               active
-                                ? "bg-panel font-medium text-fg"
-                                : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
+                                ? "font-medium text-fg"
+                                : "text-muted-foreground hover:text-fg"
                             }`}
                           >
+                            {item.label}
                             {active && (
                               <span
                                 aria-hidden
-                                className="size-1.5 rounded-full bg-[linear-gradient(180deg,#4f8dff_0%,#2563eb_100%)]"
+                                className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-gradient"
                               />
                             )}
-                            <span>{item.label}</span>
                           </Link>
                         );
                       })}
@@ -167,7 +168,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       onClick={() => setCmdOpen(true)}
                       aria-label="Open command search (⌘K)"
                       title="Command search (⌘K)"
-                      className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg md:inline-flex"
+                      className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:text-fg md:inline-flex"
                     >
                       <SearchIcon className="size-3.5 shrink-0" />
                       <kbd className="font-mono text-[10px] leading-none">⌘K</kbd>
@@ -191,7 +192,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       rel="noopener noreferrer"
                       aria-label="GitHub repository"
                       title="GitHub"
-                      className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong hover:bg-panel"
+                      className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-[#4f8dff]/40 hover:bg-panel"
                     >
                       <GitHubIcon className="size-3.5" />
                     </a>
@@ -199,6 +200,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     <div className="hidden md:inline-flex">
                       <ThemeToggleButton />
                     </div>
+
+                    {isHome && (
+                      <Link
+                        href="/docs/installation"
+                        className="btn-primary h-8 shrink-0 px-3.5 text-xs"
+                      >
+                        Get started
+                      </Link>
+                    )}
 
                     <button
                       type="button"

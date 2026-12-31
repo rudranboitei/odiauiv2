@@ -84,10 +84,7 @@ export function CatalogPage({
         </nav>
 
         <header className="space-y-2">
-          <div className="flex flex-wrap items-baseline gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{title}</h1>
-            <span className="font-mono text-xs text-muted-foreground">{items.length} items</span>
-          </div>
+          <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-4xl">{title}</h1>
           <p className="max-w-[660px] text-[15.5px] leading-relaxed text-muted-foreground sm:text-base">
             {description}
           </p>

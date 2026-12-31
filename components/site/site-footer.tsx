@@ -70,23 +70,26 @@ export function SiteFooter() {
               Crafted React components, streaming AI chat primitives, and interactive UI blocks built with Tailwind CSS v4 and Motion.
             </p>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
+            <div className="flex items-center gap-3 pt-1">
               <a
                 href="https://github.com/rudranboitei/odiauiv2"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="odiaui on GitHub"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
+                title="GitHub"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-fg"
               >
-                <GitHubIcon className="size-3.5" />
+                <GitHubIcon className="size-4" />
                 <span>GitHub</span>
               </a>
+              <span aria-hidden className="h-3.5 w-px bg-line" />
               <a
                 href="https://x.com/rudranboitei"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rudran Boitei on X"
-                className="inline-flex h-9 items-center gap-2 rounded-full border border-line bg-surface px-3.5 text-xs font-medium text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
+                title="X / Twitter"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-fg"
               >
                 <XIcon className="size-3.5" />
                 <span>@rudranboitei</span>
@@ -159,7 +162,7 @@ export function SiteFooter() {
             <button
               type="button"
               onClick={scrollToTop}
-              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel"
+              className="inline-flex items-center gap-1 transition-colors hover:text-fg"
             >
               <span>Back to top</span>
               <ArrowUp className="size-3" />

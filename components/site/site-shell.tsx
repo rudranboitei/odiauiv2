@@ -293,7 +293,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label="Search components and docs"
-                className="hidden h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
+                className="hidden h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg lg:inline-flex"
               >
                 <SearchIcon className="size-3.5 shrink-0" />
                 <span className="pr-1.5">Search...</span>
@@ -302,25 +302,16 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 </kbd>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setCmdOpen(true)}
-                aria-label="Search components and docs"
-                className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-panel hover:text-fg sm:hidden"
-              >
-                <SearchIcon className="size-4" />
-              </button>
-
               <a
                 href={SPONSOR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Sponsor on GitHub"
                 title="Sponsor on GitHub"
-                className="group inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-[11.5px] font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06] sm:h-8 sm:px-3 sm:text-xs"
+                className="group inline-flex size-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06] sm:w-auto sm:px-3"
               >
-                <Heart className="size-3 shrink-0 text-rose-500 transition-transform duration-200 group-hover:scale-110 sm:size-3.5" />
-                <span>Sponsor</span>
+                <Heart className="size-3.5 shrink-0 text-rose-500 transition-transform duration-200 group-hover:scale-110" />
+                <span className="hidden sm:inline">Sponsor</span>
               </a>
 
               <a
@@ -427,34 +418,25 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     onNavigate={() => setMobileOpen(false)}
                   />
                 </div>
-                <div className="mt-3 space-y-2 border-t border-line pt-3">
-                  <Link
-                    href="/docs/installation"
-                    onClick={() => setMobileOpen(false)}
-                    className="btn-primary h-9 w-full px-4 text-xs"
+                <div className="mt-3 grid grid-cols-2 gap-2 border-t border-line pt-3">
+                  <a
+                    href={SPONSOR_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
                   >
-                    Get Started
-                  </Link>
-                  <div className="grid grid-cols-2 gap-2">
-                    <a
-                      href={SPONSOR_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
-                    >
-                      <Heart className="size-3.5 text-rose-500" />
-                      <span>Sponsor</span>
-                    </a>
-                    <a
-                      href={REPO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel"
-                    >
-                      <GitHubIcon className="size-3.5" />
-                      <span>GitHub</span>
-                    </a>
-                  </div>
+                    <Heart className="size-3.5 text-rose-500" />
+                    <span>Sponsor</span>
+                  </a>
+                  <a
+                    href={REPO_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel"
+                  >
+                    <GitHubIcon className="size-3.5" />
+                    <span>GitHub</span>
+                  </a>
                 </div>
               </motion.aside>
             </div>

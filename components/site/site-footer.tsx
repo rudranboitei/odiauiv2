@@ -117,13 +117,13 @@ export function SiteFooter() {
 
         <div className="relative mt-6">
           {/* The signature sits behind the pile. */}
-          <p
+          {/* <p
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-8 text-center text-[clamp(88px,20vw,220px)] leading-none font-medium tracking-widest text-accent/15 select-none"
           >
             <AccentLetter>{footer.wordmark.initial}</AccentLetter>
             {footer.wordmark.rest}
-          </p>
+          </p> */}
           <FallingCats ref={cats} />
         </div>
 

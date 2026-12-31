@@ -51,7 +51,7 @@ export function SiteFooter() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-[#fafafa] dark:bg-surface/40">
+    <footer className="relative overflow-hidden border-t border-line bg-panel/60">
       <div className="mx-auto max-w-[1360px] px-4 pt-16 sm:px-6 lg:px-8 lg:pt-20">
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
           {/* Brand column */}

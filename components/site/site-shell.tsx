@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronDown, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Menu, Monitor, Moon, Sun, X } from "lucide-react";
 import { CommandBox } from "./command-box";
 import { SidebarNav } from "./sidebar";
 import { SiteFooter } from "./site-footer";
@@ -29,24 +29,47 @@ export function useOpenSearch() {
   return useContext(SearchContext);
 }
 
-function ThemeToggleButton() {
-  const { resolvedTheme, setTheme } = useTheme();
+const THEME_OPTIONS = [
+  { id: "light", label: "Light theme", Icon: Sun },
+  { id: "system", label: "System theme", Icon: Monitor },
+  { id: "dark", label: "Dark theme", Icon: Moon },
+] as const;
+
+function ThemeSwitcher() {
+  const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  const isDark = mounted ? resolvedTheme === "dark" : true;
+  const current = mounted ? (theme ?? "dark") : "dark";
 
   return (
-    <button
-      type="button"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+    <div
+      role="group"
+      aria-label="Color theme"
+      className="inline-flex items-center rounded-full border border-line bg-panel p-0.5"
     >
-      {mounted ? isDark ? <Sun className="size-3.5" /> : <Moon className="size-3.5" /> : <Sun className="size-3.5" />}
-    </button>
+      {THEME_OPTIONS.map(({ id, label, Icon }) => {
+        const active = mounted && current === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-label={label}
+            aria-pressed={active}
+            title={label}
+            onClick={() => setTheme(id)}
+            className={`grid size-[26px] place-items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30 sm:size-7 ${
+              active
+                ? "bg-surface text-fg shadow-xs"
+                : "text-muted-foreground hover:text-fg"
+            }`}
+          >
+            <Icon className="size-3.5" />
+          </button>
+        );
+      })}
+    </div>
   );
 }
 
@@ -152,7 +175,7 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-panel/80"
+                    className="group flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-fg/[0.05]"
                   >
                     <Icon className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-accent" />
                     <div className="min-w-0">
@@ -167,7 +190,7 @@ function DocsMegaDropdown({ currentPath }: { currentPath: string }) {
             <Link
               href="/docs/ai-chat-input"
               onClick={() => setOpen(false)}
-              className="mt-2.5 flex items-center gap-3 rounded-xl border border-line bg-bg/70 p-2.5 transition-colors hover:border-line-strong hover:bg-panel/60"
+              className="mt-2.5 flex items-center gap-3 rounded-xl border border-line bg-panel/70 p-2.5 transition-colors hover:border-line-strong hover:bg-panel"
             >
               <span className="icon-tile size-9 shrink-0">
                 <ChatBubbleIcon className="size-4" />
@@ -232,91 +255,87 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <SearchContext.Provider value={() => setCmdOpen(true)}>
       <div className="flex min-h-dvh flex-col bg-bg text-fg">
-        {/* Sticky Floating Pill Navbar */}
-        <header className="sticky top-0 z-40 pt-3.5">
-          <div className="mx-auto flex max-w-[1360px] items-center justify-center px-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:px-8">
-            <div className="hidden lg:block" />
-
-            {/* Desktop Centered Floating Pill */}
-            <nav
-              aria-label="Primary navigation"
-              className="hidden items-center gap-1 rounded-full border border-line bg-surface/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-xl dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] lg:inline-flex"
-            >
-              <DocsMegaDropdown currentPath={path} />
-              <Link href="/components" className={navLinkClass("/components")}>
-                Components
-              </Link>
+        {/* Sticky Production Navbar */}
+        <header className="sticky top-0 z-40 w-full border-b border-line bg-bg/85 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/75">
+          <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+            {/* Left: Brand + Primary Navigation */}
+            <div className="flex min-w-0 items-center gap-6">
               <Link
                 href="/"
                 aria-label="odiaui home"
-                className="mx-1 inline-flex items-center gap-1.5 rounded-full bg-fg px-4 py-1.5 text-[13px] font-semibold tracking-tight text-bg shadow-xs transition-opacity hover:opacity-90"
+                className="inline-flex shrink-0 items-center gap-2.5 text-fg transition-opacity hover:opacity-85"
               >
-                <BrandMark className="size-4" />
-                <span>odiaui</span>
+                <span className="grid size-7 place-items-center rounded-lg bg-fg text-bg shadow-xs">
+                  <BrandMark className="size-4" />
+                </span>
+                <span className="text-[15px] font-semibold tracking-tight">odiaui</span>
               </Link>
-              <Link href="/blocks" className={navLinkClass("/blocks")}>
-                Blocks
-              </Link>
-              <Link href="/templates" className={navLinkClass("/templates")}>
-                Templates
-              </Link>
-            </nav>
 
-            {/* Mobile Centered Pill */}
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface/95 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl dark:shadow-[0_12px_36px_rgba(0,0,0,0.5)] lg:hidden">
-              <Link
-                href="/"
-                aria-label="odiaui home"
-                className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3.5 py-1.5 text-[13px] font-semibold tracking-tight text-bg"
-              >
-                <BrandMark className="size-4" />
-                <span>odiaui</span>
-              </Link>
+              <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+                <DocsMegaDropdown currentPath={path} />
+                <Link href="/components" className={navLinkClass("/components")}>
+                  Components
+                </Link>
+                <Link href="/blocks" className={navLinkClass("/blocks")}>
+                  Blocks
+                </Link>
+                <Link href="/templates" className={navLinkClass("/templates")}>
+                  Templates
+                </Link>
+              </nav>
+            </div>
+
+            {/* Right: Search, GitHub, 3-way Theme Switcher, CTA & Mobile Menu */}
+            <div className="flex shrink-0 items-center gap-2">
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label="Search components and docs"
-                className="grid size-8 place-items-center rounded-full border border-line bg-panel text-muted-foreground transition-colors hover:text-fg"
+                className="hidden h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
               >
-                <SearchIcon className="size-3.5" />
-              </button>
-              <ThemeToggleButton />
-              <button
-                type="button"
-                aria-label="Open navigation menu"
-                aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen(true)}
-                className="grid size-8 place-items-center rounded-full border border-line bg-panel text-fg transition-colors hover:border-line-strong"
-              >
-                <Menu className="size-4" />
-              </button>
-            </div>
-
-            {/* Right desktop utilities */}
-            <div className="hidden items-center justify-end gap-2 lg:flex">
-              <button
-                type="button"
-                onClick={() => setCmdOpen(true)}
-                aria-label="Open command search"
-                className="inline-flex h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
-              >
-                <SearchIcon className="size-3.5" />
-                <span className="hidden xl:inline">Search</span>
-                <kbd className="rounded bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                <SearchIcon className="size-3.5 shrink-0" />
+                <span className="hidden pr-1.5 md:inline">Search...</span>
+                <kbd className="rounded-full border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
                   ⌘K
                 </kbd>
               </button>
+
+              <button
+                type="button"
+                onClick={() => setCmdOpen(true)}
+                aria-label="Search components and docs"
+                className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-line-strong hover:text-fg sm:hidden"
+              >
+                <SearchIcon className="size-3.5" />
+              </button>
+
               <a
                 href="https://github.com/rudranboitei/odiauiv2"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub repository"
                 title="GitHub"
-                className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
+                className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel md:inline-flex"
               >
-                <GitHubIcon className="size-3.5" />
+                <GitHubIcon className="size-3.5 shrink-0" />
+                <span>GitHub</span>
               </a>
-              <ThemeToggleButton />
+
+              <ThemeSwitcher />
+
+              <Link href="/docs/installation" className="btn-primary hidden h-8 px-3.5 text-xs sm:inline-flex">
+                Get Started
+              </Link>
+
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded={mobileOpen}
+                onClick={() => setMobileOpen(true)}
+                className="grid size-8 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong hover:bg-panel lg:hidden"
+              >
+                <Menu className="size-4" />
+              </button>
             </div>
           </div>
         </header>
@@ -328,7 +347,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
               <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-10">
                 <aside className="hidden lg:block">
-                  <div className="sticky top-20 h-[calc(100dvh-5.5rem)] pt-6 lg:pt-8">
+                  <div className="sticky top-14 h-[calc(100dvh-3.5rem)] pt-6 lg:pt-8">
                     <SidebarNav onOpenSearch={() => setCmdOpen(true)} />
                   </div>
                 </aside>
@@ -364,13 +383,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <Link
                     href="/"
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-fg px-3 py-1 text-xs font-semibold text-bg"
+                    className="inline-flex items-center gap-2 text-fg"
                   >
-                    <BrandMark className="size-4" />
-                    <span>odiaui</span>
+                    <span className="grid size-7 place-items-center rounded-lg bg-fg text-bg">
+                      <BrandMark className="size-4" />
+                    </span>
+                    <span className="text-[15px] font-semibold tracking-tight">odiaui</span>
                   </Link>
                   <div className="flex items-center gap-1.5">
-                    <ThemeToggleButton />
+                    <ThemeSwitcher />
                     <button
                       type="button"
                       aria-label="Close navigation menu"

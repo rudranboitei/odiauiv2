@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 
 const THEME_COLORS = {
   light: "#ffffff",
-  dark: "#0f0f11",
+  dark: "#0a0a0a",
 } as const;
 
 /** Keeps the mobile browser status bar (`meta[name="theme-color"]`) synced with the active theme. */

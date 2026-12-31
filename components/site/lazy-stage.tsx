@@ -41,7 +41,7 @@ export function LazyStage({
     <div
       ref={hostRef}
       aria-busy="true"
-      className={`relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-white p-5 sm:min-h-[400px] sm:p-10 dark:border-white/[0.05] dark:bg-[#121214] ${
+      className={`relative isolate grid min-h-[300px] w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-stage p-5 sm:min-h-[400px] sm:p-10 dark:border-white/[0.06] ${
         flush ? "" : "border-line"
       }`}
     >

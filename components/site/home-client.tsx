@@ -94,9 +94,9 @@ function LiveComponentCard({
 }) {
   return (
     <div
-      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-1.5 transition-colors hover:border-line-strong sm:p-2 dark:bg-surface ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-1.5 transition-colors hover:border-line-strong sm:p-2 ${className}`}
     >
-      <div className="flex flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-white p-5 sm:p-6 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6 dark:border-white/[0.06] dark:shadow-none">
         <div className="flex w-full min-w-0 items-center justify-center">{children}</div>
       </div>
 
@@ -179,8 +179,8 @@ export function ArchitectureBento() {
   return (
     <div className="mx-auto grid max-w-[1200px] gap-5 lg:grid-cols-3">
       {/* Wide Card 1: Live AI Chat Input */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 transition-colors hover:border-line-strong lg:col-span-2 dark:bg-surface">
-        <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-white p-5 sm:p-8 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2 transition-colors hover:border-line-strong lg:col-span-2">
+        <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8 dark:border-white/[0.06] dark:shadow-none">
           <div className="flex w-full min-w-0 items-center justify-center">
             <AiChatInputDemo />
           </div>
@@ -207,8 +207,8 @@ export function ArchitectureBento() {
       </div>
 
       {/* Card 2: Live Glyph Shuffle */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 transition-colors hover:border-line-strong dark:bg-surface">
-        <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-white p-5 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2 transition-colors hover:border-line-strong">
+        <div className="flex min-h-[280px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-white/[0.06] dark:shadow-none">
           <div className="flex w-full min-w-0 items-center justify-center">
             <GlyphShuffleDemo />
           </div>
@@ -231,8 +231,8 @@ export function ArchitectureBento() {
       </div>
 
       {/* Card 3: Live Segment Dock */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 transition-colors hover:border-line-strong dark:bg-surface">
-        <div className="flex min-h-[300px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-white p-4 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2 transition-colors hover:border-line-strong">
+        <div className="flex min-h-[300px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-4 shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:border-white/[0.06] dark:shadow-none">
           <div className="flex w-full min-w-0 items-center justify-center">
             <SegmentDockDemo />
           </div>
@@ -252,8 +252,8 @@ export function ArchitectureBento() {
       </div>
 
       {/* Wide Card 4: Live Chat Message */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 transition-colors hover:border-line-strong lg:col-span-2 dark:bg-surface">
-        <div className="flex min-h-[300px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-white p-5 sm:p-8 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2 transition-colors hover:border-line-strong lg:col-span-2">
+        <div className="flex min-h-[300px] flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-8 dark:border-white/[0.06] dark:shadow-none">
           <div className="flex w-full min-w-0 items-center justify-center">
             <ChatMessageDemo />
           </div>
@@ -322,8 +322,8 @@ export function SuiteSpotlight() {
   return (
     <div className="mx-auto grid max-w-[1200px] gap-5 lg:grid-cols-2">
       {/* AI & Chat Suite */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 dark:bg-surface">
-        <div className="flex flex-col gap-4 rounded-xl border border-black/[0.05] bg-white p-5 sm:p-6 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2">
+        <div className="flex flex-col gap-4 rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6 dark:border-white/[0.06] dark:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-semibold tracking-tight text-fg">AI &amp; Chat Primitives</h3>
@@ -362,7 +362,7 @@ export function SuiteSpotlight() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg dark:bg-bg"
+                className="rounded-full border border-line bg-stage px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
               >
                 {item.label}
               </Link>
@@ -379,8 +379,8 @@ export function SuiteSpotlight() {
       </div>
 
       {/* Motion Typography Suite */}
-      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-[#fafafa] p-2 dark:bg-surface">
-        <div className="flex flex-col gap-4 rounded-xl border border-black/[0.05] bg-white p-5 sm:p-6 dark:border-white/[0.05] dark:bg-[#121214]">
+      <div className="flex flex-col justify-between overflow-hidden rounded-2xl border border-line bg-panel p-2">
+        <div className="flex flex-col gap-4 rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6 dark:border-white/[0.06] dark:shadow-none">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="text-base font-semibold tracking-tight text-fg">Text Animations</h3>
@@ -419,7 +419,7 @@ export function SuiteSpotlight() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg dark:bg-bg"
+                className="rounded-full border border-line bg-stage px-2.5 py-0.5 text-[11px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg"
               >
                 {item.label}
               </Link>

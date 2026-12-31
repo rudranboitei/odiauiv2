@@ -58,7 +58,7 @@ export function ShowcasePanel({
   const [replayKey, setReplayKey] = useState(0);
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-line bg-[#fafafa] dark:bg-surface">
+    <div className="overflow-hidden rounded-2xl border border-line bg-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-2.5">
         <div className="inline-flex items-center gap-1">
           <button
@@ -67,7 +67,7 @@ export function ShowcasePanel({
             onClick={() => setMode("preview")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               mode === "preview"
-                ? "bg-panel text-fg"
+                ? "bg-surface text-fg shadow-xs"
                 : "text-muted-foreground hover:text-fg"
             }`}
           >
@@ -80,7 +80,7 @@ export function ShowcasePanel({
             onClick={() => setMode("code")}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
               mode === "code"
-                ? "bg-panel text-fg"
+                ? "bg-surface text-fg shadow-xs"
                 : "text-muted-foreground hover:text-fg"
             }`}
           >

@@ -56,7 +56,7 @@ export function TableOfContents({
 
   return (
     <aside className="hidden xl:block">
-      <div className="sticky top-24 space-y-6">
+      <div className="sticky top-20 space-y-6">
         {items.length > 0 && (
           <div className="space-y-2.5">
             <div className="flex items-center gap-2 px-2.5 text-xs font-medium text-muted-foreground">

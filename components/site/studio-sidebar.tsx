@@ -7,7 +7,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, ChevronRight, Heart, Monitor, Moon, Sun, X } from "lucide-react";
 import { NEW_SLUGS, type NavGroup } from "@/lib/nav";
 import { SPONSOR_URL, X_URL } from "@/lib/seo";
-import { BrandMark, SearchIcon, SidebarIcon, XIcon } from "./icons";
+import { OdiaUILogo, SearchIcon, SidebarIcon, XIcon } from "./icons";
+import { useOpenSearch } from "./site-shell";
 
 const GETTING_STARTED_LINKS = [
   { title: "Overview", href: "/", slug: "__overview" },
@@ -54,8 +55,8 @@ export function StudioSidebar({
   onCloseMobile?: () => void;
 }) {
   const { theme, setTheme } = useTheme();
+  const openSearch = useOpenSearch();
   const [mounted, setMounted] = useState(false);
-  const [query, setQuery] = useState("");
   const navRef = useRef<HTMLElement>(null);
   const lastScrolledPathRef = useRef<string | null>(null);
 
@@ -123,22 +124,6 @@ export function StudioSidebar({
     }
   }, [activePath, openGroups]);
 
-  const trimmedQuery = query.trim().toLowerCase();
-
-  const visibleGroups = useMemo(() => {
-    if (!trimmedQuery) return baseGroups;
-    return baseGroups
-      .map((group) => ({
-        ...group,
-        links: group.links.filter(
-          (l) =>
-            l.title.toLowerCase().includes(trimmedQuery) ||
-            l.slug.toLowerCase().includes(trimmedQuery),
-        ),
-      }))
-      .filter((group) => group.links.length > 0);
-  }, [baseGroups, trimmedQuery]);
-
   const toggleGroup = (title: string) => {
     setOpenGroups((prev) => ({
       ...prev,
@@ -154,12 +139,9 @@ export function StudioSidebar({
           href="/"
           onClick={onCloseMobile}
           aria-label="odiaui home"
-          className="inline-flex items-center gap-2.5 text-fg transition-opacity hover:opacity-80"
+          className="inline-flex items-center rounded-lg py-1 text-fg transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
         >
-          <span className="icon-tile size-7 rounded-lg">
-            <BrandMark className="size-4" />
-          </span>
-          <span className="text-[14.5px] font-semibold tracking-tight">odiaui</span>
+          <OdiaUILogo className="h-6 w-auto" />
         </Link>
 
         <div className="flex items-center gap-1">
@@ -188,35 +170,25 @@ export function StudioSidebar({
         </div>
       </div>
 
-      {/* Inline Search */}
+      {/* Command Box Search Trigger */}
       <div className="px-4 pb-4">
-        <div className="flex h-9 items-center gap-2 rounded-lg border border-line bg-panel/45 px-3 transition-colors focus-within:border-line-strong focus-within:bg-surface">
-          <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Escape" && query) {
-                e.stopPropagation();
-                setQuery("");
-              }
-            }}
-            placeholder="Search..."
-            aria-label="Filter library navigation"
-            className="min-w-0 flex-1 bg-transparent text-[13px] text-fg outline-none placeholder:text-muted-foreground"
-          />
-          {query && (
-            <button
-              type="button"
-              aria-label="Clear filter"
-              onClick={() => setQuery("")}
-              className="grid size-4 place-items-center rounded-full text-muted-foreground hover:text-fg"
-            >
-              <X className="size-3" />
-            </button>
-          )}
-        </div>
+        <button
+          type="button"
+          onClick={() => {
+            onCloseMobile?.();
+            openSearch();
+          }}
+          aria-label="Open command search (⌘K)"
+          className="group flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-line bg-panel/45 px-3 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/25"
+        >
+          <span className="flex min-w-0 items-center gap-2">
+            <SearchIcon className="size-3.5 shrink-0" />
+            <span className="truncate">Search docs...</span>
+          </span>
+          <kbd className="shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
+            ⌘K
+          </kbd>
+        </button>
       </div>
 
       {/* Calm, Airy Collapsible Navigation Tree */}
@@ -225,78 +197,78 @@ export function StudioSidebar({
         aria-label="Library navigation"
         className="no-scrollbar flex-1 space-y-1.5 overflow-y-auto px-3 pb-6"
       >
-        {visibleGroups.length === 0 ? (
-          <p className="px-2 py-8 text-center text-xs text-muted-foreground">
-            No matching items
-          </p>
-        ) : (
-          visibleGroups.map((group) => {
-            const isOpen = trimmedQuery.length > 0 || Boolean(openGroups[group.title]);
-            const hasActiveChild = group.title === activeGroupTitle;
+        {baseGroups.map((group) => {
+          const isOpen = Boolean(openGroups[group.title]);
+          const hasActiveChild = group.title === activeGroupTitle;
 
-            return (
-              <div key={group.title} className="select-none">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => toggleGroup(group.title)}
-                  className={`group flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2 text-left text-[13px] font-medium transition-colors hover:bg-panel/50 ${
-                    hasActiveChild || isOpen
-                      ? "text-fg"
-                      : "text-muted-foreground hover:text-fg"
+          return (
+            <div key={group.title} className="select-none">
+              <button
+                type="button"
+                aria-expanded={isOpen}
+                onClick={() => toggleGroup(group.title)}
+                className={`group flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2 text-left text-[13px] font-medium transition-colors hover:bg-panel/50 ${
+                  hasActiveChild || isOpen
+                    ? "text-fg"
+                    : "text-muted-foreground hover:text-fg"
+                }`}
+              >
+                <span className="truncate">{group.title}</span>
+                <ChevronRight
+                  aria-hidden
+                  className={`size-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-150 group-hover:text-fg ${
+                    isOpen ? "rotate-90 text-fg/80" : ""
                   }`}
-                >
-                  <span className="truncate">{group.title}</span>
-                  <ChevronRight
-                    aria-hidden
-                    className={`size-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-150 group-hover:text-fg ${
-                      isOpen ? "rotate-90 text-fg/80" : ""
-                    }`}
-                  />
-                </button>
+                />
+              </button>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-1 mb-2 ml-2.5 space-y-1 border-l border-line/70 pl-3">
-                        {group.links.map((item) => {
-                          const active = activePath === item.href;
-                          const isNew = NEW_SLUGS.has(item.slug);
-                          return (
-                            <Link
-                              key={item.href}
-                              href={item.href}
-                              onClick={onCloseMobile}
-                              aria-current={active ? "page" : undefined}
-                              className={`flex h-8 items-center justify-between gap-2 rounded-lg px-2.5 text-[13px] transition-colors ${
-                                active
-                                  ? "bg-panel font-medium text-fg"
-                                  : "text-muted-foreground hover:bg-panel/40 hover:text-fg"
-                              }`}
-                            >
-                              <span className="truncate">{item.title}</span>
-                              {isNew && (
-                                <span className="shrink-0 rounded-full bg-accent/10 px-1.5 py-0.5 text-[10px] font-medium leading-none text-accent">
-                                  New
-                                </span>
-                              )}
-                            </Link>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })
-        )}
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-1 mb-2 ml-2.5 space-y-1 border-l border-line/70 pl-3">
+                      {group.links.map((item) => {
+                        const active = activePath === item.href;
+                        const isNew = NEW_SLUGS.has(item.slug);
+                        return (
+                          <Link
+                            key={item.href}
+                            href={item.href}
+                            onClick={onCloseMobile}
+                            aria-current={active ? "page" : undefined}
+                            className={`relative flex h-8 items-center justify-between gap-2 rounded-lg px-2.5 text-[13px] transition-colors ${
+                              active
+                                ? "bg-panel font-medium text-fg"
+                                : "text-muted-foreground hover:bg-panel/40 hover:text-fg"
+                            }`}
+                          >
+                            {active && (
+                              <span
+                                aria-hidden
+                                className="absolute -left-[13px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[linear-gradient(180deg,#4f8dff_0%,#2563eb_100%)] shadow-[0_0_8px_rgba(37,99,235,0.45)]"
+                              />
+                            )}
+                            <span className="truncate">{item.title}</span>
+                            {isNew && (
+                              <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[10px] font-medium leading-none">
+                                New
+                              </span>
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
       </nav>
 
       {/* Clean, Spacious Sidebar Footer */}

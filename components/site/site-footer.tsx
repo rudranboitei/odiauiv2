@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight, Heart } from "lucide-react";
 import { motion } from "motion/react";
 import { AUTHOR_URL, REPO_URL, SPONSOR_URL, X_URL } from "@/lib/seo";
-import { BrandMark, GitHubIcon, XIcon } from "./icons";
+import { GitHubIcon, OdiaUILogo, XIcon } from "./icons";
 
 type FooterLink = {
   label: string;
@@ -58,11 +58,8 @@ export function SiteFooter() {
         <div className="grid gap-12 pb-12 lg:grid-cols-[1.35fr_2fr] lg:gap-16">
           {/* Brand column */}
           <div className="max-w-sm space-y-5">
-            <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="icon-tile size-8 rounded-lg">
-                <BrandMark className="size-[18px]" />
-              </span>
-              <span className="text-lg font-semibold tracking-tight text-fg">odiaui</span>
+            <Link href="/" aria-label="odiaui home" className="inline-flex items-center gap-2.5 text-fg">
+              <OdiaUILogo className="h-6 w-auto" />
               <span className="rounded-full border border-line bg-surface px-2 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
                 MIT
               </span>

@@ -9,11 +9,11 @@ import { Heart, Moon, Sun } from "lucide-react";
 import { nav } from "@/lib/nav";
 import { REPO_URL, SPONSOR_URL } from "@/lib/seo";
 import { CommandBox } from "./command-box";
-import { BrandMark, GitHubIcon, SearchIcon, SidebarIcon } from "./icons";
+import { BrandMark, GitHubIcon, OdiaUILogo, SearchIcon, SidebarIcon } from "./icons";
 import { SiteFooter } from "./site-footer";
 import { StudioSidebar } from "./studio-sidebar";
 
-export { BrandMark };
+export { BrandMark, OdiaUILogo };
 
 const SearchContext = createContext<() => void>(() => {});
 
@@ -130,12 +130,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     <Link
                       href="/"
                       aria-label="odiaui home"
-                      className="inline-flex shrink-0 items-center gap-2.5 text-fg transition-opacity hover:opacity-85"
+                      className="inline-flex shrink-0 items-center rounded-lg py-1 text-fg transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
                     >
-                      <span className="icon-tile size-7 rounded-lg">
-                        <BrandMark className="size-4" />
-                      </span>
-                      <span className="text-[15px] font-semibold tracking-tight">odiaui</span>
+                      <OdiaUILogo className="h-6 w-auto sm:h-7" />
                     </Link>
 
                     <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
@@ -145,13 +142,19 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                           <Link
                             key={item.href}
                             href={item.href}
-                            className={`rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
+                            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] transition-colors ${
                               active
                                 ? "bg-panel font-medium text-fg"
                                 : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
                             }`}
                           >
-                            {item.label}
+                            {active && (
+                              <span
+                                aria-hidden
+                                className="size-1.5 rounded-full bg-[linear-gradient(180deg,#4f8dff_0%,#2563eb_100%)]"
+                              />
+                            )}
+                            <span>{item.label}</span>
                           </Link>
                         );
                       })}

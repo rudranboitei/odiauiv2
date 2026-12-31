@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useOpenSearch } from "./site-shell";
 import { Copy } from "./copy";
 import { SearchIcon } from "./icons";
@@ -94,7 +95,7 @@ function LiveComponentCard({
 }) {
   return (
     <div
-      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-1.5 transition-colors hover:border-line-strong sm:p-2 ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-line bg-panel p-1.5 transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-line-strong sm:p-2 ${className}`}
     >
       <div className="flex flex-1 items-center justify-center rounded-xl border border-black/[0.05] bg-stage p-5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] sm:p-6 dark:border-white/[0.06] dark:shadow-none">
         <div className="flex w-full min-w-0 items-center justify-center">{children}</div>
@@ -125,10 +126,38 @@ function LiveComponentCard({
   );
 }
 
-/** 2-row interactive showcase grid displayed in the homepage hero. */
-export function HeroCardsPreview() {
+/** Lightweight one-shot viewport fade-up wrapper for smooth homepage section reveals. */
+export function SmoothSection({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  const reduced = useReducedMotion();
   return (
-    <div className="mx-auto mt-14 max-w-[1280px] px-4 sm:px-6 lg:px-8">
+    <motion.section
+      initial={reduced ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.08 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      className={className}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+/** 2-row interactive showcase grid displayed below the homepage hero. */
+export function HeroCardsPreview() {
+  const reduced = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduced ? false : { opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1] }}
+      className="mx-auto mt-2 max-w-[1280px] px-4 sm:px-6 lg:px-8"
+    >
       <div className="grid gap-4 lg:grid-cols-12">
         <LiveComponentCard
           title="Magnetic Letters"
@@ -170,7 +199,7 @@ export function HeroCardsPreview() {
           <ConfettiButtonDemo />
         </LiveComponentCard>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

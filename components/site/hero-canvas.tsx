@@ -9,6 +9,8 @@ type CursorTagProps = {
   color: string;
   className: string;
   pointerCorner?: "top-left" | "top-right" | "bottom-left";
+  fromX?: number;
+  fromY?: number;
   delay?: number;
   reduced: boolean | null;
 };
@@ -18,6 +20,8 @@ function CursorTag({
   color,
   className,
   pointerCorner = "top-left",
+  fromX = 0,
+  fromY = 6,
   delay = 0,
   reduced,
 }: CursorTagProps) {
@@ -31,12 +35,12 @@ function CursorTag({
   return (
     <motion.div
       aria-hidden
-      initial={reduced ? false : { opacity: 0, scale: 0.88, y: 4 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
+      initial={reduced ? false : { opacity: 0, scale: 0.85, x: fromX, y: fromY }}
+      animate={{ opacity: 1, scale: 1, x: 0, y: 0 }}
       transition={{
         type: "spring",
-        stiffness: 380,
-        damping: 26,
+        stiffness: 320,
+        damping: 24,
         delay,
       }}
       className={`pointer-events-none absolute z-20 select-none ${className}`}
@@ -64,30 +68,19 @@ function CursorTag({
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-/** Clean hero with selection bounding box, larger typography, and lightweight one-shot micro-animations. */
-export function HeroCanvas({ itemCount }: { itemCount: number }) {
+/** Clean hero with selection bounding box, smooth load choreography, and header-sized pill CTAs. */
+export function HeroCanvas() {
   const reduced = useReducedMotion();
 
   return (
     <section className="relative overflow-hidden bg-bg">
-      <div className="relative mx-auto flex max-w-[1100px] flex-col items-center px-4 pt-16 pb-12 text-center sm:px-6 sm:pt-24 sm:pb-16 lg:px-8">
-        {/* Static status badge (not a link) */}
-        <motion.span
-          initial={reduced ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, ease: EASE }}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1 text-xs font-medium text-muted-foreground"
-        >
-          <span className="size-1.5 rounded-full bg-emerald-500" aria-hidden />
-          <span>{itemCount} open-source components, blocks &amp; templates</span>
-        </motion.span>
-
+      <div className="relative mx-auto flex max-w-[1100px] flex-col items-center px-4 pt-20 pb-12 text-center sm:px-6 sm:pt-28 sm:pb-16 lg:px-8">
         {/* Centerpiece inside Figma selection bounding box */}
         <motion.div
-          initial={reduced ? false : { opacity: 0, y: 12, scale: 0.98 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.48, delay: 0.06, ease: EASE }}
-          className="relative mt-11 inline-block border border-dashed border-fg/30 px-8 py-5 sm:px-16 sm:py-7"
+          initial={reduced ? false : { opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          className="relative inline-block border border-dashed border-fg/30 px-8 py-5 sm:px-16 sm:py-7"
         >
           {/* 8 Selection Handles */}
           <span aria-hidden className="absolute -left-1 -top-1 size-2 border border-fg/50 bg-stage" />
@@ -99,12 +92,14 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
           <span aria-hidden className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 border border-fg/50 bg-stage" />
           <span aria-hidden className="absolute -bottom-1 -right-1 size-2 border border-fg/50 bg-stage" />
 
-          {/* Cursor Tags with staggered spring pop-in */}
+          {/* Cursor Tags gliding into place on load */}
           <CursorTag
             label="UI Designer"
             color="#7c3aed"
             pointerCorner="bottom-left"
             className="-left-10 -top-9 hidden sm:block"
+            fromX={-10}
+            fromY={-8}
             delay={0.14}
             reduced={reduced}
           />
@@ -113,6 +108,8 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
             color="#10b981"
             pointerCorner="top-left"
             className="left-[42%] -top-8"
+            fromX={0}
+            fromY={-10}
             delay={0.19}
             reduced={reduced}
           />
@@ -121,6 +118,8 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
             color="#06b6d4"
             pointerCorner="top-left"
             className="left-3 top-[64%] hidden sm:block"
+            fromX={-12}
+            fromY={6}
             delay={0.24}
             reduced={reduced}
           />
@@ -129,6 +128,8 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
             color="#ec4899"
             pointerCorner="top-right"
             className="-bottom-7 left-1 sm:-left-12"
+            fromX={-10}
+            fromY={10}
             delay={0.28}
             reduced={reduced}
           />
@@ -137,6 +138,8 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
             color="#ef4444"
             pointerCorner="top-left"
             className="-right-2 top-3 sm:-right-10"
+            fromX={12}
+            fromY={-6}
             delay={0.22}
             reduced={reduced}
           />
@@ -145,37 +148,44 @@ export function HeroCanvas({ itemCount }: { itemCount: number }) {
             color="#2563eb"
             pointerCorner="top-left"
             className="-bottom-7 right-2 sm:-right-12"
+            fromX={10}
+            fromY={10}
             delay={0.32}
             reduced={reduced}
           />
 
-          <h1 className="select-none text-[clamp(4.5rem,15vw,10.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-fg">
+          <motion.h1
+            initial={reduced ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.06, ease: EASE }}
+            className="select-none text-[clamp(4.5rem,15vw,10.5rem)] font-semibold leading-[0.88] tracking-[-0.055em] text-fg"
+          >
             odiaui.
-          </h1>
+          </motion.h1>
         </motion.div>
 
         <motion.p
-          initial={reduced ? false : { opacity: 0, y: 10 }}
+          initial={reduced ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.14, ease: EASE }}
+          transition={{ duration: 0.5, delay: 0.16, ease: EASE }}
           className="mx-auto mt-10 max-w-[600px] text-base leading-relaxed text-muted-foreground sm:text-[18.5px]"
         >
           React components, AI chat blocks, and kinetic text built to copy and ship with Tailwind CSS v4 and Motion.
         </motion.p>
 
-        {/* Only Browse components and Explore blocks have links */}
+        {/* Single crisp hero CTA pill */}
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.45, delay: 0.2, ease: EASE }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          transition={{ duration: 0.45, delay: 0.24, ease: EASE }}
+          className="mt-8 flex items-center justify-center"
         >
-          <Link href="/components" className="btn-primary group h-11 px-7 text-sm">
+          <Link
+            href="/components"
+            className="btn-primary group h-10 px-6 text-[13.5px] shadow-[0_8px_24px_rgba(0,0,0,0.12)] dark:shadow-[0_8px_28px_rgba(255,255,255,0.12)]"
+          >
             <span>Browse components</span>
             <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-          </Link>
-          <Link href="/blocks" className="btn-secondary h-11 px-7 text-sm">
-            <span>Explore blocks</span>
           </Link>
         </motion.div>
       </div>

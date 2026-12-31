@@ -9,6 +9,7 @@ export const TWITTER_HANDLE = "@rudranboitei";
 export const AUTHOR_NAME = "Rudran Boitei";
 export const AUTHOR_URL = "https://github.com/rudranboitei";
 export const REPO_URL = "https://github.com/rudranboitei/odiauiv2";
+export const SPONSOR_URL = "https://github.com/sponsors/rudranboitei";
 
 export const OG_IMAGE = {
   url: "/og-image.png",

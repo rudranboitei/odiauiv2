@@ -5,10 +5,11 @@ import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronDown, Menu, Monitor, Moon, Sun, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, Monitor, Moon, Sun, X } from "lucide-react";
 import { CommandBox } from "./command-box";
 import { SidebarNav } from "./sidebar";
 import { SiteFooter } from "./site-footer";
+import { REPO_URL, SPONSOR_URL } from "@/lib/seo";
 import {
   BlocksIcon,
   BookIcon,
@@ -17,6 +18,7 @@ import {
   ComponentIcon,
   GitHubIcon,
   SearchIcon,
+  SidebarIcon,
   TemplatesIcon,
   TypeMotionIcon,
 } from "./icons";
@@ -285,8 +287,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               </nav>
             </div>
 
-            {/* Right: Search, GitHub, 3-way Theme Switcher, CTA & Mobile Menu */}
-            <div className="flex shrink-0 items-center gap-2">
+            {/* Right: Search, Sponsor, GitHub, Theme Switcher, CTA & Sidebar Toggle */}
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => setCmdOpen(true)}
@@ -294,7 +296,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 className="hidden h-8 items-center gap-2 rounded-full border border-line bg-surface px-3 text-xs text-muted-foreground transition-colors hover:border-line-strong hover:text-fg sm:inline-flex"
               >
                 <SearchIcon className="size-3.5 shrink-0" />
-                <span className="hidden pr-1.5 md:inline">Search...</span>
+                <span className="pr-1.5">Search...</span>
                 <kbd className="rounded-full border border-line bg-panel px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
                   ⌘K
                 </kbd>
@@ -304,37 +306,51 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setCmdOpen(true)}
                 aria-label="Search components and docs"
-                className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-line-strong hover:text-fg sm:hidden"
+                className="grid size-8 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-panel hover:text-fg sm:hidden"
               >
-                <SearchIcon className="size-3.5" />
+                <SearchIcon className="size-4" />
               </button>
 
               <a
-                href="https://github.com/rudranboitei/odiauiv2"
+                href={SPONSOR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sponsor on GitHub"
+                title="Sponsor on GitHub"
+                className="group inline-flex h-7 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-[11.5px] font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06] sm:h-8 sm:px-3 sm:text-xs"
+              >
+                <Heart className="size-3 shrink-0 text-rose-500 transition-transform duration-200 group-hover:scale-110 sm:size-3.5" />
+                <span>Sponsor</span>
+              </a>
+
+              <a
+                href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub repository"
                 title="GitHub"
-                className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel md:inline-flex"
+                className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel lg:inline-flex"
               >
                 <GitHubIcon className="size-3.5 shrink-0" />
-                <span>GitHub</span>
+                <span className="hidden xl:inline">GitHub</span>
               </a>
 
-              <ThemeSwitcher />
+              <div className="hidden lg:inline-flex">
+                <ThemeSwitcher />
+              </div>
 
-              <Link href="/docs/installation" className="btn-primary hidden h-8 px-3.5 text-xs sm:inline-flex">
+              <Link href="/docs/installation" className="btn-primary hidden h-8 px-3.5 text-xs lg:inline-flex">
                 Get Started
               </Link>
 
               <button
                 type="button"
-                aria-label="Open navigation menu"
+                aria-label="Open sidebar navigation"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(true)}
-                className="grid size-8 place-items-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-line-strong hover:bg-panel lg:hidden"
+                className="grid size-8 place-items-center rounded-lg text-fg transition-colors hover:bg-panel lg:hidden"
               >
-                <Menu className="size-4" />
+                <SidebarIcon className="size-[18px]" />
               </button>
             </div>
           </div>
@@ -348,7 +364,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <div className="lg:grid lg:grid-cols-[232px_minmax(0,1fr)] lg:gap-10">
                 <aside className="hidden lg:block">
                   <div className="sticky top-14 h-[calc(100dvh-3.5rem)] pt-6 lg:pt-8">
-                    <SidebarNav onOpenSearch={() => setCmdOpen(true)} />
+                    <SidebarNav />
                   </div>
                 </aside>
 
@@ -410,6 +426,35 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                     }}
                     onNavigate={() => setMobileOpen(false)}
                   />
+                </div>
+                <div className="mt-3 space-y-2 border-t border-line pt-3">
+                  <Link
+                    href="/docs/installation"
+                    onClick={() => setMobileOpen(false)}
+                    className="btn-primary h-9 w-full px-4 text-xs"
+                  >
+                    Get Started
+                  </Link>
+                  <div className="grid grid-cols-2 gap-2">
+                    <a
+                      href={SPONSOR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
+                    >
+                      <Heart className="size-3.5 text-rose-500" />
+                      <span>Sponsor</span>
+                    </a>
+                    <a
+                      href={REPO_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-line bg-surface px-3 text-xs font-medium text-fg transition-colors hover:border-line-strong hover:bg-panel"
+                    >
+                      <GitHubIcon className="size-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
                 </div>
               </motion.aside>
             </div>

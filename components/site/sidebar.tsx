@@ -5,14 +5,40 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronRight } from "lucide-react";
-import { nav } from "@/lib/nav";
-import { BookIcon, HomeIcon, ScaleIcon, SearchIcon } from "./icons";
+import { nav, type NavGroup } from "@/lib/nav";
+import {
+  BlocksIcon,
+  BookIcon,
+  ChatBubbleIcon,
+  ComponentIcon,
+  HomeIcon,
+  ScaleIcon,
+  SearchIcon,
+  TemplatesIcon,
+  TypeMotionIcon,
+} from "./icons";
+
+function GroupIcon({ iconKey, active }: { iconKey: NavGroup["iconKey"]; active: boolean }) {
+  const cls = `size-3.5 shrink-0 ${active ? "text-fg" : "text-muted-foreground/80"}`;
+  switch (iconKey) {
+    case "ai":
+      return <ChatBubbleIcon className={cls} />;
+    case "text":
+      return <TypeMotionIcon className={cls} />;
+    case "blocks":
+      return <BlocksIcon className={cls} />;
+    case "templates":
+      return <TemplatesIcon className={cls} />;
+    default:
+      return <ComponentIcon className={cls} />;
+  }
+}
 
 export function SidebarNav({
   onOpenSearch,
   onNavigate,
 }: {
-  onOpenSearch: () => void;
+  onOpenSearch?: () => void;
   onNavigate?: () => void;
 }) {
   const path = usePathname();
@@ -67,23 +93,24 @@ export function SidebarNav({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      {/* Clean 40px Search trigger */}
-      <div className="pb-4">
-        <button
-          type="button"
-          onClick={onOpenSearch}
-          aria-label="Search docs"
-          className="flex h-10 w-full items-center justify-between gap-2 rounded-full border border-line bg-surface px-3.5 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-        >
-          <span className="inline-flex items-center gap-2 truncate">
-            <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
-            <span>Search...</span>
-          </span>
-          <kbd className="rounded-md bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-            ⌘K
-          </kbd>
-        </button>
-      </div>
+      {onOpenSearch && (
+        <div className="pb-4 lg:hidden">
+          <button
+            type="button"
+            onClick={onOpenSearch}
+            aria-label="Search docs"
+            className="flex h-10 w-full items-center justify-between gap-2 rounded-full border border-line bg-surface px-3.5 text-[13px] text-muted-foreground transition-colors hover:border-line-strong hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          >
+            <span className="inline-flex items-center gap-2 truncate">
+              <SearchIcon className="size-3.5 shrink-0 text-muted-foreground" />
+              <span>Search...</span>
+            </span>
+            <kbd className="rounded-md bg-panel px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+              ⌘K
+            </kbd>
+          </button>
+        </div>
+      )}
 
       {/* Quiet navigation */}
       <nav ref={navRef} aria-label="Sidebar navigation" className="no-scrollbar flex-1 space-y-5 overflow-y-auto pb-8 pr-1">
@@ -106,11 +133,12 @@ export function SidebarNav({
                   <Link
                     href={group.href}
                     onClick={onNavigate}
-                    className={`flex-1 truncate text-[12.5px] font-medium transition-colors ${
+                    className={`flex flex-1 items-center gap-2 truncate text-[12.5px] font-medium transition-colors ${
                       groupActive || isOpen ? "text-fg" : "text-muted-foreground hover:text-fg"
                     }`}
                   >
-                    {group.title}
+                    <GroupIcon iconKey={group.iconKey} active={groupActive || isOpen} />
+                    <span className="truncate">{group.title}</span>
                   </Link>
                   <button
                     type="button"

@@ -232,18 +232,34 @@ export function ExternalIcon({ className = "size-4 shrink-0" }: IconProps) {
   );
 }
 
+export function SidebarIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <rect x="2.5" y="3.25" width="15" height="13.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M2.5 5.75A2.5 2.5 0 0 1 5 3.25h3v13.5H5a2.5 2.5 0 0 1-2.5-2.5v-8.5Z"
+        fill="currentColor"
+        fillOpacity="0.18"
+      />
+      <path d="M8 3.25v13.5" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        d="M4.5 7h1.75M4.5 9.75h1.75M4.5 12.5h1.25"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
 export function GitHubIcon({ className = "size-4 shrink-0" }: IconProps) {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 16 16"
-      className={`${className} fill-none stroke-current`}
-      strokeWidth={1.45}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6.25 13.75v-2.05c0-.55.18-.95.45-1.15-1.65-.2-3.35-.8-3.35-3.6 0-.8.28-1.45.75-1.95-.08-.2-.33-.95.07-1.95 0 0 .62-.2 2.03.75a6.9 6.9 0 0 1 3.6 0c1.41-.95 2.03-.75 2.03-.75.4 1 .15 1.75.07 1.95.47.5.75 1.15.75 1.95 0 2.8-1.7 3.4-3.35 3.6.32.28.55.75.55 1.5v2.15" />
-      <path d="M6.25 12.25c-1.75.5-2.25-.75-3-1" />
+    <svg aria-hidden viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+      />
     </svg>
   );
 }

@@ -10,6 +10,7 @@ import {
   ArchitectureBento,
   HeroCardsPreview,
   LivePlayground,
+  SmoothSection,
   SuiteSpotlight,
 } from "@/components/site/home-client";
 import { HeroCanvas } from "@/components/site/hero-canvas";
@@ -87,8 +88,8 @@ export default function Home() {
     <div className="pb-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Interactive Figma-Canvas Hero Section */}
-      <HeroCanvas itemCount={items.length} />
+      {/* Hero Section */}
+      <HeroCanvas />
 
       {/* Live interactive odiaui components */}
       <section className="pb-12 sm:pb-16">
@@ -96,7 +97,7 @@ export default function Home() {
       </section>
 
       {/* Bento Showcase of live odiaui components */}
-      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <SmoothSection className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto mb-10 max-w-[580px] text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
             Primitives &amp; Motion
@@ -110,10 +111,10 @@ export default function Home() {
         </div>
 
         <ArchitectureBento />
-      </section>
+      </SmoothSection>
 
       {/* Interactive Suites: AI Chat & Text Animations */}
-      <section className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <SmoothSection className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mx-auto mb-10 max-w-[580px] text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
             Focused Suites
@@ -127,10 +128,10 @@ export default function Home() {
         </div>
 
         <SuiteSpotlight />
-      </section>
+      </SmoothSection>
 
       {/* Interactive 3D, Canvas & Hero Playground */}
-      <section className="mx-auto max-w-[980px] px-4 py-12 sm:px-6 lg:py-16">
+      <SmoothSection className="mx-auto max-w-[980px] px-4 py-12 sm:px-6 lg:py-16">
         <div className="mx-auto mb-8 max-w-[540px] text-center">
           <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
             Playground
@@ -144,10 +145,10 @@ export default function Home() {
         </div>
 
         <LivePlayground items={playgroundItems} />
-      </section>
+      </SmoothSection>
 
       {/* Production Templates Visual Showcase */}
-      <section className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <SmoothSection className="mx-auto max-w-[1200px] px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-medium uppercase tracking-widest text-muted-foreground">
@@ -199,10 +200,10 @@ export default function Home() {
             </article>
           ))}
         </div>
-      </section>
+      </SmoothSection>
 
       {/* Install & Closing CTA */}
-      <section className="mx-auto mt-6 max-w-[1200px] px-4 sm:px-6 lg:px-8">
+      <SmoothSection className="mx-auto mt-6 max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 rounded-3xl border border-line bg-panel p-6 sm:p-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
           <div className="min-w-0 space-y-5">
             <div className="space-y-2.5">
@@ -261,7 +262,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-      </section>
+      </SmoothSection>
     </div>
   );
 }

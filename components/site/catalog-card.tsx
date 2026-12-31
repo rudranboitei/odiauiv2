@@ -25,7 +25,7 @@ export function CatalogCard({
     <article
       id={slug}
       data-catalog-card=""
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-2 transition-[border-color,box-shadow] duration-200 hover:border-[#4f8dff]/35 hover:shadow-[0_18px_44px_-28px_rgba(37,99,235,0.42)]"
+      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-2"
     >
       <div className="relative h-[265px] w-full overflow-hidden rounded-xl border border-black/[0.05] bg-stage sm:h-[285px] dark:border-white/[0.06]">
         <LazyStage eager={eager} flush compact>
@@ -57,7 +57,7 @@ export function CatalogCard({
           href={`/docs/${slug}`}
           aria-label={`Open ${title}`}
           title={`Open ${title}`}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-brand-gradient hover:text-white hover:shadow-[0_4px_14px_rgba(37,99,235,0.35)]"
+          className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         >
           <ArrowUpRight className="size-4" />
         </Link>

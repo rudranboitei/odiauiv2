@@ -53,8 +53,8 @@ const ZIG_PAPER =
 const TEETH =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='5'><path d='M0 0L5 5L10 0Z' fill='%232c3332'/></svg>\")";
 
-function drawQR(total: number, ticket: number) {
-  const s = `upi://pay?pa=studio@upi&pn=Studio%20Lumen&am=${fmt(total)}&cu=INR&tn=INV${ticket}`;
+function drawQR(total: number, ticket: number, upiId: string, merchantName: string, currency: string) {
+  const s = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(merchantName)}&am=${fmt(total)}&cu=${encodeURIComponent(currency)}&tn=INV${ticket}`;
   const q = qrcode(0, "M");
   q.addData(s);
   q.make();
@@ -112,9 +112,44 @@ function Scrap({ s, done }: { s: ScrapData; done: (id: number) => void }) {
 
 /* ───────────────────────── component ───────────────────────── */
 
+export type InvoiceItem = {
+  name: string;
+  quantity: number | string;
+  rate: number | string;
+};
+
+export type InvoicePrinterProps = {
+  merchantName?: string;
+  merchantAddress?: string;
+  merchantMeta?: string;
+  customerName?: string;
+  customerPhone?: string;
+  currency?: string;
+  upiId?: string;
+  items?: InvoiceItem[];
+};
+
 export type InvoicePrinterHandle = { print: () => void; tear: () => void };
 
-const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(_, ref) {
+const DEFAULT_ITEMS: InvoiceItem[] = [
+  { name: "Product One", quantity: 1, rate: "499.00" },
+  { name: "Product Two", quantity: 2, rate: "150.00" },
+  { name: "Service Fee", quantity: 1, rate: "50.00" },
+];
+
+const InvoicePrinter = forwardRef<InvoicePrinterHandle, InvoicePrinterProps>(function InvoicePrinter(
+  {
+    merchantName = "STUDIO LUMEN",
+    merchantAddress = "12 Sample Street, Your City",
+    merchantMeta = "TAX ID 21ABCDE1234F1Z5 · 555-019-2834",
+    customerName = "Alex Morgan",
+    customerPhone = "+1 (555) 014-8920",
+    currency = "USD",
+    upiId = "studio@upi",
+    items = DEFAULT_ITEMS,
+  },
+  ref,
+) {
   const paperRef = useRef<HTMLDivElement>(null);
   const trayRef = useRef<HTMLDivElement>(null);
   const fitRef = useRef<HTMLDivElement>(null);
@@ -175,8 +210,8 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
     f("sub").textContent = fmt(sub);
     f("cg").textContent = fmt(g);
     f("sg").textContent = fmt(g);
-    f("tot").textContent = "INR " + fmt(t);
-    f("qr").innerHTML = drawQR(t, S.ticket);
+    f("tot").textContent = `${currency} ${fmt(t)}`;
+    f("qr").innerHTML = drawQR(t, S.ticket, upiId, merchantName, currency);
   }
 
   function fit() {
@@ -471,9 +506,9 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
             onPointerCancel={() => (S.drag = false)}
             className="invisible absolute bottom-full left-1/2 -ml-[140px] w-[280px] cursor-grab px-5 pt-14 pb-4 text-[11.5px]/[17px] text-[#1b1d1a] shadow-[0_0_24px_rgba(0,0,0,.4)] outline-none will-change-transform active:cursor-grabbing focus-visible:shadow-[0_0_0_2px_#8f6bff]"
           >
-            <div className="text-center text-base/6 tracking-[1px]"><b>STUDIO LUMEN</b></div>
-            <div className={sm}>12 Sample Street, Your City</div>
-            <div className={sm}>GSTIN 21ABCDE1234F1Z5 · 98765 43210</div>
+            <div className="text-center text-base/6 tracking-[1px]"><b>{merchantName}</b></div>
+            <div className={sm}>{merchantAddress}</div>
+            <div className={sm}>{merchantMeta}</div>
             <div className={rule} />
             <div className="text-center"><b>TAX INVOICE</b></div>
             <div className={dash} />
@@ -481,23 +516,19 @@ const InvoicePrinter = forwardRef<InvoicePrinterHandle>(function InvoicePrinter(
             <div className={ln}><span>Date</span><span data-f="date" /></div>
             <div className={ln}><span>Cashier</span><span>Counter 01</span></div>
             <div className={dash} />
-            <div className={ln}><span>Bill to</span><span contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>Rudra Narayan Boitei</span></div>
-            <div className={ln}><span>Phone</span><span contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>+91 82495 98763</span></div>
+            <div className={ln}><span>Bill to</span><span contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>{customerName}</span></div>
+            <div className={ln}><span>Phone</span><span contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>{customerPhone}</span></div>
             <div className={dash} />
             <div className="flex justify-between text-[10px] font-bold tracking-[.5px]"><span>ITEM</span><span>AMOUNT</span></div>
 
-            {[
-              ["Product One", "1", "499.00"],
-              ["Product Two", "2", "150.00"],
-              ["Service Fee", "1", "50.00"],
-            ].map(([name, q, r]) => (
-              <div key={name} data-item className="mb-1">
-                <div contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>{name}</div>
+            {items.map((item) => (
+              <div key={item.name} data-item className="mb-1">
+                <div contentEditable suppressContentEditableWarning spellCheck={false} className={editable}>{item.name}</div>
                 <div className={ln}>
                   <span>
-                    <span data-q contentEditable suppressContentEditableWarning className={editable}>{q}</span>
+                    <span data-q contentEditable suppressContentEditableWarning className={editable}>{String(item.quantity)}</span>
                     {" × "}
-                    <span data-r contentEditable suppressContentEditableWarning className={editable}>{r}</span>
+                    <span data-r contentEditable suppressContentEditableWarning className={editable}>{String(item.rate)}</span>
                   </span>
                   <span data-a />
                 </div>

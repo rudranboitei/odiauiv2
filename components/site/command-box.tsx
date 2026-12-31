@@ -5,7 +5,9 @@ import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
+import { Heart } from "lucide-react";
 import { items } from "@/lib/registry";
+import { AUTHOR_URL, SPONSOR_URL, X_URL } from "@/lib/seo";
 import { CategoryIcon, DocsIcon, GitHubIcon, SearchIcon, XIcon } from "./icons";
 
 type FilterKind = "all" | "component" | "block" | "template" | "page";
@@ -97,6 +99,7 @@ const STATIC_PAGES: Omit<CommandEntry, "run">[] = [
 function EntryIcon({ entry }: { entry: CommandEntry }) {
   if (entry.kind === "page") return <DocsIcon className="size-3.5 shrink-0" />;
   if (entry.kind === "action") {
+    if (entry.id === "action-sponsor") return <Heart className="size-3.5 shrink-0 text-rose-500" />;
     if (entry.id === "action-github") return <GitHubIcon className="size-3.5 shrink-0" />;
     if (entry.id === "action-x") return <XIcon className="size-3.5 shrink-0" />;
     return (
@@ -194,6 +197,17 @@ export function CommandBox({
         run: () => setTheme(isDark ? "light" : "dark"),
       },
       {
+        id: "action-sponsor",
+        title: "Sponsor on GitHub",
+        subtitle: "Support open-source development on GitHub Sponsors",
+        group: "Actions",
+        kind: "action",
+        keywords: "sponsor github donate support heart rudranboitei",
+        badge: "External",
+        href: SPONSOR_URL,
+        external: true,
+      },
+      {
         id: "action-github",
         title: "GitHub (@rudranboitei)",
         subtitle: "View source and repositories on GitHub",
@@ -201,7 +215,7 @@ export function CommandBox({
         kind: "action",
         keywords: "github repo code source rudranboitei",
         badge: "External",
-        href: "https://github.com/rudranboitei",
+        href: AUTHOR_URL,
         external: true,
       },
       {
@@ -212,7 +226,7 @@ export function CommandBox({
         kind: "action",
         keywords: "x twitter social follow rudranboitei",
         badge: "External",
-        href: "https://x.com/rudranboitei",
+        href: X_URL,
         external: true,
       },
     ];

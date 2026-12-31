@@ -4,9 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const PHONE = "+91 99371 88441";
-const PHONE_HREF = "tel:+919937188441";
-const WHATSAPP = "https://wa.me/919937188441";
+const PHONE = "+1 (555) 019-2834";
+const PHONE_HREF = "tel:+15550192834";
+const WHATSAPP = "https://wa.me/15550192834";
 
 const NAV = [
   { href: "/#services", label: "Services" },
@@ -278,7 +278,7 @@ export default function Header() {
             }`}
         >
           <p className="mb-4 text-[14px] leading-[1.5] text-gh-mut">
-            Sahoo Market, Kuakhia
+            240 Market Street, Oakridge
             <br />
             Open every day, 9 AM – 8 PM
           </p>

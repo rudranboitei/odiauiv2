@@ -16,7 +16,7 @@ export default function About() {
             style={delay(90)}
             className={`text-[length:clamp(26px,3.7vw,50px)] font-medium tracking-[-.04em] leading-[1.1] max-w-none min-[900px]:px-8 ${REVEAL_L}`}
           >
-            Ganesh Glass House is a glass and building materials store located on Sahoo Market, Kuakhia, Odisha.
+            Ganesh Glass House is a glass and building materials store located on 240 Market Street, Oakridge, New York.
           </p>
         </div>
       </div>

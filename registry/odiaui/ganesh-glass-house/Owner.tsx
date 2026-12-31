@@ -3,8 +3,8 @@ import { getAsset } from "@/lib/assets";
 import { EYEBROW_DOT, FRAME, REVEAL, REVEAL_R, delay } from "./styles";
 
 const FACTS = [
-  { k: "Store", v: "Sahoo Market, Kuakhia", d: 0, cls: "border-t" },
-  { k: "City", v: "Kuakhia, Odisha", d: 70, cls: "border-t" },
+  { k: "Store", v: "240 Market Street, Oakridge", d: 0, cls: "border-t" },
+  { k: "City", v: "Oakridge, NY", d: 70, cls: "border-t" },
   { k: "Open", v: "Every day, 9 AM – 8 PM", d: 140, cls: "border-t border-b" },
 ];
 
@@ -28,19 +28,19 @@ export default function Owner() {
               <div className="relative rounded-[20px] overflow-hidden aspect-[4/5] bg-[#101319] text-white grid items-center justify-items-center isolate min-[900px]:px-8 min-[900px]:aspect-auto min-[900px]:h-full min-[900px]:min-h-[560px] before:inset-0 before:content-[''] before:absolute before:z-[-1] before:bg-[image:linear-gradient(115deg,transparent_0_30%,rgba(255,255,255,.07)_30%_31%,transparent_31%_52%,rgba(255,255,255,.05)_52%_53%,transparent_53%),_linear-gradient(160deg,#16314a,#0b0d12_70%)]">
                 <img
                   src={getAsset("templates/ganesh-glass-house/images/owner.svg")}
-                  alt="Sridhar Biswal, owner of Ganesh Glass House"
+                  alt="Alex Morgan, owner of Ganesh Glass House"
                   className="inset-0 absolute w-full h-full object-cover z-1"
                 />
               </div>
               <div className="gap-8.5 flex flex-col justify-between min-[900px]:px-8">
                 <div>
                   <h2 className="font-medium tracking-[-.05em] leading-[1.05] text-[length:clamp(38px,5.6vw,76px)]">
-                    Sridhar Biswal
+                    Alex Morgan
                   </h2>
                   <p className="text-gh-mut mt-3">Owner, Ganesh Glass House</p>
                 </div>
                 <p className="text-[length:clamp(19px,2vw,24px)] leading-[1.4] max-w-[640px] tracking-[-.03em]">
-                  Visit the store at Sahoo Market, or call to talk about your glass and building material needs.
+                  Visit the store at Market Street, or call to talk about your glass and building material needs.
                 </p>
                 <ul className="list-none max-w-[560px]">
                   {FACTS.map((f) => (
@@ -57,7 +57,7 @@ export default function Owner() {
                 </ul>
                 <div data-reveal="" className={`gap-2.5 flex flex-wrap ${REVEAL}`}>
                   <a
-                    href="tel:+919937188441"
+                    href="tel:+15550192834"
                     className="py-[13px] px-5.5 gap-2 inline-flex items-center rounded-full text-[15px] font-medium bg-gh-btn text-gh-onbtn"
                   >
                     <svg className={ICON}>
@@ -66,7 +66,7 @@ export default function Owner() {
                     Call now
                   </a>
                   <a
-                    href="https://www.instagram.com/sridharabiswal"
+                    href="https://www.instagram.com/glasshousedemo"
                     target="_blank"
                     rel="noopener"
                     className="py-[13px] px-5.5 gap-2 inline-flex items-center rounded-full text-[15px] font-medium bg-gh-seg"
@@ -74,7 +74,7 @@ export default function Owner() {
                     <svg className={ICON}>
                       <use href="#ig"></use>
                     </svg>
-                    @sridharabiswal
+                    @glasshousedemo
                   </a>
                 </div>
               </div>

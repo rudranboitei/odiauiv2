@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-const WHATSAPP = "919937188441";
+const WHATSAPP = "15550192834";
 const EASE = "cubic-bezier(.22,.61,.36,1)";
 
 /**

@@ -2,7 +2,7 @@ import { Eyebrow, FRAME, REVEAL, delay } from "./styles";
 
 const FAQS = [
   { q: "What are your store hours?", a: "We are open every day, Monday to Sunday, from 9 AM to 8 PM.", d: 0 },
-  { q: "Where is the store?", a: "Sahoo Market, Kuakhia, Odisha 755009.", d: 70 },
+  { q: "Where is the store?", a: "240 Market Street, Oakridge, NY 10001.", d: 70 },
   {
     q: "How do I get a quote?",
     a: "Call or WhatsApp us with what you need and the sizes, or fill in the quote form on this site. It opens WhatsApp with your message ready to send.",
@@ -13,7 +13,7 @@ const FAQS = [
     a: "Yes. We supply glass and building materials for homes, shops, offices and other commercial spaces.",
     d: 210,
   },
-  { q: "Can I check availability before visiting?", a: "Yes. Call us on +91 99371 88441 and we will tell you what is in stock.", d: 0 },
+  { q: "Can I check availability before visiting?", a: "Yes. Call us on +1 (555) 019-2834 and we will tell you what is in stock.", d: 0 },
   { q: "Do you deliver?", a: "Call or WhatsApp us with your location and we will confirm what is possible.", d: 70 },
 ];
 

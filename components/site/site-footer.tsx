@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowUp, ArrowUpRight } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Heart } from "lucide-react";
 import { motion } from "motion/react";
+import { AUTHOR_URL, REPO_URL, SPONSOR_URL, X_URL } from "@/lib/seo";
 import { BrandMark, GitHubIcon, XIcon } from "./icons";
 
 type FooterLink = {
@@ -34,8 +35,9 @@ const FOOTER_COLUMNS: { title: string; links: FooterLink[] }[] = [
   {
     title: "Project",
     links: [
-      { label: "GitHub", href: "https://github.com/rudranboitei/odiauiv2", external: true },
-      { label: "X / Twitter", href: "https://x.com/rudranboitei", external: true },
+      { label: "GitHub", href: REPO_URL, external: true },
+      { label: "GitHub Sponsors", href: SPONSOR_URL, external: true },
+      { label: "X / Twitter", href: X_URL, external: true },
       { label: "MIT License", href: "/legal" },
       { label: "Sitemap", href: "/sitemap.xml", external: true },
     ],
@@ -70,9 +72,9 @@ export function SiteFooter() {
               Crafted React components, streaming AI chat primitives, and interactive UI blocks built with Tailwind CSS v4 and Motion.
             </p>
 
-            <div className="flex items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
-                href="https://github.com/rudranboitei/odiauiv2"
+                href={REPO_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="odiaui on GitHub"
@@ -84,7 +86,7 @@ export function SiteFooter() {
               </a>
               <span aria-hidden className="h-3.5 w-px bg-line" />
               <a
-                href="https://x.com/rudranboitei"
+                href={X_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Rudran Boitei on X"
@@ -93,6 +95,18 @@ export function SiteFooter() {
               >
                 <XIcon className="size-3.5" />
                 <span>@rudranboitei</span>
+              </a>
+              <span aria-hidden className="h-3.5 w-px bg-line" />
+              <a
+                href={SPONSOR_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Sponsor on GitHub"
+                title="Sponsor on GitHub"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-fg"
+              >
+                <Heart className="size-3.5 fill-rose-500/15 text-rose-500" />
+                <span>Sponsor</span>
               </a>
             </div>
           </div>
@@ -138,7 +152,7 @@ export function SiteFooter() {
           <p>
             © 2026 <strong className="font-medium text-fg">odiaui</strong> · Built by{" "}
             <a
-              href="https://github.com/rudranboitei"
+              href={AUTHOR_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent"

@@ -42,7 +42,7 @@ const PRODUCTS = [
 ];
 
 const waLink = (title: string) =>
-  `https://wa.me/919937188441?text=${encodeURIComponent(`Hello, I want a quote for ${title}`)}`;
+  `https://wa.me/15550192834?text=${encodeURIComponent(`Hello, I want a quote for ${title}`)}`;
 
 export default function Products() {
   return (

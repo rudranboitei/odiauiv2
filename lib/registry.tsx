@@ -373,6 +373,14 @@ const ref = useRef<InvoicePrinterHandle>(null)
     preview: <InvoicePrinterDemo />,
     props: [
       { name: "ref", type: "Ref<InvoicePrinterHandle>", default: "—", desc: "Optional handle exposing print() to print an invoice and tear() to tear the paper off." },
+      { name: "merchantName", type: "string", default: '"STUDIO LUMEN"', desc: "Store or studio header printed at the top of the receipt." },
+      { name: "merchantAddress", type: "string", default: '"12 Sample Street, Your City"', desc: "Address line printed below the header." },
+      { name: "merchantMeta", type: "string", default: '"TAX ID 21ABCDE1234F1Z5 · 555-019-2834"', desc: "Tax ID and contact metadata line." },
+      { name: "customerName", type: "string", default: '"Alex Morgan"', desc: "Default editable customer name on the receipt." },
+      { name: "customerPhone", type: "string", default: '"+1 (555) 014-8920"', desc: "Default editable customer phone on the receipt." },
+      { name: "currency", type: "string", default: '"USD"', desc: "Currency code shown next to the total and encoded in the QR link." },
+      { name: "upiId", type: "string", default: '"studio@upi"', desc: "Payment handle encoded into the QR code." },
+      { name: "items", type: "InvoiceItem[]", default: "3 sample items", desc: "Line items with name, quantity, and rate." },
     ],
   },
   {
@@ -603,6 +611,10 @@ const [value, setValue] = useState(42)
       { name: "efforts", type: "string[]", default: '["Low", "Medium", "High"]', desc: "Options shown in the effort picker." },
       { name: "defaultModel", type: "string", default: "models[0]", desc: "Initially selected model." },
       { name: "defaultEffort", type: "string", default: '"Medium"', desc: "Initially selected effort." },
+      { name: "value", type: "string", default: "—", desc: "Controlled textarea value." },
+      { name: "onValueChange", type: "(value: string) => void", default: "—", desc: "Called when the textarea value changes." },
+      { name: "streaming", type: "boolean", default: "false", desc: "Replaces the send button with a stop button while generating." },
+      { name: "onStop", type: "() => void", default: "—", desc: "Called when the stop button is clicked during streaming." },
       { name: "placeholder", type: "string", default: '"Ask anything..."', desc: "Textarea placeholder and accessible label." },
       { name: "accept", type: "string", default: "—", desc: "Accepted file types for the attachment picker." },
       { name: "maxFiles", type: "number", default: "10", desc: "Maximum number of attached files." },
@@ -1601,7 +1613,7 @@ export default function Page() {
     text: "Clean fintech sales and support contact form block.",
     deps: "motion",
     target: "components/fintech/contact-form.tsx",
-    usage: `import { ContactForm } from "@/components/fintech/contact-form"\n\n<ContactForm />`,
+    usage: `import { ContactForm } from "@/components/fintech/contact-form"\n\n<ContactForm onSubmit={(values) => console.log(values)} />`,
     preview: <ContactFintechDemo />,
     fullPreview: (
       <div className="fintech-surface grid min-h-dvh place-items-center bg-[#f4f4f4] p-8">
@@ -1610,6 +1622,13 @@ export default function Page() {
         </div>
       </div>
     ),
+    props: [
+      { name: "topics", type: "string[]", default: "5 topics", desc: "Dropdown topic options." },
+      { name: "onSubmit", type: "(values: ContactFormValues) => void | Promise<void>", default: "—", desc: "Called with the submitted form fields." },
+      { name: "successTitle", type: "string", default: '"Thanks, {name}..."', desc: "Heading shown after submission." },
+      { name: "successDescription", type: "string", default: "—", desc: "Supporting copy shown after submission." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the form container." },
+    ],
   },
   {
     slug: "team-carousel-fintech",
@@ -1703,7 +1722,7 @@ export default function Page() {
     source: "templates/ganesh-glass-house",
     extraSources: ["ganesh-glass-house"],
     tags: ["Template", "Glass", "Local Business"],
-    text: "Complete multi-page Ganesh Glass House glass and building materials store template (/, /about, /products, /gallery, /contact, /privacy) with light and dark themes, scroll-reveal animations, service tabs, product and gallery filters, commercial/residential switcher, FAQ accordion, quote form that opens WhatsApp, Google reviews, embedded map and generated Open Graph, Twitter and app icon metadata.",
+    text: "Complete multi-page Ganesh Glass House showroom & building materials template (/, /about, /products, /gallery, /contact, /privacy) with light and dark themes, scroll-reveal animations, service tabs, product and gallery filters, commercial/residential switcher, FAQ accordion, quote form that opens WhatsApp, review cards, embedded map and generated Open Graph, Twitter and app icon metadata.",
     deps: "next",
     target: "app/ & components/ganesh-glass-house/ & public/",
     cssImport: "../components/ganesh-glass-house/ganesh-glass-house.css",

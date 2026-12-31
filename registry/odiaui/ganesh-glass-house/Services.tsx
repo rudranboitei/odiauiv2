@@ -19,7 +19,7 @@ const PANELS = [
   },
   {
     title: "Glass Sheets",
-    text: "Glass sheets available at our store at Sahoo Market.",
+    text: "Glass sheets available at our store at Market Street.",
     cta: { href: "#enquiry", label: "Get a free quote" },
     items: ["Glass sheets for different needs", "Supply for homes and businesses", "Ask us about sizes and thickness"],
     img: getAsset("templates/ganesh-glass-house/images/glass-workshop.svg"),
@@ -31,7 +31,7 @@ const PANELS = [
   {
     title: "Building Materials",
     text: "Building materials along with glass, so you can source more from one place.",
-    cta: { href: "tel:+919937188441", label: "Call now to book" },
+    cta: { href: "tel:+15550192834", label: "Call now to book" },
     items: ["Building materials", "Glass supply", "Call us to check what is in stock"],
     img: getAsset("templates/ganesh-glass-house/images/service-materials.svg"),
     alt: "Building Materials",
@@ -98,8 +98,8 @@ export default function Services() {
                 </ul>
                 <div className="py-4 px-5 border border-gh-alert-border bg-gh-alert text-gh-alert-text rounded-[8px] max-w-[520px] text-[15px]">
                   Need something outside store hours? Call{" "}
-                  <a href="tel:+919937188441" className="underline">
-                    +91 99371 88441
+                  <a href="tel:+15550192834" className="underline">
+                    +1 (555) 019-2834
                   </a>
                   .
                 </div>

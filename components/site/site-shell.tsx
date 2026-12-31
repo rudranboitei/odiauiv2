@@ -94,9 +94,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const studioCtaHref = path === "/templates" ? "/components" : "/templates";
-  const studioCtaLabel = path === "/templates" ? "Browse Components" : "Browse Templates";
-
   return (
     <MotionConfig reducedMotion="user">
       <SearchContext.Provider value={() => setCmdOpen(true)}>
@@ -111,12 +108,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div className="flex min-h-dvh flex-col bg-bg text-fg lg:h-dvh lg:flex-row lg:overflow-hidden">
               {/* Persistent Desktop Studio Sidebar (never unmounts across /docs/* & /legal) */}
               {studioSidebarOpen && (
-                <aside className="hidden w-[252px] shrink-0 border-r border-line lg:block lg:h-full">
+                <aside className="hidden w-[268px] shrink-0 border-r border-line lg:block lg:h-full">
                   <StudioSidebar
                     activePath={path}
                     navGroups={nav}
-                    ctaHref={studioCtaHref}
-                    ctaLabel={studioCtaLabel}
                     onCollapseDesktop={() => setStudioSidebarOpen(false)}
                   />
                 </aside>
@@ -181,9 +176,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       rel="noopener noreferrer"
                       aria-label="Sponsor on GitHub"
                       title="Sponsor on GitHub"
-                      className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-surface text-rose-500 transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
+                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
                     >
-                      <Heart className="size-3.5" />
+                      <Heart className="size-3.5 fill-rose-500/15 text-rose-500" />
+                      <span className="hidden lg:inline">Sponsor</span>
                     </a>
 
                     <a
@@ -242,8 +238,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <StudioSidebar
                     activePath={path}
                     navGroups={nav}
-                    ctaHref="/components"
-                    ctaLabel="Browse All Components"
                     onCloseMobile={() => setMobileOpen(false)}
                   />
                 </motion.aside>

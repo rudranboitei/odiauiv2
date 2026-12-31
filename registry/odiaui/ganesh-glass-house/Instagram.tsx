@@ -2,7 +2,7 @@
 import { getAsset } from "@/lib/assets";
 import { FRAME, REVEAL_Z, delay } from "./styles";
 
-const IG_URL = "https://www.instagram.com/sridharabiswal";
+const IG_URL = "https://www.instagram.com/glasshousedemo";
 const TILES = [
   { d: 0, copy: true },
   { d: 90 },
@@ -31,7 +31,7 @@ export default function Instagram() {
             </span>
           </div>
           <div>
-            <h3 className="font-semibold tracking-[-.02em] leading-[1.05] text-[19px]">@sridharabiswal</h3>
+            <h3 className="font-semibold tracking-[-.02em] leading-[1.05] text-[19px]">@glasshousedemo</h3>
             <small className="block text-gh-mut text-[13px] font-normal mt-0.5">
               Fresh work and store updates on Instagram
             </small>

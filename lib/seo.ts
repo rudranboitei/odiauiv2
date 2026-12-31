@@ -6,6 +6,7 @@ export const SITE_TITLE = "odiaui — Crafted React components & UI blocks";
 export const SITE_DESCRIPTION =
   "Crafted React components, interactive UI blocks, and full-page templates built on the shadcn registry with Tailwind CSS v4 and Motion by @rudranboitei.";
 export const TWITTER_HANDLE = "@rudranboitei";
+export const X_URL = "https://x.com/rudranboitei";
 export const AUTHOR_NAME = "Rudran Boitei";
 export const AUTHOR_URL = "https://github.com/rudranboitei";
 export const REPO_URL = "https://github.com/rudranboitei/odiauiv2";

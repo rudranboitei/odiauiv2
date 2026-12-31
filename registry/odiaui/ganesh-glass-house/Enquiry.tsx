@@ -67,7 +67,7 @@ export default function Enquiry() {
                 title="Ganesh Glass House on Google Maps"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                src="https://www.google.com/maps?q=Ganesh+Glass+House+Sahoo+Market+Kuakhia+Odisha+755009&output=embed"
+                src="https://www.google.com/maps?q=240+Market+Street+Oakridge+NY+10001&output=embed"
                 className="w-full h-full min-h-[340px] block"
               ></iframe>
             </div>

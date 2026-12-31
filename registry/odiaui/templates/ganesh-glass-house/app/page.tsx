@@ -19,8 +19,8 @@ import {
 } from "@/components/ganesh-glass-house";
 
 export const metadata: Metadata = {
-  title: { absolute: "Ganesh Glass House | Glass & Building Materials in Kuakhia" },
-  description: "Glass and building materials store on Sahoo Market, Kuakhia. Open every day 9 AM to 8 PM.",
+  title: { absolute: "Ganesh Glass House | Glass & Building Materials in Oakridge" },
+  description: "Glass and building materials store on 240 Market Street, Oakridge. Open every day 9 AM to 8 PM.",
 };
 
 export default function Page() {

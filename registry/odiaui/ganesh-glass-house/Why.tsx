@@ -17,7 +17,7 @@ const FEATURES = [
   },
   {
     title: "Easy To Find",
-    text: "Right at Sahoo Market, Kuakhia.",
+    text: "Right at 240 Market Street, Oakridge.",
     path: "M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z",
     circle: true,
     d: 180,

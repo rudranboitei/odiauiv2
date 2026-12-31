@@ -13,23 +13,23 @@ const inter = Inter({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
-const DESCRIPTION = "Glass and building materials store on Sahoo Market, Kuakhia. Open every day 9 AM to 8 PM.";
+const DESCRIPTION = "Glass and building materials store on 240 Market Street, Oakridge. Open every day 9 AM to 8 PM.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "Ganesh Glass House | Glass & Building Materials in Kuakhia", template: "%s | Ganesh Glass House" },
+  title: { default: "Ganesh Glass House | Glass & Building Materials in Oakridge", template: "%s | Ganesh Glass House" },
   description: DESCRIPTION,
   openGraph: {
     type: "website",
     url: "/",
     siteName: "Ganesh Glass House",
-    locale: "en_IN",
-    title: "Ganesh Glass House | Glass & Building Materials in Kuakhia",
+    locale: "en_US",
+    title: "Ganesh Glass House | Glass & Building Materials in Oakridge",
     description: DESCRIPTION,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Ganesh Glass House | Glass & Building Materials in Kuakhia",
+    title: "Ganesh Glass House | Glass & Building Materials in Oakridge",
     description: DESCRIPTION,
   },
 };
@@ -40,17 +40,17 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
   name: "Ganesh Glass House",
-  telephone: "+919937188441",
+  telephone: "+15550192834",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Sahoo Market",
-    addressLocality: "Kuakhia",
-    addressRegion: "Odisha",
-    postalCode: "755009",
-    addressCountry: "IN",
+    streetAddress: "Market Street",
+    addressLocality: "Oakridge",
+    addressRegion: "NY",
+    postalCode: "10001",
+    addressCountry: "US",
   },
   openingHours: "Mo-Su 09:00-20:00",
-  sameAs: ["https://www.instagram.com/sridharabiswal"],
+  sameAs: ["https://www.instagram.com/glasshousedemo"],
 };
 
 // Marks the page as "JS is running" before first paint so scroll-reveal elements start hidden (skipped for reduced motion).

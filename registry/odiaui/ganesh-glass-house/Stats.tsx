@@ -4,7 +4,7 @@ const STATS = [
   { big: "7 days", small: "Open every week", d: 0 },
   { big: "9 AM – 8 PM", small: "Daily store hours", d: 90 },
   { big: "3.7/5", small: "Google rating", d: 180 },
-  { big: "Kuakhia", small: "Sahoo Market, Odisha", d: 270 },
+  { big: "Oakridge", small: "Market Street, New York", d: 270 },
 ];
 
 export default function Stats() {

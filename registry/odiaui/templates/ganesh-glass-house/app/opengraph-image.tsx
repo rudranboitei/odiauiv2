@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ganesh Glass House - glass and building materials store in Kuakhia, Odisha";
+export const alt = "Ganesh Glass House - glass and building materials store in Oakridge, NY";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

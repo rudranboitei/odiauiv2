@@ -17,6 +17,10 @@ export type AIChatInputProps = {
   efforts?: string[]
   defaultModel?: string
   defaultEffort?: string
+  value?: string
+  onValueChange?: (value: string) => void
+  streaming?: boolean
+  onStop?: () => void
   placeholder?: string
   accept?: string
   maxFiles?: number
@@ -31,6 +35,7 @@ const Svg = (p: React.SVGProps<SVGSVGElement>) => (
 const Clip = () => <Svg><path d="m21 11.5-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.6-8.6a3.7 3.7 0 0 1 5.2 5.2l-8.6 8.6a1.8 1.8 0 0 1-2.6-2.6l7.9-7.9" /></Svg>
 const Globe = () => <Svg><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z" /></Svg>
 const Send = () => <Svg strokeWidth={2.2}><path d="M12 19V5M5 12l7-7 7 7" /></Svg>
+const Stop = () => <Svg fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2" /></Svg>
 const X = () => <Svg className="size-3" strokeWidth={2.2}><path d="M6 6l12 12M18 6 6 18" /></Svg>
 const Chev = () => <Svg className="size-3 opacity-60" strokeWidth={2.2}><path d="m6 9 6 6 6-6" /></Svg>
 const FileIcon = () => <Svg className="size-3.5"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" /><path d="M14 3v5h5" /></Svg>
@@ -67,10 +72,17 @@ export function AIChatInput({
   models = ["GPT-5", "Claude Sonnet", "Gemini Pro"],
   efforts = ["Low", "Medium", "High"],
   defaultModel, defaultEffort = "Medium",
+  value, onValueChange,
+  streaming = false, onStop,
   placeholder = "Ask anything...",
   accept, maxFiles = 10, onSubmit, className,
 }: AIChatInputProps) {
-  const [text, setText] = React.useState("")
+  const [innerText, setInnerText] = React.useState("")
+  const text = value ?? innerText
+  const setText = React.useCallback((next: string) => {
+    if (value === undefined) setInnerText(next)
+    onValueChange?.(next)
+  }, [value, onValueChange])
   const [files, setFiles] = React.useState<File[]>([])
   const [model, setModel] = React.useState(defaultModel ?? models[0])
   const [effort, setEffort] = React.useState(defaultEffort)
@@ -93,7 +105,7 @@ export function AIChatInput({
   }
   const canSend = text.trim().length > 0 || files.length > 0
   const send = () => {
-    if (!canSend) return
+    if (streaming || !canSend) return
     onSubmit?.({ text: text.trim(), model, effort, webSearch: web, files })
     setText("")
     setFiles([])
@@ -149,10 +161,17 @@ export function AIChatInput({
         <div className="ml-auto flex items-center gap-0.5">
           <Picker label="Effort" value={effort} onChange={setEffort} items={efforts} />
           <Picker label="Model" value={model} onChange={setModel} items={models} />
-          <button type="button" aria-label="Send" disabled={!canSend} onClick={send}
-            className="ml-1 grid size-8 place-items-center rounded-full bg-foreground text-background outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-25">
-            <Send />
-          </button>
+          {streaming ? (
+            <button type="button" aria-label="Stop generating" onClick={onStop}
+              className="ml-1 grid size-8 place-items-center rounded-full bg-foreground text-background outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring/50">
+              <Stop />
+            </button>
+          ) : (
+            <button type="button" aria-label="Send" disabled={!canSend} onClick={send}
+              className="ml-1 grid size-8 place-items-center rounded-full bg-foreground text-background outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-25">
+              <Send />
+            </button>
+          )}
         </div>
       </div>
 

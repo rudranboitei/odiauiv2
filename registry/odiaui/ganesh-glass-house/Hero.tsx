@@ -10,7 +10,7 @@ export default function Hero() {
     >
       <img
         src={getAsset("templates/ganesh-glass-house/images/hero.svg")}
-        alt="Ganesh Glass House store and warehouse in Kuakhia"
+        alt="Ganesh Glass House store and warehouse in Oakridge"
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover object-[64%_50%] will-change-transform animate-gh-kb-1 motion-reduce:animate-none!"
       />
@@ -28,11 +28,11 @@ export default function Hero() {
           </span>
 
           <h1 className="mb-6 text-[length:clamp(44px,6.6vw,96px)] font-medium leading-[1.04] tracking-[-.05em] opacity-0 animate-gh-up-1 motion-reduce:opacity-100 motion-reduce:animate-none!">
-            Glass and building materials in Kuakhia
+            Glass and building materials in Oakridge
           </h1>
 
           <p className="mb-8 max-w-[620px] text-[18px] leading-[1.45] opacity-[.92] animate-gh-up-5 min-[1200px]:text-[20px] motion-reduce:animate-none!">
-            Ganesh Glass House is a glass and building materials store on Sahoo Market, Kuakhia, supplying homes and
+            Ganesh Glass House is a glass and building materials store on 240 Market Street, Oakridge, supplying homes and
             businesses.
           </p>
 

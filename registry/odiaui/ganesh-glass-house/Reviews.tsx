@@ -9,7 +9,7 @@ const REVIEWS = [
   },
   {
     stars: 4,
-    text: "Found the glass sheets I needed at a fair price. Easy to find at Sahoo Market and open late.",
+    text: "Found the glass sheets I needed at a fair price. Easy to find at Market Street and open late.",
     tag: "Glass Sheets",
     d: 90,
   },
@@ -80,7 +80,7 @@ export default function Reviews() {
           Sample reviews shown. Replace them with real customer reviews.
         </p>
         <div className="px-3.5 relative z-1 min-[900px]:px-0 mt-6.5!">
-          <Cta href="https://share.google/dt6r5V1WmGOP2hhdI" label="Read reviews on Google" />
+          <Cta href="https://example.com/reviews" label="Read reviews on Google" />
         </div>
       </div>
     </section>

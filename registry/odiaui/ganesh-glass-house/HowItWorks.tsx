@@ -4,7 +4,7 @@ const STEPS = [
   { title: "Tell us what you need", text: "Call, WhatsApp or walk in with your requirement.", d: 0, pr: "pr-4" },
   { title: "Share the sizes", text: "Send measurements or a photo so we understand the job.", d: 90, pr: "pr-3" },
   { title: "Get your quote", text: "We confirm availability and the price before you decide.", d: 180, pr: "pr-4" },
-  { title: "Collect your order", text: "Pick up from our Kuakhia store, or ask us about other options.", d: 270, pr: "pr-3" },
+  { title: "Collect your order", text: "Pick up from our Oakridge store, or ask us about other options.", d: 270, pr: "pr-3" },
 ];
 
 export default function HowItWorks() {

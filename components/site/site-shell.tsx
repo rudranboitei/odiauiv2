@@ -108,7 +108,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               {/* Crisp Balanced Navbar */}
               <header
                 className={`sticky inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
-                  "border-b border-line bg-bg/90 text-fg backdrop-blur-xl"
+                  "border-b border-line bg-bg text-fg"
                 }`}
               >
                 <div className="mx-auto flex h-16 justify-between md:grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
@@ -215,20 +215,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           {/* Unified Mobile Drawer */}
           <AnimatePresence>
             {mobileOpen && (
-              <div className={`fixed inset-0 z-50 ${isStudio ? "lg:hidden" : "md:hidden"}`}>
+              <div className={`fixed inset-0 z-[100] ${isStudio ? "lg:hidden" : "md:hidden"}`}>
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
                   onClick={() => setMobileOpen(false)}
-                  className="absolute inset-0 bg-black/45 backdrop-blur-xs"
+                  className="absolute inset-0 bg-black/45"
                 />
                 <motion.aside
                   initial={{ x: "-100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
-                  transition={{ type: "spring", stiffness: 380, damping: 36 }}
+                  transition={{ type: "tween", duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                   className={`absolute inset-y-0 w-72 bg-bg shadow-2xl left-0`}
                 >
                   <StudioSidebar

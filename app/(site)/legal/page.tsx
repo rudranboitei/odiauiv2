@@ -96,62 +96,65 @@ export default function LegalPage() {
   ];
 
   return (
-    <div className="mx-auto w-full max-w-[960px] px-4 py-6 sm:px-6 lg:px-8">
-      <div className="space-y-6">
+    <div className="mx-auto w-full max-w-[960px] px-5 py-8">
+      <div className="space-y-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <header className="pine-hero-bg space-y-2.5 rounded-[20px] border border-line p-6 sm:p-8">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-elevated px-2.5 py-1 text-[11px] font-medium text-accent-ink">
+        <header className="pine-hero-bg space-y-3 rounded-[32px] p-7 sm:p-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink">
             <ScaleIcon className="size-3.5" />
             <span>Legal &amp; privacy</span>
           </span>
-          <h1 className="text-2xl font-bold tracking-[-0.035em] text-fg sm:text-3xl">
+          <h1 className="text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl">
             Legal &amp; License
           </h1>
-          <p className="max-w-[540px] text-[13.5px] leading-relaxed text-muted-foreground">
+          <p className="max-w-[540px] text-[14.5px] leading-relaxed text-white">
             Clear licensing, brand boundaries, and zero-tracking privacy commitments.
           </p>
         </header>
 
-        <div className="grid gap-4 sm:grid-cols-2">
+        <div className="grid gap-5 sm:grid-cols-2">
           {sections.map((section) => (
-            <section key={section.id} id={section.id} className="soft-card space-y-2 p-5">
-              <span className="badge-blue px-2.5 py-0.5 text-[11px]">{section.tag}</span>
-              <h2 className="pt-1 text-[15px] font-semibold tracking-tight text-fg">{section.title}</h2>
-              <p className="text-[13px] leading-relaxed text-muted-foreground">{section.body}</p>
+            <section key={section.id} id={section.id} className="soft-card space-y-2.5 p-6">
+              <span className="badge-blue px-2.5 py-0.5 text-xs">{section.tag}</span>
+              <h2 className="pt-1 text-[16px] font-semibold tracking-tight text-fg">{section.title}</h2>
+              <p className="text-[13.5px] leading-relaxed text-muted-foreground">{section.body}</p>
             </section>
           ))}
         </div>
 
-        <div className="pine-hero-bg flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-line p-6 sm:p-7">
-          <div>
-            <p className="text-[15px] font-semibold tracking-tight text-fg">Maintained by {AUTHOR_NAME}</p>
-            <p className="mt-1 text-[13px] text-muted-foreground">
-              Open source on{" "}
+        <div className="pine-hero-bg relative overflow-hidden rounded-[26px] p-7 text-white sm:p-8">
+          <div aria-hidden className="pine-grid-overlay pointer-events-none absolute inset-0" />
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-base font-bold tracking-tight">Maintained by {AUTHOR_NAME}</p>
+              <p className="mt-1 text-sm text-white/78">
+                Open source on{" "}
+                <a
+                  href={AUTHOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-white underline underline-offset-4"
+                >
+                  GitHub (@rudranboitei)
+                </a>
+                .
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
               <a
-                href={AUTHOR_URL}
+                href={`${REPO_URL}/blob/main/LICENSE`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-fg underline underline-offset-4"
+                className="btn-hero-primary h-10 px-5 text-xs"
               >
-                GitHub (@rudranboitei)
+                <span>View LICENSE</span>
+                <ExternalIcon className="size-3.5" />
               </a>
-              .
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href={`${REPO_URL}/blob/main/LICENSE`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-hero-primary h-8 px-3.5 text-xs"
-            >
-              <span>View LICENSE</span>
-              <ExternalIcon className="size-3.5" />
-            </a>
-            <Link href="/docs/installation" className="btn-hero-secondary h-8 px-3.5 text-xs">
-              <span>Installation</span>
-            </Link>
+              <Link href="/docs/installation" className="btn-hero-secondary h-10 px-5 text-xs">
+                <span>Installation</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

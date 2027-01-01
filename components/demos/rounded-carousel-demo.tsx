@@ -21,5 +21,9 @@ const slides = [
 ];
 
 export function RoundedCarouselDemo() {
-  return <RoundedCarousel slides={slides} className="py-4" />;
+  return (
+    <div className="relative isolate z-0 w-full overflow-hidden">
+      <RoundedCarousel slides={slides} className="py-4" />
+    </div>
+  );
 }

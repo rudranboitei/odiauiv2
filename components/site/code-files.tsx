@@ -35,11 +35,11 @@ export function CodeFiles({
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <div className={`relative flex min-w-0 flex-1 items-center ${compact ? "" : "sm:hidden"}`}>
             <details className="group/files relative w-full">
-              <summary className="flex h-8 cursor-pointer list-none items-center justify-between gap-2 rounded-full border border-line bg-bg px-3 font-mono text-xs text-fg">
+              <summary className="flex h-10 cursor-pointer list-none items-center justify-between gap-2 rounded-full border border-line bg-bg px-4 font-mono text-xs text-fg">
                 <span className="truncate">{files[active]?.name}</span>
                 <ChevronDown className="size-4 shrink-0 text-muted-foreground group-open/files:rotate-180" />
               </summary>
-              <div className="absolute inset-x-0 top-10 z-30 max-h-64 overflow-y-auto rounded-xl border border-line bg-bg p-1.5 shadow-lg">
+              <div className="absolute inset-x-0 top-12 z-30 max-h-64 overflow-y-auto rounded-2xl border border-line bg-bg p-1.5 shadow-xl">
                 {files.map((f, i) => (
                   <button
                     key={f.name}
@@ -48,7 +48,7 @@ export function CodeFiles({
                       setActive(i);
                       e.currentTarget.closest("details")?.removeAttribute("open");
                     }}
-                    className={`block h-8 w-full truncate rounded-lg px-3 text-left font-mono text-xs ${i === active ? "bg-accent-soft text-accent-ink" : "text-fg hover:bg-surface"}`}
+                    className={`block h-10 w-full truncate rounded-xl px-3 text-left font-mono text-xs ${i === active ? "bg-accent-soft text-accent-ink" : "text-fg hover:bg-surface"}`}
                   >
                     {f.name}
                   </button>

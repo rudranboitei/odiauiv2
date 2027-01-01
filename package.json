@@ -6,7 +6,8 @@
     "dev": "shadcn build && next dev",
     "build": "shadcn build && next build",
     "start": "next start",
-    "assets:upload": "bun scripts/upload-assets.ts"
+    "assets:upload": "bun scripts/upload-assets.ts",
+    "previews": "node scripts/capture-previews.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.3.1",
@@ -39,6 +40,7 @@
     "@types/three": "^0.187.0",
     "shadcn": "^3.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5"
+    "typescript": "^5",
+    "playwright": "1.63.0"
   }
 }

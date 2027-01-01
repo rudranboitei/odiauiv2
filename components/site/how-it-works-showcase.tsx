@@ -68,10 +68,10 @@ export function HowItWorksShowcase() {
   return (
     <section className="mx-auto max-w-[1160px] px-5 sm:px-8">
       <div className="flex flex-col items-center text-center">
-        <h2 className="flex flex-wrap items-center justify-center gap-2.5 text-[clamp(1.65rem,3.4vw,2.35rem)] font-bold leading-[1.1] tracking-[-0.035em] text-fg">
+        <h2 className="flex flex-wrap items-center justify-center gap-3 text-[clamp(2rem,4.2vw,3.1rem)] font-bold leading-[1.08] tracking-[-0.04em] text-fg">
           <span>How </span>
-          <span className="icon-tile inline-grid size-9 align-middle" aria-hidden>
-            <TerminalDuotoneIcon className="size-5" />
+          <span className="icon-tile inline-grid size-12 align-middle" aria-hidden>
+            <TerminalDuotoneIcon className="size-7" />
           </span>
           <span>odiaui works</span>
         </h2>
@@ -80,7 +80,7 @@ export function HowItWorksShowcase() {
         <div
           role="tablist"
           aria-label="Install mode"
-          className="mt-5 inline-flex items-center gap-0.5 rounded-full border border-line bg-surface p-1"
+          className="mt-7 inline-flex items-center gap-1 rounded-full bg-surface p-1.5"
         >
           {MODES.map(({ id, label, Icon }) => {
             const active = mode === id;
@@ -91,7 +91,7 @@ export function HowItWorksShowcase() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setMode(id)}
-                className={`relative inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                className={`relative inline-flex h-14 items-center gap-2.5 rounded-full px-6 text-base font-medium transition-colors ${
                   active ? "text-fg" : "text-muted-foreground hover:text-fg"
                 }`}
               >
@@ -99,11 +99,11 @@ export function HowItWorksShowcase() {
                   <motion.span
                     layoutId="how-works-pill"
                     transition={{ type: "spring", stiffness: 420, damping: 34 }}
-                    className="absolute inset-0 rounded-full bg-surface-elevated shadow-[0_1px_3px_rgba(15,23,42,0.08)] dark:bg-panel"
+                    className="absolute inset-0 rounded-full bg-white shadow-[0_2px_10px_-2px_rgba(15,23,42,0.12)] dark:bg-panel"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2">
-                  <Icon className="size-3.5" />
+                  <Icon className="size-6" />
                   <span>{label}</span>
                 </span>
               </button>
@@ -113,20 +113,20 @@ export function HowItWorksShowcase() {
       </div>
 
       {/* Clean Browser Showcase Window */}
-      <div className="floating-card mt-6 overflow-hidden">
-        <div className="flex items-center justify-between gap-4 border-b border-line bg-surface/70 px-4 py-2.5">
+      <div className="floating-card mt-8 overflow-hidden rounded-[26px] border border-line">
+        <div className="flex items-center justify-between gap-4 bg-surface/80 px-5 py-3">
           <div className="flex items-center gap-1.5" aria-hidden>
             <span className="size-2.5 rounded-full bg-fg/15" />
             <span className="size-2.5 rounded-full bg-fg/15" />
             <span className="size-2.5 rounded-full bg-fg/15" />
           </div>
 
-          <div className="hidden rounded-full border border-line bg-bg px-3 py-1 text-[11px] font-medium text-muted-foreground sm:block">
+          <div className="hidden rounded-full bg-bg px-4 py-1 text-xs font-medium text-muted-foreground sm:block">
             odiaui.xyz/docs/magnetic-letters
           </div>
 
           {mode !== "manual" ? (
-            <button type="button" onClick={onCopy} className="btn-secondary h-8 px-3 text-xs">
+            <button type="button" onClick={onCopy} className="btn-secondary h-10 px-3 text-xs">
               {copied ? (
                 <CheckDuotoneIcon className="size-3.5 text-accent" />
               ) : (
@@ -139,8 +139,8 @@ export function HowItWorksShowcase() {
           )}
         </div>
 
-        <div className="grid min-h-[250px] grid-cols-1 bg-bg sm:grid-cols-[200px_1fr]">
-          <div className="hidden flex-col gap-1 border-r border-line bg-surface/40 p-3.5 sm:flex">
+        <div className="grid min-h-[290px] grid-cols-1 bg-bg sm:grid-cols-[210px_1fr]">
+          <div className="hidden flex-col gap-1.5 bg-surface/45 p-4 sm:flex">
             <span className="px-3 pb-1 text-xs font-semibold text-muted-foreground">
               Components
             </span>
@@ -148,7 +148,7 @@ export function HowItWorksShowcase() {
               (name, idx) => (
                 <div
                   key={name}
-                  className={`rounded-full px-3 py-1.5 text-[11.5px] ${
+                  className={`rounded-full px-3 py-1.5 text-[12px] ${
                     idx === 1
                       ? "bg-accent-soft font-medium text-accent-ink"
                       : "text-muted-foreground"
@@ -160,7 +160,7 @@ export function HowItWorksShowcase() {
             )}
           </div>
 
-          <div className="flex flex-col justify-center p-5 sm:p-8">
+          <div className="flex flex-col justify-center p-6 sm:p-10">
             {mode === "cli" && (
               <div className="space-y-5">
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -169,10 +169,10 @@ export function HowItWorksShowcase() {
                       key={item.id}
                       type="button"
                       onClick={() => setRunner(item.id)}
-                      className={`h-8 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                      className={`h-10 rounded-full px-4 text-xs font-medium transition-all ${
                         runner === item.id
                           ? "btn-primary"
-                          : "border border-line bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
+                          : "bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
                       }`}
                     >
                       {item.label}
@@ -180,7 +180,7 @@ export function HowItWorksShowcase() {
                   ))}
                 </div>
 
-                <div className="no-scrollbar overflow-x-auto rounded-xl border border-line bg-surface px-4 py-3 font-mono text-xs text-fg whitespace-nowrap">
+                <div className="no-scrollbar overflow-x-auto rounded-2xl bg-surface px-5 py-4 font-mono text-[13px] text-fg whitespace-nowrap">
                   <span className="mr-2 select-none text-accent">$</span>
                   <span>{highlight(cliCommand)}</span>
                 </div>
@@ -203,7 +203,7 @@ export function HowItWorksShowcase() {
             )}
 
             {mode === "tsx" && (
-              <pre className="no-scrollbar overflow-x-auto rounded-xl border border-line bg-surface p-4 font-mono text-xs leading-[1.75] text-fg">
+              <pre className="no-scrollbar overflow-x-auto rounded-2xl bg-surface p-5 font-mono text-[12.5px] leading-[1.75] text-fg">
                 <code>{highlight(TSX_SNIPPET)}</code>
               </pre>
             )}
@@ -213,7 +213,7 @@ export function HowItWorksShowcase() {
                 {STRUCTURE_ITEMS.map((file) => (
                   <div
                     key={file.path}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-xs"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-surface px-4 py-3 text-xs"
                   >
                     <code className="font-mono font-medium text-fg">{file.path}</code>
                     <span className="text-muted-foreground">{file.note}</span>

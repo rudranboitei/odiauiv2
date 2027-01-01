@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonVariants } from "@/registry/odiaui/components/button";
 import { blockItems, componentItems, items, templateItems, type Item } from "@/lib/registry";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_DESCRIPTION, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
 import { CatalogCard } from "@/components/site/catalog-card";
@@ -75,7 +76,7 @@ export default function Home() {
   };
 
   return (
-    <div className="space-y-14 pb-12 sm:space-y-16">
+    <div className="space-y-20 pb-14 sm:space-y-24">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. Smooth Blue Hero */}
@@ -84,23 +85,23 @@ export default function Home() {
       <HowItWorksShowcase />
 
       {/* 4. Dominant 2x2 Live Showcase Grid (minimal padding, zero noise) */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="flex flex-wrap items-center gap-2.5 text-[clamp(1.55rem,3vw,2.1rem)] font-bold leading-[1.1] tracking-[-0.035em] text-fg">
-            <span className="icon-tile inline-grid size-9" aria-hidden>
-              <BlocksIcon className="size-5" />
+          <h2 className="flex flex-wrap items-center gap-3 text-[clamp(1.9rem,4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.04em] text-fg">
+            <span className="icon-tile inline-grid size-12" aria-hidden>
+              <BlocksIcon className="size-7" />
             </span>{" "}
             <span>Featured components</span>
           </h2>
-          <Link href="/components" className="btn-secondary h-8 px-3.5 text-xs">
+          <Link href="/components" className={buttonVariants({ variant: "secondary" })}>
             <span>View all {componentItems.length}</span>
             <ArrowRightIcon className="size-3.5" />
           </Link>
         </div>
 
-        <nav aria-label="Component categories" className="mt-4 flex flex-wrap gap-1.5">
-          <Link href="/components" className="btn-soft h-8 px-3 text-xs">All</Link>
-          <Link href="/components?group=text" className="btn-soft h-8 px-3 text-xs">Text animations</Link>
+        <nav aria-label="Component categories" className="mt-5 flex flex-wrap gap-2">
+          <Link href="/components" className={buttonVariants({ variant: "secondary" })}>All</Link>
+          <Link href="/components?group=text" className={buttonVariants({ variant: "secondary" })}>Text animations</Link>
         </nav>
 
         <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
@@ -113,12 +114,12 @@ export default function Home() {
       </section>
 
       {/* 6. Preview-First Templates Showcase */}
-      <section className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <h2 className="text-[clamp(1.55rem,3vw,2.1rem)] font-bold leading-[1.1] tracking-[-0.035em] text-fg">
+          <h2 className="text-[clamp(1.9rem,4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.04em] text-fg">
             Templates
           </h2>
-          <Link href="/templates" className="btn-secondary h-8 px-3.5 text-xs">
+          <Link href="/templates" className={buttonVariants({ variant: "secondary" })}>
             <span>All {templateItems.length} templates</span>
             <ArrowRightIcon className="size-3.5" />
           </Link>
@@ -134,11 +135,11 @@ export default function Home() {
       </section>
 
       <section className="mx-auto max-w-[720px] px-4 text-center">
-        <h2 className="text-2xl font-bold tracking-[-0.03em] text-fg">Start building</h2>
-        <p className="mt-2.5 text-sm text-muted-foreground">
+        <h2 className="text-3xl font-bold tracking-[-0.03em] text-fg">Start building</h2>
+        <p className="mt-3 text-muted-foreground">
           {componentItems.length} components, {blockItems.length} blocks and {templateItems.length} templates, MIT licensed.
         </p>
-        <Link href="/components" className="btn-primary mt-5 h-9 px-4.5 text-[13px]">Browse components</Link>
+        <Link href="/components" className={buttonVariants({ size: "lg", className: "mt-6" })}>Browse components</Link>
       </section>
     </div>
   );

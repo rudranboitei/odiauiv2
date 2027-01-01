@@ -95,9 +95,9 @@ export function Command({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => setActive(runner.id)}
-                className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors ${
                   selected
-                    ? "border-line bg-bg text-fg"
+                    ? "border-line-strong bg-surface text-fg shadow-xs"
                     : "border-transparent text-muted-foreground hover:text-fg"
                 }`}
               >
@@ -120,7 +120,7 @@ export function Command({
         )}
       </div>
 
-      <div className="flex items-center justify-between gap-3 bg-bg/40 px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-3 bg-bg/40 px-4 py-3">
         <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[13px] whitespace-nowrap">
           <span className="mr-2 select-none text-muted-foreground">$</span>
           <span className="text-fg">{command}</span>

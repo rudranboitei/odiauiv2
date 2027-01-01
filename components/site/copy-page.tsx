@@ -94,7 +94,7 @@ export function CopyPageButton({
             <DocsIcon className="size-4 text-muted-foreground" />
             <div>
               <div className="font-medium">Copy as Markdown</div>
-              <div className="text-[11px] text-muted-foreground">{title} docs &amp; usage</div>
+              <div className="text-xs text-muted-foreground">{title} docs &amp; usage</div>
             </div>
           </button>
           {aiPrompt && (
@@ -107,7 +107,7 @@ export function CopyPageButton({
               <CodeDuotoneIcon className="size-4 text-accent" />
               <div>
                 <div className="font-medium">Copy for Cursor / Claude</div>
-                <div className="text-[11px] text-muted-foreground">CLI, props &amp; usage prompt</div>
+                <div className="text-xs text-muted-foreground">CLI, props &amp; usage prompt</div>
               </div>
             </button>
           )}
@@ -120,7 +120,7 @@ export function CopyPageButton({
             <TerminalDuotoneIcon className="size-4 text-muted-foreground" />
             <div>
               <div className="font-medium">Copy CLI command</div>
-              <div className="text-[11px] text-muted-foreground">npx shadcn@latest add</div>
+              <div className="text-xs text-muted-foreground">npx shadcn@latest add</div>
             </div>
           </button>
           <a

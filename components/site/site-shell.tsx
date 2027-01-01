@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
+import { useTheme } from "next-themes";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { nav } from "@/lib/nav";
 import { CommandBox } from "./command-box";
-import { ArrowRightIcon, BrandMark, OdiaUILogo, SearchIcon, SidebarIcon } from "./icons";
+import { ArrowRightIcon, BrandMark, MoonDuotoneIcon, SunDuotoneIcon, OdiaUILogo, SearchIcon, SidebarIcon } from "./icons";
 import { SiteFooter } from "./site-footer";
 import { StudioSidebar } from "./studio-sidebar";
 
@@ -43,25 +44,13 @@ const NAV_LINKS = [
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const isStudio = path.startsWith("/docs/") || path === "/legal";
+  const isStudio = path.startsWith("/docs/") && path !== "/docs/installation";
   const isHome = path === "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [studioSidebarOpen, setStudioSidebarOpen] = useState(true);
   const [cmdOpen, setCmdOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setMobileOpen(false), [path]);
-
-  useEffect(() => {
-    if (!isHome) {
-      setScrolled(true);
-      return;
-    }
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isHome]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -86,7 +75,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const overHero = isHome && !scrolled;
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <MotionConfig reducedMotion="user">
@@ -118,21 +107,29 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <div className="flex min-h-dvh flex-col bg-bg text-fg">
               {/* Crisp Balanced Navbar */}
               <header
-                className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
-                  overHero
-                    ? "bg-transparent text-white"
-                    : "border-b border-line bg-bg/90 text-fg backdrop-blur-xl"
+                className={`sticky inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
+                  "border-b border-line bg-bg/90 text-fg backdrop-blur-xl"
                 }`}
               >
-                <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
-                  <div className="flex items-center">
+                <div className="mx-auto flex h-16 justify-between md:grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
+                  <div className="flex items-center gap-3">
+
+                    <button
+                      type="button"
+                      aria-label="Open navigation"
+                      aria-expanded={mobileOpen}
+                      onClick={() => setMobileOpen(true)}
+                      className={`grid size-10 place-items-center rounded-full transition-colors md:hidden ${
+                        "bg-surface text-fg hover:bg-panel"
+                      }`}
+                    >
+                      <SidebarIcon className="size-[17px]" />
+                    </button>
                     <Link
                       href="/"
                       aria-label="odiaui home"
                       className={`inline-flex shrink-0 items-center rounded-full py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 ${
-                        overHero
-                          ? "text-white focus-visible:ring-white/40"
-                          : "text-fg focus-visible:ring-accent/40"
+                        "text-fg focus-visible:ring-accent/40"
                       }`}
                     >
                       <OdiaUILogo className="h-[22px] w-auto sm:h-6" />
@@ -142,7 +139,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   <nav
                     aria-label="Primary navigation"
                     className={`hidden items-center gap-1 rounded-full p-1 md:flex ${
-                      overHero ? "bg-white/[0.08] backdrop-blur-md" : "bg-surface"
+                      "bg-surface"
                     }`}
                   >
                     {NAV_LINKS.map((item) => {
@@ -154,13 +151,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                         <Link
                           key={item.href}
                           href={item.href}
-                          className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] transition-all ${
-                            overHero
-                              ? active
-                                ? "bg-white/18 font-medium text-white"
-                                : "text-white/80 hover:text-white"
-                              : active
-                                ? "bg-white font-medium text-fg shadow-[0_1px_4px_rgba(13,13,13,0.08)] dark:bg-[#222938]"
+                          className={`inline-flex h-10 items-center rounded-full px-4 text-[13px] transition-all ${
+                            active
+                                ? "bg-bg font-medium text-fg shadow-[0_1px_4px_rgba(13,13,13,0.08)] dark:bg-panel"
                                 : "text-muted-foreground hover:text-fg"
                           }`}
                         >
@@ -175,48 +168,40 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       type="button"
                       onClick={() => setCmdOpen(true)}
                       aria-label="Search components (⌘K)"
-                      className={`hidden h-9 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium transition-colors md:inline-flex ${
-                        overHero
-                          ? "bg-white/[0.1] text-white/90 hover:bg-white/[0.18]"
-                          : "bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
+                      className={`hidden h-10 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium transition-colors md:inline-flex ${
+                        "bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
                       }`}
                     >
                       <SearchIcon className="size-3.5" />
                       <span className="hidden lg:inline">Search</span>
                       <kbd
-                        className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none ${
-                          overHero ? "bg-white/15 text-white/90" : "bg-bg text-muted-foreground"
+                        className={`rounded-full px-1.5 py-0.5 font-mono text-xs leading-none ${
+                          "bg-bg text-muted-foreground"
                         }`}
                       >
                         ⌘K
                       </kbd>
                     </button>
 
+                    <button
+                      type="button"
+                      aria-label="Toggle color theme"
+                      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+                      className="grid size-10 place-items-center rounded-full bg-surface text-fg hover:bg-panel"
+                    >
+                      <MoonDuotoneIcon className="size-5 dark:hidden" />
+                      <SunDuotoneIcon className="hidden size-5 dark:block" />
+                    </button>
+
                     <Link
                       href={isHome ? "/components" : "/docs/installation"}
                       className={
-                        overHero
-                          ? "btn-hero-primary h-9 px-4.5 text-[13px]"
-                          : "btn-primary h-9 px-4.5 text-[13px]"
+                        "btn-primary h-10 max-sm:!hidden px-4.5 text-[13px]"
                       }
                     >
                       <span>{isHome ? "Browse UI" : "Get started"}</span>
                       <ArrowRightIcon className="size-3.5" />
                     </Link>
-
-                    <button
-                      type="button"
-                      aria-label="Open navigation"
-                      aria-expanded={mobileOpen}
-                      onClick={() => setMobileOpen(true)}
-                      className={`grid size-9 place-items-center rounded-full transition-colors md:hidden ${
-                        overHero
-                          ? "bg-white/15 text-white hover:bg-white/25"
-                          : "bg-surface text-fg hover:bg-panel"
-                      }`}
-                    >
-                      <SidebarIcon className="size-[17px]" />
-                    </button>
                   </div>
                 </div>
               </header>
@@ -244,7 +229,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
                   transition={{ type: "spring", stiffness: 380, damping: 36 }}
-                  className="absolute inset-y-0 left-0 w-72 bg-bg shadow-2xl"
+                  className={`absolute inset-y-0 w-72 bg-bg shadow-2xl left-0`}
                 >
                   <StudioSidebar
                     activePath={path}

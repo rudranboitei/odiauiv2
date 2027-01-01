@@ -317,14 +317,14 @@ export function ComponentStudio({
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium text-muted-foreground">Install</span>
+                <span className="text-xs font-medium text-muted-foreground">Install</span>
                 <div className="inline-flex items-center gap-0.5 rounded-full bg-surface p-0.5">
                   {RUNNERS.map((r) => (
                     <button
                       key={r.id}
                       type="button"
                       onClick={() => setRunner(r.id)}
-                      className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-all ${
+                      className={`rounded-full px-2 py-0.5 font-mono text-xs transition-all ${
                         runner === r.id
                           ? "bg-white font-medium text-fg shadow-xs dark:bg-[#222938]"
                           : "text-muted-foreground hover:text-fg"
@@ -336,7 +336,7 @@ export function ComponentStudio({
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2">
-                <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[11px] whitespace-nowrap">
+                <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap">
                   <span className="mr-1.5 select-none text-accent">$</span>
                   <span className="text-fg">{cliCommand}</span>
                 </div>
@@ -345,7 +345,7 @@ export function ComponentStudio({
             </div>
 
             {note && (
-              <div className="flex gap-2 rounded-xl bg-[#e8f2fc] px-3 py-2 text-[11px] leading-relaxed text-[#145f9a] dark:bg-sky-500/10 dark:text-sky-200">
+              <div className="flex gap-2 rounded-xl bg-accent-soft px-3 py-2 text-xs leading-relaxed text-accent-ink">
                 <InfoDuotoneIcon className="mt-0.5 size-3.5 shrink-0" />
                 <div className="min-w-0">{note}</div>
               </div>
@@ -383,7 +383,7 @@ export function ComponentStudio({
                 {filesCount === 1 ? (
                   <div className="overflow-hidden rounded-xl bg-surface">
                     <div className="flex items-center justify-between gap-2 px-3.5 py-2">
-                      <span className="truncate font-mono text-[11px] text-muted-foreground">
+                      <span className="truncate font-mono text-xs text-muted-foreground">
                         {primaryFileName}
                       </span>
                       <Copy text={primaryFileCode} iconOnly title={`Copy ${primaryFileName}`} />
@@ -396,7 +396,7 @@ export function ComponentStudio({
 
                 {cssImportSnippet && cssFileName && (
                   <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3.5 py-2">
-                    <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[10.5px] whitespace-nowrap text-muted-foreground">
+                    <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-muted-foreground">
                       <span className="mr-1.5 font-medium text-fg">CSS</span>
                       <span>{cssImportSnippet}</span>
                     </div>
@@ -409,7 +409,7 @@ export function ComponentStudio({
             {panelTab === "usage" && (
               <div className="overflow-hidden rounded-xl bg-surface">
                 <div className="flex items-center justify-between gap-2 px-3.5 py-2">
-                  <span className="truncate font-mono text-[11px] text-muted-foreground">
+                  <span className="truncate font-mono text-xs text-muted-foreground">
                     example.tsx
                   </span>
                   <Copy text={usageRaw} iconOnly title="Copy usage example" />
@@ -425,13 +425,13 @@ export function ComponentStudio({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-mono font-semibold text-fg">{p.name}</span>
                       {p.default !== "—" && (
-                        <span className="rounded-full bg-bg px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        <span className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs text-muted-foreground">
                           {p.default}
                         </span>
                       )}
                     </div>
-                    <p className="break-words font-mono text-[10.5px] text-accent">{p.type}</p>
-                    <p className="text-[11.5px] leading-relaxed text-muted-foreground">{p.desc}</p>
+                    <p className="break-words font-mono text-xs text-accent">{p.type}</p>
+                    <p className="text-xs leading-relaxed text-muted-foreground">{p.desc}</p>
                   </div>
                 ))}
               </div>
@@ -439,7 +439,7 @@ export function ComponentStudio({
           </div>
 
           <div className="flex shrink-0 items-center justify-between gap-2 border-t border-line/70 px-4 py-2.5">
-            <code className="truncate font-mono text-[10.5px] text-muted-foreground">{target}</code>
+            <code className="truncate font-mono text-xs text-muted-foreground">{target}</code>
             <CopyPageButton
               title={title}
               description={description}

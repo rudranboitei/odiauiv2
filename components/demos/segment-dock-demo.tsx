@@ -21,12 +21,9 @@ export function SegmentDockDemo() {
         {sections.map((s) => (
           <section key={s.id}>
             <h2 id={s.id} className="mt-6 mb-1.5 text-[13px] font-semibold">{s.title}</h2>
-            {[1, 2, 3].map((n) => (
-              <p key={n} className="mb-2 text-xs leading-relaxed text-muted-foreground">
-                Good motion explains what changed. It points at the thing that moved and leaves
-                the reader knowing where they are.
+            <p className="mb-2 text-xs leading-relaxed text-muted-foreground">
+                Animate only what changed, keep it under 300 ms, and respect the reduced motion setting.
               </p>
-            ))}
           </section>
         ))}
       </div>

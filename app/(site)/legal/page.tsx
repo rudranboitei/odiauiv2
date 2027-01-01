@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { DocsShell } from "@/components/site/docs-shell";
 import { ExternalIcon, ScaleIcon } from "@/components/site/icons";
 import { nav } from "@/lib/nav";
 import { AUTHOR_NAME, AUTHOR_URL, REPO_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
@@ -66,7 +65,7 @@ export default function LegalPage() {
       body: (
         <>
           While component code is MIT-licensed, the <strong className="font-medium text-fg">odiaui</strong> name, wordmark, and brand assets in{" "}
-          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-[11px] text-fg">public/brand/</code>{" "}
+          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs text-fg">public/brand/</code>{" "}
           remain reserved. Do not clone this docs site to imply official endorsement.
         </>
       ),
@@ -78,7 +77,7 @@ export default function LegalPage() {
       body: (
         <>
           No third-party analytics, ad trackers, user accounts, or tracking cookies. Browser storage only holds your local{" "}
-          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-[11px] text-fg">theme</code> preference.
+          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs text-fg">theme</code> preference.
         </>
       ),
     },
@@ -89,27 +88,27 @@ export default function LegalPage() {
       body: (
         <>
           Provided &ldquo;as is&rdquo; without warranty. Installed third-party dependencies (such as{" "}
-          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-[11px] text-fg">motion</code> or{" "}
-          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-[11px] text-fg">lucide-react</code>) follow their own licenses.
+          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs text-fg">motion</code> or{" "}
+          <code className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs text-fg">lucide-react</code>) follow their own licenses.
         </>
       ),
     },
   ];
 
   return (
-    <DocsShell navGroups={nav} backHref="/components" backLabel="Components">
+    <div className="mx-auto w-full max-w-[960px] px-5 py-8">
       <div className="space-y-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <header className="space-y-2 border-b border-line pb-6">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f2fc] px-3 py-1 text-[11px] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300">
+        <header className="pine-hero-bg space-y-3 rounded-[32px] p-7 sm:p-10">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink">
             <ScaleIcon className="size-3.5" />
             <span>Legal &amp; privacy</span>
           </span>
-          <h1 className="text-3xl font-bold tracking-[-0.035em] text-fg sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl">
             Legal &amp; License
           </h1>
-          <p className="max-w-[540px] text-[14.5px] leading-relaxed text-muted-foreground">
+          <p className="max-w-[540px] text-[14.5px] leading-relaxed text-white">
             Clear licensing, brand boundaries, and zero-tracking privacy commitments.
           </p>
         </header>
@@ -117,7 +116,7 @@ export default function LegalPage() {
         <div className="grid gap-5 sm:grid-cols-2">
           {sections.map((section) => (
             <section key={section.id} id={section.id} className="soft-card space-y-2.5 p-6">
-              <span className="badge-blue px-2.5 py-0.5 text-[10.5px]">{section.tag}</span>
+              <span className="badge-blue px-2.5 py-0.5 text-xs">{section.tag}</span>
               <h2 className="pt-1 text-[16px] font-semibold tracking-tight text-fg">{section.title}</h2>
               <p className="text-[13.5px] leading-relaxed text-muted-foreground">{section.body}</p>
             </section>
@@ -159,6 +158,6 @@ export default function LegalPage() {
           </div>
         </div>
       </div>
-    </DocsShell>
+    </div>
   );
 }

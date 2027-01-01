@@ -30,8 +30,8 @@ export function CatalogCard({
     >
       {/* Dominant Live Preview Stage */}
       <div
-        className={`relative w-full overflow-hidden rounded-[20px] bg-bg ${
-          wide ? "h-[330px] sm:h-[400px]" : "h-[285px] sm:h-[320px]"
+        className={`relative w-full overflow-hidden rounded-[26px] bg-bg ${
+          wide ? "h-[330px] sm:h-[460px]" : "h-[285px] sm:h-[320px]"
         }`}
       >
         <LazyStage eager={eager} flush compact>
@@ -45,11 +45,11 @@ export function CatalogCard({
       <div className="flex items-center justify-between gap-3 px-3 py-2.5">
         <Link
           href={`/docs/${slug}`}
-          className="flex min-w-0 items-center gap-2 text-[13.5px] font-medium tracking-[-0.015em] text-fg transition-opacity hover:opacity-75 focus-visible:outline-none"
+          className="flex min-w-0 items-center gap-2 text-[13.5px] font-medium tracking-[-0.015em] text-fg transition-opacity hover:opacity-75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
           <span className="truncate">{title}</span>
           {isNew && (
-            <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[10px] leading-none">
+            <span className="badge-blue shrink-0 px-1.5 py-0.5 text-xs leading-none">
               New
             </span>
           )}
@@ -59,7 +59,7 @@ export function CatalogCard({
           href={`/docs/${slug}`}
           aria-label={`Open ${title}`}
           title={`Open ${title}`}
-          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-bg px-3 text-[11.5px] font-medium text-fg shadow-[0_1px_2px_rgba(13,13,13,0.06)] transition-all hover:shadow-[0_4px_12px_-4px_rgba(13,13,13,0.16)]"
+          className="inline-flex h-10 shrink-0 items-center gap-1 rounded-full bg-bg px-3 text-xs font-medium text-fg shadow-[0_1px_2px_rgba(13,13,13,0.06)] transition-all hover:shadow-[0_4px_12px_-4px_rgba(13,13,13,0.16)]"
         >
           <span>View</span>
           <ChevronRightIcon className="size-3 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" />

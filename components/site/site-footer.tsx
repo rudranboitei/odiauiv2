@@ -38,7 +38,7 @@ export function SiteFooter() {
                 className="inline-flex items-center gap-2.5 text-fg transition-opacity hover:opacity-80"
               >
                 <OdiaUILogo className="h-[22px] w-auto" />
-                <span className="pill-tag px-2.5 py-0.5 text-[10.5px] text-muted-foreground">
+                <span className="pill-tag px-2.5 py-0.5 text-xs text-muted-foreground">
                   MIT
                 </span>
               </Link>

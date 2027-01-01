@@ -199,7 +199,7 @@ export function StudioSidebar({
             <SearchIcon className="size-3.5 shrink-0" />
             <span className="truncate">Search docs...</span>
           </span>
-          <kbd className="rounded-full bg-bg px-2 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
+          <kbd className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs leading-none text-muted-foreground">
             ⌘K
           </kbd>
         </button>
@@ -232,7 +232,7 @@ export function StudioSidebar({
                   <span className="truncate">{group.title}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1.5">
-                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground group-hover:bg-bg">
+                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground group-hover:bg-bg">
                     {group.links.length}
                   </span>
                   <ChevronRightIcon
@@ -264,7 +264,7 @@ export function StudioSidebar({
                             aria-current={active ? "page" : undefined}
                             className={`relative flex h-8 items-center justify-between gap-2 rounded-full px-3 text-[13px] transition-colors ${
                               active
-                                ? "bg-[#e8f2fc] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300"
+                                ? "bg-accent-soft font-medium text-accent-ink"
                                 : "text-muted-foreground hover:bg-surface hover:text-fg"
                             }`}
                           >
@@ -314,7 +314,7 @@ export function StudioSidebar({
         </div>
 
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11.5px] text-muted-foreground">Theme</span>
+          <span className="text-xs text-muted-foreground">Theme</span>
           <div
             role="radiogroup"
             aria-label="Color theme"
@@ -326,7 +326,7 @@ export function StudioSidebar({
               aria-checked={mounted && resolvedTheme === "light"}
               aria-label="Light theme"
               onClick={() => setTheme("light")}
-              className={`grid h-6 w-7 place-items-center rounded-full transition-all ${
+              className={`grid size-10 place-items-center rounded-full transition-all ${
                 mounted && resolvedTheme === "light"
                   ? "bg-surface text-fg shadow-xs"
                   : "text-muted-foreground hover:text-fg"
@@ -340,9 +340,9 @@ export function StudioSidebar({
               aria-checked={mounted && resolvedTheme === "dark"}
               aria-label="Dark theme"
               onClick={() => setTheme("dark")}
-              className={`grid h-6 w-7 place-items-center rounded-full transition-all ${
+              className={`grid size-10 place-items-center rounded-full transition-all ${
                 mounted && resolvedTheme === "dark"
-                  ? "bg-[#222938] text-fg shadow-xs"
+                  ? "bg-panel text-fg shadow-xs"
                   : "text-muted-foreground hover:text-fg"
               }`}
             >

@@ -3,7 +3,6 @@ import path from "node:path";
 import Link from "next/link";
 import { Code } from "@/components/site/code";
 import { CopyPageButton } from "@/components/site/copy-page";
-import { DocsShell } from "@/components/site/docs-shell";
 import { ArrowRightIcon, BookIcon } from "@/components/site/icons";
 import { Command } from "@/components/site/install";
 import { nav } from "@/lib/nav";
@@ -93,20 +92,20 @@ export default async function Installation() {
   };
 
   return (
-    <DocsShell navGroups={nav} backHref="/components" backLabel="Components">
+    <div className="mx-auto w-full max-w-[960px] px-5 py-8">
       <div className="space-y-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+        <header className="pine-hero-bg flex flex-wrap items-end justify-between gap-4 rounded-[32px] p-7 sm:p-10">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f2fc] px-3 py-1 text-[11px] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink">
               <BookIcon className="size-3.5" />
               <span>Getting started</span>
             </span>
-            <h1 className="text-3xl font-bold tracking-[-0.035em] text-fg sm:text-4xl">
+            <h1 className="text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl">
               Installation
             </h1>
-            <p className="max-w-[540px] text-[14.5px] leading-relaxed text-muted-foreground">
+            <p className="max-w-[540px] text-[14.5px] leading-relaxed text-white">
               Drop any odiaui component, block, or template into your React or Next.js project with Tailwind CSS v4.
             </p>
           </div>
@@ -155,6 +154,6 @@ export default async function Installation() {
           </div>
         </div>
       </div>
-    </DocsShell>
+    </div>
   );
 }

@@ -369,7 +369,7 @@ export function CommandBox({
                 type="button"
                 onClick={() => onOpenChange(false)}
                 aria-label="Close command box"
-                className="rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-[11px] text-muted-foreground transition-colors hover:text-fg"
+                className="rounded-md border border-line bg-panel px-2 py-0.5 font-mono text-xs text-muted-foreground transition-colors hover:text-fg"
               >
                 ESC
               </button>
@@ -416,10 +416,10 @@ export function CommandBox({
                   {grouped.map((section) => (
                     <div key={section.group} className="space-y-1">
                       <div className="flex items-center justify-between px-2.5 py-1">
-                        <span className="text-[11px] font-medium text-muted-foreground">
+                        <span className="text-xs font-medium text-muted-foreground">
                           {section.group}
                         </span>
-                        <span className="font-mono text-[10px] text-muted-foreground/75">
+                        <span className="font-mono text-xs text-muted-foreground/75">
                           {section.items.length}
                         </span>
                       </div>
@@ -462,12 +462,12 @@ export function CommandBox({
 
                               <div className="flex shrink-0 items-center gap-2">
                                 {entry.badge && (
-                                  <span className="hidden rounded-md border border-line bg-bg/60 px-2 py-0.5 text-[11px] capitalize text-muted-foreground sm:inline-block">
+                                  <span className="hidden rounded-md border border-line bg-bg/60 px-2 py-0.5 text-xs capitalize text-muted-foreground sm:inline-block">
                                     {entry.badge}
                                   </span>
                                 )}
                                 {isActive && (
-                                  <span className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                                  <span className="rounded-md border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-fg">
                                     {entry.external ? "↗" : "↵"}
                                   </span>
                                 )}
@@ -483,28 +483,28 @@ export function CommandBox({
             </div>
 
             {/* Footer */}
-            <div className="flex items-center justify-between gap-3 border-t border-line bg-bg/60 px-4 py-2.5 text-[11px] text-muted-foreground">
+            <div className="flex items-center justify-between gap-3 border-t border-line bg-bg/60 px-4 py-2.5 text-xs text-muted-foreground">
               <div className="flex flex-wrap items-center gap-3">
                 <span className="inline-flex items-center gap-1.5">
-                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-fg">
                     ↑↓
                   </kbd>
                   <span>Navigate</span>
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-fg">
                     ↵
                   </kbd>
                   <span>Open</span>
                 </span>
                 <span className="hidden items-center gap-1.5 sm:inline-flex">
-                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] text-fg">
+                  <kbd className="rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-xs text-fg">
                     ⌘K
                   </kbd>
                   <span>Toggle</span>
                 </span>
               </div>
-              <span className="font-mono text-[11px]">
+              <span className="font-mono text-xs">
                 {flatResults.length} {flatResults.length === 1 ? "result" : "results"}
               </span>
             </div>

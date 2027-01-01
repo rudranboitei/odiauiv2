@@ -319,7 +319,7 @@ export function CatalogGrid({
                     onClick={() => selectFilter(opt.id)}
                     className={`flex w-full items-center justify-between rounded-full px-3.5 py-2 text-left text-xs transition-colors ${
                       selected
-                        ? "bg-[#e8f2fc] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300"
+                        ? "bg-accent-soft font-medium text-accent-ink"
                         : "text-muted-foreground hover:bg-panel hover:text-fg"
                     }`}
                   >

@@ -7,23 +7,23 @@
 
 :root {
   --bg: #ffffff;
-  --surface: #f5f6f7;
+  --surface: #f5f5f5;
   --surface-elevated: #ffffff;
   --panel: #eff1f4;
-  --stage: #f5f6f7;
+  --stage: #f5f5f5;
   --fg: #0d0d0d;
   --muted: #5c6370;
-  --muted-2: #8a919e;
+  --muted-2: #6b7280;
   --line: rgba(13, 13, 13, 0.065);
   --line-strong: rgba(13, 13, 13, 0.12);
   --dot: rgba(13, 13, 13, 0.055);
   --hatch: rgba(13, 13, 13, 0.04);
-  --accent: #1d8fe1;
+  --accent: #1a7ab2;
   --accent-soft: #e8f2fc;
   --accent-ink: #145f9a;
-  --hero-1: #6f9bc8;
-  --hero-2: #88b3d9;
-  --hero-3: #b0d6f0;
+  --hero-1: #3f6c9b;
+  --hero-2: #4a79a9;
+  --hero-3: #b0d3ea;
   --destructive: #dc2626;
   color-scheme: light;
 }
@@ -60,6 +60,8 @@
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --font-sans: var(--font-figtree), system-ui, sans-serif;
   --font-serif: var(--font-serif), Georgia, serif;
   --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -112,7 +114,7 @@ body {
 
 /* Smooth borderless architectural cards */
 .soft-card {
-  border-radius: 26px;
+  border-radius: 32px;
   background: var(--surface);
   transition:
     transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -159,7 +161,7 @@ body {
   justify-content: center;
   gap: 0.45rem;
   border-radius: 9999px;
-  background: #0d0d0d;
+  background: #08080a;
   color: #ffffff;
   font-weight: 500;
   box-shadow:
@@ -294,12 +296,12 @@ body {
 .icon-tile {
   display: grid;
   place-items: center;
-  border-radius: 13px;
+  border-radius: 14px;
   background: var(--surface-elevated);
   color: var(--accent);
   box-shadow:
     0 1px 2px rgba(13, 13, 13, 0.05),
-    0 10px 24px -8px rgba(29, 143, 225, 0.24);
+    0 12px 24px -8px rgba(70, 130, 190, 0.4);
 }
 .dark .icon-tile {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09);

@@ -14,13 +14,13 @@ export function EraserWrapDemo() {
   const [done, setDone] = useState(false);
 
   return (
-    <div className="w-full max-w-[600px] text-fg [[data-catalog-card]_&]:scale-[0.72] [[data-catalog-card]_&]:origin-center">
+    <div className="w-full max-w-[600px] text-fg [[data-catalog-card]_&]:max-w-[420px]">
       <EraserWrap ref={eraser} onErase={(progress) => setDone(progress > 0.9)}>
         <p className="font-serif text-xl leading-none text-muted-foreground">
           A note to self
         </p>
 
-        <h3 className="mt-4 text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.045em] text-fg sm:text-[3.4rem]">
+        <h3 className="mt-4 text-[2.35rem] font-semibold leading-[1.04] tracking-[-0.045em] text-fg sm:text-[3.4rem] [[data-catalog-card]_&]:!text-[2.1rem]">
           Some things are
           <span className="block font-serif font-normal leading-[1.05] tracking-[-0.02em] text-muted-foreground">
             better left unwritten.

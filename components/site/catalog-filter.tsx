@@ -2,9 +2,15 @@
 
 import { Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowDownAZ, Check, SlidersHorizontal, X } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { CatalogCard } from "./catalog-card";
-import { SearchIcon } from "./icons";
+import {
+  CheckDuotoneIcon,
+  CloseIcon,
+  FilterDuotoneIcon,
+  SearchIcon,
+  SortDuotoneIcon,
+} from "./icons";
 
 export type CatalogEntry = {
   slug: string;
@@ -26,28 +32,32 @@ function buildFilterOptions(categoryTitle: string, entries: CatalogEntry[]): Fil
   const lower = categoryTitle.toLowerCase();
   if (lower === "components") {
     return [
-      { id: "all", label: "All components", match: () => true },
-      {
-        id: "core",
-        label: "Core UI",
-        match: (e) => !e.tags.includes("Text"),
-      },
+      { id: "all", label: "All", match: () => true },
+      { id: "core", label: "Core UI", match: (e) => !e.tags.includes("Text") },
       { id: "text", label: "Text Animations", match: (e) => e.tags.includes("Text") },
     ];
   }
   if (lower === "blocks") {
     return [
-      { id: "all", label: "All blocks", match: () => true },
+      { id: "all", label: "All", match: () => true },
       { id: "hero", label: "Hero sections", match: (e) => e.tags.includes("Hero") },
-      { id: "fintech", label: "Fintech", match: (e) => e.tags.includes("Fintech") || e.title.includes("Fintech") },
-      { id: "splitly", label: "Splitly", match: (e) => e.tags.includes("Splitly") || e.title.includes("Splitly") },
+      {
+        id: "fintech",
+        label: "Fintech",
+        match: (e) => e.tags.includes("Fintech") || e.title.includes("Fintech"),
+      },
+      {
+        id: "splitly",
+        label: "Splitly",
+        match: (e) => e.tags.includes("Splitly") || e.title.includes("Splitly"),
+      },
     ];
   }
   const uniqueTags = Array.from(new Set(entries.flatMap((e) => e.tags))).filter(
     (t) => t !== "Template" && t !== "Landing",
   );
   return [
-    { id: "all", label: "All templates", match: () => true },
+    { id: "all", label: "All", match: () => true },
     ...uniqueTags.slice(0, 5).map((tag) => ({
       id: tag.toLowerCase(),
       label: tag,
@@ -65,7 +75,9 @@ function GroupParamReader({ onChange }: { onChange: (group: string) => void }) {
   return null;
 }
 
-/** Renders visual catalog grid, supporting `?group=text`, search, filter, and A-Z sort without layout shift. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** Spacious catalog grid with wide frames for Blocks & Templates and subtle micro-animations. */
 export function CatalogGrid({
   entries,
   categoryTitle = "Components",
@@ -76,6 +88,9 @@ export function CatalogGrid({
   description?: string;
 }) {
   const router = useRouter();
+  const reduced = useReducedMotion();
+  const lowerCat = categoryTitle.toLowerCase();
+  const isWide = lowerCat === "blocks" || lowerCat === "templates";
 
   const filterOptions = useMemo(
     () => buildFilterOptions(categoryTitle, entries),
@@ -127,69 +142,67 @@ export function CatalogGrid({
   const selectFilter = (id: string) => {
     setActiveFilter(id);
     setFilterOpen(false);
-    if (categoryTitle.toLowerCase() === "components") {
+    if (lowerCat === "components") {
       router.replace(id === "all" ? "/components" : `/components?group=${id}`, { scroll: false });
     }
   };
 
   const heading =
-    activeFilter !== "all" && currentFilter
-      ? currentFilter.label
-      : `All ${categoryTitle.toLowerCase()}`;
+    activeFilter !== "all" && currentFilter ? currentFilter.label : categoryTitle;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <Suspense fallback={null}>
         <GroupParamReader onChange={handleGroupChange} />
       </Suspense>
 
-      {/* Clean Minimal Header */}
-      <header className="max-w-[560px] space-y-2.5">
-        <h1 className="text-3xl font-semibold tracking-tight text-fg sm:text-[34px]">
+      {/* Compact Centered Header */}
+      <motion.header
+        initial={reduced ? false : { opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: EASE }}
+        className="mx-auto max-w-[640px] space-y-2.5 text-center"
+      >
+        <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.04em] text-fg">
           {heading}
         </h1>
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">
-          {description}
-        </p>
-        <p className="text-xs text-muted-foreground/75">
-          {visible.length} {visible.length === 1 ? "item" : "items"} · Tailwind CSS v4 &amp; Motion
-        </p>
-      </header>
+        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{description}</p>
 
-      {/* Section Subheader */}
-      <div className="flex items-center justify-between gap-4">
-        <span className="text-xs font-medium text-muted-foreground">
-          {query.trim()
-            ? `Search results for “${query.trim()}”`
-            : activeFilter !== "all"
-              ? `Filtered · ${currentFilter?.label}`
-              : sortAlpha
-                ? "Sorted A–Z"
-                : "Featured & latest"}
-        </span>
+        <div className="flex flex-wrap items-center justify-center pt-1.5">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-surface p-1">
+            {filterOptions.map((opt) => {
+              const selected = opt.id === activeFilter;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => selectFilter(opt.id)}
+                  className={`relative h-8 rounded-full px-4 text-[12.5px] font-medium transition-colors ${
+                    selected ? "text-white dark:text-[#0b0e0d]" : "text-muted-foreground hover:text-fg"
+                  }`}
+                >
+                  {selected && (
+                    <motion.span
+                      layoutId={`catalog-pill-${lowerCat}`}
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-[#0d0d0d] dark:bg-[#f4f6f9]"
+                    />
+                  )}
+                  <span className="relative z-10">{opt.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </motion.header>
 
-        {(query.trim() || activeFilter !== "all") && (
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setSortAlpha(true);
-              selectFilter("all");
-            }}
-            className="text-xs font-medium text-muted-foreground underline underline-offset-4 transition-colors hover:text-fg"
-          >
-            Reset
-          </button>
-        )}
-      </div>
-
-      {/* 3-Column Visual Grid */}
+      {/* Wide Spacious Preview Grid */}
       {visible.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-line bg-surface px-6 py-20 text-center">
-          <p className="text-sm font-medium text-fg">
-            No {categoryTitle.toLowerCase()} match your search
+        <div className="soft-card flex flex-col items-center justify-center px-6 py-20 text-center">
+          <p className="text-base font-semibold text-fg">
+            No {lowerCat} match your search
           </p>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1.5 text-sm text-muted-foreground">
             Try a different keyword or clear the active filter.
           </p>
           <button
@@ -198,42 +211,56 @@ export function CatalogGrid({
               setQuery("");
               selectFilter("all");
             }}
-            className="btn-secondary mt-4 h-8 px-4 text-xs"
+            className="btn-secondary mt-5 h-9 px-5 text-xs"
           >
-            Show all {categoryTitle.toLowerCase()}
+            Show all {lowerCat}
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={`grid gap-4 ${
+            isWide
+              ? "grid-cols-1 lg:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-2 xl:grid-cols-3"
+          }`}
+        >
           {visible.map((entry, idx) => (
-            <CatalogCard
+            <motion.div
               key={entry.slug}
-              slug={entry.slug}
-              title={entry.title}
-              groupLabel={entry.groupLabel}
-              isNew={entry.isNew}
-              eager={idx < 6}
+              initial={reduced || idx > 5 ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: EASE, delay: Math.min(idx * 0.04, 0.24) }}
+              whileHover={reduced ? undefined : { y: -2 }}
             >
-              {entry.node}
-            </CatalogCard>
+              <CatalogCard
+                slug={entry.slug}
+                title={entry.title}
+                groupLabel={lowerCat === "components" && entry.groupLabel === "Component" ? "" : entry.groupLabel}
+                isNew={entry.isNew}
+                eager={idx < 6}
+                wide={isWide}
+              >
+                {entry.node}
+              </CatalogCard>
+            </motion.div>
           ))}
         </div>
       )}
 
-      {/* Floating Bottom Search / Filter / Sort Dock */}
+      {/* Floating Pill Search / Filter / Sort Dock */}
       <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
         <div
           ref={filterRef}
-          className="pointer-events-auto relative flex w-full max-w-[500px] items-center gap-1.5 rounded-2xl border border-line-strong bg-surface/90 p-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.14)] backdrop-blur-xl dark:shadow-[0_24px_64px_rgba(0,0,0,0.65)]"
+          className="pointer-events-auto relative flex w-full max-w-[460px] items-center gap-1.5 rounded-full bg-white/92 p-1.5 shadow-[0_18px_48px_-10px_rgba(15,23,42,0.22),0_0_0_1px_rgba(13,13,13,0.06)] backdrop-blur-xl dark:bg-[#191f2a]/92 dark:shadow-[0_24px_64px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)]"
         >
-          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl px-2.5 py-1.5">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-3.5 py-1.5">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
             <input
               type="text"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder={`Search ${categoryTitle.toLowerCase()}...`}
-              aria-label={`Search ${categoryTitle.toLowerCase()}`}
+              placeholder={`Search ${lowerCat}...`}
+              aria-label={`Search ${lowerCat}`}
               className="min-w-0 flex-1 bg-transparent text-[13px] text-fg outline-none placeholder:text-muted-foreground"
             />
             {query && (
@@ -243,28 +270,23 @@ export function CatalogGrid({
                 onClick={() => setQuery("")}
                 className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
               >
-                <X className="size-3" />
+                <CloseIcon className="size-3" />
               </button>
             )}
           </div>
-
-          <span aria-hidden className="h-5 w-px shrink-0 bg-line" />
 
           <button
             type="button"
             aria-expanded={filterOpen}
             onClick={() => setFilterOpen((v) => !v)}
-            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-xl px-2.5 text-xs font-medium transition-colors ${
+            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
               activeFilter !== "all" || filterOpen
                 ? "bg-panel text-fg"
-                : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
+                : "text-muted-foreground hover:bg-panel hover:text-fg"
             }`}
           >
-            <SlidersHorizontal className="size-3.5" />
+            <FilterDuotoneIcon className="size-3.5" />
             <span>Filter</span>
-            {activeFilter !== "all" && (
-              <span className="size-1.5 rounded-full bg-brand-gradient shadow-[0_0_7px_rgba(37,99,235,0.5)]" aria-hidden />
-            )}
           </button>
 
           <button
@@ -272,13 +294,11 @@ export function CatalogGrid({
             aria-pressed={sortAlpha}
             onClick={() => setSortAlpha((v) => !v)}
             title="Sort alphabetically A–Z"
-            className={`inline-flex h-8 shrink-0 items-center gap-1 px-2.5 text-xs font-medium transition-colors ${
-              sortAlpha
-                ? "btn-primary"
-                : "rounded-xl text-muted-foreground hover:bg-panel/60 hover:text-fg"
+            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors ${
+              sortAlpha ? "btn-primary" : "text-muted-foreground hover:bg-panel hover:text-fg"
             }`}
           >
-            <ArrowDownAZ className="size-3.5" />
+            <SortDuotoneIcon className="size-3.5" />
             <span>A–Z</span>
           </button>
 
@@ -286,7 +306,7 @@ export function CatalogGrid({
             <div
               role="menu"
               aria-label="Filter items"
-              className="absolute bottom-full right-0 mb-2.5 w-52 overflow-hidden rounded-2xl border border-line-strong bg-surface/95 p-1.5 shadow-2xl backdrop-blur-xl"
+              className="floating-card absolute bottom-full right-0 mb-3 w-52 overflow-hidden p-1.5"
             >
               {filterOptions.map((opt) => {
                 const selected = opt.id === activeFilter;
@@ -297,14 +317,14 @@ export function CatalogGrid({
                     role="menuitemradio"
                     aria-checked={selected}
                     onClick={() => selectFilter(opt.id)}
-                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs transition-colors ${
+                    className={`flex w-full items-center justify-between rounded-full px-3.5 py-2 text-left text-xs transition-colors ${
                       selected
-                        ? "bg-[linear-gradient(180deg,rgba(79,141,255,0.16)_0%,rgba(37,99,235,0.07)_100%)] font-medium text-fg"
-                        : "text-muted-foreground hover:bg-panel/60 hover:text-fg"
+                        ? "bg-[#e8f2fc] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300"
+                        : "text-muted-foreground hover:bg-panel hover:text-fg"
                     }`}
                   >
                     <span>{opt.label}</span>
-                    {selected && <Check className="size-3.5 text-accent" />}
+                    {selected && <CheckDuotoneIcon className="size-3.5" />}
                   </button>
                 );
               })}

@@ -1,24 +1,37 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Info, Monitor, Smartphone, X } from "lucide-react";
+import { motion } from "motion/react";
 import type { NavGroup } from "@/lib/nav";
 import type { RegistryProp } from "@/lib/registry";
 import { Copy } from "./copy";
 import { CopyPageButton } from "./copy-page";
 import { FullPreviewActions } from "./full-preview";
-import { CodeDuotoneIcon, DocsIcon, ReplayIcon, SidebarIcon } from "./icons";
+import {
+  CheckDuotoneIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  CodeDuotoneIcon,
+  DesktopDuotoneIcon,
+  InfoDuotoneIcon,
+  MobileDuotoneIcon,
+  PanelExpandIcon,
+  ReplayIcon,
+  SidebarIcon,
+  TerminalDuotoneIcon,
+} from "./icons";
 import { useStudioSidebar } from "./site-shell";
 
 const RUNNERS = [
   { id: "npm", label: "npm", prefix: "npx" },
   { id: "pnpm", label: "pnpm", prefix: "pnpm dlx" },
-  { id: "yarn", label: "yarn", prefix: "yarn dlx" },
   { id: "bun", label: "bun", prefix: "bunx --bun" },
 ] as const;
 
 type RunnerId = (typeof RUNNERS)[number]["id"];
+type PanelTab = "code" | "usage" | "props";
 
 export type ComponentStudioProps = {
   slug: string;
@@ -48,14 +61,13 @@ export type ComponentStudioProps = {
   navGroups: NavGroup[];
 };
 
-/** Studio stage + collapsible Docs/Code panel (sidebar is persistently hosted by SiteShell). */
+/** Preview-first Studio: huge seamless preview stage by default, clean Code drawer on demand. */
 export function ComponentStudio({
   slug,
   title,
   description,
   categoryHref,
   target,
-  deps,
   cliArgs,
   filesCount,
   prevItem,
@@ -75,43 +87,47 @@ export function ComponentStudio({
   aiPrompt,
 }: ComponentStudioProps) {
   const { sidebarOpen, setSidebarOpen, openMobileSidebar } = useStudioSidebar();
-  const [docsOpen, setDocsOpen] = useState(true);
+  // Default to full seamless preview focus — open Code/Docs drawer on demand.
+  const [docsOpen, setDocsOpen] = useState(false);
   const [viewport, setViewport] = useState<"desktop" | "mobile">("desktop");
   const [replayKey, setReplayKey] = useState(0);
   const [runner, setRunner] = useState<RunnerId>("npm");
-  const pendingScrollRef = useRef<string | null>(null);
+  const [panelTab, setPanelTab] = useState<PanelTab>("code");
+  const [cliCopied, setCliCopied] = useState(false);
 
   const currentRunner = RUNNERS.find((r) => r.id === runner) ?? RUNNERS[0];
   const cliCommand = `${currentRunner.prefix} shadcn@latest ${cliArgs}`;
   const fullCliCommand = `npx shadcn@latest ${cliArgs}`;
+  const hasProps = Boolean(props && props.length > 0);
 
-  useEffect(() => {
-    if (!docsOpen || !pendingScrollRef.current) return;
-    const id = pendingScrollRef.current;
-    pendingScrollRef.current = null;
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [docsOpen]);
+  const tabs: { id: PanelTab; label: string }[] = [
+    { id: "code", label: "Code" },
+    { id: "usage", label: "Usage" },
+    ...(hasProps ? [{ id: "props" as const, label: `Props (${props!.length})` }] : []),
+  ];
 
-  const openDocsAt = (sectionId?: string) => {
-    pendingScrollRef.current = sectionId ?? null;
-    setDocsOpen(true);
+  const copyCliQuick = async () => {
+    try {
+      await navigator.clipboard.writeText(fullCliCommand);
+      setCliCopied(true);
+      setTimeout(() => setCliCopied(false), 1600);
+    } catch {
+      // Ignore clipboard failures
+    }
   };
 
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-bg text-fg lg:h-full lg:flex-row lg:overflow-hidden">
-      {/* Center Interactive Stage */}
-      <main className="flex min-w-0 flex-1 flex-col p-2 sm:p-2.5 lg:h-full">
-        <div
-          data-studio-stage=""
-          className="relative flex min-h-[480px] flex-1 items-center justify-center overflow-hidden rounded-2xl border border-line bg-stage"
-        >
-          {/* Floating Top-Left Pills */}
-          <div className="absolute left-3.5 top-3.5 z-20 flex items-center gap-2">
+      {/* Main Full-Width Preview Column */}
+      <main className="flex min-w-0 flex-1 flex-col lg:h-full">
+        {/* Ultra-slim Non-Overlapping Toolbar */}
+        <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line/70 bg-bg px-3">
+          <div className="flex min-w-0 items-center gap-1.5">
             <button
               type="button"
               aria-label="Open component navigation"
               onClick={openMobileSidebar}
-              className="grid size-8 place-items-center rounded-full border border-line bg-surface/90 text-fg shadow-xs backdrop-blur-md transition-colors hover:bg-panel lg:hidden"
+              className="grid size-8 shrink-0 place-items-center rounded-full bg-surface text-fg transition-colors hover:bg-panel lg:hidden"
             >
               <SidebarIcon className="size-4" />
             </button>
@@ -122,25 +138,28 @@ export function ComponentStudio({
                 aria-label="Expand sidebar"
                 title="Expand sidebar"
                 onClick={() => setSidebarOpen(true)}
-                className="hidden size-8 place-items-center rounded-full border border-line bg-surface/90 text-fg shadow-xs backdrop-blur-md transition-colors hover:bg-panel lg:grid"
+                className="hidden size-8 shrink-0 place-items-center rounded-full bg-surface text-fg transition-colors hover:bg-panel lg:grid"
               >
-                <SidebarIcon className="size-4" />
+                <PanelExpandIcon className="size-4" />
               </button>
             )}
 
             <Link
               href={categoryHref}
-              className="inline-flex h-8 items-center gap-1 rounded-full border border-line bg-surface/90 px-3 text-xs font-medium text-fg shadow-xs backdrop-blur-md transition-colors hover:bg-panel"
+              className="inline-flex h-8 shrink-0 items-center gap-1 rounded-full bg-surface px-3 text-xs font-medium text-fg transition-colors hover:bg-panel"
             >
-              <ChevronLeft className="size-3.5" />
-              <span>Go back</span>
+              <ChevronLeftIcon className="size-3.5" />
+              <span className="hidden sm:inline">Back</span>
             </Link>
+
+            <h1 className="ml-1 truncate text-[13px] font-semibold tracking-tight text-fg">
+              {title}
+            </h1>
           </div>
 
-          {/* Floating Top-Right Pills */}
-          <div className="absolute right-3.5 top-3.5 z-20 flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1.5">
             {hasFullPreview && (
-              <div className="hidden h-8 items-center gap-0.5 rounded-full border border-line bg-surface/90 p-0.5 shadow-xs backdrop-blur-md sm:inline-flex">
+              <div className="hidden h-8 items-center gap-0.5 rounded-full bg-surface p-0.5 sm:inline-flex">
                 <button
                   type="button"
                   aria-pressed={viewport === "desktop"}
@@ -149,11 +168,11 @@ export function ComponentStudio({
                   aria-label="Desktop preview"
                   className={`grid size-7 place-items-center rounded-full transition-colors ${
                     viewport === "desktop"
-                      ? "bg-panel text-fg"
+                      ? "bg-white text-fg shadow-xs dark:bg-[#222938]"
                       : "text-muted-foreground hover:text-fg"
                   }`}
                 >
-                  <Monitor className="size-3.5" />
+                  <DesktopDuotoneIcon className="size-3.5" />
                 </button>
                 <button
                   type="button"
@@ -163,11 +182,11 @@ export function ComponentStudio({
                   aria-label="Mobile preview"
                   className={`grid size-7 place-items-center rounded-full transition-colors ${
                     viewport === "mobile"
-                      ? "bg-panel text-fg"
+                      ? "bg-white text-fg shadow-xs dark:bg-[#222938]"
                       : "text-muted-foreground hover:text-fg"
                   }`}
                 >
-                  <Smartphone className="size-3.5" />
+                  <MobileDuotoneIcon className="size-3.5" />
                 </button>
               </div>
             )}
@@ -177,277 +196,258 @@ export function ComponentStudio({
               onClick={() => setReplayKey((k) => k + 1)}
               title="Replay preview"
               aria-label="Replay preview"
-              className="grid size-8 place-items-center rounded-full border border-line bg-surface/90 text-muted-foreground shadow-xs backdrop-blur-md transition-colors hover:bg-panel hover:text-fg"
+              className="grid size-8 place-items-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
             >
               <ReplayIcon className="size-3.5" />
             </button>
 
             {hasFullPreview && (
-              <div className="inline-flex h-8 items-center rounded-full border border-line bg-surface/90 px-0.5 shadow-xs backdrop-blur-md">
+              <div className="inline-flex h-8 items-center rounded-full bg-surface px-0.5">
                 <FullPreviewActions slug={slug} title={title} compact />
               </div>
             )}
 
-            <div className="inline-flex h-8 items-center rounded-full border border-line bg-surface/90 p-0.5 shadow-xs backdrop-blur-md">
+            <div className="hidden h-8 items-center gap-0.5 rounded-full bg-surface p-0.5 sm:inline-flex">
               <Link
                 href={`/docs/${prevItem.slug}`}
                 aria-label={`Previous: ${prevItem.title}`}
                 title={`Previous: ${prevItem.title}`}
-                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
+                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-fg dark:hover:bg-[#222938]"
               >
-                <ChevronLeft className="size-3.5" />
+                <ChevronLeftIcon className="size-3.5" />
               </Link>
               <Link
                 href={`/docs/${nextItem.slug}`}
                 aria-label={`Next: ${nextItem.title}`}
                 title={`Next: ${nextItem.title}`}
-                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
+                className="grid size-7 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-white hover:text-fg dark:hover:bg-[#222938]"
               >
-                <ChevronRight className="size-3.5" />
+                <ChevronRightIcon className="size-3.5" />
               </Link>
             </div>
 
-            {!docsOpen && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => openDocsAt("studio-code")}
-                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface/90 px-3 text-xs font-medium text-fg shadow-xs backdrop-blur-md transition-colors hover:bg-panel"
-                >
-                  <CodeDuotoneIcon className="size-3.5" />
-                  <span>Code</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openDocsAt()}
-                  className="btn-primary h-8 px-3.5 text-xs"
-                >
-                  <DocsIcon className="size-3.5" />
-                  <span>Docs</span>
-                </button>
-              </>
-            )}
-          </div>
-
-          {/* Interactive Preview Surface */}
-          {hasFullPreview ? (
-            <div
-              key={`${slug}-${replayKey}`}
-              className={`flex h-full w-full items-center justify-center ${
-                viewport === "mobile" ? "bg-panel/60 p-4 pt-16" : ""
-              }`}
+            <button
+              type="button"
+              onClick={copyCliQuick}
+              title="Copy shadcn CLI command"
+              className="hidden h-8 items-center gap-1.5 rounded-full bg-surface px-3 text-xs font-medium text-fg transition-colors hover:bg-panel md:inline-flex"
             >
-              {viewport === "desktop" ? (
-                <iframe
-                  src={`/preview/${slug}`}
-                  title={`${title} live preview`}
-                  className="h-full min-h-[520px] w-full border-0 bg-bg"
-                />
+              {cliCopied ? (
+                <CheckDuotoneIcon className="size-3.5 text-accent" />
               ) : (
-                <div className="flex h-full max-h-[760px] w-[390px] max-w-full flex-col overflow-hidden rounded-[28px] border border-line bg-bg shadow-2xl">
+                <TerminalDuotoneIcon className="size-3.5 text-muted-foreground" />
+              )}
+              <span>{cliCopied ? "Copied CLI" : "Copy CLI"}</span>
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={docsOpen}
+              onClick={() => setDocsOpen((v) => !v)}
+              className={
+                docsOpen
+                  ? "btn-secondary h-8 px-3.5 text-xs"
+                  : "btn-primary h-8 px-3.5 text-xs"
+              }
+            >
+              <CodeDuotoneIcon className="size-3.5" />
+              <span>{docsOpen ? "Hide code" : "Code"}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Seamless Full-Focus Live Preview Stage */}
+        <div className="min-h-0 flex-1 bg-surface/55 p-1.5 sm:p-2">
+          <div
+            data-studio-stage=""
+            className="relative flex h-full min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[20px] bg-bg"
+          >
+            {hasFullPreview ? (
+              <div
+                key={`${slug}-${replayKey}`}
+                className={`flex h-full w-full items-center justify-center ${
+                  viewport === "mobile" ? "bg-surface p-4" : ""
+                }`}
+              >
+                {viewport === "desktop" ? (
                   <iframe
                     src={`/preview/${slug}`}
-                    title={`${title} mobile preview`}
-                    className="h-full w-full flex-1 border-0 bg-bg"
+                    title={`${title} live preview`}
+                    className="h-full min-h-[540px] w-full border-0 bg-bg"
                   />
-                </div>
-              )}
-            </div>
-          ) : (
-            <div
-              key={replayKey}
-              className="flex h-full w-full items-center justify-center overflow-auto p-6 pt-16 sm:p-10 sm:pt-16 [&:has([data-lanyard-stage])]:p-0"
-            >
-              <div className="flex w-full min-w-0 items-center justify-center [&:has([data-lanyard-stage])]:h-full">
-                {previewNode}
+                ) : (
+                  <div className="floating-card flex h-full max-h-[780px] w-[390px] max-w-full flex-col overflow-hidden rounded-[28px]">
+                    <iframe
+                      src={`/preview/${slug}`}
+                      title={`${title} mobile preview`}
+                      className="h-full w-full flex-1 border-0 bg-bg"
+                    />
+                  </div>
+                )}
               </div>
-            </div>
-          )}
+            ) : (
+              <div
+                key={replayKey}
+                className="flex h-full w-full items-center justify-center overflow-auto p-4 sm:p-8 [&:has([data-lanyard-stage])]:p-0"
+              >
+                <div className="flex w-full min-w-0 items-center justify-center [&:has([data-lanyard-stage])]:h-full">
+                  {previewNode}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
       </main>
 
-      {/* Right Collapsible Docs & Code Panel */}
+      {/* Optional On-Demand Code & Docs Drawer */}
       {docsOpen && (
-        <aside className="w-full shrink-0 border-t border-line bg-bg lg:h-full lg:w-[400px] lg:overflow-y-auto lg:border-t-0 lg:border-l xl:w-[430px]">
-          <div className="space-y-5 p-5 pb-10">
-            {/* Header */}
-            <div className="space-y-3">
-              <div className="flex items-start justify-between gap-3">
-                <h1 className="text-xl font-semibold tracking-tight text-fg">{title}</h1>
-                <button
-                  type="button"
-                  aria-label="Close docs panel"
-                  title="Close panel"
-                  onClick={() => setDocsOpen(false)}
-                  className="hidden size-7 shrink-0 place-items-center rounded-full border border-line bg-panel text-muted-foreground transition-colors hover:border-line-strong hover:text-fg lg:grid"
-                >
-                  <X className="size-3.5" />
-                </button>
-              </div>
-
-              <p className="text-[13.5px] leading-relaxed text-muted-foreground">
-                {description}
-              </p>
-
-              {/* Compact Info / License Box */}
-              <div className="space-y-2 rounded-xl border border-line bg-panel/60 p-3 text-xs text-muted-foreground">
-                <div className="flex items-center justify-between gap-2">
-                  <span>
-                    MIT licensed · {filesCount} {filesCount === 1 ? "file" : "files"}
-                  </span>
-                  <Link
-                    href="/legal"
-                    className="font-medium text-fg underline underline-offset-4 hover:opacity-80"
-                  >
-                    Read license
-                  </Link>
-                </div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line/70 pt-2">
-                  <code className="truncate font-mono text-[11px] text-fg/85">{target}</code>
-                  <CopyPageButton
-                    title={title}
-                    description={description}
-                    cliCommand={fullCliCommand}
-                    markdown={markdownSummary}
-                    aiPrompt={aiPrompt}
-                    registryUrl={`/r/${slug}.json`}
-                  />
-                </div>
-              </div>
-
-              {note && (
-                <div className="flex gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-3 text-xs leading-relaxed text-muted-foreground">
-                  <Info className="mt-0.5 size-3.5 shrink-0 text-fg" />
-                  <div className="min-w-0">{note}</div>
-                </div>
-              )}
+        <aside className="flex w-full shrink-0 flex-col border-t border-line/70 bg-bg lg:h-full lg:w-[380px] lg:border-t-0 lg:border-l">
+          <div className="shrink-0 space-y-3 border-b border-line/70 p-4">
+            <div className="flex items-start justify-between gap-2">
+              <p className="text-[12.5px] leading-relaxed text-muted-foreground">{description}</p>
+              <button
+                type="button"
+                aria-label="Close code panel"
+                onClick={() => setDocsOpen(false)}
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-surface text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
+              >
+                <CloseIcon className="size-3.5" />
+              </button>
             </div>
 
-            {/* Install CLI */}
-            <section className="space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xs font-medium text-fg">Install via CLI</h2>
-                <div role="tablist" aria-label="Package manager" className="flex items-center gap-0.5">
-                  {RUNNERS.map((r) => {
-                    const active = r.id === runner;
-                    return (
-                      <button
-                        key={r.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={active}
-                        onClick={() => setRunner(r.id)}
-                        className={`rounded-md px-1.5 py-0.5 font-mono text-[11px] transition-colors ${
-                          active
-                            ? "bg-panel font-medium text-fg"
-                            : "text-muted-foreground hover:text-fg"
-                        }`}
-                      >
-                        {r.label}
-                      </button>
-                    );
-                  })}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-medium text-muted-foreground">Install</span>
+                <div className="inline-flex items-center gap-0.5 rounded-full bg-surface p-0.5">
+                  {RUNNERS.map((r) => (
+                    <button
+                      key={r.id}
+                      type="button"
+                      onClick={() => setRunner(r.id)}
+                      className={`rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-all ${
+                        runner === r.id
+                          ? "bg-white font-medium text-fg shadow-xs dark:bg-[#222938]"
+                          : "text-muted-foreground hover:text-fg"
+                      }`}
+                    >
+                      {r.label}
+                    </button>
+                  ))}
                 </div>
               </div>
-
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-panel/50 px-3.5 py-2.5">
-                <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap">
-                  <span className="mr-1.5 select-none text-muted-foreground">$</span>
+              <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2">
+                <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[11px] whitespace-nowrap">
+                  <span className="mr-1.5 select-none text-accent">$</span>
                   <span className="text-fg">{cliCommand}</span>
                 </div>
                 <Copy text={cliCommand} iconOnly title={`Copy ${currentRunner.label} command`} />
               </div>
+            </div>
 
-              {deps && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3.5 py-2">
-                  <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[11.5px] whitespace-nowrap text-muted-foreground">
-                    <span className="mr-1.5 select-none">$</span>
-                    <span>npm install {deps}</span>
-                  </div>
-                  <Copy text={`npm install ${deps}`} iconOnly title="Copy npm dependencies" />
-                </div>
-              )}
-            </section>
-
-            {/* Usage Snippet */}
-            <section className="space-y-2">
-              <h2 className="text-xs font-medium text-fg">Usage</h2>
-              <div className="overflow-hidden rounded-xl border border-line bg-surface">
-                <div className="flex items-center justify-between gap-2 border-b border-line bg-panel/45 px-3.5 py-2">
-                  <span className="truncate font-mono text-xs text-muted-foreground">example.tsx</span>
-                  <Copy text={usageRaw} iconOnly title="Copy usage example" />
-                </div>
-                {usageCodeNode}
+            {note && (
+              <div className="flex gap-2 rounded-xl bg-[#e8f2fc] px-3 py-2 text-[11px] leading-relaxed text-[#145f9a] dark:bg-sky-500/10 dark:text-sky-200">
+                <InfoDuotoneIcon className="mt-0.5 size-3.5 shrink-0" />
+                <div className="min-w-0">{note}</div>
               </div>
-            </section>
+            )}
 
-            {/* Component Code */}
-            <section id="studio-code" className="scroll-mt-4 space-y-2">
-              <div className="flex items-center justify-between gap-2">
-                <h2 className="text-xs font-medium text-fg">Component code</h2>
-                {filesCount > 1 && (
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    {filesCount} files
-                  </span>
+            <div className="flex items-center gap-1 rounded-full bg-surface p-1">
+              {tabs.map((tab) => {
+                const active = panelTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    onClick={() => setPanelTab(tab.id)}
+                    className={`relative h-7 flex-1 rounded-full px-2.5 text-xs font-medium transition-colors ${
+                      active ? "text-fg" : "text-muted-foreground hover:text-fg"
+                    }`}
+                  >
+                    {active && (
+                      <motion.span
+                        layoutId="studio-panel-tab"
+                        transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                        className="absolute inset-0 rounded-full bg-white shadow-xs dark:bg-[#222938]"
+                      />
+                    )}
+                    <span className="relative z-10">{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-4">
+            {panelTab === "code" && (
+              <div className="space-y-2.5">
+                {filesCount === 1 ? (
+                  <div className="overflow-hidden rounded-xl bg-surface">
+                    <div className="flex items-center justify-between gap-2 px-3.5 py-2">
+                      <span className="truncate font-mono text-[11px] text-muted-foreground">
+                        {primaryFileName}
+                      </span>
+                      <Copy text={primaryFileCode} iconOnly title={`Copy ${primaryFileName}`} />
+                    </div>
+                    <div className="border-t border-line">{componentCodeNode}</div>
+                  </div>
+                ) : (
+                  <div className="overflow-hidden rounded-xl bg-surface">{componentCodeNode}</div>
+                )}
+
+                {cssImportSnippet && cssFileName && (
+                  <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3.5 py-2">
+                    <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[10.5px] whitespace-nowrap text-muted-foreground">
+                      <span className="mr-1.5 font-medium text-fg">CSS</span>
+                      <span>{cssImportSnippet}</span>
+                    </div>
+                    <Copy text={cssImportSnippet} iconOnly title={`Copy ${cssFileName} import`} />
+                  </div>
                 )}
               </div>
-
-              {filesCount === 1 ? (
-                <div className="overflow-hidden rounded-xl border border-line bg-surface">
-                  <div className="flex items-center justify-between gap-2 border-b border-line bg-panel/45 px-3.5 py-2">
-                    <span className="truncate font-mono text-xs text-muted-foreground">
-                      {primaryFileName}
-                    </span>
-                    <Copy text={primaryFileCode} iconOnly title={`Copy ${primaryFileName}`} />
-                  </div>
-                  {componentCodeNode}
-                </div>
-              ) : (
-                <div className="overflow-hidden rounded-xl border border-line bg-surface">
-                  {componentCodeNode}
-                </div>
-              )}
-
-              {cssImportSnippet && cssFileName && (
-                <div className="flex items-center justify-between gap-2 rounded-xl border border-line bg-surface px-3.5 py-2">
-                  <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-[11.5px] whitespace-nowrap text-muted-foreground">
-                    <span className="mr-2 text-fg/80">CSS:</span>
-                    <span>{cssImportSnippet}</span>
-                  </div>
-                  <Copy text={cssImportSnippet} iconOnly title={`Copy ${cssFileName} import`} />
-                </div>
-              )}
-            </section>
-
-            {/* Compact Props Reference */}
-            {props && props.length > 0 && (
-              <section className="space-y-2">
-                <div className="flex items-center justify-between">
-                  <h2 className="text-xs font-medium text-fg">Props</h2>
-                  <span className="font-mono text-[11px] text-muted-foreground">
-                    {props.length}
-                  </span>
-                </div>
-                <div className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface">
-                  {props.map((p) => (
-                    <div key={p.name} className="space-y-1 px-3.5 py-2.5 text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono font-semibold text-fg">{p.name}</span>
-                        {p.default !== "—" && (
-                          <span className="rounded bg-panel px-1.5 py-0.5 font-mono text-[10.5px] text-muted-foreground">
-                            {p.default}
-                          </span>
-                        )}
-                      </div>
-                      <p className="break-words font-mono text-[11px] text-muted-foreground/90">
-                        {p.type}
-                      </p>
-                      <p className="text-[12px] leading-relaxed text-muted-foreground">{p.desc}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
             )}
+
+            {panelTab === "usage" && (
+              <div className="overflow-hidden rounded-xl bg-surface">
+                <div className="flex items-center justify-between gap-2 px-3.5 py-2">
+                  <span className="truncate font-mono text-[11px] text-muted-foreground">
+                    example.tsx
+                  </span>
+                  <Copy text={usageRaw} iconOnly title="Copy usage example" />
+                </div>
+                <div className="border-t border-line">{usageCodeNode}</div>
+              </div>
+            )}
+
+            {panelTab === "props" && props && (
+              <div className="divide-y divide-line overflow-hidden rounded-xl bg-surface">
+                {props.map((p) => (
+                  <div key={p.name} className="space-y-1 px-3.5 py-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-fg">{p.name}</span>
+                      {p.default !== "—" && (
+                        <span className="rounded-full bg-bg px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
+                          {p.default}
+                        </span>
+                      )}
+                    </div>
+                    <p className="break-words font-mono text-[10.5px] text-accent">{p.type}</p>
+                    <p className="text-[11.5px] leading-relaxed text-muted-foreground">{p.desc}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center justify-between gap-2 border-t border-line/70 px-4 py-2.5">
+            <code className="truncate font-mono text-[10.5px] text-muted-foreground">{target}</code>
+            <CopyPageButton
+              title={title}
+              description={description}
+              cliCommand={fullCliCommand}
+              markdown={markdownSummary}
+              aiPrompt={aiPrompt}
+              registryUrl={`/r/${slug}.json`}
+            />
           </div>
         </aside>
       )}

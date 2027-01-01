@@ -3,13 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useState } from "react";
-import { useTheme } from "next-themes";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { Heart, Moon, Sun } from "lucide-react";
 import { nav } from "@/lib/nav";
-import { REPO_URL, SPONSOR_URL } from "@/lib/seo";
 import { CommandBox } from "./command-box";
-import { BrandMark, GitHubIcon, OdiaUILogo, SearchIcon, SidebarIcon } from "./icons";
+import { ArrowRightIcon, BrandMark, OdiaUILogo, SearchIcon, SidebarIcon } from "./icons";
 import { SiteFooter } from "./site-footer";
 import { StudioSidebar } from "./studio-sidebar";
 
@@ -37,25 +34,7 @@ export function useStudioSidebar() {
   return useContext(StudioSidebarContext);
 }
 
-function ThemeToggleButton() {
-  const { resolvedTheme, setTheme } = useTheme();
-
-  return (
-    <button
-      type="button"
-      aria-label="Toggle color theme"
-      title="Toggle theme"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="grid size-8 place-items-center rounded-full border border-line bg-surface text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
-    >
-      <Sun className="hidden size-3.5 dark:block" />
-      <Moon className="size-3.5 dark:hidden" />
-    </button>
-  );
-}
-
 const NAV_LINKS = [
-  { href: "/", label: "Overview" },
   { href: "/components", label: "Components" },
   { href: "/blocks", label: "Blocks" },
   { href: "/templates", label: "Templates" },
@@ -69,8 +48,20 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [studioSidebarOpen, setStudioSidebarOpen] = useState(true);
   const [cmdOpen, setCmdOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setMobileOpen(false), [path]);
+
+  useEffect(() => {
+    if (!isHome) {
+      setScrolled(true);
+      return;
+    }
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -95,6 +86,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const overHero = isHome && !scrolled;
+
   return (
     <MotionConfig reducedMotion="user">
       <SearchContext.Provider value={() => setCmdOpen(true)}>
@@ -107,9 +100,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
         >
           {isStudio ? (
             <div className="flex min-h-dvh flex-col bg-bg text-fg lg:h-dvh lg:flex-row lg:overflow-hidden">
-              {/* Persistent Desktop Studio Sidebar (never unmounts across /docs/* & /legal) */}
               {studioSidebarOpen && (
-                <aside className="hidden w-[268px] shrink-0 border-r border-line lg:block lg:h-full">
+                <aside className="hidden w-[268px] shrink-0 border-r border-line/70 lg:block lg:h-full">
                   <StudioSidebar
                     activePath={path}
                     navGroups={nav}
@@ -124,100 +116,106 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </div>
           ) : (
             <div className="flex min-h-dvh flex-col bg-bg text-fg">
-              {/* Clean Minimal Navbar */}
-              <header className="sticky top-0 z-40 w-full border-b border-line bg-bg/85 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/75">
-                <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-                  <div className="flex min-w-0 items-center gap-6">
+              {/* Crisp Balanced Navbar */}
+              <header
+                className={`${isHome ? "fixed" : "sticky"} inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
+                  overHero
+                    ? "bg-transparent text-white"
+                    : "border-b border-line bg-bg/90 text-fg backdrop-blur-xl"
+                }`}
+              >
+                <div className="mx-auto grid h-16 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
+                  <div className="flex items-center">
                     <Link
                       href="/"
                       aria-label="odiaui home"
-                      className="inline-flex shrink-0 items-center rounded-lg py-1 text-fg transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+                      className={`inline-flex shrink-0 items-center rounded-full py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 ${
+                        overHero
+                          ? "text-white focus-visible:ring-white/40"
+                          : "text-fg focus-visible:ring-accent/40"
+                      }`}
                     >
-                      <OdiaUILogo className="h-6 w-auto sm:h-7" />
+                      <OdiaUILogo className="h-[22px] w-auto sm:h-6" />
                     </Link>
-
-                    <nav aria-label="Primary navigation" className="hidden items-center gap-1 md:flex">
-                      {NAV_LINKS.map((item) => {
-                        const active = path === item.href;
-                        return (
-                          <Link
-                            key={item.href}
-                            href={item.href}
-                            className={`relative inline-flex items-center px-3 py-1.5 text-[13px] transition-colors ${
-                              active
-                                ? "font-medium text-fg"
-                                : "text-muted-foreground hover:text-fg"
-                            }`}
-                          >
-                            {item.label}
-                            {active && (
-                              <span
-                                aria-hidden
-                                className="absolute inset-x-3 bottom-0 h-[2px] rounded-full bg-brand-gradient"
-                              />
-                            )}
-                          </Link>
-                        );
-                      })}
-                    </nav>
                   </div>
 
-                  <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+                  <nav
+                    aria-label="Primary navigation"
+                    className={`hidden items-center gap-1 rounded-full p-1 md:flex ${
+                      overHero ? "bg-white/[0.08] backdrop-blur-md" : "bg-surface"
+                    }`}
+                  >
+                    {NAV_LINKS.map((item) => {
+                      const active =
+                        item.href === "/docs/installation"
+                          ? path.startsWith("/docs")
+                          : path === item.href;
+                      return (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] transition-all ${
+                            overHero
+                              ? active
+                                ? "bg-white/18 font-medium text-white"
+                                : "text-white/80 hover:text-white"
+                              : active
+                                ? "bg-white font-medium text-fg shadow-[0_1px_4px_rgba(13,13,13,0.08)] dark:bg-[#222938]"
+                                : "text-muted-foreground hover:text-fg"
+                          }`}
+                        >
+                          {item.label}
+                        </Link>
+                      );
+                    })}
+                  </nav>
+
+                  <div className="flex shrink-0 items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setCmdOpen(true)}
-                      aria-label="Open command search (⌘K)"
-                      title="Command search (⌘K)"
-                      className="hidden h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:text-fg md:inline-flex"
+                      aria-label="Search components (⌘K)"
+                      className={`hidden h-9 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium transition-colors md:inline-flex ${
+                        overHero
+                          ? "bg-white/[0.1] text-white/90 hover:bg-white/[0.18]"
+                          : "bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
+                      }`}
                     >
-                      <SearchIcon className="size-3.5 shrink-0" />
-                      <kbd className="font-mono text-[10px] leading-none">⌘K</kbd>
+                      <SearchIcon className="size-3.5" />
+                      <span className="hidden lg:inline">Search</span>
+                      <kbd
+                        className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none ${
+                          overHero ? "bg-white/15 text-white/90" : "bg-bg text-muted-foreground"
+                        }`}
+                      >
+                        ⌘K
+                      </kbd>
                     </button>
 
-                    <a
-                      href={SPONSOR_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="Sponsor on GitHub"
-                      title="Sponsor on GitHub"
-                      className="inline-flex h-8 items-center gap-1.5 rounded-full border border-line bg-surface px-2.5 text-xs font-medium text-fg transition-colors hover:border-rose-500/35 hover:bg-rose-500/[0.06]"
+                    <Link
+                      href={isHome ? "/components" : "/docs/installation"}
+                      className={
+                        overHero
+                          ? "btn-hero-primary h-9 px-4.5 text-[13px]"
+                          : "btn-primary h-9 px-4.5 text-[13px]"
+                      }
                     >
-                      <Heart className="size-3.5 fill-rose-500/15 text-rose-500" />
-                      <span className="hidden lg:inline">Sponsor</span>
-                    </a>
-
-                    <a
-                      href={REPO_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub repository"
-                      title="GitHub"
-                      className="inline-flex size-8 items-center justify-center rounded-full border border-line bg-surface text-fg transition-colors hover:border-[#4f8dff]/40 hover:bg-panel"
-                    >
-                      <GitHubIcon className="size-3.5" />
-                    </a>
-
-                    <div className="hidden md:inline-flex">
-                      <ThemeToggleButton />
-                    </div>
-
-                    {isHome && (
-                      <Link
-                        href="/docs/installation"
-                        className="btn-primary h-8 shrink-0 px-3.5 text-xs"
-                      >
-                        Get started
-                      </Link>
-                    )}
+                      <span>{isHome ? "Browse UI" : "Get started"}</span>
+                      <ArrowRightIcon className="size-3.5" />
+                    </Link>
 
                     <button
                       type="button"
                       aria-label="Open navigation"
                       aria-expanded={mobileOpen}
                       onClick={() => setMobileOpen(true)}
-                      className="grid size-8 place-items-center rounded-lg text-fg transition-colors hover:bg-panel md:hidden"
+                      className={`grid size-9 place-items-center rounded-full transition-colors md:hidden ${
+                        overHero
+                          ? "bg-white/15 text-white hover:bg-white/25"
+                          : "bg-surface text-fg hover:bg-panel"
+                      }`}
                     >
-                      <SidebarIcon className="size-[18px]" />
+                      <SidebarIcon className="size-[17px]" />
                     </button>
                   </div>
                 </div>
@@ -239,14 +237,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
                   onClick={() => setMobileOpen(false)}
-                  className="absolute inset-0 bg-black/65 backdrop-blur-xs"
+                  className="absolute inset-0 bg-black/45 backdrop-blur-xs"
                 />
                 <motion.aside
                   initial={{ x: "-100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
                   transition={{ type: "spring", stiffness: 380, damping: 36 }}
-                  className="absolute inset-y-0 left-0 w-72 border-r border-line bg-bg shadow-2xl"
+                  className="absolute inset-y-0 left-0 w-72 bg-bg shadow-2xl"
                 >
                   <StudioSidebar
                     activePath={path}

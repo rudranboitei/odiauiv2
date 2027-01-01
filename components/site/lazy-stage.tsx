@@ -43,12 +43,12 @@ export function LazyStage({
     <div
       ref={hostRef}
       aria-busy="true"
-      className={`relative isolate grid w-full place-items-center overflow-hidden rounded-xl border border-black/[0.05] bg-stage dark:border-white/[0.06] ${
+      className={`relative isolate grid w-full place-items-center overflow-hidden rounded-2xl bg-stage ${
         compact ? "h-full min-h-0 p-4" : "min-h-[300px] p-5 sm:min-h-[400px] sm:p-10"
-      } ${flush ? "" : "border-line"}`}
+      } ${flush ? "" : ""}`}
     >
-      <span className="inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3 py-1 text-xs text-muted-foreground">
-        <span className="size-1.5 animate-pulse rounded-full bg-brand-gradient shadow-[0_0_8px_rgba(37,99,235,0.45)]" />
+      <span className="pill-tag px-3.5 py-1.5 text-xs text-muted-foreground">
+        <span className="size-1.5 animate-pulse rounded-full bg-accent" />
         Loading preview...
       </span>
     </div>

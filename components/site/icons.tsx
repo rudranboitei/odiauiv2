@@ -286,5 +286,179 @@ export function CategoryIcon({
   const key = category.toLowerCase();
   if (key.startsWith("block")) return <BlocksIcon className={className} />;
   if (key.startsWith("template")) return <TemplatesIcon className={className} />;
+  if (key.startsWith("text")) return <TypeMotionIcon className={className} />;
   return <ComponentIcon className={className} />;
+}
+
+/* Additional custom duotone geometric icons replacing generic library icons */
+
+export function LayersDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M10 2.75 17 6.5 10 10.25 3 6.5 10 2.75Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M3 10.25 10 14l7-3.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3 13.75 10 17.5l7-3.75" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function PhysicsDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <circle cx="10" cy="10" r="2.2" fill="currentColor" fillOpacity="0.3" stroke="currentColor" strokeWidth="1.4" />
+      <ellipse cx="10" cy="10" rx="7.2" ry="3" transform="rotate(-30 10 10)" stroke="currentColor" strokeWidth="1.4" />
+      <ellipse cx="10" cy="10" rx="7.2" ry="3" transform="rotate(30 10 10)" stroke="currentColor" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+export function PointerDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M4.25 3.25 15.5 9.25l-4.9 1.55L9 15.75 4.25 3.25Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M11.75 11.75 15.5 15.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function CraftDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M10 2.5 11.75 7.25 16.5 9 11.75 10.75 10 15.5 8.25 10.75 3.5 9 8.25 7.25 10 2.5Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.45" strokeLinejoin="round" />
+      <circle cx="15.5" cy="15.25" r="1.25" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function CheckDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <circle cx="10" cy="10" r="7.25" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.4" />
+      <path d="m7 10.2 2.05 2.05L13.4 7.9" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ArrowRightIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M4.25 10h11.5M11.25 5.5 15.75 10l-4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M10 15.75V4.25M5.5 8.75 10 4.25l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ChevronLeftIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M12.25 5.25 7.5 10l4.75 4.75" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function ChevronRightIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M7.75 5.25 12.5 10l-4.75 4.75" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="m5.5 5.5 9 9m0-9-9 9" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function DesktopDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <rect x="2.5" y="3.5" width="15" height="10" rx="2" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7 16.5h6M10 13.5v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MobileDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <rect x="5.75" y="2.5" width="8.5" height="15" rx="2.2" fill="currentColor" fillOpacity="0.14" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M8.75 14.75h2.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function SunDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <circle cx="10" cy="10" r="3.4" fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7 14 6M6 14l-1.3 1.3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MoonDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M15.8 11.9A6.2 6.2 0 0 1 8.1 4.2a6.4 6.4 0 1 0 7.7 7.7Z" fill="currentColor" fillOpacity="0.2" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function FilterDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M3.5 5.5h13M3.5 10h13M3.5 14.5h13" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <circle cx="7" cy="5.5" r="1.9" fill="var(--bg)" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="13" cy="10" r="1.9" fill="var(--bg)" stroke="currentColor" strokeWidth="1.5" />
+      <circle cx="8.5" cy="14.5" r="1.9" fill="var(--bg)" stroke="currentColor" strokeWidth="1.5" />
+    </svg>
+  );
+}
+
+export function SortDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <path d="M6.25 4.25v11.5M3.5 13l2.75 2.75L9 13M11.5 5.5h5M11.5 9.5h3.5M11.5 13.5h2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function PanelCollapseIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <rect x="2.5" y="3.25" width="15" height="13.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7.5 3.25v13.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m12.75 8-2 2 2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function PanelExpandIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <rect x="2.5" y="3.25" width="15" height="13.5" rx="2.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M7.5 3.25v13.5" stroke="currentColor" strokeWidth="1.5" />
+      <path d="m10.75 8 2 2-2 2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function InfoDuotoneIcon({ className = "size-4 shrink-0" }: IconProps) {
+  return (
+    <svg aria-hidden viewBox="0 0 20 20" className={className} fill="none">
+      <circle cx="10" cy="10" r="7.25" fill="currentColor" fillOpacity="0.16" stroke="currentColor" strokeWidth="1.45" />
+      <path d="M10 9.25v4.25" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="10" cy="6.6" r="0.95" fill="currentColor" />
+    </svg>
+  );
 }

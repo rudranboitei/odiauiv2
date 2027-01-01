@@ -1,10 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { Code } from "@/components/site/code";
 import { CopyPageButton } from "@/components/site/copy-page";
 import { DocsShell } from "@/components/site/docs-shell";
+import { ArrowRightIcon, BookIcon } from "@/components/site/icons";
 import { Command } from "@/components/site/install";
 import { nav } from "@/lib/nav";
 import { AUTHOR_NAME, AUTHOR_URL, SITE_NAME, SITE_URL, createMetadata } from "@/lib/seo";
@@ -94,16 +94,20 @@ export default async function Installation() {
 
   return (
     <DocsShell navGroups={nav} backHref="/components" backLabel="Components">
-      <div className="space-y-7 pt-2">
+      <div className="space-y-8">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <header className="flex flex-wrap items-start justify-between gap-4 border-b border-line pb-5">
-          <div className="space-y-1.5">
-            <h1 className="text-2xl font-semibold tracking-tight text-fg sm:text-3xl">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+          <div className="space-y-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e8f2fc] px-3 py-1 text-[11px] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300">
+              <BookIcon className="size-3.5" />
+              <span>Getting started</span>
+            </span>
+            <h1 className="text-3xl font-bold tracking-[-0.035em] text-fg sm:text-4xl">
               Installation
             </h1>
-            <p className="max-w-[540px] text-sm leading-relaxed text-muted-foreground">
-              Works with React, Next.js, Tailwind CSS v4, and the shadcn CLI.
+            <p className="max-w-[540px] text-[14.5px] leading-relaxed text-muted-foreground">
+              Drop any odiaui component, block, or template into your React or Next.js project with Tailwind CSS v4.
             </p>
           </div>
           <CopyPageButton
@@ -117,38 +121,37 @@ export default async function Installation() {
 
         <div className="space-y-5">
           {steps.map((step, idx) => (
-            <section
-              key={step.id}
-              id={step.id}
-              className="space-y-3 rounded-2xl border border-line bg-surface p-4 sm:p-5"
-            >
-              <div className="flex items-center gap-2.5">
-                <span className="icon-tile size-6 shrink-0 rounded-md font-mono text-[11px] font-semibold">
+            <section key={step.id} id={step.id} className="soft-card space-y-3.5 p-6 sm:p-7">
+              <div className="flex items-center gap-3">
+                <span className="pine-step-bg grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold text-white">
                   {idx + 1}
                 </span>
-                <h2 className="text-sm font-semibold text-fg">{step.title}</h2>
+                <h2 className="text-[16px] font-semibold tracking-tight text-fg">{step.title}</h2>
               </div>
-              <p className="text-xs leading-relaxed text-muted-foreground">{step.description}</p>
-              <div className="min-w-0">{step.node}</div>
+              <p className="text-[13.5px] leading-relaxed text-muted-foreground">{step.description}</p>
+              <div className="min-w-0 pt-0.5">{step.node}</div>
             </section>
           ))}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-line bg-panel/50 p-4 sm:p-5">
-          <div>
-            <p className="text-sm font-semibold text-fg">Ready to explore?</p>
-            <p className="mt-0.5 text-xs text-muted-foreground">
-              Browse components, page blocks, and complete templates.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Link href="/components" className="btn-primary h-8 px-4 text-xs">
-              <span>Components</span>
-              <ArrowRight className="size-3.5" />
-            </Link>
-            <Link href="/blocks" className="btn-secondary h-8 px-4 text-xs">
-              <span>Blocks</span>
-            </Link>
+        <div className="pine-hero-bg relative overflow-hidden rounded-[26px] p-7 text-white sm:p-8">
+          <div aria-hidden className="pine-grid-overlay pointer-events-none absolute inset-0" />
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <p className="text-xl font-bold tracking-tight">Ready to build?</p>
+              <p className="mt-1 text-sm text-white/78">
+                Explore live components, blocks, and full landing page templates.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              <Link href="/components" className="btn-hero-primary h-10 px-5 text-xs">
+                <span>Components</span>
+                <ArrowRightIcon className="size-3.5" />
+              </Link>
+              <Link href="/blocks" className="btn-hero-secondary h-10 px-5 text-xs">
+                <span>Blocks</span>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

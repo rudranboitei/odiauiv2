@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Monitor, Smartphone, X } from "lucide-react";
-import { ExpandIcon, ExternalIcon } from "./icons";
+import { CloseIcon, DesktopDuotoneIcon, ExpandIcon, ExternalIcon, MobileDuotoneIcon } from "./icons";
 
 function MobileStatusBar() {
   return (
@@ -137,7 +136,7 @@ export function FullPreviewActions({
                     viewport === "desktop" ? "bg-surface text-fg shadow-xs" : "text-muted-foreground hover:text-fg"
                   }`}
                 >
-                  <Monitor className="size-3.5" />
+                  <DesktopDuotoneIcon className="size-3.5" />
                   <span className="hidden sm:inline">Desktop</span>
                 </button>
                 <button
@@ -148,7 +147,7 @@ export function FullPreviewActions({
                     viewport === "mobile" ? "bg-surface text-fg shadow-xs" : "text-muted-foreground hover:text-fg"
                   }`}
                 >
-                  <Smartphone className="size-3.5" />
+                  <MobileDuotoneIcon className="size-3.5" />
                   <span className="hidden sm:inline">Mobile</span>
                 </button>
               </div>
@@ -170,7 +169,7 @@ export function FullPreviewActions({
                   aria-label="Close preview"
                   className="btn-secondary size-7 p-0"
                 >
-                  <X className="size-3.5" />
+                  <CloseIcon className="size-3.5" />
                 </button>
               </div>
             </div>

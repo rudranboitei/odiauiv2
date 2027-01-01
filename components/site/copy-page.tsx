@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown } from "lucide-react";
 import {
+  CheckDuotoneIcon,
+  ChevronRightIcon,
   CodeDuotoneIcon,
   CopyDuotoneIcon,
   DocsIcon,
@@ -62,7 +63,7 @@ export function CopyPageButton({
           className="inline-flex h-8 items-center gap-1.5 px-3.5 text-xs font-medium text-fg transition-colors hover:bg-panel"
         >
           {copiedLabel ? (
-            <Check className="size-3.5 text-emerald-500" />
+            <CheckDuotoneIcon className="size-3.5 text-accent" />
           ) : (
             <CopyDuotoneIcon className="size-3.5 text-muted-foreground" />
           )}
@@ -75,14 +76,14 @@ export function CopyPageButton({
           onClick={() => setOpen((v) => !v)}
           className="grid h-8 w-8 place-items-center border-l border-line text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
         >
-          <ChevronDown className={`size-3.5 transition-transform ${open ? "rotate-180" : ""}`} />
+          <ChevronRightIcon className={`size-3.5 transition-transform ${open ? "-rotate-90" : "rotate-90"}`} />
         </button>
       </div>
 
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-30 mt-2 w-60 overflow-hidden rounded-2xl border border-line-strong bg-surface p-1.5 shadow-2xl"
+          className="floating-card absolute right-0 bottom-full z-30 mb-2 w-60 overflow-hidden p-1.5"
         >
           <button
             type="button"

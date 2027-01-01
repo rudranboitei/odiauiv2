@@ -14,10 +14,10 @@ export function resolveItemGroupLabel(item: Item): string {
     return "Template";
   }
   if (item.tags.includes("Text")) return "Text Animation";
-  return "Component";
+  return "";
 }
 
-/** Renders a clean visual-first 3-column catalog with floating search, filter, and sort dock. */
+/** Spacious visual-first catalog page with wide containers for clear component previews. */
 export function CatalogPage({
   title,
   description,
@@ -73,7 +73,7 @@ export function CatalogPage({
   }));
 
   return (
-    <div className="mx-auto max-w-[1280px] px-4 pt-10 pb-28 sm:px-6 lg:px-8 lg:pt-12">
+    <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-28 sm:px-6 lg:px-8 lg:pt-10">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <CatalogGrid entries={entries} categoryTitle={title} description={description} />
     </div>

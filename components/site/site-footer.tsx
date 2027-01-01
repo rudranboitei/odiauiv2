@@ -1,167 +1,132 @@
 "use client";
 
-import { useRef } from "react";
 import Link from "next/link";
-import { MotionConfig, motion } from "motion/react";
-import { AUTHOR_URL } from "@/lib/seo";
-import { OdiaUILogo } from "./icons";
-import { AccentLetter } from "./footer/accent-letter";
-import { Clock } from "./footer/clock";
-import { footer, type FooterItem } from "./footer/data";
-import { FallingCats } from "./footer/falling-cats";
-import { tick } from "./footer/tick";
+import { AUTHOR_URL, REPO_URL, SPONSOR_URL, X_URL } from "@/lib/seo";
+import { ArrowUpIcon, OdiaUILogo } from "./icons";
 
-const heading = "mb-3 text-[13px] text-muted-foreground/70";
-const quiet = "text-[13px] text-muted-foreground transition-colors hover:text-fg";
+const LIBRARY_LINKS = [
+  { label: "Components", href: "/components" },
+  { label: "Text animations", href: "/components?group=text" },
+  { label: "Blocks", href: "/blocks" },
+  { label: "Templates", href: "/templates" },
+];
 
-function FooterItemLink({
-  item,
-  className,
-  children,
-}: {
-  item: FooterItem;
-  className: string;
-  children: React.ReactNode;
-}) {
-  if (item.external) {
-    return (
-      <a href={item.href} target="_blank" rel="noopener noreferrer" className={className}>
-        {children}
-      </a>
-    );
-  }
-  return (
-    <Link href={item.href} className={className}>
-      {children}
-    </Link>
-  );
-}
+const RESOURCE_LINKS = [
+  { label: "Installation", href: "/docs/installation" },
+  { label: "License & terms", href: "/legal" },
+  { label: "llms.txt", href: "/llms.txt", external: true },
+];
+
+const CONNECT_LINKS = [
+  { label: "GitHub", href: REPO_URL },
+  { label: "X / Twitter", href: X_URL },
+  { label: "Sponsor", href: SPONSOR_URL },
+];
+
+const linkClass = "text-[13.5px] text-muted-foreground transition-colors hover:text-fg";
 
 export function SiteFooter() {
-  const cats = useRef<{ reset: () => void }>(null);
-
   return (
-    <MotionConfig reducedMotion="user">
-      <footer className="border-t border-line bg-bg pt-14 pb-[calc(1.25rem+env(safe-area-inset-bottom))]">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
-          className="mx-auto grid max-w-[1000px] grid-cols-1 gap-10 px-5 md:grid-cols-[1.1fr_1.4fr_0.6fr]"
-        >
-          <div>
-            <Link href="/" aria-label="odiaui home" className="inline-flex items-center gap-2.5 text-fg">
-              <OdiaUILogo className="h-6 w-auto" />
-              <span className="rounded-md border border-line px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground">
-                MIT
-              </span>
-            </Link>
-            <p className="mt-3 max-w-72 text-[14px] leading-relaxed text-muted-foreground">
-              {footer.about}
-            </p>
-            <Link
-              href="/docs/installation"
-              className="mt-4 inline-block text-[14px] text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
-            >
-              Get started
-            </Link>
-            <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] text-muted-foreground/80">
-              <span>Open source · MIT</span>
-              <span aria-hidden="true">·</span>
-              <Clock timeZone={footer.timeZone} />
-            </p>
+    <footer className="bg-bg pt-14 pb-10">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        <div className="soft-card px-7 py-12 sm:px-12 sm:py-14">
+          <div className="grid grid-cols-2 gap-10 md:grid-cols-[1.8fr_1fr_1fr_1fr]">
+            <div className="col-span-2 md:col-span-1">
+              <Link
+                href="/"
+                aria-label="odiaui home"
+                className="inline-flex items-center gap-2.5 text-fg transition-opacity hover:opacity-80"
+              >
+                <OdiaUILogo className="h-[22px] w-auto" />
+                <span className="pill-tag px-2.5 py-0.5 text-[10.5px] text-muted-foreground">
+                  MIT
+                </span>
+              </Link>
+              <p className="mt-4 max-w-[300px] text-[13.5px] leading-relaxed text-muted-foreground">
+                Crafted copy-paste React components, UI blocks, and templates built with Tailwind CSS v4 and Motion.
+              </p>
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="btn-secondary mt-6 h-9 px-4 text-xs"
+              >
+                <span>Back to top</span>
+                <ArrowUpIcon className="size-3.5" />
+              </button>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold text-fg">Library</h2>
+              <ul className="mt-4 space-y-2.5">
+                {LIBRARY_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <Link href={item.href} className={linkClass}>
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold text-fg">Resources</h2>
+              <ul className="mt-4 space-y-2.5">
+                {RESOURCE_LINKS.map((item) => (
+                  <li key={item.href}>
+                    {item.external ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={linkClass}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <Link href={item.href} className={linkClass}>
+                        {item.label}
+                      </Link>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold text-fg">Connect</h2>
+              <ul className="mt-4 space-y-2.5">
+                {CONNECT_LINKS.map((item) => (
+                  <li key={item.href}>
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <nav aria-label={footer.libraryTitle}>
-            <h2 className={heading}>{footer.libraryTitle}</h2>
-            <ul>
-              {footer.library.map((item) => (
-                <li key={item.name} className="border-b border-line/70 last:border-0">
-                  <Link
-                    href={item.href}
-                    className="group flex w-full items-center justify-between gap-3 py-2.5 text-left"
-                  >
-                    <span>
-                      <span className="block text-[15px] font-medium text-fg">{item.name}</span>
-                      <span className="block text-[13px] text-muted-foreground">{item.about}</span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="text-muted-foreground/40 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
-                    >
-                      ↗
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <nav aria-label={footer.linksTitle}>
-            <h2 className={heading}>{footer.linksTitle}</h2>
-            <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5 md:grid-cols-1">
-              {footer.links.map((item) => (
-                <li key={item.name}>
-                  <FooterItemLink
-                    item={item}
-                    className="text-[15px] text-fg/90 underline-offset-4 transition-colors hover:text-fg hover:underline"
-                  >
-                    {item.name}
-                  </FooterItemLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </motion.div>
-
-        <div className="relative mt-6">
-          {/* The signature sits behind the pile. */}
-          {/* <p
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-8 text-center text-[clamp(88px,20vw,220px)] leading-none font-medium tracking-widest text-accent/15 select-none"
-          >
-            <AccentLetter>{footer.wordmark.initial}</AccentLetter>
-            {footer.wordmark.rest}
-          </p> */}
-          <FallingCats ref={cats} />
-        </div>
-
-        <div className="border-t border-line pt-4">
-          <div className="mx-auto flex max-w-[1000px] flex-col items-center justify-between gap-3 px-5 sm:flex-row">
-            <p className="text-[13px] text-muted-foreground">
-              © 2026 <strong className="font-semibold text-fg">odiaui</strong> · Built by{" "}
+          <div className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-line pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center">
+            <p>© 2026 odiaui · Open source under MIT License</p>
+            <p>
+              Built by{" "}
               <a
                 href={AUTHOR_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-medium text-fg underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-accent"
+                className="font-medium text-fg hover:underline"
               >
                 Rudran Boitei
               </a>
             </p>
-            <div className="flex items-center gap-4">
-              <button
-                type="button"
-                className={quiet}
-                onClick={() => {
-                  tick();
-                  cats.current?.reset();
-                }}
-              >
-                {footer.dropAgain}
-              </button>
-              <button
-                type="button"
-                className={quiet}
-                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              >
-                {footer.toTop}
-              </button>
-            </div>
           </div>
         </div>
-      </footer>
-    </MotionConfig>
+      </div>
+    </footer>
   );
 }

@@ -1,65 +1,68 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ChevronRightIcon } from "./icons";
 import { LazyStage } from "./lazy-stage";
 
 export type CatalogCardProps = {
   slug: string;
   title: string;
-  groupLabel: string;
+  groupLabel?: string;
   isNew?: boolean;
   eager?: boolean;
+  wide?: boolean;
   children: ReactNode;
 };
 
-/** Visual-first preview card shared across Overview and Catalog grids. */
+/** Preview-first smooth card: minimal padding, huge live stage, compact single-row footer. */
 export function CatalogCard({
   slug,
   title,
-  groupLabel,
   isNew = false,
   eager = false,
+  wide = false,
   children,
 }: CatalogCardProps) {
   return (
     <article
       id={slug}
       data-catalog-card=""
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-2"
+      className="soft-card group relative flex flex-col overflow-hidden p-1.5"
     >
-      <div className="relative h-[265px] w-full overflow-hidden rounded-xl border border-black/[0.05] bg-stage sm:h-[285px] dark:border-white/[0.06]">
+      {/* Dominant Live Preview Stage */}
+      <div
+        className={`relative w-full overflow-hidden rounded-[20px] bg-bg ${
+          wide ? "h-[330px] sm:h-[400px]" : "h-[285px] sm:h-[320px]"
+        }`}
+      >
         <LazyStage eager={eager} flush compact>
-          <div className="flex h-full w-full items-center justify-center p-5 [&:has([data-scaled-stage])]:p-0 [&:has([data-lanyard-stage])]:p-0">
+          <div className="flex h-full w-full items-center justify-center p-4 [&:has([data-scaled-stage])]:p-0 [&:has([data-lanyard-stage])]:p-0">
             {children}
           </div>
         </LazyStage>
       </div>
 
-      <div className="flex items-center justify-between gap-3 px-2.5 pt-3 pb-1.5">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <Link
-              href={`/docs/${slug}`}
-              className="truncate text-[14px] font-semibold tracking-tight text-fg transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-            >
-              {title}
-            </Link>
-            {isNew && (
-              <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[10px] font-medium leading-none">
-                New
-              </span>
-            )}
-          </div>
-          <p className="mt-0.5 truncate text-xs text-muted-foreground">{groupLabel}</p>
-        </div>
+      {/* Compact Single-Row Footer */}
+      <div className="flex items-center justify-between gap-3 px-3 py-2.5">
+        <Link
+          href={`/docs/${slug}`}
+          className="flex min-w-0 items-center gap-2 text-[13.5px] font-medium tracking-[-0.015em] text-fg transition-opacity hover:opacity-75 focus-visible:outline-none"
+        >
+          <span className="truncate">{title}</span>
+          {isNew && (
+            <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[10px] leading-none">
+              New
+            </span>
+          )}
+        </Link>
 
         <Link
           href={`/docs/${slug}`}
           aria-label={`Open ${title}`}
           title={`Open ${title}`}
-          className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-bg px-3 text-[11.5px] font-medium text-fg shadow-[0_1px_2px_rgba(13,13,13,0.06)] transition-all hover:shadow-[0_4px_12px_-4px_rgba(13,13,13,0.16)]"
         >
-          <ArrowUpRight className="size-4" />
+          <span>View</span>
+          <ChevronRightIcon className="size-3 text-muted-foreground transition-transform duration-150 group-hover:translate-x-0.5" />
         </Link>
       </div>
     </article>

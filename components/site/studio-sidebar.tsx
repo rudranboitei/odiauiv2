@@ -4,10 +4,25 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ChevronRight, Heart, Monitor, Moon, Sun, X } from "lucide-react";
 import { NEW_SLUGS, type NavGroup } from "@/lib/nav";
-import { SPONSOR_URL, X_URL } from "@/lib/seo";
-import { OdiaUILogo, SearchIcon, SidebarIcon, XIcon } from "./icons";
+import { REPO_URL } from "@/lib/seo";
+import {
+  BlocksIcon,
+  BookIcon,
+  ChevronRightIcon,
+  CloseIcon,
+  ComponentIcon,
+  GitHubIcon,
+  HomeIcon,
+  MoonDuotoneIcon,
+  OdiaUILogo,
+  PanelCollapseIcon,
+  ScaleIcon,
+  SearchIcon,
+  SunDuotoneIcon,
+  TemplatesIcon,
+  TypeMotionIcon,
+} from "./icons";
 import { useOpenSearch } from "./site-shell";
 
 const GETTING_STARTED_LINKS = [
@@ -16,33 +31,45 @@ const GETTING_STARTED_LINKS = [
   { title: "Legal & License", href: "/legal", slug: "__legal" },
 ];
 
-const THEME_OPTIONS = [
-  { id: "system", label: "System theme", icon: Monitor },
-  { id: "light", label: "Light theme", icon: Sun },
-  { id: "dark", label: "Dark theme", icon: Moon },
-] as const;
-
 type SidebarGroup = {
   title: string;
   href?: string;
+  iconKey: "start" | NavGroup["iconKey"];
   links: { title: string; href: string; slug: string }[];
 };
 
+function GroupIcon({ iconKey }: { iconKey: SidebarGroup["iconKey"] }) {
+  switch (iconKey) {
+    case "components":
+      return <ComponentIcon className="size-3.5 shrink-0" />;
+    case "text":
+      return <TypeMotionIcon className="size-3.5 shrink-0" />;
+    case "blocks":
+      return <BlocksIcon className="size-3.5 shrink-0" />;
+    case "templates":
+      return <TemplatesIcon className="size-3.5 shrink-0" />;
+    default:
+      return <BookIcon className="size-3.5 shrink-0" />;
+  }
+}
+
+function StartLinkIcon({ slug }: { slug: string }) {
+  if (slug === "__overview") return <HomeIcon className="size-3.5 shrink-0 opacity-75" />;
+  if (slug === "__legal") return <ScaleIcon className="size-3.5 shrink-0 opacity-75" />;
+  return <BookIcon className="size-3.5 shrink-0 opacity-75" />;
+}
+
 function findActiveGroupTitle(groups: SidebarGroup[], activePath: string): string | null {
   for (const group of groups) {
-    if (group.links.some((item) => item.href === activePath)) {
-      return group.title;
-    }
+    if (group.links.some((item) => item.href === activePath)) return group.title;
   }
   for (const group of groups) {
-    if (group.href === activePath) {
-      return group.title;
-    }
+    if (group.href === activePath) return group.title;
   }
   return null;
 }
 
-/** Persistent navigation sidebar shared across Studio docs, Installation, Legal, and mobile drawers. */
+/** Rich, calm navigation sidebar with custom duotone icons, counts, and clean blue active state. */
 export function StudioSidebar({
   activePath,
   navGroups,
@@ -54,7 +81,7 @@ export function StudioSidebar({
   onCollapseDesktop?: () => void;
   onCloseMobile?: () => void;
 }) {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const openSearch = useOpenSearch();
   const [mounted, setMounted] = useState(false);
   const navRef = useRef<HTMLElement>(null);
@@ -66,13 +93,11 @@ export function StudioSidebar({
 
   const baseGroups = useMemo<SidebarGroup[]>(
     () => [
-      {
-        title: "Getting started",
-        links: GETTING_STARTED_LINKS,
-      },
+      { title: "Getting started", iconKey: "start", links: GETTING_STARTED_LINKS },
       ...navGroups.map((g) => ({
         title: g.title,
         href: g.href,
+        iconKey: g.iconKey,
         links: g.links,
       })),
     ],
@@ -85,16 +110,11 @@ export function StudioSidebar({
   );
 
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
-    const initial: Record<string, boolean> = {
-      "Getting started": true,
-    };
-    if (activeGroupTitle) {
-      initial[activeGroupTitle] = true;
-    }
+    const initial: Record<string, boolean> = { "Getting started": true };
+    if (activeGroupTitle) initial[activeGroupTitle] = true;
     return initial;
   });
 
-  // Auto-expand the group containing the active route whenever navigation changes.
   useEffect(() => {
     if (!activeGroupTitle) return;
     setOpenGroups((prev) =>
@@ -102,7 +122,6 @@ export function StudioSidebar({
     );
   }, [activeGroupTitle]);
 
-  // Scroll the active link into view once its category is expanded.
   useEffect(() => {
     if (lastScrolledPathRef.current === activePath) return;
     const activeEl = navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
@@ -125,52 +144,47 @@ export function StudioSidebar({
   }, [activePath, openGroups]);
 
   const toggleGroup = (title: string) => {
-    setOpenGroups((prev) => ({
-      ...prev,
-      [title]: !prev[title],
-    }));
+    setOpenGroups((prev) => ({ ...prev, [title]: !prev[title] }));
   };
 
   return (
     <div className="flex h-full min-h-0 flex-col bg-bg">
-      {/* Top Bar: Brand + Collapse / Close */}
+      {/* Top Brand Header + Single Collapse Control */}
       <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3">
         <Link
           href="/"
           onClick={onCloseMobile}
           aria-label="odiaui home"
-          className="inline-flex items-center rounded-lg py-1 text-fg transition-opacity hover:opacity-85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
+          className="inline-flex items-center gap-2 rounded-full px-1 py-1 text-fg transition-opacity hover:opacity-80"
         >
-          <OdiaUILogo className="h-6 w-auto" />
+          <OdiaUILogo className="h-[21px] w-auto" />
         </Link>
 
-        <div className="flex items-center gap-1">
-          {onCollapseDesktop && (
-            <button
-              type="button"
-              aria-label="Collapse sidebar"
-              title="Collapse sidebar"
-              onClick={onCollapseDesktop}
-              className="hidden size-7 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-panel hover:text-fg lg:grid"
-            >
-              <SidebarIcon className="size-4" />
-            </button>
-          )}
+        {onCollapseDesktop && (
+          <button
+            type="button"
+            aria-label="Collapse sidebar"
+            title="Collapse sidebar"
+            onClick={onCollapseDesktop}
+            className="hidden size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-fg lg:grid"
+          >
+            <PanelCollapseIcon className="size-4" />
+          </button>
+        )}
 
-          {onCloseMobile && (
-            <button
-              type="button"
-              aria-label="Close sidebar"
-              onClick={onCloseMobile}
-              className="grid size-7 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-panel hover:text-fg lg:hidden"
-            >
-              <X className="size-4" />
-            </button>
-          )}
-        </div>
+        {onCloseMobile && (
+          <button
+            type="button"
+            aria-label="Close sidebar"
+            onClick={onCloseMobile}
+            className="grid size-8 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-surface hover:text-fg lg:hidden"
+          >
+            <CloseIcon className="size-4" />
+          </button>
+        )}
       </div>
 
-      {/* Command Box Search Trigger */}
+      {/* Smooth Pill Search Trigger */}
       <div className="px-4 pb-4">
         <button
           type="button"
@@ -179,19 +193,19 @@ export function StudioSidebar({
             openSearch();
           }}
           aria-label="Open command search (⌘K)"
-          className="group flex h-9 w-full items-center justify-between gap-2 rounded-lg border border-line bg-panel/45 px-3 text-[13px] text-muted-foreground transition-colors hover:border-[#4f8dff]/40 hover:bg-surface hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/25"
+          className="flex h-9 w-full items-center justify-between gap-2 rounded-full bg-surface px-3.5 text-[13px] text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
         >
           <span className="flex min-w-0 items-center gap-2">
             <SearchIcon className="size-3.5 shrink-0" />
             <span className="truncate">Search docs...</span>
           </span>
-          <kbd className="shrink-0 rounded border border-line bg-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
+          <kbd className="rounded-full bg-bg px-2 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
             ⌘K
           </kbd>
         </button>
       </div>
 
-      {/* Calm, Airy Collapsible Navigation Tree */}
+      {/* Rich Collapsible Navigation Tree */}
       <nav
         ref={navRef}
         aria-label="Library navigation"
@@ -207,19 +221,26 @@ export function StudioSidebar({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggleGroup(group.title)}
-                className={`group flex h-9 w-full items-center justify-between gap-2 rounded-lg px-2 text-left text-[13px] font-medium transition-colors hover:bg-panel/50 ${
-                  hasActiveChild || isOpen
-                    ? "text-fg"
-                    : "text-muted-foreground hover:text-fg"
+                className={`group flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium transition-colors hover:bg-surface ${
+                  hasActiveChild || isOpen ? "text-fg" : "text-muted-foreground hover:text-fg"
                 }`}
               >
-                <span className="truncate">{group.title}</span>
-                <ChevronRight
-                  aria-hidden
-                  className={`size-3.5 shrink-0 text-muted-foreground/60 transition-transform duration-150 group-hover:text-fg ${
-                    isOpen ? "rotate-90 text-fg/80" : ""
-                  }`}
-                />
+                <span className="flex min-w-0 items-center gap-2">
+                  <span className={hasActiveChild ? "text-accent" : "text-muted-foreground"}>
+                    <GroupIcon iconKey={group.iconKey} />
+                  </span>
+                  <span className="truncate">{group.title}</span>
+                </span>
+                <span className="flex shrink-0 items-center gap-1.5">
+                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground group-hover:bg-bg">
+                    {group.links.length}
+                  </span>
+                  <ChevronRightIcon
+                    className={`size-3 text-muted-foreground/60 transition-transform duration-150 ${
+                      isOpen ? "rotate-90 text-fg" : ""
+                    }`}
+                  />
+                </span>
               </button>
 
               <AnimatePresence initial={false}>
@@ -228,10 +249,10 @@ export function StudioSidebar({
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: "auto", opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                    transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-1 mb-2 ml-2.5 space-y-1 border-l border-line/70 pl-3">
+                    <div className="mt-1 mb-2 ml-4 space-y-0.5 border-l border-line pl-2.5">
                       {group.links.map((item) => {
                         const active = activePath === item.href;
                         const isNew = NEW_SLUGS.has(item.slug);
@@ -241,21 +262,24 @@ export function StudioSidebar({
                             href={item.href}
                             onClick={onCloseMobile}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex h-8 items-center justify-between gap-2 rounded-lg px-2.5 text-[13px] transition-colors ${
+                            className={`relative flex h-8 items-center justify-between gap-2 rounded-full px-3 text-[13px] transition-colors ${
                               active
-                                ? "bg-[linear-gradient(180deg,rgba(79,141,255,0.15)_0%,rgba(37,99,235,0.08)_100%)] font-medium text-fg shadow-[inset_0_0_0_1px_rgba(37,99,235,0.18),inset_0_1px_0_rgba(255,255,255,0.28)] dark:shadow-[inset_0_0_0_1px_rgba(79,141,255,0.24),inset_0_1px_0_rgba(255,255,255,0.06)]"
-                                : "text-muted-foreground hover:bg-panel/40 hover:text-fg"
+                                ? "bg-[#e8f2fc] font-medium text-[#145f9a] dark:bg-sky-500/15 dark:text-sky-300"
+                                : "text-muted-foreground hover:bg-surface hover:text-fg"
                             }`}
                           >
                             {active && (
                               <span
                                 aria-hidden
-                                className="absolute -left-[13px] top-1.5 bottom-1.5 w-[2px] rounded-full bg-[linear-gradient(180deg,#4f8dff_0%,#2563eb_100%)] shadow-[0_0_8px_rgba(37,99,235,0.45)]"
+                                className="absolute -left-[11px] top-1/2 h-3.5 w-[2px] -translate-y-1/2 rounded-full bg-accent"
                               />
                             )}
-                            <span className="truncate">{item.title}</span>
+                            <span className="flex min-w-0 items-center gap-2">
+                              {group.iconKey === "start" && <StartLinkIcon slug={item.slug} />}
+                              <span className="truncate">{item.title}</span>
+                            </span>
                             {isNew && (
-                              <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[10px] font-medium leading-none">
+                              <span className="badge-blue shrink-0 px-1.5 py-0.5 text-[9.5px] leading-none">
                                 New
                               </span>
                             )}
@@ -271,67 +295,59 @@ export function StudioSidebar({
         })}
       </nav>
 
-      {/* Clean, Spacious Sidebar Footer */}
-      <div className="border-t border-line px-4 py-3.5">
-        <div className="space-y-1">
+      {/* Clean Footer Details: Version/MIT + GitHub + Theme Toggle */}
+      <div className="mx-3 mb-3 space-y-3 rounded-2xl bg-surface p-3.5">
+        <div className="flex items-center justify-between gap-2 text-xs">
+          <span className="inline-flex items-center gap-1.5 font-medium text-fg">
+            <span className="size-1.5 rounded-full bg-accent" aria-hidden />
+            <span>v2 · MIT</span>
+          </span>
           <a
-            href={SPONSOR_URL}
+            href={REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={onCloseMobile}
-            className="group -mx-2 flex h-8 items-center justify-between rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-panel/50 hover:text-fg"
+            className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-fg"
           >
-            <span className="flex min-w-0 items-center gap-2.5">
-              <Heart className="size-3.5 shrink-0 fill-rose-500/20 text-rose-500 transition-transform duration-150 group-hover:scale-110" />
-              <span className="truncate">Sponsor on GitHub</span>
-            </span>
-            <ArrowUpRight className="size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-65" />
-          </a>
-
-          <a
-            href={X_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={onCloseMobile}
-            className="group -mx-2 flex h-8 items-center justify-between rounded-lg px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-panel/50 hover:text-fg"
-          >
-            <span className="flex min-w-0 items-center gap-2.5">
-              <XIcon className="size-3.5 shrink-0" />
-              <span className="truncate">Follow on X</span>
-            </span>
-            <ArrowUpRight className="size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-65" />
+            <GitHubIcon className="size-3.5" />
+            <span>GitHub</span>
           </a>
         </div>
 
-        <div className="mt-3.5 flex items-center justify-between gap-2">
-          <span className="text-xs font-medium text-muted-foreground">Theme</span>
-
+        <div className="flex items-center justify-between gap-2">
+          <span className="text-[11.5px] text-muted-foreground">Theme</span>
           <div
             role="radiogroup"
             aria-label="Color theme"
-            className="inline-flex items-center rounded-full border border-line bg-panel/70 p-0.5"
+            className="inline-flex items-center rounded-full bg-bg p-0.5"
           >
-            {THEME_OPTIONS.map(({ id, label, icon: Icon }) => {
-              const active = mounted && theme === id;
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  role="radio"
-                  aria-checked={active}
-                  aria-label={label}
-                  title={label}
-                  onClick={() => setTheme(id)}
-                  className={`grid h-6 w-7 place-items-center rounded-full transition-all ${
-                    active
-                      ? "bg-surface text-fg shadow-xs ring-1 ring-line"
-                      : "text-muted-foreground hover:text-fg"
-                  }`}
-                >
-                  <Icon className="size-3.5" />
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              role="radio"
+              aria-checked={mounted && resolvedTheme === "light"}
+              aria-label="Light theme"
+              onClick={() => setTheme("light")}
+              className={`grid h-6 w-7 place-items-center rounded-full transition-all ${
+                mounted && resolvedTheme === "light"
+                  ? "bg-surface text-fg shadow-xs"
+                  : "text-muted-foreground hover:text-fg"
+              }`}
+            >
+              <SunDuotoneIcon className="size-3.5" />
+            </button>
+            <button
+              type="button"
+              role="radio"
+              aria-checked={mounted && resolvedTheme === "dark"}
+              aria-label="Dark theme"
+              onClick={() => setTheme("dark")}
+              className={`grid h-6 w-7 place-items-center rounded-full transition-all ${
+                mounted && resolvedTheme === "dark"
+                  ? "bg-[#222938] text-fg shadow-xs"
+                  : "text-muted-foreground hover:text-fg"
+              }`}
+            >
+              <MoonDuotoneIcon className="size-3.5" />
+            </button>
           </div>
         </div>
       </div>

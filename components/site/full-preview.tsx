@@ -178,7 +178,7 @@ export function FullPreviewActions({
               {viewport === "desktop" ? (
                 <iframe src={href} title={`${title} desktop preview`} className="size-full border-0 bg-bg" />
               ) : (
-                <div className="flex h-full max-h-[820px] w-[390px] max-w-full flex-col overflow-hidden rounded-[28px] border border-line bg-bg shadow-2xl">
+                <div className="flex h-full max-h-[820px] w-[390px] max-w-full flex-col overflow-hidden rounded-[22px] border border-line bg-bg shadow-xl">
                   <MobileStatusBar />
                   <iframe src={href} title={`${title} mobile preview`} className="w-full flex-1 border-0 bg-bg" />
                 </div>

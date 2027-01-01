@@ -92,20 +92,20 @@ export default async function Installation() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[960px] px-5 py-8">
-      <div className="space-y-8">
+    <div className="mx-auto w-full max-w-[960px] px-4 py-6 sm:px-6 lg:px-8">
+      <div className="space-y-6">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-        <header className="pine-hero-bg flex flex-wrap items-end justify-between gap-4 rounded-[32px] p-7 sm:p-10">
+        <header className="pine-hero-bg flex flex-wrap items-end justify-between gap-4 rounded-[20px] border border-line p-6 sm:p-8">
           <div className="space-y-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent-ink">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-surface-elevated px-2.5 py-1 text-[11px] font-medium text-accent-ink">
               <BookIcon className="size-3.5" />
               <span>Getting started</span>
             </span>
-            <h1 className="text-3xl font-bold tracking-[-0.035em] text-white sm:text-4xl">
+            <h1 className="text-2xl font-bold tracking-[-0.035em] text-fg sm:text-3xl">
               Installation
             </h1>
-            <p className="max-w-[540px] text-[14.5px] leading-relaxed text-white">
+            <p className="max-w-[540px] text-[13.5px] leading-relaxed text-muted-foreground">
               Drop any odiaui component, block, or template into your React or Next.js project with Tailwind CSS v4.
             </p>
           </div>
@@ -118,39 +118,36 @@ export default async function Installation() {
           />
         </header>
 
-        <div className="space-y-5">
+        <div className="space-y-4">
           {steps.map((step, idx) => (
-            <section key={step.id} id={step.id} className="soft-card space-y-3.5 p-6 sm:p-7">
-              <div className="flex items-center gap-3">
-                <span className="pine-step-bg grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold text-white">
+            <section key={step.id} id={step.id} className="soft-card space-y-3 p-5 sm:p-6">
+              <div className="flex items-center gap-2.5">
+                <span className="pine-step-bg grid size-6 shrink-0 place-items-center rounded-full text-[11px] font-semibold text-white">
                   {idx + 1}
                 </span>
-                <h2 className="text-[16px] font-semibold tracking-tight text-fg">{step.title}</h2>
+                <h2 className="text-[15px] font-semibold tracking-tight text-fg">{step.title}</h2>
               </div>
-              <p className="text-[13.5px] leading-relaxed text-muted-foreground">{step.description}</p>
+              <p className="text-[13px] leading-relaxed text-muted-foreground">{step.description}</p>
               <div className="min-w-0 pt-0.5">{step.node}</div>
             </section>
           ))}
         </div>
 
-        <div className="pine-hero-bg relative overflow-hidden rounded-[26px] p-7 text-white sm:p-8">
-          <div aria-hidden className="pine-grid-overlay pointer-events-none absolute inset-0" />
-          <div className="relative z-10 flex flex-wrap items-center justify-between gap-4">
-            <div>
-              <p className="text-xl font-bold tracking-tight">Ready to build?</p>
-              <p className="mt-1 text-sm text-white/78">
-                Explore live components, blocks, and full landing page templates.
-              </p>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              <Link href="/components" className="btn-hero-primary h-10 px-5 text-xs">
-                <span>Components</span>
-                <ArrowRightIcon className="size-3.5" />
-              </Link>
-              <Link href="/blocks" className="btn-hero-secondary h-10 px-5 text-xs">
-                <span>Blocks</span>
-              </Link>
-            </div>
+        <div className="pine-hero-bg flex flex-wrap items-center justify-between gap-4 rounded-[20px] border border-line p-6 sm:p-7">
+          <div>
+            <p className="text-lg font-semibold tracking-tight text-fg">Ready to build?</p>
+            <p className="mt-1 text-[13px] text-muted-foreground">
+              Explore live components, blocks, and full landing page templates.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Link href="/components" className="btn-hero-primary h-8 px-3.5 text-xs">
+              <span>Components</span>
+              <ArrowRightIcon className="size-3.5" />
+            </Link>
+            <Link href="/blocks" className="btn-hero-secondary h-8 px-3.5 text-xs">
+              <span>Blocks</span>
+            </Link>
           </div>
         </div>
       </div>

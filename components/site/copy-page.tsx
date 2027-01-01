@@ -55,7 +55,7 @@ export function CopyPageButton({
 
   return (
     <div ref={menuRef} className="relative inline-flex items-center">
-      <div className="inline-flex overflow-hidden rounded-full border border-line bg-surface shadow-xs">
+      <div className="inline-flex overflow-hidden rounded-full border border-line bg-surface">
         <button
           type="button"
           onClick={() => copyText(markdown, "Copied page")}
@@ -89,7 +89,7 @@ export function CopyPageButton({
             type="button"
             role="menuitem"
             onClick={() => copyText(markdown, "Copied Markdown")}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
           >
             <DocsIcon className="size-4 text-muted-foreground" />
             <div>
@@ -102,7 +102,7 @@ export function CopyPageButton({
               type="button"
               role="menuitem"
               onClick={() => copyText(aiPrompt, "Copied prompt")}
-              className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
+              className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
             >
               <CodeDuotoneIcon className="size-4 text-accent" />
               <div>
@@ -115,7 +115,7 @@ export function CopyPageButton({
             type="button"
             role="menuitem"
             onClick={() => copyText(cliCommand, "Copied CLI")}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
+            className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
           >
             <TerminalDuotoneIcon className="size-4 text-muted-foreground" />
             <div>
@@ -129,7 +129,7 @@ export function CopyPageButton({
             rel="noopener noreferrer"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
+            className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
           >
             <span className="font-medium">View registry JSON</span>
             <ExternalIcon className="size-3.5 text-muted-foreground" />
@@ -140,7 +140,7 @@ export function CopyPageButton({
             rel="noopener noreferrer"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
+            className="flex w-full items-center justify-between rounded-lg px-2.5 py-2 text-left text-xs text-fg transition-colors hover:bg-panel"
           >
             <span className="font-medium">Open llms.txt</span>
             <ExternalIcon className="size-3.5 text-muted-foreground" />

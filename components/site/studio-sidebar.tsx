@@ -150,14 +150,14 @@ export function StudioSidebar({
   return (
     <div className="flex h-full min-h-0 flex-col bg-bg">
       {/* Top Brand Header + Single Collapse Control */}
-      <div className="flex items-center justify-between gap-2 px-4 pt-4 pb-3">
+      <div className="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2.5">
         <Link
           href="/"
           onClick={onCloseMobile}
           aria-label="odiaui home"
           className="inline-flex items-center gap-2 rounded-full px-1 py-1 text-fg transition-opacity hover:opacity-80"
         >
-          <OdiaUILogo className="h-[21px] w-auto" />
+          <OdiaUILogo className="h-5 w-auto" />
         </Link>
 
         {onCollapseDesktop && (
@@ -185,7 +185,7 @@ export function StudioSidebar({
       </div>
 
       {/* Smooth Pill Search Trigger */}
-      <div className="px-4 pb-4">
+      <div className="px-3.5 pb-3">
         <button
           type="button"
           onClick={() => {
@@ -193,13 +193,13 @@ export function StudioSidebar({
             openSearch();
           }}
           aria-label="Open command search (⌘K)"
-          className="flex h-9 w-full items-center justify-between gap-2 rounded-full bg-surface px-3.5 text-[13px] text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
+          className="flex h-8 w-full items-center justify-between gap-2 rounded-full border border-line/70 bg-surface px-3 text-xs text-muted-foreground transition-colors hover:bg-panel hover:text-fg"
         >
           <span className="flex min-w-0 items-center gap-2">
             <SearchIcon className="size-3.5 shrink-0" />
             <span className="truncate">Search docs...</span>
           </span>
-          <kbd className="rounded-full bg-bg px-2 py-0.5 font-mono text-xs leading-none text-muted-foreground">
+          <kbd className="rounded-full bg-bg px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
             ⌘K
           </kbd>
         </button>
@@ -209,7 +209,7 @@ export function StudioSidebar({
       <nav
         ref={navRef}
         aria-label="Library navigation"
-        className="no-scrollbar flex-1 space-y-1.5 overflow-y-auto px-3 pb-6"
+        className="no-scrollbar flex-1 space-y-1 overflow-y-auto px-2.5 pb-4"
       >
         {baseGroups.map((group) => {
           const isOpen = Boolean(openGroups[group.title]);
@@ -221,7 +221,7 @@ export function StudioSidebar({
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => toggleGroup(group.title)}
-                className={`group flex h-9 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-[13px] font-medium transition-colors hover:bg-surface ${
+                className={`group flex h-8 w-full items-center justify-between gap-2 rounded-full px-3 text-left text-xs font-medium transition-colors hover:bg-surface ${
                   hasActiveChild || isOpen ? "text-fg" : "text-muted-foreground hover:text-fg"
                 }`}
               >
@@ -232,7 +232,7 @@ export function StudioSidebar({
                   <span className="truncate">{group.title}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-1.5">
-                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-mono text-xs leading-none text-muted-foreground group-hover:bg-bg">
+                  <span className="rounded-full bg-surface px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground group-hover:bg-bg">
                     {group.links.length}
                   </span>
                   <ChevronRightIcon
@@ -252,7 +252,7 @@ export function StudioSidebar({
                     transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-1 mb-2 ml-4 space-y-0.5 border-l border-line pl-2.5">
+                    <div className="mt-0.5 mb-1.5 ml-4 space-y-0.5 border-l border-line pl-2">
                       {group.links.map((item) => {
                         const active = activePath === item.href;
                         const isNew = NEW_SLUGS.has(item.slug);
@@ -262,7 +262,7 @@ export function StudioSidebar({
                             href={item.href}
                             onClick={onCloseMobile}
                             aria-current={active ? "page" : undefined}
-                            className={`relative flex h-8 items-center justify-between gap-2 rounded-full px-3 text-[13px] transition-colors ${
+                            className={`relative flex h-7 items-center justify-between gap-2 rounded-full px-3 text-xs transition-colors ${
                               active
                                 ? "bg-accent-soft font-medium text-accent-ink"
                                 : "text-muted-foreground hover:bg-surface hover:text-fg"
@@ -296,7 +296,7 @@ export function StudioSidebar({
       </nav>
 
       {/* Clean Footer Details: Version/MIT + GitHub + Theme Toggle */}
-      <div className="mx-3 mb-3 space-y-3 rounded-2xl bg-surface p-3.5">
+      <div className="mx-2.5 mb-2.5 space-y-2.5 rounded-xl border border-line/70 bg-surface p-3">
         <div className="flex items-center justify-between gap-2 text-xs">
           <span className="inline-flex items-center gap-1.5 font-medium text-fg">
             <span className="size-1.5 rounded-full bg-accent" aria-hidden />
@@ -326,9 +326,9 @@ export function StudioSidebar({
               aria-checked={mounted && resolvedTheme === "light"}
               aria-label="Light theme"
               onClick={() => setTheme("light")}
-              className={`grid size-10 place-items-center rounded-full transition-all ${
+              className={`grid size-8 place-items-center rounded-full transition-colors ${
                 mounted && resolvedTheme === "light"
-                  ? "bg-surface text-fg shadow-xs"
+                  ? "bg-bg text-fg shadow-xs"
                   : "text-muted-foreground hover:text-fg"
               }`}
             >
@@ -340,9 +340,9 @@ export function StudioSidebar({
               aria-checked={mounted && resolvedTheme === "dark"}
               aria-label="Dark theme"
               onClick={() => setTheme("dark")}
-              className={`grid size-10 place-items-center rounded-full transition-all ${
+              className={`grid size-8 place-items-center rounded-full transition-colors ${
                 mounted && resolvedTheme === "dark"
-                  ? "bg-panel text-fg shadow-xs"
+                  ? "bg-bg text-fg shadow-xs"
                   : "text-muted-foreground hover:text-fg"
               }`}
             >

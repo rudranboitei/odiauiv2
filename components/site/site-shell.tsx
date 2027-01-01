@@ -90,7 +90,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           {isStudio ? (
             <div className="flex min-h-dvh flex-col bg-bg text-fg lg:h-dvh lg:flex-row lg:overflow-hidden">
               {studioSidebarOpen && (
-                <aside className="hidden w-[268px] shrink-0 border-r border-line/70 lg:block lg:h-full">
+                <aside className="hidden w-[252px] shrink-0 border-r border-line/70 lg:block lg:h-full">
                   <StudioSidebar
                     activePath={path}
                     navGroups={nav}
@@ -106,12 +106,8 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           ) : (
             <div className="flex min-h-dvh flex-col bg-bg text-fg">
               {/* Crisp Balanced Navbar */}
-              <header
-                className={`sticky inset-x-0 top-0 z-40 w-full transition-all duration-300 ${
-                  "border-b border-line bg-bg/90 text-fg backdrop-blur-xl"
-                }`}
-              >
-                <div className="mx-auto flex h-16 justify-between md:grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center gap-4 px-5 sm:px-8">
+              <header className="sticky inset-x-0 top-0 z-40 w-full border-b border-line bg-bg/85 text-fg backdrop-blur-md">
+                <div className="mx-auto flex h-14 max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center justify-between gap-4 px-4 sm:px-6 md:grid lg:px-8">
                   <div className="flex items-center gap-3">
 
                     <button
@@ -119,28 +115,22 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       aria-label="Open navigation"
                       aria-expanded={mobileOpen}
                       onClick={() => setMobileOpen(true)}
-                      className={`grid size-10 place-items-center rounded-full transition-colors md:hidden ${
-                        "bg-surface text-fg hover:bg-panel"
-                      }`}
+                      className="grid size-9 place-items-center rounded-full bg-surface text-fg transition-colors hover:bg-panel md:hidden"
                     >
                       <SidebarIcon className="size-[17px]" />
                     </button>
                     <Link
                       href="/"
                       aria-label="odiaui home"
-                      className={`inline-flex shrink-0 items-center rounded-full py-1 transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 ${
-                        "text-fg focus-visible:ring-accent/40"
-                      }`}
+                      className="inline-flex shrink-0 items-center rounded-full py-1 text-fg transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
                     >
-                      <OdiaUILogo className="h-[22px] w-auto sm:h-6" />
+                      <OdiaUILogo className="h-5 w-auto sm:h-[22px]" />
                     </Link>
                   </div>
 
                   <nav
                     aria-label="Primary navigation"
-                    className={`hidden items-center gap-1 rounded-full p-1 md:flex ${
-                      "bg-surface"
-                    }`}
+                    className="hidden items-center gap-0.5 rounded-full border border-line/70 bg-surface p-1 md:flex"
                   >
                     {NAV_LINKS.map((item) => {
                       const active =
@@ -151,10 +141,10 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                         <Link
                           key={item.href}
                           href={item.href}
-                          className={`inline-flex h-10 items-center rounded-full px-4 text-[13px] transition-all ${
+                          className={`inline-flex h-8 items-center rounded-full px-3.5 text-xs transition-colors ${
                             active
-                                ? "bg-bg font-medium text-fg shadow-[0_1px_4px_rgba(13,13,13,0.08)] dark:bg-panel"
-                                : "text-muted-foreground hover:text-fg"
+                              ? "bg-bg font-medium text-fg shadow-[0_1px_2px_rgba(13,13,13,0.06)] dark:bg-panel"
+                              : "text-muted-foreground hover:text-fg"
                           }`}
                         >
                           {item.label}
@@ -168,17 +158,11 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       type="button"
                       onClick={() => setCmdOpen(true)}
                       aria-label="Search components (⌘K)"
-                      className={`hidden h-10 items-center gap-2 rounded-full px-3.5 text-[12.5px] font-medium transition-colors md:inline-flex ${
-                        "bg-surface text-muted-foreground hover:bg-panel hover:text-fg"
-                      }`}
+                      className="hidden h-9 items-center gap-2 rounded-full border border-line/70 bg-surface px-3 text-xs font-medium text-muted-foreground transition-colors hover:bg-panel hover:text-fg md:inline-flex"
                     >
                       <SearchIcon className="size-3.5" />
                       <span className="hidden lg:inline">Search</span>
-                      <kbd
-                        className={`rounded-full px-1.5 py-0.5 font-mono text-xs leading-none ${
-                          "bg-bg text-muted-foreground"
-                        }`}
-                      >
+                      <kbd className="rounded-full bg-bg px-1.5 py-0.5 font-mono text-[10px] leading-none text-muted-foreground">
                         ⌘K
                       </kbd>
                     </button>
@@ -187,17 +171,15 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                       type="button"
                       aria-label="Toggle color theme"
                       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-                      className="grid size-10 place-items-center rounded-full bg-surface text-fg hover:bg-panel"
+                      className="grid size-9 place-items-center rounded-full border border-line/70 bg-surface text-fg transition-colors hover:bg-panel"
                     >
-                      <MoonDuotoneIcon className="size-5 dark:hidden" />
-                      <SunDuotoneIcon className="hidden size-5 dark:block" />
+                      <MoonDuotoneIcon className="size-4 dark:hidden" />
+                      <SunDuotoneIcon className="hidden size-4 dark:block" />
                     </button>
 
                     <Link
                       href={isHome ? "/components" : "/docs/installation"}
-                      className={
-                        "btn-primary h-10 max-sm:!hidden px-4.5 text-[13px]"
-                      }
+                      className="btn-primary h-9 px-4 text-xs max-sm:!hidden"
                     >
                       <span>{isHome ? "Browse UI" : "Get started"}</span>
                       <ArrowRightIcon className="size-3.5" />
@@ -222,14 +204,14 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.16 }}
                   onClick={() => setMobileOpen(false)}
-                  className="absolute inset-0 bg-black/45 backdrop-blur-xs"
+                  className="absolute inset-0 bg-black/35 backdrop-blur-xs"
                 />
                 <motion.aside
                   initial={{ x: "-100%" }}
                   animate={{ x: 0 }}
                   exit={{ x: "-100%" }}
                   transition={{ type: "spring", stiffness: 380, damping: 36 }}
-                  className={`absolute inset-y-0 w-72 bg-bg shadow-2xl left-0`}
+                  className="absolute inset-y-0 left-0 w-72 border-r border-line bg-bg shadow-xl"
                 >
                   <StudioSidebar
                     activePath={path}

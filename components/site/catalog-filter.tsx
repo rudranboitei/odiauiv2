@@ -163,13 +163,13 @@ export function CatalogGrid({
         transition={{ duration: 0.4, ease: EASE }}
         className="mx-auto max-w-[640px] space-y-2.5 text-center"
       >
-        <h1 className="text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.06] tracking-[-0.04em] text-fg">
+        <h1 className="text-[clamp(1.6rem,3.2vw,2.25rem)] font-bold leading-[1.1] tracking-[-0.035em] text-fg">
           {heading}
         </h1>
-        <p className="text-[14.5px] leading-relaxed text-muted-foreground">{description}</p>
+        <p className="text-[13.5px] leading-relaxed text-muted-foreground">{description}</p>
 
         <div className="flex flex-wrap items-center justify-center pt-1.5">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1 rounded-full bg-surface p-1">
+          <div className="inline-flex flex-wrap items-center justify-center gap-0.5 rounded-full border border-line bg-surface p-1">
             {filterOptions.map((opt) => {
               const selected = opt.id === activeFilter;
               return (
@@ -177,15 +177,15 @@ export function CatalogGrid({
                   key={opt.id}
                   type="button"
                   onClick={() => selectFilter(opt.id)}
-                  className={`relative h-8 rounded-full px-4 text-[12.5px] font-medium transition-colors ${
-                    selected ? "text-white dark:text-[#0b0e0d]" : "text-muted-foreground hover:text-fg"
+                  className={`relative h-8 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                    selected ? "text-accent-ink" : "text-muted-foreground hover:text-fg"
                   }`}
                 >
                   {selected && (
                     <motion.span
                       layoutId={`catalog-pill-${lowerCat}`}
                       transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-full bg-[#0d0d0d] dark:bg-[#f4f6f9]"
+                      className="absolute inset-0 rounded-full bg-accent-soft"
                     />
                   )}
                   <span className="relative z-10">{opt.label}</span>
@@ -198,7 +198,7 @@ export function CatalogGrid({
 
       {/* Wide Spacious Preview Grid */}
       {visible.length === 0 ? (
-        <div className="soft-card flex flex-col items-center justify-center px-6 py-20 text-center">
+        <div className="soft-card flex flex-col items-center justify-center px-6 py-16 text-center">
           <p className="text-base font-semibold text-fg">
             No {lowerCat} match your search
           </p>
@@ -211,7 +211,7 @@ export function CatalogGrid({
               setQuery("");
               selectFilter("all");
             }}
-            className="btn-secondary mt-5 h-9 px-5 text-xs"
+            className="btn-secondary mt-4 h-8 px-4 text-xs"
           >
             Show all {lowerCat}
           </button>
@@ -230,7 +230,7 @@ export function CatalogGrid({
               initial={reduced || idx > 5 ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: EASE, delay: Math.min(idx * 0.04, 0.24) }}
-              whileHover={reduced ? undefined : { y: -2 }}
+              whileHover={reduced ? undefined : { y: -1 }}
             >
               <CatalogCard
                 slug={entry.slug}
@@ -251,7 +251,7 @@ export function CatalogGrid({
       <div className="pointer-events-none fixed inset-x-0 bottom-5 z-30 flex justify-center px-4">
         <div
           ref={filterRef}
-          className="pointer-events-auto relative flex w-full max-w-[460px] items-center gap-1.5 rounded-full bg-white/92 p-1.5 shadow-[0_18px_48px_-10px_rgba(15,23,42,0.22),0_0_0_1px_rgba(13,13,13,0.06)] backdrop-blur-xl dark:bg-[#191f2a]/92 dark:shadow-[0_24px_64px_rgba(0,0,0,0.6),0_0_0_1px_rgba(255,255,255,0.08)]"
+          className="pointer-events-auto relative flex w-full max-w-[440px] items-center gap-1 rounded-full border border-line bg-surface-elevated/95 p-1 shadow-[0_10px_30px_-18px_rgba(15,23,42,0.28)] backdrop-blur-md dark:bg-[#191f2a]/95 dark:shadow-[0_14px_34px_-18px_rgba(0,0,0,0.55)]"
         >
           <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full px-3.5 py-1.5">
             <SearchIcon className="size-4 shrink-0 text-muted-foreground" />
@@ -294,8 +294,8 @@ export function CatalogGrid({
             aria-pressed={sortAlpha}
             onClick={() => setSortAlpha((v) => !v)}
             title="Sort alphabetically A–Z"
-            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-xs font-medium transition-colors ${
-              sortAlpha ? "btn-primary" : "text-muted-foreground hover:bg-panel hover:text-fg"
+            className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-medium transition-colors ${
+              sortAlpha ? "bg-accent-soft text-accent-ink" : "text-muted-foreground hover:bg-panel hover:text-fg"
             }`}
           >
             <SortDuotoneIcon className="size-3.5" />

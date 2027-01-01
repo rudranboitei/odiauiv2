@@ -73,7 +73,7 @@ export function CatalogPage({
   }));
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-28 sm:px-6 lg:px-8 lg:pt-10">
+    <div className="mx-auto max-w-[1280px] px-4 pt-6 pb-24 sm:px-6 lg:px-8 lg:pt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <CatalogGrid entries={entries} categoryTitle={title} description={description} />
     </div>

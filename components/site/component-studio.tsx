@@ -121,7 +121,7 @@ export function ComponentStudio({
       {/* Main Full-Width Preview Column */}
       <main className="flex min-w-0 flex-1 flex-col lg:h-full">
         {/* Ultra-slim Non-Overlapping Toolbar */}
-        <div className="flex h-12 shrink-0 items-center justify-between gap-2 border-b border-line/70 bg-bg px-3">
+        <div className="flex h-11 shrink-0 items-center justify-between gap-2 border-b border-line/70 bg-bg px-3">
           <div className="flex min-w-0 items-center gap-1.5">
             <button
               type="button"
@@ -257,10 +257,10 @@ export function ComponentStudio({
         </div>
 
         {/* Seamless Full-Focus Live Preview Stage */}
-        <div className="min-h-0 flex-1 bg-surface/55 p-1.5 sm:p-2">
+        <div className="min-h-0 flex-1 bg-surface/45 p-1.5 sm:p-2">
           <div
             data-studio-stage=""
-            className="relative flex h-full min-h-[520px] w-full items-center justify-center overflow-hidden rounded-[20px] bg-bg"
+            className="relative flex h-full min-h-[520px] w-full items-center justify-center overflow-hidden rounded-2xl border border-line/60 bg-bg"
           >
             {hasFullPreview ? (
               <div
@@ -276,7 +276,7 @@ export function ComponentStudio({
                     className="h-full min-h-[540px] w-full border-0 bg-bg"
                   />
                 ) : (
-                  <div className="floating-card flex h-full max-h-[780px] w-[390px] max-w-full flex-col overflow-hidden rounded-[28px]">
+                  <div className="floating-card flex h-full max-h-[780px] w-[390px] max-w-full flex-col overflow-hidden rounded-[22px]">
                     <iframe
                       src={`/preview/${slug}`}
                       title={`${title} mobile preview`}
@@ -301,7 +301,7 @@ export function ComponentStudio({
 
       {/* Optional On-Demand Code & Docs Drawer */}
       {docsOpen && (
-        <aside className="flex w-full shrink-0 flex-col border-t border-line/70 bg-bg lg:h-full lg:w-[380px] lg:border-t-0 lg:border-l">
+        <aside className="flex w-full shrink-0 flex-col border-t border-line/70 bg-bg lg:h-full lg:w-[360px] lg:border-t-0 lg:border-l">
           <div className="shrink-0 space-y-3 border-b border-line/70 p-4">
             <div className="flex items-start justify-between gap-2">
               <p className="text-[12.5px] leading-relaxed text-muted-foreground">{description}</p>
@@ -335,7 +335,7 @@ export function ComponentStudio({
                   ))}
                 </div>
               </div>
-              <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3 py-2">
+              <div className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3 py-2">
                 <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap">
                   <span className="mr-1.5 select-none text-accent">$</span>
                   <span className="text-fg">{cliCommand}</span>
@@ -345,7 +345,7 @@ export function ComponentStudio({
             </div>
 
             {note && (
-              <div className="flex gap-2 rounded-xl bg-accent-soft px-3 py-2 text-xs leading-relaxed text-accent-ink">
+              <div className="flex gap-2 rounded-lg bg-accent-soft px-3 py-2 text-xs leading-relaxed text-accent-ink">
                 <InfoDuotoneIcon className="mt-0.5 size-3.5 shrink-0" />
                 <div className="min-w-0">{note}</div>
               </div>
@@ -381,7 +381,7 @@ export function ComponentStudio({
             {panelTab === "code" && (
               <div className="space-y-2.5">
                 {filesCount === 1 ? (
-                  <div className="overflow-hidden rounded-xl bg-surface">
+                  <div className="overflow-hidden rounded-lg bg-surface">
                     <div className="flex items-center justify-between gap-2 px-3.5 py-2">
                       <span className="truncate font-mono text-xs text-muted-foreground">
                         {primaryFileName}
@@ -391,11 +391,11 @@ export function ComponentStudio({
                     <div className="border-t border-line">{componentCodeNode}</div>
                   </div>
                 ) : (
-                  <div className="overflow-hidden rounded-xl bg-surface">{componentCodeNode}</div>
+                  <div className="overflow-hidden rounded-lg bg-surface">{componentCodeNode}</div>
                 )}
 
                 {cssImportSnippet && cssFileName && (
-                  <div className="flex items-center justify-between gap-2 rounded-xl bg-surface px-3.5 py-2">
+                  <div className="flex items-center justify-between gap-2 rounded-lg bg-surface px-3.5 py-2">
                     <div className="no-scrollbar min-w-0 flex-1 overflow-x-auto font-mono text-xs whitespace-nowrap text-muted-foreground">
                       <span className="mr-1.5 font-medium text-fg">CSS</span>
                       <span>{cssImportSnippet}</span>
@@ -407,7 +407,7 @@ export function ComponentStudio({
             )}
 
             {panelTab === "usage" && (
-              <div className="overflow-hidden rounded-xl bg-surface">
+              <div className="overflow-hidden rounded-lg bg-surface">
                 <div className="flex items-center justify-between gap-2 px-3.5 py-2">
                   <span className="truncate font-mono text-xs text-muted-foreground">
                     example.tsx
@@ -419,7 +419,7 @@ export function ComponentStudio({
             )}
 
             {panelTab === "props" && props && (
-              <div className="divide-y divide-line overflow-hidden rounded-xl bg-surface">
+              <div className="divide-y divide-line overflow-hidden rounded-lg bg-surface">
                 {props.map((p) => (
                   <div key={p.name} className="space-y-1 px-3.5 py-2.5 text-xs">
                     <div className="flex flex-wrap items-center justify-between gap-2">

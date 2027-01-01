@@ -330,7 +330,7 @@ export function CommandBox({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={() => onOpenChange(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/35 backdrop-blur-sm"
           />
 
           <motion.div
@@ -338,7 +338,7 @@ export function CommandBox({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.16, ease: [0.2, 0.8, 0.2, 1] }}
-            className="relative z-[1] w-full max-w-[580px] overflow-hidden rounded-2xl border border-line-strong bg-surface shadow-2xl"
+            className="relative z-[1] w-full max-w-[560px] overflow-hidden rounded-xl border border-line-strong bg-surface shadow-[0_24px_60px_-24px_rgba(0,0,0,0.35)]"
           >
             {/* Search input header */}
             <div className="flex items-center gap-3 border-b border-line px-4 py-3.5">
@@ -390,7 +390,7 @@ export function CommandBox({
                     }}
                     className={`shrink-0 rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                       selected
-                        ? "btn-primary"
+                        ? "bg-accent-soft text-accent-ink"
                         : "text-muted-foreground hover:bg-panel hover:text-fg"
                     }`}
                   >
@@ -444,7 +444,7 @@ export function CommandBox({
                                 <span
                                   className={`grid size-7 shrink-0 place-items-center rounded-lg border ${
                                     isActive
-                                      ? "border-[#4f8dff]/35 bg-[linear-gradient(180deg,rgba(79,141,255,0.16)_0%,rgba(37,99,235,0.07)_100%)] text-fg"
+                                      ? "border-line bg-accent-soft text-accent-ink"
                                       : "border-line bg-bg/60 text-muted-foreground"
                                   }`}
                                 >

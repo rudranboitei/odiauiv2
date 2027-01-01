@@ -114,7 +114,7 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${figtree.variable} ${instrumentSerif.variable} ${instrumentSans.variable} ${jetbrainsMono.variable} font-sans antialiased selection:bg-accent/20 selection:text-fg`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <ThemeColorSync />

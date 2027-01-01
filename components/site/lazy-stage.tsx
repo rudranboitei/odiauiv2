@@ -18,8 +18,7 @@ export function LazyStage({
   const [visible, setVisible] = useState(eager);
 
   useEffect(() => {
-    // Card previews unmount when far off screen, so their animations stop using the CPU.
-    if (visible && !compact) return;
+    if (visible) return;
     const el = hostRef.current;
     if (!el || typeof IntersectionObserver === "undefined") {
       setVisible(true);
@@ -27,9 +26,7 @@ export function LazyStage({
     }
     const observer = new IntersectionObserver(
       (entries) => {
-        const near = entries.some((entry) => entry.isIntersecting);
-        if (compact) setVisible(near);
-        else if (near) {
+        if (entries.some((entry) => entry.isIntersecting)) {
           setVisible(true);
           observer.disconnect();
         }
@@ -38,15 +35,7 @@ export function LazyStage({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [compact]);
-
-  if (compact) {
-    return (
-      <div ref={hostRef} className="grid h-full w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] place-items-center">
-        {visible ? children : null}
-      </div>
-    );
-  }
+  }, [visible]);
 
   if (visible) return <>{children}</>;
 

@@ -134,7 +134,7 @@ export function ExpandingHero({
 
               <div>
                 <div className="flex flex-col gap-7 pb-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-end lg:gap-16 lg:pb-14">
-                  <h1 aria-label={title} style={{ fontFamily: FONT, fontOpticalSizing: "auto" }} className="text-[min(19vw,13svh)] font-bold leading-[0.96] tracking-[-0.045em] lg:text-[min(10.5vw,21svh)]">
+                  <h1 aria-label={title} style={{ fontFamily: DISPLAY, fontOpticalSizing: "auto" }} className="text-[min(21vw,14svh)] font-normal leading-[0.96] tracking-[-0.01em] lg:text-[min(10.5vw,21svh)]">
                     {lines.map((text, i) => (
                       // Extra padding keeps descenders from being clipped by the mask.
                       <span key={i} aria-hidden="true" className="-mb-[0.14em] block overflow-hidden pb-[0.14em] pt-[0.04em]">

@@ -188,7 +188,8 @@ export const items: Item[] = [
     usage: `import { Signature } from "@/components/signature"\n\n<Signature text="Rudra" className="text-fg" />`,
     preview: (
       <div className="flex flex-col items-center gap-4">
-        <Signature text="Rudra" size={112} className="h-auto max-w-full text-fg" />
+        <Signature text="Rudra" className="text-fg" />
+        <Signature text="Rudra" variant="autograph" className="text-fg" />
       </div>
     ),
     props: [

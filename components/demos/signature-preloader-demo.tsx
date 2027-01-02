@@ -3,12 +3,15 @@
 import * as React from "react"
 
 import { SignaturePreloader, type SignaturePreloaderProps } from "@/registry/odiaui/components/signature-preloader"
+import { odiauiSignature } from "@/lib/odiaui-signature"
+
+const FONT = "/fonts/raustila-Regular.ttf"
 
 const VARIANTS: Record<string, SignaturePreloaderProps> = {
-  Default: {},
-  Light: { className: "bg-white text-[#0c0e12]", showProgress: true },
-  Fade: { exit: "fade", duration: 1.8, className: "bg-blue-600 text-white" },
-  "Custom text": { text: "Your Name", fontUrl: "/fonts/raustila-Regular.ttf" },
+  "Your text": { text: "Your Name", fontUrl: FONT },
+  Light: { text: "Your Name", fontUrl: FONT, className: "bg-white text-[#0c0e12]", showProgress: true },
+  Fade: { text: "Your Name", fontUrl: FONT, exit: "fade", duration: 1.8, className: "bg-blue-600 text-white" },
+  "Hand traced": { art: odiauiSignature },
 }
 
 export function SignaturePreloaderDemo() {

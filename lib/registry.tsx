@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
 import { Button } from "@/registry/odiaui/components/button";
-import { Signature } from "@/registry/odiaui/components/signature";
 import { CurvedCarousel } from "@/registry/odiaui/components/curved-carousel";
 import { Hero } from "@/registry/odiaui/blocks/hero-fintech/hero";
 import { PortfolioHero } from "@/registry/odiaui/blocks/portfolio-hero/portfolio-hero";
@@ -165,10 +164,15 @@ export const items: Item[] = [
     text: "An animated handwritten signature that draws itself with a pen, using a hand-traced odiaui mark or any font for custom text.",
     deps: "motion opentype.js clsx tailwind-merge",
     target: "components/ui/signature.tsx",
+    extraSources: ["components/odiaui-signature.ts"],
     note: (
       <div className="space-y-2">
         <p>
-          The default odiaui signature is hand traced and needs no font file. To draw your own text, pass{" "}
+          Pass{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">{"art={odiauiSignature}"}</code>{" "}
+          (imported from{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">lib/odiaui-signature.ts</code>)
+          to draw the hand-traced odiaui mark, or pass{" "}
           <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">text</code>{" "}
           and{" "}
           <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">fontUrl</code>{" "}
@@ -189,11 +193,12 @@ export const items: Item[] = [
       </div>
     ),
     usage: `import { Signature } from "@/components/ui/signature"
+import { odiauiSignature } from "@/lib/odiaui-signature"
 
 export default function Page() {
   return (
     <>
-      <Signature className="max-w-md text-fg" />
+      <Signature art={odiauiSignature} className="max-w-md text-fg" />
       <Signature
         text="Your Name"
         fontUrl="/fonts/raustila-Regular.ttf"
@@ -211,9 +216,9 @@ export default function Page() {
       </div>
     ),
     props: [
-      { name: "text", type: "string", default: "—", desc: "Your own text. Needs fontUrl; omit both to draw the hand-traced signature." },
-      { name: "fontUrl", type: "string", default: "—", desc: "URL to a TTF, OTF or WOFF (not WOFF2) font used to draw custom text." },
-      { name: "art", type: "SignatureArt", default: "odiauiSignature", desc: "A hand-traced signature (viewBox, outline and pen strokes). Used when text and fontUrl are not set." },
+      { name: "text", type: "string", default: "—", desc: "Your own text. Must be paired with fontUrl, or pass art instead." },
+      { name: "fontUrl", type: "string", default: "—", desc: "URL to a TTF, OTF or WOFF (not WOFF2) font used to draw custom text. Required with text." },
+      { name: "art", type: "SignatureArt", default: "—", desc: "Hand-traced signature (viewBox, outline and pen strokes). Pass odiauiSignature from lib/odiaui-signature.ts, or use text + fontUrl." },
       { name: "duration", type: "number", default: "2.4", desc: "Writing time in seconds." },
       { name: "delay", type: "number", default: "0.2", desc: "Delay in seconds before the pen starts." },
       { name: "penWidth", type: "number", default: "80", desc: "Width of the reveal pen in font mode, on a 1000-unit em." },
@@ -233,6 +238,7 @@ export default function Page() {
     target: "components/ui/signature-preloader.tsx",
     usage: `import { useEffect, useState } from "react"
 import { SignaturePreloader } from "@/components/ui/signature-preloader"
+import { odiauiSignature } from "@/lib/odiaui-signature"
 
 export default function Layout() {
   const [loading, setLoading] = useState(true)
@@ -241,7 +247,13 @@ export default function Layout() {
     fetch("/api/data").finally(() => setLoading(false))
   }, [])
 
-  return <SignaturePreloader loading={loading} showProgress />
+  return (
+    <SignaturePreloader
+      art={odiauiSignature}
+      loading={loading}
+      showProgress
+    />
+  )
 }`,
     preview: <SignaturePreloaderDemo />,
     props: [
@@ -254,7 +266,7 @@ export default function Layout() {
       { name: "className", type: "string", default: "—", desc: "Colors and background for the overlay, e.g. \"bg-white text-[#0c0e12]\"." },
       { name: "signatureClassName", type: "string", default: "—", desc: "Extra classes for the wrapper around the signature." },
       { name: "onComplete", type: "() => void", default: "—", desc: "Called after the exit animation finishes." },
-      { name: "…SignatureProps", type: "SignatureProps", default: "—", desc: "text, fontUrl, art, duration, delay and penWidth are forwarded to Signature." },
+      { name: "…SignatureSource & SignatureOptions", type: "SignatureSource & SignatureOptions", default: "—", desc: "Pick text + fontUrl or art, plus duration, delay and penWidth; forwarded to Signature." },
     ],
   },
   {

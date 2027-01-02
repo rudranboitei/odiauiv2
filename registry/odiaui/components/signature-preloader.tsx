@@ -4,11 +4,11 @@ import * as React from "react"
 import { AnimatePresence, motion, useMotionValue, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
-import { Signature, type SignatureProps } from "@/components/ui/signature"
+import { Signature, type SignatureOptions, type SignatureSource } from "@/components/ui/signature"
 
 const CURTAIN: [number, number, number, number] = [0.76, 0, 0.24, 1]
 
-export interface SignaturePreloaderProps extends Omit<SignatureProps, "progress" | "className" | "onComplete"> {
+interface PreloaderOptions extends Omit<SignatureOptions, "progress" | "className" | "onComplete"> {
   /** Keeps the loader open while true, for your own data fetching */
   loading?: boolean
   /** Also wait for the window load event */
@@ -24,6 +24,8 @@ export interface SignaturePreloaderProps extends Omit<SignatureProps, "progress"
   signatureClassName?: string
   onComplete?: () => void
 }
+
+export type SignaturePreloaderProps = SignatureSource & PreloaderOptions
 
 export function SignaturePreloader({
   loading = false,

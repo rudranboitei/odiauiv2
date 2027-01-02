@@ -62,6 +62,11 @@
           "path": "registry/odiaui/components/signature.tsx",
           "type": "registry:ui",
           "target": "components/ui/signature.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/odiaui-signature.ts",
+          "type": "registry:lib",
+          "target": "lib/odiaui-signature.ts"
         }
       ]
     },

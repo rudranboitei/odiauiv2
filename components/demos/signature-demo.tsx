@@ -3,14 +3,15 @@
 import * as React from "react"
 
 import { Signature } from "@/registry/odiaui/components/signature"
+import { odiauiSignature } from "@/lib/odiaui-signature"
 
 export function SignatureDemo() {
   const [run, setRun] = React.useState(0)
 
   return (
     <div className="flex w-full flex-col items-center gap-10 p-10">
-      {/* Default: the hand traced signature */}
-      <Signature key={`art-${run}`} className="max-w-md" />
+      {/* Hand traced art, written in true pen order */}
+      <Signature key={`art-${run}`} art={odiauiSignature} className="max-w-md" />
 
       {/* Your own text: put the font in public/fonts */}
       <Signature

@@ -275,6 +275,25 @@
       ]
     },
     {
+      "name": "hover-select",
+      "type": "registry:ui",
+      "title": "Hover Select",
+      "author": "@rudranboitei",
+      "description": "Selectable wrapper that sweeps animated edges, corner handles, size readout and cursor around any content on hover, focus or click.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/hover-select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "word-reveal",
       "type": "registry:ui",
       "title": "Word Reveal",

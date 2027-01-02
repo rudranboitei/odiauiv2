@@ -31,6 +31,7 @@ import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/de
 import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
+import { HoverSelectDemo, HoverSelectFullPreview } from "@/components/demos/hover-select-demo";
 import { DynamicNavbarDemo, DynamicNavbarFullPreview } from "@/components/demos/dynamic-navbar-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
@@ -586,6 +587,38 @@ export default function Page() {
       { name: "tone", type: '"color" | "mono"', default: '"color"', desc: "Render the built-in flowers in colour or grayscale." },
       { name: "items", type: "GravityItem[]", default: "DEFAULT_ITEMS", desc: "Items to simulate. Use flower for a built-in bloom or src for a custom image/icon, with optional label, href and scale. Keep the array reference stable." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the stage. The stage fills its parent and has a 24rem minimum height." },
+    ],
+  },
+  {
+    slug: "hover-select",
+    title: "Hover Select",
+    category: "component",
+    source: "components/hover-select.tsx",
+    tags: ["Component", "Interactive", "Selection", "Animation"],
+    text: "Selectable wrapper that sweeps animated edges, corner handles, a size readout and a pointer around any content on hover, focus or click.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/hover-select.tsx",
+    usage: `import { HoverSelect } from "@/components/ui/hover-select"
+
+export default function Page() {
+  return (
+    <HoverSelect showSize showCursor onSelectedChange={(selected) => console.log(selected)}>
+      <span className="text-5xl font-bold">Your logo</span>
+    </HoverSelect>
+  )
+}`,
+    preview: <HoverSelectDemo />,
+    fullPreview: <HoverSelectFullPreview />,
+    props: [
+      { name: "children", type: "ReactNode", default: "—", desc: "Content wrapped by the selectable frame." },
+      { name: "trigger", type: '"hover" | "click" | "manual"', default: '"hover"', desc: '"hover" previews on hover/focus and selects on click, "click" only selects on click, "manual" disables interaction and leaves selection to your code.' },
+      { name: "selected", type: "boolean", default: "—", desc: "Controlled selection state. Leave undefined to let the component manage it." },
+      { name: "defaultSelected", type: "boolean", default: "false", desc: "Initial selection when uncontrolled." },
+      { name: "onSelectedChange", type: "(selected: boolean) => void", default: "—", desc: "Called when the selection is toggled by click or keyboard." },
+      { name: "showHandles", type: "boolean", default: "true", desc: "Show the four petal-shaped corner handles." },
+      { name: "showSize", type: "boolean", default: "false", desc: "Show a live width × height badge below the item." },
+      { name: "showCursor", type: "boolean", default: "false", desc: "Slide in a decorative pointer at the bottom-right corner." },
+      { name: "className", type: "string", default: '""', desc: 'Extra classes on the root. Set colors with [--hs-color:…] and [--hs-bg:…] CSS variables (defaults: blue-600 and --background).' },
     ],
   },
   {

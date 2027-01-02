@@ -79,7 +79,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`29`)
+### Components (`30`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -89,7 +89,8 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Eraser Wrap** | Rub any content's text away with a springy 3D eraser, crumbs and sound | [Docs](https://odiaui.xyz/docs/eraser-wrap) |
 | **Hold to Delete** | Press-and-hold destructive action button with radial/progress confirmation | [Docs](https://odiaui.xyz/docs/hold-to-delete) |
 | **Segment Dock** | Floating reading-progress pill and table-of-contents section dock | [Docs](https://odiaui.xyz/docs/segment-dock) |
-| **Signature** | Animated handwritten signature that draws itself from font glyph outlines | [Docs](https://odiaui.xyz/docs/signature) |
+| **Signature** | Animated handwritten signature that draws itself with a pen, from a hand-traced mark or any font | [Docs](https://odiaui.xyz/docs/signature) |
+| **Signature Preloader** | Full-screen loading curtain that writes the signature, waits for data and page load, then lifts away | [Docs](https://odiaui.xyz/docs/signature-preloader) |
 | **Confetti Button** | Tactile trigger with burst confetti celebration | [Docs](https://odiaui.xyz/docs/confetti-button) |
 | **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
 | **Curved Carousel** | Swipeable WebGL strip that flares, streaks and splits colour at the edges | [Docs](https://odiaui.xyz/docs/curved-carousel) |

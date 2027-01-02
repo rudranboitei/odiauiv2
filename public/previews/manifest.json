@@ -1,7 +1,7 @@
 {
   "button": "d946b4b3db",
   "toast": "829033e342",
-  "signature": "3d42faca2a",
+  "signature": "776521b9fb",
   "segment-dock": "19c32e2f6e",
   "hold-to-delete": "dec7db2bff",
   "confetti-button": "8af1042087",
@@ -43,5 +43,6 @@
   "before-after-slider": "45f64199cf",
   "gravity-play": "6a8d722ce9",
   "word-reveal": "3fdb43dd19",
-  "hover-select": "af70d24d3e"
+  "hover-select": "af70d24d3e",
+  "signature-preloader": "531a784f25"
 }

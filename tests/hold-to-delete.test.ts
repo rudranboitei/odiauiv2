@@ -24,8 +24,8 @@ test("built registry json exists", () => {
   expect(built.files[0].content).toContain("HoldToDelete");
 });
 
-test("all registry components expose variant prop", () => {
-  for (const name of ["button.tsx", "signature.tsx", "segment-dock.tsx", "hold-to-delete.tsx"]) {
+test("variant-based registry components expose variant prop", () => {
+  for (const name of ["button.tsx", "segment-dock.tsx", "hold-to-delete.tsx"]) {
     const src = fs.readFileSync(`registry/odiaui/components/${name}`, "utf8");
     expect(src.toLowerCase()).toContain("variant");
   }

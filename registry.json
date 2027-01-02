@@ -46,7 +46,7 @@
       "type": "registry:ui",
       "title": "Signature",
       "author": "@rudranboitei",
-      "description": "An animated handwritten signature that draws itself stroke-by-stroke from font glyph outlines.",
+      "description": "An animated handwritten signature that draws itself with a pen, using a hand-traced odiaui mark or any font for custom text.",
       "dependencies": [
         "motion",
         "opentype.js"
@@ -54,10 +54,35 @@
       "devDependencies": [
         "@types/opentype.js"
       ],
+      "registryDependencies": [
+        "utils"
+      ],
       "files": [
         {
           "path": "registry/odiaui/components/signature.tsx",
-          "type": "registry:component"
+          "type": "registry:ui",
+          "target": "components/ui/signature.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature-preloader",
+      "type": "registry:ui",
+      "title": "Signature Preloader",
+      "author": "@rudranboitei",
+      "description": "Full-screen loading curtain that writes the signature with a pen, waits for data or page load, then lifts away with a curved reveal.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://odiaui.xyz/r/signature.json"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/signature-preloader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/signature-preloader.tsx"
         }
       ]
     },

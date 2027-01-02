@@ -32,6 +32,8 @@ import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-de
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
 import { HoverSelectDemo, HoverSelectFullPreview } from "@/components/demos/hover-select-demo";
+import { SignatureDemo } from "@/components/demos/signature-demo";
+import { SignaturePreloaderDemo } from "@/components/demos/signature-preloader-demo";
 import { DynamicNavbarDemo, DynamicNavbarFullPreview } from "@/components/demos/dynamic-navbar-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
@@ -159,56 +161,100 @@ export const items: Item[] = [
     title: "Signature",
     category: "component",
     source: "components/signature.tsx",
-    tags: ["Component", "Text", "SVG"],
-    text: "An animated handwritten signature that draws itself stroke-by-stroke from font glyph outlines.",
-    deps: "motion opentype.js",
-    target: "components/signature.tsx",
+    tags: ["Component", "Text", "SVG", "Animation"],
+    text: "An animated handwritten signature that draws itself with a pen, using a hand-traced odiaui mark or any font for custom text.",
+    deps: "motion opentype.js clsx tailwind-merge",
+    target: "components/ui/signature.tsx",
     note: (
       <div className="space-y-2">
         <p>
-          Font files are not bundled. Download both fonts and paste them into{" "}
-          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">public/fonts/</code>{" "}
-          as{" "}
-          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">birmingham-signature.ttf</code>{" "}
+          The default odiaui signature is hand traced and needs no font file. To draw your own text, pass{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">text</code>{" "}
           and{" "}
-          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">rutinitas.woff</code>.
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">fontUrl</code>{" "}
+          pointing to a TTF, OTF or WOFF (not WOFF2) file you place in{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">public/fonts/</code>.
+          The demo uses Raustila, included on this site at{" "}
+          <code className="rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[11.5px] text-fg">/fonts/raustila-Regular.ttf</code>.
         </p>
         <div className="flex flex-wrap gap-2">
           <a
-            href="https://odiaui.xyz/fonts/birmingham-signature.ttf"
-            download="birmingham-signature.ttf"
+            href="https://odiaui.xyz/fonts/raustila-Regular.ttf"
+            download="raustila-Regular.ttf"
             className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
           >
-            Download Birmingham Signature
-          </a>
-          <a
-            href="https://odiaui.xyz/fonts/rutinitas.woff"
-            download="rutinitas.woff"
-            className="inline-flex h-7 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 font-mono text-[11px] font-medium text-fg transition-colors hover:border-fg/30 hover:bg-panel focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fg/30"
-          >
-            Download Rutinitas
+            Download Raustila
           </a>
         </div>
       </div>
     ),
-    usage: `import { Signature } from "@/components/signature"\n\n<Signature text="Rudra" className="text-fg" />`,
+    usage: `import { Signature } from "@/components/ui/signature"
+
+export default function Page() {
+  return (
+    <>
+      <Signature className="max-w-md text-fg" />
+      <Signature
+        text="Your Name"
+        fontUrl="/fonts/raustila-Regular.ttf"
+        duration={3}
+        className="max-w-md text-blue-600"
+      />
+    </>
+  )
+}`,
     preview: (
-      <div className="flex flex-col items-center gap-4">
-        <Signature text="Rudra" size={112} className="h-auto max-w-full text-fg" />
+      <div className="flex h-[420px] w-full items-center justify-center overflow-hidden">
+        <div className="w-full max-w-2xl scale-[0.6]">
+          <SignatureDemo />
+        </div>
       </div>
     ),
     props: [
-      { name: "text", type: "string", default: "—", desc: "Text to render as a handwritten signature." },
-      { name: "variant", type: '"signature" | "autograph"', default: '"signature"', desc: "Which bundled font path to use." },
-      { name: "fontSrc", type: "string", default: "—", desc: "Any .ttf, .otf or .woff URL. Overrides variant." },
-      { name: "size", type: "number", default: "72", desc: "Base font size in pixels." },
-      { name: "color", type: "string", default: '"currentColor"', desc: "Signature stroke color." },
-      { name: "duration", type: "number", default: "auto", desc: "Writing time in seconds. Defaults to a pace based on text length." },
-      { name: "delay", type: "number", default: "0", desc: "Delay before the signature starts drawing." },
-      { name: "trigger", type: '"view" | "mount"', default: '"view"', desc: "Start when scrolled into view or on mount." },
-      { name: "className", type: "string", default: "—", desc: "Extra classes for the root." },
-      { name: "style", type: "CSSProperties", default: "—", desc: "Inline styles for the root." },
-      { name: "onComplete", type: "() => void", default: "—", desc: "Called when the drawing animation finishes." },
+      { name: "text", type: "string", default: "—", desc: "Your own text. Needs fontUrl; omit both to draw the hand-traced signature." },
+      { name: "fontUrl", type: "string", default: "—", desc: "URL to a TTF, OTF or WOFF (not WOFF2) font used to draw custom text." },
+      { name: "art", type: "SignatureArt", default: "odiauiSignature", desc: "A hand-traced signature (viewBox, outline and pen strokes). Used when text and fontUrl are not set." },
+      { name: "duration", type: "number", default: "2.4", desc: "Writing time in seconds." },
+      { name: "delay", type: "number", default: "0.2", desc: "Delay in seconds before the pen starts." },
+      { name: "penWidth", type: "number", default: "80", desc: "Width of the reveal pen in font mode, on a 1000-unit em." },
+      { name: "progress", type: "MotionValue<number>", default: "—", desc: "Optional 0–1 motion value to sync other elements with the pen. SignaturePreloader supplies its own." },
+      { name: "className", type: "string", default: "—", desc: "Extra classes for the root SVG or fallback text." },
+      { name: "onComplete", type: "() => void", default: "—", desc: "Called when the drawing finishes, or if loading the custom font fails." },
+    ],
+  },
+  {
+    slug: "signature-preloader",
+    title: "Signature Preloader",
+    category: "component",
+    source: "components/signature-preloader.tsx",
+    tags: ["Component", "Loader", "Signature", "Motion"],
+    text: "Full-screen loading curtain that writes the signature with a pen, waits for your data and page load, then lifts away with a curved reveal.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/signature-preloader.tsx",
+    usage: `import { useEffect, useState } from "react"
+import { SignaturePreloader } from "@/components/ui/signature-preloader"
+
+export default function Layout() {
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    fetch("/api/data").finally(() => setLoading(false))
+  }, [])
+
+  return <SignaturePreloader loading={loading} showProgress />
+}`,
+    preview: <SignaturePreloaderDemo />,
+    props: [
+      { name: "loading", type: "boolean", default: "false", desc: "Keeps the loader open while true, for your own data fetching." },
+      { name: "waitForLoad", type: "boolean", default: "true", desc: "Also wait for the window load event before revealing the page." },
+      { name: "hold", type: "number", default: "0.35", desc: "Seconds to rest on the finished signature." },
+      { name: "skippable", type: "boolean", default: "true", desc: "Click or press Escape, Enter or Space to lift the curtain early." },
+      { name: "showProgress", type: "boolean", default: "false", desc: "Show a thin progress bar driven by the signature pen." },
+      { name: "exit", type: '"curtain" | "fade"', default: '"curtain"', desc: '"curtain" slides the panel up with a curved trailing edge; "fade" dissolves it.' },
+      { name: "className", type: "string", default: "—", desc: "Colors and background for the overlay, e.g. \"bg-white text-[#0c0e12]\"." },
+      { name: "signatureClassName", type: "string", default: "—", desc: "Extra classes for the wrapper around the signature." },
+      { name: "onComplete", type: "() => void", default: "—", desc: "Called after the exit animation finishes." },
+      { name: "…SignatureProps", type: "SignatureProps", default: "—", desc: "text, fontUrl, art, duration, delay and penWidth are forwarded to Signature." },
     ],
   },
   {

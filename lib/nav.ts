@@ -1,6 +1,7 @@
 import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
 export const NEW_SLUGS = new Set([
+  "signature-preloader",
   "hover-select",
   "word-reveal",
   "gravity-play",

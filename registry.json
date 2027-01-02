@@ -344,7 +344,7 @@
       "type": "registry:ui",
       "title": "Text Reveal Scroll",
       "author": "@rudranboitei",
-      "description": "Scroll-driven text reveal that animates words with rise, drop, rotate or underline effects while keeping your own markup and classes.",
+      "description": "Scroll-driven text reveal that animates words with fade, rise, drop, rotate or underline effects while keeping your own markup and classes.",
       "dependencies": [
         "motion"
       ],

@@ -721,7 +721,7 @@ export default function Page() {
     category: "component",
     source: "components/text-reveal-scroll.tsx",
     tags: ["Component", "Text", "Scroll", "Animation"],
-    text: "Scroll-driven text reveal that animates words with rise, drop, rotate or underline effects while keeping your own markup and classes.",
+    text: "Scroll-driven text reveal that animates words with fade, rise, drop, rotate or underline effects while keeping your own markup and classes.",
     deps: "motion",
     target: "components/ui/text-reveal-scroll.tsx",
     usage: `import { TextRevealScroll } from "@/components/ui/text-reveal-scroll"
@@ -737,7 +737,7 @@ export default function Page() {
     fullPreview: <TextRevealFullPreview />,
     props: [
       { name: "children", type: "ReactNode", default: "—", desc: "The text or markup to reveal. Your own elements and classes are kept while text nodes split into words." },
-      { name: "effect", type: '"rise" | "drop" | "rotate" | "underline"', default: '"rise"', desc: "Reveal motion for each word: slide up, drop in, rotate in, or draw an underline." },
+      { name: "effect", type: '"fade" | "rise" | "drop" | "rotate" | "underline"', default: '"fade"', desc: "Reveal motion for each word: fade, slide up, drop in, rotate in, or draw an underline." },
       { name: "muted", type: "number", default: "0.2", desc: "Opacity of unread words, clamped between 0.1 and 0.6." },
       { name: "wave", type: "number", default: "4", desc: "Words in transition at once, clamped between 2 and 8." },
       { name: "smoothness", type: "number", default: "120", desc: "Easing time in ms, clamped between 40 and 240." },

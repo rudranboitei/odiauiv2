@@ -6,12 +6,13 @@ test("text-reveal-scroll source and demo exist with exports", () => {
   expect(fs.existsSync(sourcePath)).toBe(true);
   const source = fs.readFileSync(sourcePath, "utf8");
   expect(source.startsWith('"use client"')).toBe(true);
-  expect(source).toContain('export type RevealEffect = "rise" | "drop" | "rotate" | "underline"');
+  expect(source).toContain('export type RevealEffect = "fade" | "rise" | "drop" | "rotate" | "underline"');
   expect(source).toContain("export interface TextRevealScrollProps");
   expect(source).toContain("export function TextRevealScroll");
   expect(source).toContain("export default TextRevealScroll");
   expect(source).toContain('from "motion/react"');
   expect(source).not.toContain('from "@/lib/utils"');
+  expect(source).toContain("useAnimationFrame");
   expect(source).toContain('className="h-[200vh]"');
   expect(source).toContain('["start 0.85", "end 0.45"]');
 
@@ -22,6 +23,10 @@ test("text-reveal-scroll source and demo exist with exports", () => {
   expect(demo).toContain("export function TextRevealFullPreview");
   expect(demo).toContain("pin={false}");
   expect(demo).toContain("useWheelGlide");
+  expect(demo).toContain("Bricolage_Grotesque");
+  expect(demo).toContain("Reveal controls");
+  expect(demo).toContain("Weighted scroll");
+  expect(demo).toContain('"fade"');
 });
 
 test("registry includes text-reveal-scroll as a ui component", () => {

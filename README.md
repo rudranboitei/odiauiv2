@@ -99,7 +99,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Gravity Play** | Playful physics stage of painted flowers and custom items with gravity presets | [Docs](https://odiaui.xyz/docs/gravity-play) |
 | **Word Reveal** | Highlight linked words in a sentence to reveal matching images with follow, inline or backdrop styles | [Docs](https://odiaui.xyz/docs/word-reveal) |
 | **Hover Select** | Selectable wrapper that sweeps animated edges, corner handles, size readout and cursor around any content | [Docs](https://odiaui.xyz/docs/hover-select) |
-| **Text Reveal Scroll** | Scroll-driven word reveal with rise, drop, rotate and underline effects that keeps your markup and classes | [Docs](https://odiaui.xyz/docs/text-reveal-scroll) |
+| **Text Reveal Scroll** | Scroll-driven word reveal with fade, rise, drop, rotate and underline effects that keeps your markup and classes | [Docs](https://odiaui.xyz/docs/text-reveal-scroll) |
 | **Dynamic Navbar** | Floating pill navigation that tracks the active section and expands on hover, focus or tap | [Docs](https://odiaui.xyz/docs/dynamic-navbar) |
 | **Logo Intro** | Animated logo reveal that unmasks the mark and opens the frame into your page | [Docs](https://odiaui.xyz/docs/logo-intro) |
 | **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |

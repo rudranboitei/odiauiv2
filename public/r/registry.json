@@ -275,6 +275,22 @@
       ]
     },
     {
+      "name": "word-reveal",
+      "type": "registry:ui",
+      "title": "Word Reveal",
+      "author": "@rudranboitei",
+      "description": "Highlight linked words in a sentence and reveal matching images on hover, focus or tap with follow, inline and backdrop styles.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/word-reveal.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dynamic-navbar",
       "type": "registry:ui",
       "title": "Dynamic Navbar",

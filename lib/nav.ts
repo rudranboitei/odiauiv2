@@ -1,6 +1,7 @@
 import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
 export const NEW_SLUGS = new Set([
+  "word-reveal",
   "gravity-play",
   "before-after-slider",
   "dynamic-navbar",

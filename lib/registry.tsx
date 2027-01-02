@@ -30,6 +30,7 @@ import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
 import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/demos/infinite-gallery-demo";
 import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
+import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
 import { DynamicNavbarDemo, DynamicNavbarFullPreview } from "@/components/demos/dynamic-navbar-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
@@ -585,6 +586,41 @@ export default function Page() {
       { name: "tone", type: '"color" | "mono"', default: '"color"', desc: "Render the built-in flowers in colour or grayscale." },
       { name: "items", type: "GravityItem[]", default: "DEFAULT_ITEMS", desc: "Items to simulate. Use flower for a built-in bloom or src for a custom image/icon, with optional label, href and scale. Keep the array reference stable." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the stage. The stage fills its parent and has a 24rem minimum height." },
+    ],
+  },
+  {
+    slug: "word-reveal",
+    title: "Word Reveal",
+    category: "component",
+    source: "components/word-reveal.tsx",
+    tags: ["Component", "Text", "Media", "Interactive"],
+    text: "Highlight linked words in a sentence and reveal matching images on hover, focus or tap with follow, inline and backdrop styles.",
+    deps: "motion",
+    target: "components/ui/word-reveal.tsx",
+    usage: `import { WordReveal, type RevealMedia } from "@/components/ui/word-reveal"
+
+const media: Record<string, RevealMedia> = {
+  coffee: { src: "/coffee.jpg", alt: "A cup of coffee" },
+  cat: { src: "/cat.jpg", alt: "A cat" },
+}
+
+export default function Page() {
+  return (
+    <WordReveal
+      text="Mornings start with {coffee} and a {cat}."
+      media={media}
+      variant="follow"
+    />
+  )
+}`,
+    preview: <WordRevealDemo />,
+    fullPreview: <WordRevealFullPreview />,
+    props: [
+      { name: "text", type: "string", default: "—", desc: 'Sentence with linked words wrapped in braces, e.g. "Start with {coffee}."' },
+      { name: "media", type: "Record<string, RevealMedia>", default: "—", desc: "Map of word keys to images ({ src, alt }) that open when the matching word is active." },
+      { name: "variant", type: '"follow" | "inline" | "backdrop"', default: '"follow"', desc: '"follow" floats a card near the pointer, "inline" expands the image inside the word, and "backdrop" cross-fades it behind the paragraph.' },
+      { name: "renderImage", type: "(media: RevealMedia) => ReactNode", default: "<img />", desc: "Swap in next/image or any custom image renderer." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root wrapper." },
     ],
   },
   {

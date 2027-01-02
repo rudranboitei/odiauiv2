@@ -1,0 +1,38 @@
+.ig { position: relative; width: 100%; height: 100%; overflow: hidden; font: 500 13px/1 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.ig canvas { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; outline: none; }
+.ig canvas:focus-visible { box-shadow: inset 0 0 0 2px #111; }
+.ig button { font: inherit; border: 0; cursor: pointer; color: #fff; background: transparent; }
+.ig button:focus-visible { outline: 2px solid #4c7dff; outline-offset: 2px; }
+
+.ig-mode, .ig-tabs, .ig-view {
+  position: absolute; display: flex; gap: 2px; padding: 4px; border-radius: 99px;
+  background: rgba(22, 22, 26, .58); backdrop-filter: blur(16px) saturate(1.6); -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .16), inset 0 0 0 1px rgba(255, 255, 255, .1);
+  transition: opacity .35s, translate .35s;
+}
+.ig-away { opacity: 0; pointer-events: none; translate: 0 -8px; }
+.ig-mode { top: 16px; left: 16px; }
+.ig-mode button { padding: 9px 14px; border-radius: 99px; transition: background .25s, color .25s; }
+.ig-mode button[aria-pressed="true"] { background: #fff; color: #111; }
+
+.ig-tabs { top: 70px; left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.ig-tabs button { position: relative; z-index: 1; padding: 9px 14px; border-radius: 99px; white-space: nowrap; transition: color .3s; }
+.ig-tabs button[aria-pressed="true"] { color: #111; }
+.ig-pill { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 99px; background: #fff; transition: transform .5s cubic-bezier(.3, 1.35, .45, 1), width .5s cubic-bezier(.3, 1.35, .45, 1); }
+
+.ig-view { bottom: 18px; left: 50%; transform: translateX(-50%); align-items: center; color: #fff; white-space: nowrap; animation: ig-in .45s .2s both; }
+.ig-view span { padding: 0 10px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+.ig-view button { width: 32px; height: 32px; border-radius: 99px; font-size: 16px; }
+.ig-view button:hover { background: rgba(255, 255, 255, .16); }
+
+@media (min-width: 900px) { .ig-tabs { top: 16px; } }
+@media (prefers-reduced-motion: reduce) { .ig * { transition: none !important; animation: none !important; } }
+
+.ig-view a { color: #fff; padding: 0 10px; text-underline-offset: 3px; }
+.ig-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
+.ig canvas:has(~ .ig-sr :focus-visible) { box-shadow: inset 0 0 0 2px #4c7dff; }
+
+/* shown only when WebGL2 is missing */
+.ig-grid { overflow: auto; columns: 220px; column-gap: 16px; padding: 16px; box-sizing: border-box; }
+.ig-grid > * { display: block; break-inside: avoid; margin-bottom: 16px; }
+.ig-grid img, .ig-grid video { display: block; width: 100%; border-radius: 10px; }

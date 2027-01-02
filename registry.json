@@ -206,6 +206,30 @@
       ]
     },
     {
+      "name": "infinite-gallery",
+      "type": "registry:ui",
+      "title": "Infinite Gallery",
+      "author": "@rudranboitei",
+      "description": "Infinite WebGL image and video gallery with seven 3D layout variants, masonry mode, built-in controls, and an opened viewer.",
+      "files": [
+        {
+          "path": "registry/odiaui/components/infinite-gallery/InfiniteGallery.tsx",
+          "type": "registry:component",
+          "target": "components/infinite-gallery/InfiniteGallery.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/infinite-gallery/gallery-engine.ts",
+          "type": "registry:component",
+          "target": "components/infinite-gallery/gallery-engine.ts"
+        },
+        {
+          "path": "registry/odiaui/components/infinite-gallery/infinite-gallery.css",
+          "type": "registry:file",
+          "target": "components/infinite-gallery/infinite-gallery.css"
+        }
+      ]
+    },
+    {
       "name": "logo-intro",
       "type": "registry:ui",
       "title": "Logo Intro",

@@ -27,6 +27,7 @@ import { SegmentDockDemo } from "@/components/demos/segment-dock-demo";
 import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
+import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/demos/infinite-gallery-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { SpinnerDemo } from "@/components/demos/spinner-demo";
@@ -459,6 +460,63 @@ export default function Page() {
       { name: "nextLabel", type: "ReactNode | null", default: '"Swipe ›"', desc: "Label of the built-in next button. Pass null to hide it." },
       { name: "onSlideChange", type: "(index: number) => void", default: "—", desc: "Called whenever the active card changes." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root." },
+    ],
+  },
+  {
+    slug: "infinite-gallery",
+    title: "Infinite Gallery",
+    category: "component",
+    source: "components/infinite-gallery/InfiniteGallery.tsx",
+    extraSources: [
+      "components/infinite-gallery/gallery-engine.ts",
+      "components/infinite-gallery/infinite-gallery.css",
+    ],
+    tags: ["Component", "Gallery", "WebGL", "Media"],
+    text: "An infinite WebGL image and video gallery with seven 3D layout variants, masonry mode, built-in controls, and an opened viewer. No dependencies beyond React.",
+    deps: "react",
+    target: "components/infinite-gallery/",
+    usage: `import { useRef } from "react"
+import { InfiniteGallery, type GalleryHandle, type GalleryItem } from "@/components/infinite-gallery/InfiniteGallery"
+
+const items: GalleryItem[] = [
+  { src: "/one.jpg", alt: "One", ratio: 1.25 },
+  { src: "/clip.mp4", type: "video", alt: "Clip", ratio: 1.4, href: "/work/clip" },
+]
+
+export default function Page() {
+  const gallery = useRef<GalleryHandle>(null)
+  return (
+    <div className="h-svh">
+      <InfiniteGallery ref={gallery} items={items} />
+    </div>
+  )
+}`,
+    preview: <InfiniteGalleryDemo />,
+    fullPreview: <InfiniteGalleryFullPreview />,
+    props: [
+      { name: "items", type: "GalleryItem[]", default: "—", desc: "Media cards with src, alt, ratio (height / width), type (image or video), caption and href." },
+      { name: "variant", type: "Variant | Partial<Preset>", default: '"depth"', desc: "Controlled layout: tilt, deck, depth, plain, skew, turn, sweep, or custom { rx, ry, rz, skew, zoom, x, persp, side }. Pair with onVariantChange." },
+      { name: "defaultVariant", type: "Variant | Partial<Preset>", default: '"depth"', desc: "Initial layout when variant is uncontrolled." },
+      { name: "onVariantChange", type: "(variant: Variant) => void", default: "—", desc: "Called when a built-in variant pill is selected." },
+      { name: "mode", type: '"infinite" | "masonry"', default: '"infinite"', desc: "Controlled display mode. Pair with onModeChange." },
+      { name: "defaultMode", type: '"infinite" | "masonry"', default: '"infinite"', desc: "Initial mode when mode is uncontrolled." },
+      { name: "onModeChange", type: "(mode: GalleryMode) => void", default: "—", desc: "Called when the built-in mode switch changes." },
+      { name: "scrollMode", type: '"capture" | "page"', default: '"capture"', desc: '"capture" lets the wheel and drag move the gallery; "page" follows window scroll."' },
+      { name: "columns", type: "number", default: "4", desc: "Column count on wide screens. Narrows to 2 or 3 columns on small screens." },
+      { name: "gap", type: "number", default: "16", desc: "Space between cards in px." },
+      { name: "radius", type: "number", default: "10", desc: "Card corner radius in px." },
+      { name: "speed", type: "number", default: "15", desc: "Auto-scroll speed in px per second. 0 turns it off." },
+      { name: "smear", type: "number", default: "1", desc: "Strength of the rainbow edge smear, from 0 to 1." },
+      { name: "background", type: "string", default: '"#ffffff"', desc: "Any CSS colour behind the cards." },
+      { name: "maxTextureSize", type: "number", default: "1024", desc: "Longest side of a texture in px. Larger images are scaled down." },
+      { name: "showControls", type: "boolean", default: "true", desc: "Show the built-in mode switch and variant pills." },
+      { name: "renderControls", type: "(state: ControlsState) => ReactNode", default: "—", desc: "Replace the built-in controls with your own UI." },
+      { name: "renderViewer", type: "(state: ViewerState) => ReactNode", default: "—", desc: "Replace the opened view bar with your own UI." },
+      { name: "onOpen", type: "(item: GalleryItem, index: number) => void", default: "—", desc: "Called when a card opens." },
+      { name: "onClose", type: "() => void", default: "—", desc: "Called when the opened view closes." },
+      { name: "onError", type: "(item: GalleryItem, index: number) => void", default: "—", desc: "Called when an image or video fails to load." },
+      { name: "ref", type: "Ref<GalleryHandle>", default: "—", desc: "Handle exposing scrollTo(i), open(i), close(), pause() and play()." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root. The gallery fills its parent, so give the parent a height." },
     ],
   },
   {

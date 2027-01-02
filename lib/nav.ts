@@ -5,6 +5,7 @@ export const NEW_SLUGS = new Set([
   "hover-select",
   "word-reveal",
   "text-reveal-scroll",
+  "bottom-nav",
   "gravity-play",
   "before-after-slider",
   "dynamic-navbar",

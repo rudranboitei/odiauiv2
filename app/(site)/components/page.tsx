@@ -5,7 +5,7 @@ import { createMetadata } from "@/lib/seo";
 export const metadata = createMetadata({
   title: "Components",
   description:
-    "Crafted React components built on the shadcn registry: Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Spinner, Rounded Carousel, Curved Carousel, Infinite Gallery, Before After Slider, Gravity Play, Word Reveal, Hover Select, Text Reveal Scroll, Dynamic Navbar, Logo Intro, Velocity Tilt Progress, Signature, Signature Preloader, Button, Toast, and nine text animations including Depth Reveal, Glyph Cascade, Glyph Shuffle, Kinetic Type, Line Cascade, Liquid Morph, Magnetic Letters, Perspective Flip, and Pixel Dissolve.",
+    "Crafted React components built on the shadcn registry: Invoice Printer, Hold to Delete, Segment Dock, Confetti Button, Spinner, Rounded Carousel, Curved Carousel, Infinite Gallery, Before After Slider, Gravity Play, Word Reveal, Hover Select, Text Reveal Scroll, Bottom Nav, Dynamic Navbar, Logo Intro, Velocity Tilt Progress, Signature, Signature Preloader, Button, Toast, and nine text animations including Depth Reveal, Glyph Cascade, Glyph Shuffle, Kinetic Type, Line Cascade, Liquid Morph, Magnetic Letters, Perspective Flip, and Pixel Dissolve.",
   path: "/components",
   keywords: [
     "React components",
@@ -24,6 +24,9 @@ export const metadata = createMetadata({
     "Text image reveal",
     "Text reveal scroll",
     "Scroll text animation",
+    "Bottom nav",
+    "Liquid bottom navigation",
+    "Mobile tab bar",
     "Hover select",
     "Selectable wrapper",
     "Signature preloader",

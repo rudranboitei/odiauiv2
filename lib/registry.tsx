@@ -31,6 +31,7 @@ import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-de
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
 import { TextRevealDemo, TextRevealFullPreview } from "@/components/demos/text-reveal-scroll-demo";
+import { BottomNavDemo, BottomNavFullPreview } from "@/components/demos/bottom-nav-demo";
 import { HoverSelectDemo, HoverSelectFullPreview } from "@/components/demos/hover-select-demo";
 import { SignatureDemo } from "@/components/demos/signature-demo";
 import { SignaturePreloaderDemo } from "@/components/demos/signature-preloader-demo";
@@ -743,6 +744,46 @@ export default function Page() {
       { name: "smoothness", type: "number", default: "120", desc: "Easing time in ms, clamped between 40 and 240." },
       { name: "pin", type: "boolean", default: "true", desc: "Hold the text on screen with a sticky 200vh scroll stage while it reveals. Set false to reveal in place." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the text wrapper." },
+    ],
+  },
+  {
+    slug: "bottom-nav",
+    title: "Bottom Nav",
+    category: "component",
+    source: "components/bottom-nav.tsx",
+    tags: ["Component", "Navigation", "Mobile", "Scroll"],
+    text: "Floating bottom navigation with a liquid wave indicator that expands the active tab, follows page scroll and supports keyboard navigation.",
+    deps: "motion",
+    target: "components/ui/bottom-nav.tsx",
+    usage: `import { BottomNav, type BottomNavItem } from "@/components/ui/bottom-nav"
+import { FiBriefcase, FiHome, FiMail, FiUser } from "react-icons/fi"
+
+const items: BottomNavItem[] = [
+  { id: "home", label: "Home", icon: FiHome, href: "#home" },
+  { id: "about", label: "About", icon: FiUser, href: "#about" },
+  { id: "work", label: "Work", icon: FiBriefcase, href: "#work" },
+  { id: "contact", label: "Contact", icon: FiMail, href: "#contact" },
+]
+
+export default function Page() {
+  return (
+    <>
+      <section id="home" className="min-h-svh">...</section>
+      <section id="about" className="min-h-svh">...</section>
+      <section id="work" className="min-h-svh">...</section>
+      <section id="contact" className="min-h-svh">...</section>
+      <BottomNav items={items} />
+    </>
+  )
+}`,
+    preview: <BottomNavDemo />,
+    fullPreview: <BottomNavFullPreview />,
+    props: [
+      { name: "items", type: "BottomNavItem[]", default: "—", desc: "Navigation items with an id, label, icon component and optional href. An href like #work also tracks the page scroll." },
+      { name: "value", type: "string", default: "—", desc: "Controlled active item id. Leave unset to let the nav manage its own active state." },
+      { name: "onChange", type: "(id: string) => void", default: "—", desc: "Called when a tab is selected." },
+      { name: "speed", type: "number", default: "1", desc: "Animation speed for the liquid indicator and label transition. 1 is normal, 1.5 is faster." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the nav pill." },
     ],
   },
   {

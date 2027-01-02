@@ -356,6 +356,22 @@
       ]
     },
     {
+      "name": "bottom-nav",
+      "type": "registry:ui",
+      "title": "Bottom Nav",
+      "author": "@rudranboitei",
+      "description": "Floating bottom navigation bar with a liquid wave indicator that expands the active tab, follows page scroll and supports keyboard navigation.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/bottom-nav.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dynamic-navbar",
       "type": "registry:ui",
       "title": "Dynamic Navbar",

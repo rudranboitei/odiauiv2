@@ -28,6 +28,8 @@ import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
 import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/demos/infinite-gallery-demo";
+import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
+import { DynamicNavbarDemo, DynamicNavbarFullPreview } from "@/components/demos/dynamic-navbar-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
 import { SpinnerDemo } from "@/components/demos/spinner-demo";
@@ -517,6 +519,78 @@ export default function Page() {
       { name: "onError", type: "(item: GalleryItem, index: number) => void", default: "—", desc: "Called when an image or video fails to load." },
       { name: "ref", type: "Ref<GalleryHandle>", default: "—", desc: "Handle exposing scrollTo(i), open(i), close(), pause() and play()." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root. The gallery fills its parent, so give the parent a height." },
+    ],
+  },
+  {
+    slug: "before-after-slider",
+    title: "Before After Slider",
+    category: "component",
+    source: "components/before-after-slider.tsx",
+    tags: ["Component", "Slider", "Comparison", "Image", "Canvas"],
+    text: "A draggable before-and-after comparison slider rendered on canvas with a liquid, velocity-reactive divider.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/before-after-slider.tsx",
+    usage: `import { BeforeAfterSlider } from "@/components/ui/before-after-slider"
+
+export default function Page() {
+  return (
+    <BeforeAfterSlider
+      before="/before.jpg"
+      after="/after.jpg"
+      beforeLabel="Before"
+      afterLabel="After"
+      className="aspect-[4/3] max-w-xl rounded-2xl"
+    />
+  )
+}`,
+    preview: <BeforeAfterSliderDemo />,
+    props: [
+      { name: "before", type: "string", default: "—", desc: "Image URL shown on the left side of the divider." },
+      { name: "after", type: "string", default: "—", desc: "Image URL shown on the right side of the divider." },
+      { name: "beforeLabel", type: "string", default: '"Before"', desc: "Badge text at the bottom left." },
+      { name: "afterLabel", type: "string", default: '"After"', desc: "Badge text at the bottom right." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the root. Defaults to aspect-4/5 with max-w-md." },
+    ],
+  },
+  {
+    slug: "dynamic-navbar",
+    title: "Dynamic Navbar",
+    category: "component",
+    source: "components/dynamic-navbar.tsx",
+    tags: ["Component", "Navigation", "Navbar", "Scroll"],
+    text: "A floating pill navigation bar that tracks the active section on scroll, collapses to the current link, and expands on hover, focus or tap.",
+    deps: "motion clsx tailwind-merge",
+    target: "components/ui/dynamic-navbar.tsx",
+    usage: `import { DynamicNavbar, type NavItem } from "@/components/ui/dynamic-navbar"
+
+const items: NavItem[] = [
+  { label: "Hero", href: "#hero" },
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+]
+
+export default function Page() {
+  return (
+    <main>
+      <DynamicNavbar
+        items={items}
+        action={{ label: "Get app", href: "#pricing" }}
+        glassAtTop
+      />
+      <section id="hero" className="h-svh">...</section>
+      <section id="features" className="h-svh">...</section>
+      <section id="pricing" className="h-svh">...</section>
+    </main>
+  )
+}`,
+    preview: <DynamicNavbarDemo />,
+    fullPreview: <DynamicNavbarFullPreview />,
+    props: [
+      { name: "items", type: "NavItem[]", default: "—", desc: "Navigation links. Each href must point to a section id on the page (e.g. #features)." },
+      { name: "action", type: "{ label: string; href: string }", default: "—", desc: "Primary action pill shown at the right end of the bar." },
+      { name: "logo", type: "ReactNode", default: "<Chakra />", desc: "Logo rendered inside the home link at the left end." },
+      { name: "glassAtTop", type: "boolean", default: "false", desc: "Use lighter glass at the top of the page for dark or saturated heroes. Switches to dark glass after scrolling." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the nav pill." },
     ],
   },
   {

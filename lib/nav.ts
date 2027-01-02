@@ -1,6 +1,8 @@
 import { blockItems, componentItems, templateItems, type Item } from "./registry";
 
 export const NEW_SLUGS = new Set([
+  "before-after-slider",
+  "dynamic-navbar",
   "infinite-gallery",
   "lanyard-id-card",
   "invoice-printer",

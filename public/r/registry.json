@@ -230,6 +230,44 @@
       ]
     },
     {
+      "name": "before-after-slider",
+      "type": "registry:ui",
+      "title": "Before After Slider",
+      "author": "@rudranboitei",
+      "description": "Draggable before-and-after comparison slider rendered on canvas with a liquid, velocity-reactive divider.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/before-after-slider.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-navbar",
+      "type": "registry:ui",
+      "title": "Dynamic Navbar",
+      "author": "@rudranboitei",
+      "description": "Floating pill navigation bar that tracks the active section on scroll, collapses to the current link, and expands on hover, focus or tap.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/dynamic-navbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "logo-intro",
       "type": "registry:ui",
       "title": "Logo Intro",

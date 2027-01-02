@@ -72,7 +72,7 @@ test("bottom-nav is grouped under Components with a New badge", () => {
   expect(newSlugs).toContain('"bottom-nav"');
   expect(textSlugs).not.toContain('"bottom-nav"');
   const readme = fs.readFileSync("README.md", "utf8");
-  expect(readme).toContain("### Components (`32`)");
+  expect(readme).toContain("### Components (`33`)");
   expect(readme).toContain("**Bottom Nav**");
   expect(readme).toContain("https://odiaui.xyz/docs/bottom-nav");
   expect(fs.readFileSync("app/(site)/components/page.tsx", "utf8")).toContain("Bottom Nav");

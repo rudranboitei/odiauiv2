@@ -260,6 +260,22 @@
       ]
     },
     {
+      "name": "odaiui-gallery",
+      "type": "registry:ui",
+      "title": "Odaiui Gallery",
+      "author": "@rudranboitei",
+      "description": "Scroll-driven 3D image gallery that morphs through halo, orbit and tunnel formations with drag-to-spin motion, keyboard controls and a lightbox viewer.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/odaiui-gallery.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "before-after-slider",
       "type": "registry:ui",
       "title": "Before After Slider",

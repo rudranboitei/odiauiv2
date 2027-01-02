@@ -27,6 +27,7 @@ import { HoldToDeleteDemo } from "@/components/demos/hold-to-delete-demo";
 import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
 import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/demos/infinite-gallery-demo";
+import { OdaiuiGalleryDemo, OdaiuiGalleryFullPreview } from "@/components/demos/odaiui-gallery-demo";
 import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
@@ -582,6 +583,51 @@ export default function Page() {
       { name: "onError", type: "(item: GalleryItem, index: number) => void", default: "—", desc: "Called when an image or video fails to load." },
       { name: "ref", type: "Ref<GalleryHandle>", default: "—", desc: "Handle exposing scrollTo(i), open(i), close(), pause() and play()." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root. The gallery fills its parent, so give the parent a height." },
+    ],
+  },
+  {
+    slug: "odaiui-gallery",
+    title: "Odaiui Gallery",
+    category: "component",
+    source: "components/odaiui-gallery.tsx",
+    tags: ["Component", "Gallery", "3D", "Scroll", "Media"],
+    text: "Scroll-driven 3D image gallery that morphs through halo, orbit and tunnel formations with drag-to-spin motion, keyboard controls and a lightbox viewer.",
+    deps: "motion",
+    target: "components/ui/odaiui-gallery.tsx",
+    usage: `import { OdaiuiGallery, type OdaiuiGalleryImage } from "@/components/ui/odaiui-gallery"
+
+const images: OdaiuiGalleryImage[] = [
+  { src: "/photos/one.jpg", alt: "Neon studio", caption: "Neon studio" },
+  { src: "/photos/two.jpg", alt: "Gold hoops", caption: "Gold hoops" },
+  { src: "/photos/three.jpg", alt: "Bold fashion", caption: "Bold fashion" },
+]
+
+export default function Page() {
+  return (
+    <OdaiuiGallery
+      images={images}
+      headlines={[
+        { top: "Every idea", accent: "deserves" },
+        { top: "a little", accent: "depth" },
+        { top: "and its own", accent: "orbit" },
+      ]}
+    />
+  )
+}`,
+    preview: <OdaiuiGalleryDemo />,
+    fullPreview: <OdaiuiGalleryFullPreview />,
+    props: [
+      { name: "images", type: "OdaiuiGalleryImage[]", default: "—", desc: "Gallery photos with src, alt and optional caption. Images repeat to fill the formations." },
+      { name: "headlines", type: "OdaiuiGalleryHeadline[]", default: "DEFAULT_HEADLINES", desc: "One headline per formation, split into a sans top line and an italic serif accent." },
+      { name: "formations", type: "OdaiuiGalleryFormation[]", default: '["halo", "orbit", "tunnel"]', desc: "Formations to scroll through, in order. Each is halo, orbit or tunnel." },
+      { name: "count", type: "number", default: "24", desc: "Number of floating cards, clamped between 1 and 24." },
+      { name: "speed", type: "number", default: "1", desc: "Idle rotation speed. 0 stops the drift." },
+      { name: "depth", type: "number", default: "1", desc: "3D depth and blur strength, from 0 to 1.5." },
+      { name: "scrollLength", type: "string", default: '"420vh"', desc: "Total scroll length of the gallery section." },
+      { name: "scrollContainer", type: "RefObject<HTMLElement | null>", default: "—", desc: "Pass the scrolling element when the gallery is not driven by the page." },
+      { name: "showControls", type: "boolean", default: "true", desc: "Show the formation pills and pause button." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the section, including its background and text colour." },
+      { name: "titleClassName", type: "string", default: '""', desc: "Extra classes for the centered headline overlay." },
     ],
   },
   {

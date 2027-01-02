@@ -66,7 +66,7 @@ test("text-reveal-scroll is grouped under Components with a New badge", () => {
   const textSlugs = nav.match(/TEXT_ANIMATION_SLUGS = new Set\(\[([\s\S]*?)\]\)/)?.[1] ?? "";
   expect(newSlugs).toContain('"text-reveal-scroll"');
   expect(textSlugs).not.toContain('"text-reveal-scroll"');
-  expect(fs.readFileSync("README.md", "utf8")).toContain("### Components (`32`)");
+  expect(fs.readFileSync("README.md", "utf8")).toContain("### Components (`33`)");
 });
 
 test("built registry json exists for text-reveal-scroll", () => {

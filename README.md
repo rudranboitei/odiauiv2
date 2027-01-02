@@ -79,7 +79,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`32`)
+### Components (`33`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -95,6 +95,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Rounded Carousel** | Smooth interactive media carousel with rounded frame transitions | [Docs](https://odiaui.xyz/docs/rounded-carousel) |
 | **Curved Carousel** | Swipeable WebGL strip that flares, streaks and splits colour at the edges | [Docs](https://odiaui.xyz/docs/curved-carousel) |
 | **Infinite Gallery** | Infinite WebGL image and video gallery with seven layout variants and masonry mode | [Docs](https://odiaui.xyz/docs/infinite-gallery) |
+| **Odaiui Gallery** | Scroll-driven 3D image gallery that morphs through halo, orbit and tunnel formations with drag-to-spin motion and a lightbox | [Docs](https://odiaui.xyz/docs/odaiui-gallery) |
 | **Before After Slider** | Draggable before-and-after comparison slider with a liquid, velocity-reactive divider | [Docs](https://odiaui.xyz/docs/before-after-slider) |
 | **Gravity Play** | Playful physics stage of painted flowers and custom items with gravity presets | [Docs](https://odiaui.xyz/docs/gravity-play) |
 | **Word Reveal** | Highlight linked words in a sentence to reveal matching images with follow, inline or backdrop styles | [Docs](https://odiaui.xyz/docs/word-reveal) |

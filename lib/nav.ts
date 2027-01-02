@@ -6,6 +6,7 @@ export const NEW_SLUGS = new Set([
   "word-reveal",
   "text-reveal-scroll",
   "bottom-nav",
+  "odaiui-gallery",
   "gravity-play",
   "before-after-slider",
   "dynamic-navbar",

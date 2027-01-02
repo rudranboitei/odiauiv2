@@ -18,11 +18,11 @@ test("bottom-nav source and demo exist with exports", () => {
 
   const demo = fs.readFileSync("components/demos/bottom-nav-demo.tsx", "utf8");
   expect(demo).toContain("@/registry/odiaui/components/bottom-nav");
-  expect(demo).toContain('from "next-themes"');
   expect(demo).toContain('from "react-icons/fi"');
   expect(demo).toContain("export function BottomNavDemo");
   expect(demo).toContain("export function BottomNavFullPreview");
-  expect(demo).toContain("useDemoTheme");
+  expect(demo).toContain("makeTheme");
+  expect(demo).toContain('colorScheme: "light"');
   expect(demo).toContain("items={compactItems}");
   expect(demo).toContain("value={active}");
   expect(demo).toContain("onChange={setActive}");
@@ -30,8 +30,6 @@ test("bottom-nav source and demo exist with exports", () => {
   expect(demo).toContain("<BottomNav items={navItems} speed={speed} />");
   expect(demo).toContain("[[data-catalog-card]_&]:h-full");
   expect(demo).toContain("@container");
-  expect(demo).toContain("setMounted(true)");
-  expect(demo).toContain("overflow-x-clip");
 });
 
 test("registry includes bottom-nav as a ui component", () => {

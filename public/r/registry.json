@@ -249,6 +249,32 @@
       ]
     },
     {
+      "name": "gravity-play",
+      "type": "registry:ui",
+      "title": "Gravity Play",
+      "author": "@rudranboitei",
+      "description": "Playful physics stage of painted flowers and custom items you can toss around, with gravity presets and a monochrome mode.",
+      "dependencies": [
+        "matter-js",
+        "motion"
+      ],
+      "devDependencies": [
+        "@types/matter-js"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/gravity-play/GravityPlay.tsx",
+          "type": "registry:component",
+          "target": "components/gravity-play/GravityPlay.tsx"
+        },
+        {
+          "path": "registry/odiaui/components/gravity-play/flowers.ts",
+          "type": "registry:component",
+          "target": "components/gravity-play/flowers.ts"
+        }
+      ]
+    },
+    {
       "name": "dynamic-navbar",
       "type": "registry:ui",
       "title": "Dynamic Navbar",

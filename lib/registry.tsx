@@ -29,6 +29,7 @@ import { RoundedCarouselDemo } from "@/components/demos/rounded-carousel-demo";
 import { CurvedCarouselDemo } from "@/components/demos/curved-carousel-demo";
 import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/demos/infinite-gallery-demo";
 import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
+import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { DynamicNavbarDemo, DynamicNavbarFullPreview } from "@/components/demos/dynamic-navbar-demo";
 import { LogoIntroDemo, LogoIntroFullPreview } from "@/components/demos/logo-intro-demo";
 import { VelocityTiltProgressDemo } from "@/components/demos/velocity-tilt-progress-demo";
@@ -550,6 +551,40 @@ export default function Page() {
       { name: "beforeLabel", type: "string", default: '"Before"', desc: "Badge text at the bottom left." },
       { name: "afterLabel", type: "string", default: '"After"', desc: "Badge text at the bottom right." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root. Defaults to aspect-4/5 with max-w-md." },
+    ],
+  },
+  {
+    slug: "gravity-play",
+    title: "Gravity Play",
+    category: "component",
+    source: "components/gravity-play/GravityPlay.tsx",
+    extraSources: ["components/gravity-play/flowers.ts"],
+    tags: ["Component", "Physics", "Interactive", "Playground"],
+    text: "A playful physics stage of painted flowers and custom items you can toss around, with gravity presets and a monochrome mode.",
+    deps: "matter-js motion",
+    target: "components/gravity-play/",
+    usage: `import { GravityPlay, type GravityItem } from "@/components/gravity-play/GravityPlay"
+
+const items: GravityItem[] = [
+  { id: "sunflower", flower: "sunflower" },
+  { id: "rose", flower: "rose", scale: 1.2 },
+  { id: "logo", src: "/logo.png", label: "Open site", href: "https://example.com" },
+]
+
+export default function Page() {
+  return (
+    <div className="h-svh">
+      <GravityPlay variant="bouncy" tone="color" items={items} />
+    </div>
+  )
+}`,
+    preview: <GravityPlayDemo />,
+    fullPreview: <GravityPlayFullPreview />,
+    props: [
+      { name: "variant", type: '"gravity" | "flip" | "zero" | "bouncy"', default: '"gravity"', desc: "Physics preset: falling, reversed gravity, zero-gravity drift, or bouncy." },
+      { name: "tone", type: '"color" | "mono"', default: '"color"', desc: "Render the built-in flowers in colour or grayscale." },
+      { name: "items", type: "GravityItem[]", default: "DEFAULT_ITEMS", desc: "Items to simulate. Use flower for a built-in bloom or src for a custom image/icon, with optional label, href and scale. Keep the array reference stable." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the stage. The stage fills its parent and has a 24rem minimum height." },
     ],
   },
   {

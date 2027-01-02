@@ -79,7 +79,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 
 ## Registry Catalog
 
-### Components (`26`)
+### Components (`27`)
 
 | Component | Description | Docs |
 | :--- | :--- | :--- |
@@ -95,6 +95,7 @@ Template and block images are hosted on ImageKit and loaded through `getAsset()`
 | **Curved Carousel** | Swipeable WebGL strip that flares, streaks and splits colour at the edges | [Docs](https://odiaui.xyz/docs/curved-carousel) |
 | **Infinite Gallery** | Infinite WebGL image and video gallery with seven layout variants and masonry mode | [Docs](https://odiaui.xyz/docs/infinite-gallery) |
 | **Before After Slider** | Draggable before-and-after comparison slider with a liquid, velocity-reactive divider | [Docs](https://odiaui.xyz/docs/before-after-slider) |
+| **Gravity Play** | Playful physics stage of painted flowers and custom items with gravity presets | [Docs](https://odiaui.xyz/docs/gravity-play) |
 | **Dynamic Navbar** | Floating pill navigation that tracks the active section and expands on hover, focus or tap | [Docs](https://odiaui.xyz/docs/dynamic-navbar) |
 | **Logo Intro** | Animated logo reveal that unmasks the mark and opens the frame into your page | [Docs](https://odiaui.xyz/docs/logo-intro) |
 | **Velocity Tilt Progress** | Scroll-velocity-reactive reading progress indicator | [Docs](https://odiaui.xyz/docs/velocity-tilt-progress) |

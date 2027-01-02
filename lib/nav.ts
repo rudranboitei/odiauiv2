@@ -4,6 +4,7 @@ export const NEW_SLUGS = new Set([
   "signature-preloader",
   "hover-select",
   "word-reveal",
+  "text-reveal-scroll",
   "gravity-play",
   "before-after-slider",
   "dynamic-navbar",

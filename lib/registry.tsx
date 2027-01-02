@@ -30,6 +30,7 @@ import { InfiniteGalleryDemo, InfiniteGalleryFullPreview } from "@/components/de
 import { BeforeAfterSliderDemo } from "@/components/demos/before-after-slider-demo";
 import { GravityPlayDemo, GravityPlayFullPreview } from "@/components/demos/gravity-play-demo";
 import { WordRevealDemo, WordRevealFullPreview } from "@/components/demos/word-reveal-demo";
+import { TextRevealDemo, TextRevealFullPreview } from "@/components/demos/text-reveal-scroll-demo";
 import { HoverSelectDemo, HoverSelectFullPreview } from "@/components/demos/hover-select-demo";
 import { SignatureDemo } from "@/components/demos/signature-demo";
 import { SignaturePreloaderDemo } from "@/components/demos/signature-preloader-demo";
@@ -712,6 +713,36 @@ export default function Page() {
       { name: "variant", type: '"follow" | "inline" | "backdrop"', default: '"follow"', desc: '"follow" floats a card near the pointer, "inline" expands the image inside the word, and "backdrop" cross-fades it behind the paragraph.' },
       { name: "renderImage", type: "(media: RevealMedia) => ReactNode", default: "<img />", desc: "Swap in next/image or any custom image renderer." },
       { name: "className", type: "string", default: '""', desc: "Extra classes for the root wrapper." },
+    ],
+  },
+  {
+    slug: "text-reveal-scroll",
+    title: "Text Reveal Scroll",
+    category: "component",
+    source: "components/text-reveal-scroll.tsx",
+    tags: ["Component", "Text", "Scroll", "Animation"],
+    text: "Scroll-driven text reveal that animates words with rise, drop, rotate or underline effects while keeping your own markup and classes.",
+    deps: "motion",
+    target: "components/ui/text-reveal-scroll.tsx",
+    usage: `import { TextRevealScroll } from "@/components/ui/text-reveal-scroll"
+
+export default function Page() {
+  return (
+    <TextRevealScroll effect="rise" pin>
+      <p>Your words come alive as you scroll.</p>
+    </TextRevealScroll>
+  )
+}`,
+    preview: <TextRevealDemo />,
+    fullPreview: <TextRevealFullPreview />,
+    props: [
+      { name: "children", type: "ReactNode", default: "—", desc: "The text or markup to reveal. Your own elements and classes are kept while text nodes split into words." },
+      { name: "effect", type: '"rise" | "drop" | "rotate" | "underline"', default: '"rise"', desc: "Reveal motion for each word: slide up, drop in, rotate in, or draw an underline." },
+      { name: "muted", type: "number", default: "0.2", desc: "Opacity of unread words, clamped between 0.1 and 0.6." },
+      { name: "wave", type: "number", default: "4", desc: "Words in transition at once, clamped between 2 and 8." },
+      { name: "smoothness", type: "number", default: "120", desc: "Easing time in ms, clamped between 40 and 240." },
+      { name: "pin", type: "boolean", default: "true", desc: "Hold the text on screen with a sticky 200vh scroll stage while it reveals. Set false to reveal in place." },
+      { name: "className", type: "string", default: '""', desc: "Extra classes for the text wrapper." },
     ],
   },
   {

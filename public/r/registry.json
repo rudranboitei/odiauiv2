@@ -340,6 +340,22 @@
       ]
     },
     {
+      "name": "text-reveal-scroll",
+      "type": "registry:ui",
+      "title": "Text Reveal Scroll",
+      "author": "@rudranboitei",
+      "description": "Scroll-driven text reveal that animates words with rise, drop, rotate or underline effects while keeping your own markup and classes.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/odiaui/components/text-reveal-scroll.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "dynamic-navbar",
       "type": "registry:ui",
       "title": "Dynamic Navbar",
